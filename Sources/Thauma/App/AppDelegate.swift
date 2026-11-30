@@ -28,10 +28,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             action: { [weak self] name in
                 guard let model = self?.panelController.model else { return }
                 if name.hasPrefix("query:") { model.query = String(name.dropFirst(6)); return }
+                if name.hasPrefix("key:") { self?.panelController.diagnoseKey(String(name.dropFirst(4))); return }
                 if name.hasPrefix("model:"), let m = model.session.availableModels.first(where: { $0.name == String(name.dropFirst(6)) }) {
                     model.session.select(m); return
                 }
                 switch name {
+                case "state":
+                    print("[state] thaumaActive=\(NSApp.isActive) frontmost=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "?")"); fflush(stdout)
                 case "backdrop": Showcase.showBackdrop()
                 case "nobackdrop": Showcase.hideBackdrop()
                 case "search-on": model.session.searchEnabled = true

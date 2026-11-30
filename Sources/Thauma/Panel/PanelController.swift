@@ -20,7 +20,6 @@ final class PanelController: NSObject, NSWindowDelegate {
     private var hideGeneration = 0
     private var isPositioning = false
     private var globalClickMonitor: Any?
-    private var localKeyMonitor: Any?
 
     private let perf = PerfProbe.shared
 
@@ -36,6 +35,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         hostingView.frame = NSRect(origin: .zero, size: size)
         panel.contentView = hostingView
         panel.delegate = self
+        panel.keyHandler = { [weak self] event in self?.handleKey(event) ?? false }
         perf.attach(to: session, view: hostingView)
         prewarm()
         Task { await session.refreshModels() }
@@ -53,6 +53,11 @@ final class PanelController: NSObject, NSWindowDelegate {
         if !panel.isVisible {
             session.resetIfStale(after: restoreInterval)
             position()
+            // Pin the panel to the system's light/dark mode before the first frame. Left to adapt,
+            // the glass starts in light-mode colors and switches about a second later, which
+            // shows as gray text turning white on a dark Mac.
+            let dark = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+            panel.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         }
         // Key *before* the first frame: ordering front first draws one inactive (dimmed) frame of
         // the text field before it turns active. Non-activating, so the app underneath stays front.
@@ -142,46 +147,56 @@ final class PanelController: NSObject, NSWindowDelegate {
                 }
             }
         }
-        if localKeyMonitor == nil {
-            localKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-                self?.handleKey(event) ?? event
-            }
-        }
+
     }
 
     private func removeMonitors() {
         if let m = globalClickMonitor { NSEvent.removeMonitor(m); globalClickMonitor = nil }
-        if let m = localKeyMonitor { NSEvent.removeMonitor(m); localKeyMonitor = nil }
+
     }
 
-    private func handleKey(_ event: NSEvent) -> NSEvent? {
-        guard event.window === panel else { return event }
+    /// Returns true if the key press was handled (and must not reach the text field).
+    private func handleKey(_ event: NSEvent) -> Bool {
         let mods = event.modifierFlags.intersection([.command, .option, .control, .shift])
-        let key = event.charactersIgnoringModifiers
+        let key = Self.shortcutKey(for: event, typed: event.charactersIgnoringModifiers)
 
         if model.isSwitching && mods.isEmpty {
             switch event.keyCode {
-            case 125: model.moveSwitcherSelection(by: 1); return nil   // ↓
-            case 126: model.moveSwitcherSelection(by: -1); return nil  // ↑
-            case 53: model.toggleSwitcher(); return nil                 // esc closes the switcher first
+            case 125: model.moveSwitcherSelection(by: 1); return true   // ↓
+            case 126: model.moveSwitcherSelection(by: -1); return true  // ↑
+            case 53: model.toggleSwitcher(); return true                 // esc closes the switcher first
             default: break
             }
         }
         if event.keyCode == 53 /* esc */ && mods.isEmpty {
             // First press stops a running generation; the next one hides.
             if !session.stop() { hide() }
-            return nil
+            return true
         }
-        guard mods == .command else { return event }
-        switch Self.shortcutKey(for: event, typed: key) {
-        case ".": session.stop(); return nil
-        case "p": togglePin(); return nil
-        case "n": model.newChat(); return nil
-        case "k": model.toggleSwitcher(); return nil
-        case "t": withAnimation(.smooth(duration: 0.2)) { model.toggleThinking() }; return nil
-        case "s": withAnimation(.smooth(duration: 0.2)) { model.toggleSearch() }; return nil
-        default: return event
+        // Standard editing, sent straight to whatever has focus: the input field, or selected
+        // answer text. (The app's Edit menu only works while Thauma is the active app.)
+        let edit: [String: Selector] = [
+            "a": #selector(NSText.selectAll(_:)), "c": #selector(NSText.copy(_:)),
+            "v": #selector(NSText.paste(_:)), "x": #selector(NSText.cut(_:)), "z": Selector(("undo:")),
+        ]
+        if mods == [.command, .shift], key == "z" {
+            return panel.firstResponder?.tryToPerform(Selector(("redo:")), with: nil) ?? false
         }
+        guard mods == .command else { return false }
+        if let key, let action = edit[key] {
+            _ = panel.firstResponder?.tryToPerform(action, with: nil)
+            return true  // consumed either way: an unhandled ⌘-key would beep
+        }
+        switch key {
+        case ".": session.stop()
+        case "p": togglePin()
+        case "n": model.newChat()
+        case "k": model.toggleSwitcher()
+        case "t": withAnimation(.smooth(duration: 0.2)) { model.toggleThinking() }
+        case "s": withAnimation(.smooth(duration: 0.2)) { model.toggleSearch() }
+        default: return false
+        }
+        return true
     }
 
     /// The key a ⌘-shortcut refers to. Latin layouts (QWERTY, Dvorak, …) use the typed character,
@@ -191,8 +206,34 @@ final class PanelController: NSObject, NSWindowDelegate {
         if let typed = typed?.lowercased(), typed.count == 1, typed.unicodeScalars.allSatisfy(\.isASCII) {
             return typed
         }
-        let usKeys: [UInt16: String] = [45: "n", 35: "p", 40: "k", 17: "t", 1: "s", 47: "."]
+        let usKeys: [UInt16: String] = [45: "n", 35: "p", 40: "k", 17: "t", 1: "s", 47: ".",
+                                        0: "a", 8: "c", 9: "v", 7: "x", 6: "z"]
         return usKeys[event.keyCode]
+    }
+
+    // MARK: Developer diagnostics
+
+    /// `key:<keyCode>:<char>` posts a synthetic ⌘-key press through the normal event path and logs
+    /// what happened (beep, first responder, selection, pasteboard).
+    func diagnoseKey(_ spec: String) {
+        let parts = spec.split(separator: ":", omittingEmptySubsequences: false)
+        guard parts.count == 2, let code = UInt16(parts[0]) else { return }
+        let ch = String(parts[1])
+        panel.onUnhandled = { sel in print("[keys] UNHANDLED (beep): \(sel)"); fflush(stdout) }
+        let pbBefore = NSPasteboard.general.changeCount
+        for type in [NSEvent.EventType.keyDown, .keyUp] {
+            if let e = NSEvent.keyEvent(with: type, location: .zero, modifierFlags: .command, timestamp: ProcessInfo.processInfo.systemUptime,
+                                        windowNumber: panel.windowNumber, context: nil, characters: ch,
+                                        charactersIgnoringModifiers: ch, isARepeat: false, keyCode: code) {
+                NSApp.postEvent(e, atStart: false)
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [self] in
+            let responder = panel.firstResponder.map { String(describing: type(of: $0)) } ?? "nil"
+            let selection = (panel.firstResponder as? NSTextView).map { "\($0.selectedRange())" } ?? "-"
+            print("[keys] ⌘\(ch) code=\(code): appActive=\(NSApp.isActive) key=\(panel.isKeyWindow) responder=\(responder) selection=\(selection) switcher=\(model.isSwitching) pasteboardChanged=\(NSPasteboard.general.changeCount != pbBefore)")
+            fflush(stdout)
+        }
     }
 
     // MARK: Prewarm

@@ -22,6 +22,23 @@ final class LauncherPanel: NSPanel {
         becomesKeyOnlyIfNeeded = false
     }
 
+    /// Handles key presses at the window level, before the text field sees them. Returning true
+    /// consumes the event. This runs whether or not Thauma is the active app; menu shortcuts and
+    /// local event monitors are unreliable for a non-activating panel of an inactive app.
+    var keyHandler: ((NSEvent) -> Bool)?
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown, keyHandler?(event) == true { return }
+        super.sendEvent(event)
+    }
+
+    /// Called when no responder handled a key event: this is where the system beep comes from.
+    var onUnhandled: ((Selector) -> Void)?
+    override func noResponder(for eventSelector: Selector) {
+        onUnhandled?(eventSelector)
+        super.noResponder(for: eventSelector)
+    }
+
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 }

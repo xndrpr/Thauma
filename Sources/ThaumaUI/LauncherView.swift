@@ -72,10 +72,23 @@ public struct LauncherView: View {
                 .contentShape(.rect)
                 .accessibilityLabel("Drag to move")
 
-            TextField(placeholder, text: fieldText)
+            // The placeholder is drawn here, not by the text field: AppKit draws a field's own
+            // placeholder dimmed until Thauma becomes the active app, which the non-activating
+            // panel delays, so it showed gray for about a second before turning white.
+            TextField("", text: fieldText)
                 .textFieldStyle(.plain)
                 .font(.system(size: 22))
                 .focused($fieldFocused)
+                .background(alignment: .leading) {
+                    if fieldText.wrappedValue.isEmpty {
+                        Text(placeholder)
+                            .font(.system(size: 22))
+                            .foregroundStyle(.secondary)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .accessibilityLabel(placeholder)
                 .onSubmit { model.isSwitching ? model.confirmSwitch() : model.submit() }
 
             if model.session.isStreaming {
