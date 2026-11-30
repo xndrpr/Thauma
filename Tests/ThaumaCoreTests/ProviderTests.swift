@@ -1,0 +1,130 @@
+import Foundation
+import Testing
+@testable import ThaumaCore
+
+@Suite struct SSETests {
+    @Test func emitsOnDataLineWithEventName() {
+        var p = SSELineParser()
+        #expect(p.feed("event: content_block_delta") == nil)
+        #expect(p.feed(#"data: {"x":1}"#) == SSEEvent(event: "content_block_delta", data: #"{"x":1}"#))
+        #expect(p.feed("") == nil)
+        #expect(p.feed("data: [DONE]") == SSEEvent(event: nil, data: "[DONE]"))
+    }
+
+    @Test func ignoresCommentsAndUnknownFields() {
+        var p = SSELineParser()
+        #expect(p.feed(": keep-alive") == nil)
+        #expect(p.feed("id: 7") == nil)
+        #expect(p.feed("data:no-space") == SSEEvent(data: "no-space"))
+    }
+}
+
+@Suite struct FuzzyTests {
+    @Test func matchesSubsequenceCaseInsensitively() {
+        #expect(FuzzyMatch.score("op55", in: "claude-opus-5-5") != nil)
+        #expect(FuzzyMatch.score("OPUS", in: "Claude Opus 5.5") != nil)
+        #expect(FuzzyMatch.score("xyz", in: "claude-opus-5-5") == nil)
+    }
+
+    @Test func ranksWordStartsAndPrefixesFirst() {
+        let names = ["huihui_ai/qwen3.5-abliterated:9b", "claude-sonnet-5-5", "gpt-5-nano", "claude-opus-5-5"]
+        #expect(FuzzyMatch.rank(names, query: "son", fields: { [$0] }).first == "claude-sonnet-5-5")
+        #expect(FuzzyMatch.rank(names, query: "qwen", fields: { [$0] }).first == "huihui_ai/qwen3.5-abliterated:9b")
+        #expect(FuzzyMatch.rank(names, query: "", fields: { [$0] }) == names)
+    }
+}
+
+@Suite struct AnthropicBodyTests {
+    let msgs = [ChatMessage(role: .user, content: "hi")]
+
+    @Test func thinkingOnUsesSummarizedAdaptive() {
+        let body = AnthropicProvider.body(ChatRequest(model: "claude-opus-5-5", messages: msgs, thinking: true),
+                                          caps: .modern, fallbacks: true)
+        #expect(body["thinking"] as? [String: String] == ["type": "adaptive", "display": "summarized"])
+        #expect(body["output_config"] == nil)
+        #expect(body["fallbacks"] as? String == "default")
+        #expect(body["stream"] as? Bool == true)
+    }
+
+    @Test func thinkingOffNeverSendsDisabled() {
+        let body = AnthropicProvider.body(ChatRequest(model: "claude-opus-5-5", messages: msgs, thinking: false),
+                                          caps: .modern, fallbacks: false)
+        #expect(body["thinking"] == nil)
+        #expect(body["output_config"] as? [String: String] == ["effort": "low"])
+    }
+
+    @Test func olderModelsUseBudgetAndNoEffort() {
+        let old = AnthropicProvider.Caps(vision: true, adaptive: false, budget: true, lowEffort: false)
+        let on = AnthropicProvider.body(ChatRequest(model: "claude-haiku-4-5", messages: msgs, thinking: true), caps: old, fallbacks: false)
+        #expect((on["thinking"] as? [String: Any])?["budget_tokens"] as? Int == 8_000)
+        let off = AnthropicProvider.body(ChatRequest(model: "claude-haiku-4-5", messages: msgs, thinking: false), caps: old, fallbacks: false)
+        #expect(off["thinking"] == nil && off["output_config"] == nil)
+    }
+
+    @Test func imagesBecomeBase64BlocksBeforeText() {
+        let png = Data([0x89, 0x50, 0x4E, 0x47, 1, 2])
+        let m = AnthropicProvider.message(ChatMessage(role: .user, content: "what's this", images: [png]))
+        let content = m["content"] as! [[String: Any]]
+        #expect(content.first?["type"] as? String == "image")
+        #expect((content.first?["source"] as? [String: String])?["media_type"] == "image/png")
+        #expect(content.last?["text"] as? String == "what's this")
+    }
+
+    @Test func decodesStreamEvents() throws {
+        let delta = #"{"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Hmm"}}"#
+        let e = try JSONDecoder().decode(AnthropicProvider.Event.self, from: Data(delta.utf8))
+        #expect(e.delta?.thinking == "Hmm")
+        let stop = #"{"type":"message_delta","delta":{"stop_reason":"refusal"},"usage":{"output_tokens":3}}"#
+        let s = try JSONDecoder().decode(AnthropicProvider.Event.self, from: Data(stop.utf8))
+        #expect(s.delta?.stopReason == "refusal" && s.usage?.outputTokens == 3)
+    }
+}
+
+@Suite struct OpenAIBodyTests {
+    @Test func systemFirstAndImagesAsDataURLs() {
+        let req = ChatRequest(model: "gpt-x", messages: [ChatMessage(role: .user, content: "hi", images: [Data([0xFF, 0xD8, 0])])],
+                              systemPrompt: "be brief")
+        let body = OpenAICompatibleProvider.body(req)
+        let messages = body["messages"] as! [[String: Any]]
+        #expect(messages[0]["role"] as? String == "system")
+        let parts = messages[1]["content"] as! [[String: Any]]
+        let url = (parts[1]["image_url"] as? [String: String])?["url"]
+        #expect(url?.hasPrefix("data:image/jpeg;base64,") == true)
+    }
+
+    @Test func thinkingOffSendsReasoningEffortNone() {
+        let off = OpenAICompatibleProvider.body(ChatRequest(model: "m", messages: [], thinking: false))
+        #expect(off["reasoning_effort"] as? String == "none")
+        let on = OpenAICompatibleProvider.body(ChatRequest(model: "m", messages: [], thinking: true))
+        #expect(on["reasoning_effort"] == nil)
+        let rejected = OpenAICompatibleProvider.body(ChatRequest(model: "m", messages: [], thinking: false), reasoningEffort: false)
+        #expect(rejected["reasoning_effort"] == nil)
+    }
+
+    @Test func decodesReasoningVariants() throws {
+        let a = try JSONDecoder().decode(OpenAICompatibleProvider.Chunk.self,
+                                         from: Data(#"{"choices":[{"delta":{"reasoning_content":"r1"}}]}"#.utf8))
+        let b = try JSONDecoder().decode(OpenAICompatibleProvider.Chunk.self,
+                                         from: Data(#"{"choices":[{"delta":{"reasoning":"r2","content":"c"}}]}"#.utf8))
+        #expect(a.choices?.first?.delta?.reasoningContent == "r1")
+        #expect(b.choices?.first?.delta?.reasoning == "r2" && b.choices?.first?.delta?.content == "c")
+    }
+}
+
+@Suite struct OllamaThinkTests {
+    @Test func sendsThinkAndKeepAliveOnlyWhenSet() throws {
+        let on = OllamaProvider.body(ChatRequest(model: "m", messages: [], thinking: false), keepAlive: "30m")
+        #expect(on["think"] as? Bool == false)
+        #expect(on["keep_alive"] as? String == "30m")
+        let none = OllamaProvider.body(ChatRequest(model: "m", messages: []))
+        #expect(none["think"] == nil)
+    }
+
+    @Test func gptOssGetsEffortLevelsInsteadOfOff() throws {
+        func think(_ on: Bool) throws -> Any? {
+            OllamaProvider.body(ChatRequest(model: "gpt-oss:20b", messages: [], thinking: on))["think"]
+        }
+        #expect(try think(false) as? String == "low")
+        #expect(try think(true) as? String == "medium")
+    }
+}

@@ -1,0 +1,332 @@
+import Foundation
+import Observation
+import ThaumaCore
+
+/// One prompt and its streamed answer. A class so that only the streaming turn's views
+/// invalidate per token, not the whole transcript.
+@MainActor
+@Observable
+public final class Turn: Identifiable {
+    public enum State: Equatable {
+        case waiting, thinking, answering, done, stopped
+        case failed(String)
+    }
+
+    public let id = UUID()
+    public let prompt: String
+    public internal(set) var answer = StreamingText()
+    public internal(set) var thinking = ""
+    public internal(set) var state: State = .waiting
+    public internal(set) var thinkingDuration: TimeInterval?
+    public internal(set) var usage: Usage?
+    /// Web searches run for this answer, in order, and the sources they returned. Source N is
+    /// cited as [N] in the answer.
+    public internal(set) var searches: [SearchActivity] = []
+    public internal(set) var sources: [SearchResult] = []
+    public var showsThinking = false
+    @ObservationIgnored var thinkingStart: Date?
+    @ObservationIgnored let fade = FadeTracker()
+
+    init(prompt: String) { self.prompt = prompt }
+
+    public var isActive: Bool {
+        switch state {
+        case .waiting, .thinking, .answering: true
+        default: false
+        }
+    }
+}
+
+@MainActor
+@Observable
+public final class SearchActivity: Identifiable {
+    public enum State: Equatable {
+        case searching
+        case done(count: Int)
+        case failed(String)
+    }
+
+    public let id = UUID()
+    public let query: String
+    public internal(set) var state: State = .searching
+
+    init(query: String) { self.query = query }
+}
+
+@MainActor
+@Observable
+public final class ChatSession {
+    public private(set) var turns: [Turn] = []
+    public private(set) var isStreaming = false
+    public private(set) var availableModels: [ModelInfo] = []
+    public var model: ModelInfo? {
+        didSet { if let model { UserDefaults.standard.set(model.id, forKey: Self.modelKey) } }
+    }
+    public var systemPrompt: String?
+    /// Off by default: for quick questions, thinking turns a ~0.1 s first token into 10-40 s.
+    public var thinkingEnabled = UserDefaults.standard.bool(forKey: ChatSession.thinkingKey) {
+        didSet { UserDefaults.standard.set(thinkingEnabled, forKey: Self.thinkingKey) }
+    }
+    public var canToggleThinking: Bool { model?.supportsThinking ?? false }
+
+    /// Lets the model search the web (a tool it calls when it decides to). Off by default:
+    /// each search adds ~1-3 s before the answer.
+    public var searchEnabled = UserDefaults.standard.bool(forKey: ChatSession.searchKey) {
+        didSet { UserDefaults.standard.set(searchEnabled, forKey: Self.searchKey) }
+    }
+    public var canSearch: Bool { model != nil && model?.providerID != "replay" }
+    @ObservationIgnored public var searchEngine: any WebSearchEngine = DuckDuckGoSearch()
+    @ObservationIgnored private let pageReader = PageReader()
+    static let maxSearchRounds = 3
+
+    @ObservationIgnored public private(set) var lastActivity = Date.distantPast
+    @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var providers: [String: any Provider]
+    @ObservationIgnored private var lastWarmUp: (model: String, at: Date)?
+
+    // Instrumentation hooks (perf runs only; nil otherwise).
+    @ObservationIgnored public var onRequestStart: (() -> Void)?
+    @ObservationIgnored public var onFirstToken: (() -> Void)?
+    @ObservationIgnored public var onFinish: ((Turn) -> Void)?
+
+    private static let modelKey = "selectedModel"
+    private static let thinkingKey = "thinkingEnabled"
+    private static let searchKey = "searchEnabled"
+
+    public init(providers: [any Provider]) {
+        self.providers = Dictionary(uniqueKeysWithValues: providers.map { ($0.id, $0) })
+    }
+
+    // MARK: Models
+
+    public func setProviders(_ list: [any Provider]) {
+        providers = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+        Task { await refreshModels() }
+    }
+
+    /// Lists every provider's models concurrently. A provider that fails (offline, bad key) is
+    /// skipped, and its error is kept for Settings to show.
+    public private(set) var providerErrors: [String: String] = [:]
+
+    public func refreshModels() async {
+        let list = Array(providers.values)
+        let results = await withTaskGroup(of: (Int, Result<[ModelInfo], Error>).self) { group in
+            for (i, provider) in list.enumerated() {
+                group.addTask {
+                    if let ollama = provider as? OllamaProvider, !(await ollama.isRunning()) {
+                        return (i, .failure(ProviderError.unreachable(provider: "Ollama", hint: "")))
+                    }
+                    do { return (i, .success(try await provider.models())) } catch { return (i, .failure(error)) }
+                }
+            }
+            var out = [(Int, Result<[ModelInfo], Error>)]()
+            for await r in group { out.append(r) }
+            return out.sorted { $0.0 < $1.0 }
+        }
+        var all: [ModelInfo] = []
+        var errors: [String: String] = [:]
+        for (i, result) in results {
+            switch result {
+            case let .success(models): all += models
+            case let .failure(error): errors[list[i].id] = error.localizedDescription
+            }
+        }
+        // Stable order: Ollama (local) first, then Anthropic, then OpenAI-compatible endpoints.
+        let order = ["ollama": 0, "anthropic": 1]
+        all.sort { (order[$0.providerID] ?? 2, $0.providerName) < (order[$1.providerID] ?? 2, $1.providerName) }
+        availableModels = all
+        providerErrors = errors
+        let saved = UserDefaults.standard.string(forKey: Self.modelKey)
+        if model == nil || !all.contains(where: { $0.id == model?.id }) {
+            model = all.first { $0.id == saved } ?? all.first
+        }
+    }
+
+    // MARK: Conversation
+
+    public func send(_ prompt: String) {
+        stop()
+        let turn = Turn(prompt: prompt)
+        let history = messages()
+        turns.append(turn)
+        lastActivity = .now
+
+        guard let model, let provider = providers[model.providerID] else {
+            turn.state = .failed("No model available. Start Ollama (`ollama serve`) and install a model with `ollama pull <name>`.")
+            Task { await refreshModels() }
+            return
+        }
+
+        let searching = searchEnabled && canSearch
+        let system = [systemPrompt, searching ? WebSearchTool.systemPrompt() : nil]
+            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
+        let request = ChatRequest(
+            model: model.name,
+            messages: history + [ChatMessage(role: .user, content: prompt)],
+            systemPrompt: system.isEmpty ? nil : system,
+            thinking: model.supportsThinking ? thinkingEnabled : nil,
+            webSearch: searching
+        )
+        generation += 1
+        let gen = generation
+        isStreaming = true
+        onRequestStart?()
+
+        task = Task { [weak self] in
+            var sawToken = false
+            var messages = request.messages
+            var round = 0
+            do {
+                // Each round streams one model response. If it asks for searches, run them, append
+                // the results as tool messages and stream again. The last allowed round offers no
+                // tools, so the model has to answer.
+                while true {
+                    round += 1
+                    var roundRequest = request
+                    roundRequest.messages = messages
+                    roundRequest.webSearch = request.webSearch && round <= Self.maxSearchRounds
+                    var calls: [ToolCall] = []
+                    var roundText = ""
+                    var roundThinking = ""
+                    for try await event in provider.stream(roundRequest) {
+                        guard let self, gen == self.generation else { return }
+                        switch event {
+                        case let .thinking(t):
+                            if turn.state == .waiting {
+                                turn.state = .thinking
+                                turn.thinkingStart = .now
+                            }
+                            turn.thinking += t
+                            roundThinking += t
+                        case let .text(t):
+                            if !sawToken { sawToken = true; self.onFirstToken?() }
+                            if turn.state != .answering {
+                                if let start = turn.thinkingStart { turn.thinkingDuration = Date.now.timeIntervalSince(start) }
+                                turn.state = .answering
+                            }
+                            turn.answer.append(t)
+                            roundText += t
+                        case let .toolCall(call):
+                            calls.append(call)
+                        case let .searching(query):
+                            turn.searches.append(SearchActivity(query: query))
+                        case let .sources(results):
+                            turn.sources += results
+                            turn.searches.last { $0.state == .searching }?.state = .done(count: results.count)
+                        case let .done(usage):
+                            turn.usage = usage
+                        }
+                    }
+                    guard let self, gen == self.generation else { return }
+                    guard !calls.isEmpty, round <= Self.maxSearchRounds else { break }
+                    messages.append(ChatMessage(role: .assistant, content: roundText, toolCalls: calls, thinking: roundThinking))
+                    for call in calls {
+                        let result = await self.runTool(call, for: turn)
+                        guard gen == self.generation else { return }
+                        messages.append(ChatMessage(role: .tool, content: result, toolCallID: call.id, toolName: call.name))
+                    }
+                }
+                guard let self, gen == self.generation else { return }
+                // A provider-side search that never reported results (e.g. stopped early).
+                for s in turn.searches where s.state == .searching { s.state = .done(count: 0) }
+                turn.state = .done
+            } catch {
+                guard let self, gen == self.generation else { return }
+                turn.state = .failed(error.localizedDescription)
+            }
+            self?.finishStreaming(turn)
+        }
+    }
+
+    /// Runs one client-side tool call and returns the text handed back to the model.
+    private func runTool(_ call: ToolCall, for turn: Turn) async -> String {
+        guard call.name == WebSearchTool.name else { return "Unknown tool: \(call.name)" }
+        guard let query = call.string("query")?.trimmingCharacters(in: .whitespacesAndNewlines), !query.isEmpty else {
+            return "The web_search tool needs a non-empty \"query\" argument."
+        }
+        let activity = SearchActivity(query: query)
+        turn.searches.append(activity)
+        do {
+            let results = try await searchEngine.search(query, limit: 5)
+            if results.isEmpty { throw WebSearchError.noResults }
+            // Read the top pages concurrently; a slow or failing page is just skipped.
+            let reader = pageReader
+            let pages = await withTaskGroup(of: (URL, String?).self) { group in
+                for r in results.prefix(3) { group.addTask { (r.url, await reader.read(r.url)) } }
+                var out: [URL: String] = [:]
+                for await (url, text) in group { if let text { out[url] = text } }
+                return out
+            }
+            let start = turn.sources.count + 1
+            turn.sources += results
+            activity.state = .done(count: results.count)
+            return WebSearchTool.format(results, pages: pages, startIndex: start)
+        } catch is CancellationError {
+            activity.state = .failed("Cancelled")
+            return "Search cancelled."
+        } catch {
+            activity.state = .failed(error.localizedDescription)
+            return "Search failed: \(error.localizedDescription) Answer from your own knowledge and say the search failed."
+        }
+    }
+
+    /// Gets the selected model ready while the user types (loads a local model into memory, opens
+    /// the TLS connection for a remote one). At most once a minute per model.
+    public func warmUp() {
+        guard let model, let provider = providers[model.providerID] else { return }
+        if let last = lastWarmUp, last.model == model.id, Date.now.timeIntervalSince(last.at) < 60 { return }
+        lastWarmUp = (model.id, .now)
+        Task.detached(priority: .utility) { await provider.warmUp(model: model.name) }
+    }
+
+    public func select(_ model: ModelInfo) {
+        self.model = model
+        lastWarmUp = nil
+        warmUp()
+    }
+
+    /// Stops the current generation. Returns false if nothing was streaming.
+    @discardableResult
+    public func stop() -> Bool {
+        guard isStreaming, let task else { return false }
+        generation += 1
+        task.cancel()
+        if let turn = turns.last, turn.isActive {
+            if turn.thinkingDuration == nil, let start = turn.thinkingStart {
+                turn.thinkingDuration = Date.now.timeIntervalSince(start)
+            }
+            turn.state = .stopped
+            finishStreaming(turn)
+        }
+        self.task = nil
+        isStreaming = false
+        return true
+    }
+
+    public func reset() {
+        stop()
+        turns.removeAll()
+    }
+
+    /// Starts fresh if the conversation has been idle longer than `interval`.
+    public func resetIfStale(after interval: TimeInterval) {
+        guard !isStreaming, !turns.isEmpty, Date.now.timeIntervalSince(lastActivity) > interval else { return }
+        reset()
+    }
+
+    private func finishStreaming(_ turn: Turn) {
+        task = nil
+        isStreaming = false
+        lastActivity = .now
+        onFinish?(turn)
+    }
+
+    private func messages() -> [ChatMessage] {
+        turns.flatMap { turn -> [ChatMessage] in
+            guard !turn.answer.isEmpty else { return [] }
+            return [ChatMessage(role: .user, content: turn.prompt),
+                    ChatMessage(role: .assistant, content: turn.answer.text)]
+        }
+    }
+}

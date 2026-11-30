@@ -1,0 +1,107 @@
+import AppKit
+import Carbon.HIToolbox
+import Observation
+
+/// A key combination in Carbon terms, plus a display label captured at record time.
+struct HotKeyCombo: Codable, Equatable {
+    var keyCode: UInt32
+    var carbonModifiers: UInt32
+    var keyLabel: String
+
+    static let `default` = HotKeyCombo(keyCode: UInt32(kVK_Space), carbonModifiers: UInt32(optionKey), keyLabel: "Space")
+
+    var displayString: String {
+        var s = ""
+        if carbonModifiers & UInt32(controlKey) != 0 { s += "⌃" }
+        if carbonModifiers & UInt32(optionKey) != 0 { s += "⌥" }
+        if carbonModifiers & UInt32(shiftKey) != 0 { s += "⇧" }
+        if carbonModifiers & UInt32(cmdKey) != 0 { s += "⌘" }
+        return s + keyLabel
+    }
+
+    init(keyCode: UInt32, carbonModifiers: UInt32, keyLabel: String) {
+        self.keyCode = keyCode
+        self.carbonModifiers = carbonModifiers
+        self.keyLabel = keyLabel
+    }
+
+    /// Builds a combo from a keyDown; nil unless it has ⌘, ⌥ or ⌃ (a bare key can't be global).
+    init?(event: NSEvent) {
+        let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+        var mods: UInt32 = 0
+        if flags.contains(.command) { mods |= UInt32(cmdKey) }
+        if flags.contains(.option) { mods |= UInt32(optionKey) }
+        if flags.contains(.control) { mods |= UInt32(controlKey) }
+        guard mods != 0 else { return nil }
+        if flags.contains(.shift) { mods |= UInt32(shiftKey) }
+        let label: String = switch Int(event.keyCode) {
+        case kVK_Space: "Space"
+        case kVK_Return: "↩"
+        case kVK_Tab: "⇥"
+        default: (event.charactersIgnoringModifiers ?? "?").uppercased()
+        }
+        self.init(keyCode: UInt32(event.keyCode), carbonModifiers: mods, keyLabel: label)
+    }
+}
+
+/// Registers one system-wide hotkey via Carbon. Event-driven: no polling, no run-loop timers.
+@MainActor
+@Observable
+final class GlobalHotKey {
+    private(set) var combo: HotKeyCombo
+    @ObservationIgnored var onPress: (() -> Void)?
+    @ObservationIgnored private var hotKeyRef: EventHotKeyRef?
+    @ObservationIgnored private var handlerRef: EventHandlerRef?
+    private static let defaultsKey = "hotKey"
+
+    init() {
+        if let data = UserDefaults.standard.data(forKey: Self.defaultsKey),
+           let saved = try? JSONDecoder().decode(HotKeyCombo.self, from: data) {
+            combo = saved
+        } else {
+            combo = .default
+        }
+        installHandler()
+        register()
+    }
+
+    /// Returns false if the system refused the combo (e.g. already taken by another app).
+    @discardableResult
+    func update(_ newCombo: HotKeyCombo) -> Bool {
+        let old = combo
+        combo = newCombo
+        guard register() else {
+            combo = old
+            register()
+            return false
+        }
+        if let data = try? JSONEncoder().encode(newCombo) {
+            UserDefaults.standard.set(data, forKey: Self.defaultsKey)
+        }
+        return true
+    }
+
+    /// Temporarily releases the hotkey (while the recorder is capturing keys).
+    func suspend() {
+        if let ref = hotKeyRef { UnregisterEventHotKey(ref); hotKeyRef = nil }
+    }
+
+    @discardableResult
+    func register() -> Bool {
+        suspend()
+        let id = EventHotKeyID(signature: OSType(0x5448_554D) /* 'THUM' */, id: 1)
+        let status = RegisterEventHotKey(combo.keyCode, combo.carbonModifiers, id,
+                                         GetApplicationEventTarget(), 0, &hotKeyRef)
+        return status == noErr
+    }
+
+    private func installHandler() {
+        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, userData in
+            guard let userData else { return OSStatus(eventNotHandledErr) }
+            let hotKey = Unmanaged<GlobalHotKey>.fromOpaque(userData).takeUnretainedValue()
+            MainActor.assumeIsolated { hotKey.onPress?() }
+            return noErr
+        }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handlerRef)
+    }
+}
