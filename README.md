@@ -1,35 +1,126 @@
-# Thauma
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="Thauma app icon">
+</p>
 
-A native floating AI launcher for macOS 26+. Press a hotkey, a Liquid Glass bar appears over whatever you're doing (full-screen apps included), and answers stream in right there. Menu bar only: no Dock icon, no Electron, no web views.
+<h1 align="center">Thauma</h1>
+
+<p align="center">
+  A native, floating AI launcher for macOS.<br>
+  Press <kbd>⌥ Space</kbd>, ask, and the answer streams in right over whatever you're doing.
+</p>
+
+<p align="center">
+  <a href="https://github.com/xndrpr/Thauma/releases/latest"><b>Download</b></a> ·
+  macOS 26+ · Apple silicon · MIT license
+</p>
+
+<p align="center">
+  <img src="docs/images/launcher.png" width="760" alt="The Thauma launcher: a Liquid Glass input bar with model, Think and Search pills">
+</p>
+
+Thauma is a menu bar app: no Dock icon, no window to manage, no Electron. A Liquid Glass bar appears
+over any app (full-screen ones included), answers stream in as you watch, and <kbd>Esc</kbd> puts it
+away. It works with local models through Ollama and with cloud models from Anthropic or any
+OpenAI-compatible service.
 
 ## Features
 
-- **Glass launcher** – non-activating `NSPanel` that joins all Spaces; ⌥Space by default (configurable). Esc stops a running answer, then hides. ⌘P pins it.
-- **Providers** – Ollama (local, auto-detected), Anthropic Messages API, and any OpenAI-compatible endpoint (OpenAI, OpenRouter, LM Studio, …). API keys live only in the Keychain.
-- **⌘K model switcher** – fuzzy search across every provider's models.
-- **Think toggle (⌘T)** – off by default for fast first tokens; maps to each provider's own control (Ollama `think`, Anthropic effort/adaptive thinking, OpenAI `reasoning_effort`, gpt-oss effort levels).
-- **Web search (⌘S)** – the model calls a `web_search` tool when it needs current information; answers cite sources. Uses a self-hosted SearXNG (recommended), Brave Search API, or DuckDuckGo. Claude uses Anthropic's server-side search.
-- **Markdown** – headings, lists, tables, quotes, and syntax-highlighted code blocks with a copy button; streamed text fades in.
-- **Fast** – the panel is pre-built and only shown/hidden (~15–25 ms hotkey to frame), ~25 MB idle, no timers or polling while hidden. Local models are warmed up while you type.
+<img src="docs/images/markdown.png" width="420" align="right" alt="A streamed answer with a highlighted Swift code block and a table">
 
-## Build
+- **Instant.** The panel is built once and only shown and hidden: about 15–25 ms from hotkey to
+  frame, about 25 MB of memory and zero CPU while idle.
+- **Local and cloud models.** Ollama (detected automatically), Anthropic, and any
+  OpenAI-compatible endpoint: OpenAI, OpenRouter, LM Studio, vLLM, and others.
+- **Model switcher.** <kbd>⌘K</kbd> fuzzy-searches every model from every provider.
+- **Think when you want to.** Thinking is off by default for fast answers. <kbd>⌘T</kbd> turns it
+  on for hard questions, using each provider's own control.
+- **Web search.** <kbd>⌘S</kbd> lets the model search and read pages when it needs current
+  information, and cite its sources.
+- **Proper markdown.** Headings, lists, tables, quotes, and syntax-highlighted code blocks with
+  a copy button. New text fades in as it streams.
+- **Native.** SwiftUI and AppKit with no third-party dependencies. API keys are stored only in
+  your Keychain.
 
-Requires macOS 26+ on Apple Silicon. Builds with SwiftPM and the Command Line Tools (Xcode not required). No third-party dependencies.
+<br clear="right">
+
+<p align="center">
+  <img src="docs/images/web-search.png" width="760" alt="A web search answer with a citation and source links">
+</p>
+
+## Install
+
+1. Download `Thauma-<version>.dmg` from the [latest release](https://github.com/xndrpr/Thauma/releases/latest)
+   and drag **Thauma** into **Applications**.
+2. Thauma isn't notarized yet, so macOS blocks the first launch. Open it once, then choose
+   **System Settings → Privacy & Security → Open Anyway**.
+3. Thauma appears as ✦ in the menu bar. Press <kbd>⌥ Space</kbd>.
+
+### Connect a model
+
+- **Ollama (local, free):** install [Ollama](https://ollama.com) and pull a model, for example
+  `ollama pull gpt-oss:20b`. Thauma finds it automatically.
+- **Anthropic:** ✦ → Settings → Anthropic → paste your API key.
+- **OpenAI-compatible:** ✦ → Settings → Add Endpoint (presets for OpenAI, OpenRouter and LM Studio).
+
+### Web search
+
+Search needs a search engine. The recommended one is a self-hosted
+[SearXNG](https://github.com/searxng/searxng): free, private, no API key. See
+**[docs/searxng.md](docs/searxng.md)** for a 10-minute local setup. Brave Search (API key) and
+DuckDuckGo (no key, but it often blocks automated queries) also work. Claude models use
+Anthropic's built-in web search instead.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| <kbd>⌥ Space</kbd> | Show or hide Thauma (configurable in Settings) |
+| <kbd>Return</kbd> | Send |
+| <kbd>Esc</kbd> | Stop the answer; press again to hide |
+| <kbd>⌘ .</kbd> | Stop the answer |
+| <kbd>⌘ N</kbd> | New chat |
+| <kbd>⌘ K</kbd> | Switch model |
+| <kbd>⌘ T</kbd> | Thinking on/off |
+| <kbd>⌘ S</kbd> | Web search on/off |
+| <kbd>⌘ P</kbd> | Pin the panel (it stays open when you click elsewhere) |
+
+Reopening within 10 minutes brings back your conversation; after that it starts fresh.
+
+## Privacy
+
+- Your prompts go only to the model provider you select. With Ollama, nothing leaves your Mac.
+- Web search sends only the model's search queries to the search engine you configure, and only
+  when Search is on.
+- API keys are stored in the macOS Keychain, never in files or preferences.
+- No analytics, telemetry or accounts.
+
+## Build from source
+
+Requires macOS 26+ on Apple silicon and the Xcode Command Line Tools (full Xcode isn't needed).
 
 ```bash
-scripts/bundle.sh          # builds build/Thauma.app (ad-hoc signed)
-scripts/dmg.sh             # packages build/Thauma-<version>.dmg
-scripts/test.sh            # unit tests (swift-testing)
+git clone https://github.com/xndrpr/Thauma.git && cd Thauma
+scripts/bundle.sh       # builds build/Thauma.app
+scripts/test.sh         # runs the unit tests
+scripts/dmg.sh          # packages build/Thauma-<version>.dmg
 ```
 
-Developer tool: `build/Thauma.app/Contents/MacOS/Thauma --ask "question" [--model <name>] [--search] [--think]` runs one turn in the terminal without UI.
+| Folder | What's in it |
+|---|---|
+| `Sources/ThaumaCore` | Providers (Ollama, Anthropic, OpenAI-compatible), SSE parsing, Keychain, markdown parser, syntax highlighter, web search. No UI. |
+| `Sources/ThaumaUI` | SwiftUI views, the chat session, markdown rendering. |
+| `Sources/Thauma` | The app: floating panel, global hotkey, menu bar item, settings. `Developer/` holds the performance probe and a headless mode. |
 
-## Layout
+For development, `build/Thauma.app/Contents/MacOS/Thauma --ask "question" --search` runs one
+question through the real chat pipeline in the terminal, without any UI.
 
-- `Sources/ThaumaCore` – providers (Ollama, Anthropic, OpenAI-compatible), SSE parsing, Keychain, markdown parser, syntax highlighter, web search, fuzzy matching. No UI.
-- `Sources/ThaumaUI` – SwiftUI views, chat session, markdown rendering.
-- `Sources/Thauma` – AppKit shell: panel, hotkey, menu bar item, settings.
+## Roadmap
 
-## Status
+- Conversation history with search
+- More settings: system prompt, panel width, default model
+- Pasting images for vision models
+- Faster rendering of very long answers
 
-v0.1. Not yet: conversation history and the remaining settings. Streaming performance on very long, code-heavy answers still needs tuning.
+## License
+
+[MIT](LICENSE) © 2026 Alexander

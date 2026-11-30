@@ -32,9 +32,14 @@ public struct LauncherView: View {
         .allowsHitTesting(model.isPresented)
         .padding(LauncherLayout.margin)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        // Focus is set once (the view is built at launch and never torn down) and kept while hidden,
+        // so showing the panel never starts with an unfocused, dimmed field.
+        .onAppear { fieldFocused = true }
         .onChange(of: model.isPresented) { _, presented in
             if presented { fieldFocused = true }
         }
+        // The panel is only visible while key (or pinned): always draw the active control style.
+        .environment(\.controlActiveState, .key)
     }
 
     /// The single glass shape: a capsule when compact; on submit the same glass (same

@@ -74,11 +74,13 @@ struct SearchActivityView: View {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(searches) { search in
                     HStack(spacing: 6) {
-                        Image(systemName: "globe")
+                        Image(systemName: search.isFetch ? "doc.text" : "globe")
                             .symbolEffect(.pulse, options: .repeating, isActive: search.state == .searching)
                         switch search.state {
                         case .searching:
-                            Text("Searching “\(search.query)”")
+                            Text(search.isFetch ? "Reading \(search.query)" : "Searching “\(search.query)”")
+                        case .done where search.isFetch:
+                            Text("Read \(search.query)")
                         case let .done(count):
                             Text("Searched “\(search.query)”") + Text(count > 0 ? " · \(count) results" : "").foregroundStyle(.tertiary)
                         case let .failed(message):
@@ -176,7 +178,7 @@ struct LiveTailView: View {
     let fade: FadeTracker
 
     var body: some View {
-        if live && !FadeTracker.disabled {
+        if live {
             let display = closeDanglingMarkers(source)
             let blocks = MarkdownParser.parse(display)
             let inline = blocks.last.flatMap(Self.trailingInline)
@@ -251,7 +253,6 @@ struct FadeInRenderer: TextRenderer {
 /// Remembers when each piece of the live block's rendered text arrived, so the renderer can fade
 /// just the new characters. Lives on the Turn; not observed (it's derived per render).
 final class FadeTracker {
-    static let disabled = ProcessInfo.processInfo.environment["THAUMA_NOFADE"] == "1"  // perf experiments
     struct Piece {
         let text: AttributedString
         let arrival: TimeInterval?
@@ -375,9 +376,8 @@ struct MDBlockView: View {
 /// `.textSelection` is costly on text that changes every frame; enable it once text is final.
 struct Selectable: ViewModifier {
     let enabled: Bool
-    static let off = ProcessInfo.processInfo.environment["THAUMA_NOSEL"] == "1"  // perf experiments
     func body(content: Content) -> some View {
-        if enabled && !Self.off { content.textSelection(.enabled) } else { content }
+        if enabled { content.textSelection(.enabled) } else { content }
     }
 }
 

@@ -90,7 +90,7 @@ import Testing
         #expect((fn["arguments"] as? [String: String]) == ["query": "swift 6.4"])
         #expect(msgs[1]["thinking"] as? String == "need to search")
         #expect(msgs[2]["role"] as? String == "tool" && msgs[2]["tool_name"] as? String == "web_search")
-        #expect((body["tools"] as? [[String: Any]])?.count == 1)
+        #expect((body["tools"] as? [[String: Any]])?.count == 2)
     }
 
     @Test func openAIStreamedToolCallFragmentsAccumulate() throws {

@@ -14,7 +14,7 @@ public final class LauncherModel {
     public let session: ChatSession
     /// Height of the transcript area: content height clamped to the cap. Stored (not computed)
     /// so views only invalidate when the *clamped* value changes, i.e. never once the cap is hit.
-    private(set) var transcriptHeight: CGFloat = LauncherLayout.minTranscriptHeight
+    public private(set) var transcriptHeight: CGFloat = LauncherLayout.minTranscriptHeight
     /// Scroll position of the transcript, driven programmatically to follow the stream.
     var scrollPosition = ScrollPosition(edge: .bottom)
     /// True while the transcript should stick to the newest text. Cleared when the user scrolls

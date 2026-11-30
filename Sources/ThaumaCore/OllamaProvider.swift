@@ -153,7 +153,7 @@ extension OllamaProvider {
         var body: [String: Any] = ["model": request.model, "messages": messages, "stream": true]
         if let thinking = request.thinking { body["think"] = Think(on: thinking, model: request.model).json }
         if let keepAlive { body["keep_alive"] = keepAlive }
-        if request.webSearch { body["tools"] = [WebSearchTool.functionSpec] }
+        if request.webSearch { body["tools"] = WebSearchTool.functionSpecs }
         return body
     }
 

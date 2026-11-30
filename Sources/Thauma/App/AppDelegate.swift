@@ -1,0 +1,120 @@
+import AppKit
+import Observation
+import SwiftUI
+import ThaumaCore
+import ThaumaUI
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var panelController: PanelController!
+    private var hotKey: GlobalHotKey!
+    private var statusItem: NSStatusItem!
+    private var settingsWindow: NSWindow?
+    private var openItem: NSMenuItem!
+    private let providerSettings = ProviderSettings()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        var providers = providerSettings.providers()
+        if PerfProbe.shared.enabled, let path = ProcessInfo.processInfo.environment["THAUMA_PERF_REPLAY"] {
+            providers = [ReplayProvider(url: URL(fileURLWithPath: path))]
+        }
+        panelController = PanelController(providers: providers)
+        panelController.session.searchEngine = providerSettings.webSearchEngine()
+        hotKey = GlobalHotKey()
+        hotKey.onPress = { [weak self] in self?.panelController.toggle() }
+        PerfProbe.shared.installRemoteControl(
+            toggle: { [weak self] in self?.panelController.toggle() },
+            ask: { [weak self] prompt in self?.panelController.ask(prompt) },
+            action: { [weak self] name in
+                guard let model = self?.panelController.model else { return }
+                if name.hasPrefix("query:") { model.query = String(name.dropFirst(6)); return }
+                if name.hasPrefix("model:"), let m = model.session.availableModels.first(where: { $0.name == String(name.dropFirst(6)) }) {
+                    model.session.select(m); return
+                }
+                switch name {
+                case "backdrop": Showcase.showBackdrop()
+                case "nobackdrop": Showcase.hideBackdrop()
+                case "search-on": model.session.searchEnabled = true
+                case "search-off": model.session.searchEnabled = false
+                case "think-off": model.session.thinkingEnabled = false
+                case "newchat": model.newChat()
+                case "report":
+                    let expanded = model.isExpanded
+                    print("[showcase] expanded=\(expanded) transcriptHeight=\(model.transcriptHeight)"); fflush(stdout)
+                case "switcher": model.toggleSwitcher()
+                case "down": model.moveSwitcherSelection(by: 1)
+                case "thinking": model.toggleThinking()
+                case "pin": if !model.isPinned { model.togglePin() }
+                default: break
+                }
+            }
+        )
+        setUpStatusItem()
+        setUpEditMenu()
+    }
+
+    /// Menu-bar-only apps have no main menu, so ⌘C/⌘V/⌘A/⌘Z would do nothing in the text field.
+    /// A main menu that is never shown provides them (and macOS maps menu shortcuts correctly on
+    /// non-Latin keyboard layouts).
+    private func setUpEditMenu() {
+        let main = NSMenu()
+        let editItem = NSMenuItem()
+        let edit = NSMenu(title: "Edit")
+        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+        let redo = edit.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "z")
+        redo.keyEquivalentModifierMask = [.command, .shift]
+        edit.addItem(.separator())
+        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editItem.submenu = edit
+        main.addItem(editItem)
+        NSApp.mainMenu = main
+    }
+
+    private func setUpStatusItem() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        statusItem.button?.image = NSImage(systemSymbolName: "sparkle", accessibilityDescription: "Thauma")
+
+        let menu = NSMenu()
+        menu.delegate = self
+        openItem = menu.addItem(withTitle: "Open Thauma", action: #selector(openLauncher), keyEquivalent: "")
+        openItem.target = self
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target = self
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Quit Thauma", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        statusItem.menu = menu
+    }
+
+    @objc private func openLauncher() { panelController.show() }
+
+    @objc private func openSettings() {
+        if settingsWindow == nil {
+            let recorder = HotKeyRecorderModel(hotKey: hotKey)
+            let session = panelController.session
+            let settings = providerSettings
+            let view = SettingsView(recorder: recorder, providers: settings, session: session) {
+                if settings.save() {
+                    session.setProviders(settings.providers())
+                    session.searchEngine = settings.webSearchEngine()
+                }
+            }
+            let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+            window.title = "Thauma Settings"
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            settingsWindow = window
+        }
+        NSApp.activate()
+        settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+}
+
+extension AppDelegate: NSMenuDelegate {
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        openItem.title = "Open Thauma (\(hotKey.combo.displayString))"
+    }
+}

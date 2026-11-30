@@ -53,9 +53,10 @@ final class PanelController: NSObject, NSWindowDelegate {
         if !panel.isVisible {
             session.resetIfStale(after: restoreInterval)
             position()
-            panel.orderFrontRegardless()
         }
-        panel.makeKey()
+        // Key *before* the first frame: ordering front first draws one inactive (dimmed) frame of
+        // the text field before it turns active. Non-activating, so the app underneath stays front.
+        panel.makeKeyAndOrderFront(nil)
         isShown = true
         installMonitors()
         // If a hide is mid-flight, this retargets the same spring: it reverses from where it is.
@@ -172,7 +173,7 @@ final class PanelController: NSObject, NSWindowDelegate {
             return nil
         }
         guard mods == .command else { return event }
-        switch key {
+        switch Self.shortcutKey(for: event, typed: key) {
         case ".": session.stop(); return nil
         case "p": togglePin(); return nil
         case "n": model.newChat(); return nil
@@ -181,6 +182,17 @@ final class PanelController: NSObject, NSWindowDelegate {
         case "s": withAnimation(.smooth(duration: 0.2)) { model.toggleSearch() }; return nil
         default: return event
         }
+    }
+
+    /// The key a ⌘-shortcut refers to. Latin layouts (QWERTY, Dvorak, …) use the typed character,
+    /// like macOS menus do. On non-Latin layouts (Russian, Greek, …) ⌘N types "т", so fall back to
+    /// the physical key's US position, which is what macOS does for menu shortcuts there.
+    static func shortcutKey(for event: NSEvent, typed: String?) -> String? {
+        if let typed = typed?.lowercased(), typed.count == 1, typed.unicodeScalars.allSatisfy(\.isASCII) {
+            return typed
+        }
+        let usKeys: [UInt16: String] = [45: "n", 35: "p", 40: "k", 17: "t", 1: "s", 47: "."]
+        return usKeys[event.keyCode]
     }
 
     // MARK: Prewarm

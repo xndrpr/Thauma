@@ -176,7 +176,7 @@ public struct OpenAICompatibleProvider: Provider {
             "stream_options": ["include_usage": true],
         ]
         if reasoningEffort, chat.thinking == false { body["reasoning_effort"] = "none" }
-        if chat.webSearch { body["tools"] = [WebSearchTool.functionSpec] }
+        if chat.webSearch { body["tools"] = WebSearchTool.functionSpecs }
         return body
     }
 

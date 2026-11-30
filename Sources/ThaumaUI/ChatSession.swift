@@ -48,9 +48,14 @@ public final class SearchActivity: Identifiable {
 
     public let id = UUID()
     public let query: String
+    /// A page read (web_fetch) rather than a search; `query` is then the page's domain.
+    public let isFetch: Bool
     public internal(set) var state: State = .searching
 
-    init(query: String) { self.query = query }
+    init(query: String, isFetch: Bool = false) {
+        self.query = query
+        self.isFetch = isFetch
+    }
 }
 
 @MainActor
@@ -186,8 +191,17 @@ public final class ChatSession {
                     var roundRequest = request
                     roundRequest.messages = messages
                     roundRequest.webSearch = request.webSearch && round <= Self.maxSearchRounds
+                    if request.webSearch && !roundRequest.webSearch {
+                        // Final round: tools are gone, and some models need telling.
+                        roundRequest.messages.append(ChatMessage(role: .system, content:
+                            "Do not call any more tools. Answer the user's question now, using the results above."))
+                    }
                     var calls: [ToolCall] = []
                     var roundText = ""
+                    // Models that write tool calls as text: hide the markup, collect the calls.
+                    // Kept on in the final, tool-less round too: calls made there are dropped
+                    // rather than shown as raw markup.
+                    var textCalls = request.webSearch ? TextToolCallFilter() : nil
                     var roundThinking = ""
                     for try await event in provider.stream(roundRequest) {
                         guard let self, gen == self.generation else { return }
@@ -199,13 +213,18 @@ public final class ChatSession {
                             }
                             turn.thinking += t
                             roundThinking += t
-                        case let .text(t):
+                        case let .text(raw):
+                            let t = textCalls != nil ? textCalls!.feed(raw) : raw
+                            guard !t.isEmpty else { continue }
                             if !sawToken { sawToken = true; self.onFirstToken?() }
                             if turn.state != .answering {
                                 if let start = turn.thinkingStart { turn.thinkingDuration = Date.now.timeIntervalSince(start) }
                                 turn.state = .answering
                             }
-                            turn.answer.append(t)
+                            // Text before a hidden tool call is often just blank lines.
+                            let piece = turn.answer.isEmpty ? String(t.drop(while: \.isWhitespace)) : t
+                            guard !piece.isEmpty else { continue }
+                            turn.answer.append(piece)
                             roundText += t
                         case let .toolCall(call):
                             calls.append(call)
@@ -219,6 +238,11 @@ public final class ChatSession {
                         }
                     }
                     guard let self, gen == self.generation else { return }
+                    if var filter = textCalls {
+                        let rest = filter.finish()
+                        if !rest.isEmpty { turn.answer.append(rest); roundText += rest }
+                        if roundRequest.webSearch { calls += filter.calls }
+                    }
                     guard !calls.isEmpty, round <= Self.maxSearchRounds else { break }
                     messages.append(ChatMessage(role: .assistant, content: roundText, toolCalls: calls, thinking: roundThinking))
                     for call in calls {
@@ -230,7 +254,9 @@ public final class ChatSession {
                 guard let self, gen == self.generation else { return }
                 // A provider-side search that never reported results (e.g. stopped early).
                 for s in turn.searches where s.state == .searching { s.state = .done(count: 0) }
-                turn.state = .done
+                turn.state = turn.answer.isEmpty && !turn.searches.isEmpty
+                    ? .failed("The model searched but didn't give an answer. Try again, or try another model.")
+                    : .done
             } catch {
                 guard let self, gen == self.generation else { return }
                 turn.state = .failed(error.localizedDescription)
@@ -239,9 +265,29 @@ public final class ChatSession {
         }
     }
 
+    private func fetchPage(_ call: ToolCall, for turn: Turn) async -> String {
+        guard let raw = call.string("url"), let url = URL(string: raw), url.scheme == "https" || url.scheme == "http" else {
+            return "web_fetch needs an http(s) \"url\" argument."
+        }
+        let domain = SearchResult(title: "", url: url, snippet: "").domain
+        let activity = SearchActivity(query: domain, isFetch: true)
+        turn.searches.append(activity)
+        var reader = pageReader
+        reader.maxCharacters = 8_000
+        guard let text = await reader.read(url) else {
+            activity.state = .failed("Couldn't read \(domain)")
+            return "Could not read \(url.absoluteString)."
+        }
+        let n = turn.sources.count + 1
+        turn.sources.append(SearchResult(title: domain, url: url, snippet: ""))
+        activity.state = .done(count: 1)
+        return "[\(n)] \(url.absoluteString)\n\(text)"
+    }
+
     /// Runs one client-side tool call and returns the text handed back to the model.
     private func runTool(_ call: ToolCall, for turn: Turn) async -> String {
-        guard call.name == WebSearchTool.name else { return "Unknown tool: \(call.name)" }
+        if call.name == WebSearchTool.fetchName { return await fetchPage(call, for: turn) }
+        guard call.name == WebSearchTool.name else { return "Unknown tool: \(call.name). Available: web_search, web_fetch." }
         guard let query = call.string("query")?.trimmingCharacters(in: .whitespacesAndNewlines), !query.isEmpty else {
             return "The web_search tool needs a non-empty \"query\" argument."
         }

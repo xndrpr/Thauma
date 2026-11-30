@@ -219,12 +219,28 @@ public enum WebSearchTool {
         ["type": "function", "function": ["name": name, "description": description, "parameters": parameters]]
     }
 
+    /// Companion tool: read one page (e.g. a search result) in more depth.
+    public static let fetchName = "web_fetch"
+    public static var fetchSpec: [String: Any] {
+        ["type": "function", "function": [
+            "name": fetchName,
+            "description": "Fetch a web page and return its readable text. Use it to read a search result in full.",
+            "parameters": ["type": "object",
+                           "properties": ["url": ["type": "string", "description": "The http(s) URL to read"]],
+                           "required": ["url"]],
+        ]]
+    }
+
+    /// Every tool offered to models that use client-side tools.
+    public static var functionSpecs: [[String: Any]] { [functionSpec, fetchSpec] }
+
     public static func systemPrompt(today: Date = .now) -> String {
         let date = today.formatted(.dateTime.year().month(.wide).day())
         return """
-        Today is \(date). You can search the web with the web_search tool. Search when the question \
-        needs current, recent or specific factual information; answer directly otherwise. After \
-        searching, answer from the results and cite them inline as [1], [2] using the result numbers.
+        Today is \(date). You can search the web with the web_search tool and read a page with \
+        web_fetch. Search when the question needs current, recent or specific factual information; \
+        answer directly otherwise. After searching, answer from the results and cite them inline as \
+        [1], [2] using the result numbers.
         """
     }
 
