@@ -148,6 +148,29 @@ public final class LauncherModel {
 
     /// Whether the effort slider is open (it replaces the pills row).
     public var showsEffortPicker = false
+    /// Set by the app: double-clicking the ✦ resets the panel's position.
+    @ObservationIgnored public var onResetPosition: (() -> Void)?
+
+    /// Models with only Off/On get a plain toggle; the slider is for models with real levels.
+    public var effortIsToggle: Bool { session.effortLevels == [.off, .high] }
+
+    /// Effort pill click: toggle on/off models directly, open the slider otherwise.
+    public func effortPillTapped() {
+        if effortIsToggle {
+            withAnimation(.smooth(duration: 0.2)) { session.effort = session.currentEffort == .high ? .off : .high }
+        } else {
+            toggleEffortPicker()
+        }
+    }
+
+    /// Choosing a level by clicking its label sets it and closes the slider.
+    public func pickEffort(_ effort: Effort) {
+        session.effort = effort
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(280))   // let the knob glide there first
+            if showsEffortPicker { toggleEffortPicker() }
+        }
+    }
 
     /// ⌘T: step to the model's next effort level, wrapping around.
     public func toggleThinking() {

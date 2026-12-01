@@ -20,11 +20,10 @@ public struct LauncherView: View {
             VStack(alignment: .leading, spacing: 10) {
                 card
                 if model.showsPills {
-                    if model.showsEffortPicker, let current = model.session.currentEffort {
+                    if model.showsEffortPicker, !model.effortIsToggle, let current = model.session.currentEffort {
                         // The effort pill morphs into the slider card (same glassEffectID).
-                        EffortPicker(levels: model.session.effortLevels, selected: current) { level in
-                            model.setEffort(level)
-                        }
+                        EffortPicker(levels: model.session.effortLevels, selected: current,
+                                     onSelect: { model.setEffort($0) }, onPick: { model.pickEffort($0) })
                         .glassEffect(.regular, in: .rect(cornerRadius: 18, style: .continuous))
                         .glassEffectID("think", in: glass)
                         .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
@@ -74,6 +73,10 @@ public struct LauncherView: View {
         .frame(width: LauncherLayout.barWidth)
         .glassEffect(.regular, in: .rect(cornerRadius: expanded ? 24 : LauncherLayout.barHeight / 2, style: .continuous))
         .glassEffectID("card", in: glass)
+        // With the effort slider open, a click anywhere on the card closes it.
+        .simultaneousGesture(TapGesture().onEnded {
+            if model.showsEffortPicker { model.toggleEffortPicker() }
+        })
         // Drop images onto the panel to attach them.
         .onDrop(of: [.image, .fileURL], isTargeted: nil) { providers in
             for provider in providers {
@@ -98,7 +101,9 @@ public struct LauncherView: View {
                 .foregroundStyle(.secondary)
                 .frame(width: 28, height: 28)
                 .contentShape(.rect)
-                .accessibilityLabel("Drag to move")
+                .onTapGesture(count: 2) { model.onResetPosition?() }
+                .help("Drag to move · double-click to reset position")
+                .accessibilityLabel("Drag to move; double-click to reset position")
 
             if !model.attachments.isEmpty && !model.isSwitching && !model.isBrowsingHistory {
                 AttachmentStrip(model: model)
@@ -180,13 +185,17 @@ public struct LauncherView: View {
             }
             if model.session.canToggleThinking, let current = model.session.currentEffort {
                 let levels = model.session.effortLevels
+                let toggle = model.effortIsToggle
                 pill(id: "think", tinted: current > (levels.first ?? .off),
-                     help: "Thinking effort: \(current.label(in: levels)). Click to adjust, ⌘T to step.",
-                     action: model.toggleEffortPicker) {
+                     help: toggle ? "Thinking \(current == .off ? "off" : "on") (⌘T): slower first token, better on hard problems"
+                                  : "Thinking effort: \(current.label(in: levels)). Click to adjust, ⌘T to step.",
+                     action: model.effortPillTapped) {
                     Image(systemName: "brain")
-                    Text(current == .off ? "Think" : current.label(in: levels))
+                    Text(toggle || current == .off ? "Think" : current.label(in: levels))
                         .contentTransition(.numericText())
-                    Image(systemName: "chevron.up").font(.system(size: 8, weight: .bold))
+                    if !toggle {
+                        Image(systemName: "chevron.up").font(.system(size: 8, weight: .bold))
+                    }
                 }
             }
             if model.session.canSearch {

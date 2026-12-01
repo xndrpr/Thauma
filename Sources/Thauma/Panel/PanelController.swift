@@ -37,6 +37,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         panel.contentView = hostingView
         panel.delegate = self
         panel.keyHandler = { [weak self] event in self?.handleKey(event) ?? false }
+        model.onResetPosition = { [weak self] in self?.resetPosition() }
         perf.attach(to: session, view: hostingView)
         prewarm()
         Task { await session.refreshModels() }
@@ -83,6 +84,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         removeMonitors()
         hideGeneration += 1
         let generation = hideGeneration
+        model.showsEffortPicker = false
         withAnimation(LauncherMotion.hide, completionCriteria: .removed) {
             model.isPresented = false
             model.showsPills = false
@@ -105,6 +107,14 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     // MARK: Positioning (remembered per display, as the bar's top-left corner)
+
+    /// Forgets the saved position on the current display and moves the panel back to the default
+    /// spot (centered, upper third). Double-click the ✦ or use the menu bar item.
+    func resetPosition() {
+        let screen = panel.screen ?? NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
+        if let screen { PanelPositionStore.clear(for: screen) }
+        if panel.isVisible { position() }
+    }
 
     private func position() {
         let screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) }
@@ -296,6 +306,11 @@ enum PanelPositionStore {
         guard let key = key(for: screen), let s = UserDefaults.standard.string(forKey: key) else { return nil }
         let p = NSPointFromString(s)
         return p == .zero ? nil : p
+    }
+
+    static func clear(for screen: NSScreen) {
+        guard let key = key(for: screen) else { return }
+        UserDefaults.standard.removeObject(forKey: key)
     }
 
     static func save(_ topLeft: NSPoint, for screen: NSScreen) {

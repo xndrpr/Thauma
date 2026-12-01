@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let providerSettings = ProviderSettings()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        quitOtherCopies()
         var providers = providerSettings.providers()
         if PerfProbe.shared.enabled, let path = ProcessInfo.processInfo.environment["THAUMA_PERF_REPLAY"] {
             providers = [ReplayProvider(url: URL(fileURLWithPath: path))]
@@ -94,6 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         openItem = menu.addItem(withTitle: "Open Thauma", action: #selector(openLauncher), keyEquivalent: "")
         openItem.target = self
         menu.addItem(.separator())
+        menu.addItem(withTitle: "Reset Panel Position", action: #selector(resetPosition), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit Thauma", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
@@ -101,6 +103,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func openLauncher() { panelController.show() }
+    @objc private func resetPosition() { panelController.resetPosition() }
+
+    /// Only one Thauma may own ⌥Space: a newly launched copy (e.g. an update in /Applications, or
+    /// a fresh dev build) quits the others. Headless runs (no menu bar item) are left alone.
+    private func quitOtherCopies() {
+        let me = NSRunningApplication.current
+        for app in NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
+        where app != me && app.activationPolicy == .accessory {
+            app.terminate()
+        }
+    }
 
     @objc private func openSettings() {
         if settingsWindow == nil {

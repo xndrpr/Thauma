@@ -7,6 +7,8 @@ struct EffortPicker: View {
     let levels: [Effort]
     let selected: Effort
     let onSelect: (Effort) -> Void
+    /// A click on a label: select and close.
+    var onPick: ((Effort) -> Void)?
 
     static let width: CGFloat = 320
     static let height: CGFloat = 78
@@ -23,7 +25,8 @@ struct EffortPicker: View {
                         .foregroundStyle(level == selected ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
                         .fixedSize()
                         .position(x: labelX(i, width: geo.size.width), y: geo.size.height / 2)
-                        .onTapGesture { onSelect(level) }
+                        .contentShape(.rect.inset(by: -6))
+                        .onTapGesture { (onPick ?? onSelect)(level) }
                 }
             }
             .frame(height: 14)
