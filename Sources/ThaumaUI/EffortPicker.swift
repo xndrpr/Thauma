@@ -32,7 +32,7 @@ struct EffortPicker: View {
                 let x = knobX(index(of: selected), width: geo.size.width)
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .fill(.black.opacity(0.35))
+                        .fill(.black.opacity(0.6))
                     TimelineView(.animation(minimumInterval: nil, paused: reduceMotion)) { timeline in
                         DotField(knobCenter: x, time: reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate)
                     }
@@ -106,7 +106,7 @@ private struct DotField: View {
                 let x = CGFloat(c) * step + 2
                 for r in 0..<rows {
                     let y = CGFloat(r) * step + 2.5
-                    let seed = Double((c &* 73_856_093) ^ (r &* 19_349_663) & 0xFFFF) / 65_535
+                    let seed = Double(((c &* 73_856_093) ^ (r &* 19_349_663)) & 0xFFFF) / 65_535
                     let rect = CGRect(x: x, y: y, width: dot, height: dot)
                     if x < edge {
                         let t = Double(x / edge)                     // 0 at the left, 1 at the knob

@@ -35,6 +35,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 switch name {
                 case "state":
                     print("[state] thaumaActive=\(NSApp.isActive) frontmost=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "?")"); fflush(stdout)
+                case "effort": model.toggleEffortPicker()
+                case "history": model.toggleHistory()
+                case "attach-test":
+                    // A generated test image (never the user's clipboard).
+                    let img = NSImage(size: NSSize(width: 400, height: 300), flipped: false) { r in
+                        NSGradient(colors: [.systemTeal, .systemIndigo])!.draw(in: r, angle: 45)
+                        return true
+                    }
+                    if let tiff = img.tiffRepresentation { model.attachImage(tiff) }
                 case "backdrop": Showcase.showBackdrop()
                 case "nobackdrop": Showcase.hideBackdrop()
                 case "search-on": model.session.searchEnabled = true

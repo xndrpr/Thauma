@@ -100,7 +100,7 @@ public struct LauncherView: View {
                 .contentShape(.rect)
                 .accessibilityLabel("Drag to move")
 
-            if !model.attachments.isEmpty {
+            if !model.attachments.isEmpty && !model.isSwitching && !model.isBrowsingHistory {
                 AttachmentStrip(model: model)
             }
 
