@@ -94,9 +94,12 @@ def main(folders):
     ratings = {}
     for i, folder in enumerate(folders):
         results = Path(folder)
-        mine = "mine" in results.name
-        qfile = ROOT / ("questions-mine.json" if mine else "questions.json")
-        title = "Research benchmark: your own questions" if mine else "Thauma research benchmark"
+        if "research50" in results.name:
+            qfile, title = ROOT / "questions-research50.json", "Thauma research benchmark: 50 real-world questions"
+        elif "mine" in results.name:
+            qfile, title = ROOT / "questions-mine.json", "Research benchmark: your own questions"
+        else:
+            qfile, title = ROOT / "questions.json", "Thauma research benchmark"
         summary = write_report(results, title, qfile)
         for name, s in summary.items():
             text, plus, minus = describe(name, s)

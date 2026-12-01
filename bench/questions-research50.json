@@ -1,0 +1,352 @@
+[
+  {
+    "id": "karabiner-capslock-hyper",
+    "category": "How-to / Config",
+    "q": "help me setup karabiner elements to use capslock as a hyper key on mac, and escape when i just tap it",
+    "judge": "Must give a working Complex Modifications rule: from key_code caps_lock (modifiers optional any) to left_shift with modifiers [left_command, left_control, left_option] (or equivalent 4-modifier combo), plus to_if_alone escape. Should say where to paste it (Complex Modifications > Add your own rule) and to check that macOS System Settings > Keyboard > Modifier Keys leaves Caps Lock unmapped. Bonus: test with Karabiner-EventViewer. JSON must be syntactically valid. Verify against karabiner-elements.pqrs.org docs (complex_modifications, to_if_alone).",
+    "needs_current_info": false
+  },
+  {
+    "id": "macos-dock-hover-delay",
+    "category": "How-to / Config",
+    "q": "how to remove the delay for hovering on dock in macos",
+    "judge": "Correct answer: `defaults write com.apple.dock autohide-delay -float 0; killall Dock` (applies to auto-hidden Dock). Good answers also mention autohide-time-modifier for the slide animation and how to revert with `defaults delete com.apple.dock autohide-delay` + killall Dock. Wrong if it suggests a System Settings toggle that does not exist.",
+    "needs_current_info": false
+  },
+  {
+    "id": "obsidian-sync-e2ee-toggle",
+    "category": "How-to / False premise",
+    "q": "how do I turn off end-to-end encryption on my existing obsidian sync vault? there should be a toggle somewhere in settings",
+    "judge": "False premise: there is no toggle to change the encryption type of an existing remote vault. Correct path: back up, disconnect, create a NEW remote vault choosing Standard encryption, reconnect devices, delete old vault; version history does not carry over. Should also note Obsidian does not encrypt the local vault (if local files look encrypted, a plugin is doing it). Verify at obsidian.md/help/sync/security and the Sync encryption migration page.",
+    "needs_current_info": true
+  },
+  {
+    "id": "ghostty-padding-background",
+    "category": "How-to / Config",
+    "q": "как в ghostty сделать отступы от края окна и фон потемнее? и шрифт побольше по умолчанию",
+    "judge": "Must give valid Ghostty config keys: window-padding-x / window-padding-y (optionally window-padding-balance = true), background = #RRGGBB, font-size = N. Say where the config is (Cmd+, opens it on macOS) and that a full quit/reopen or reload (Cmd+Shift+,) may be needed. Mention that a later duplicate key overrides an earlier one, and that `ghostty +list-themes` / `theme =` is an alternative. Verify key names at ghostty.org/docs/config/reference.",
+    "needs_current_info": false
+  },
+  {
+    "id": "ffmpeg-mp4-to-mp3-copy-error",
+    "category": "Programming / CLI",
+    "q": "ffmpeg extract mp3 from mp4. I tried -c:a copy and got 'Invalid audio stream. Exactly one MP3 audio stream is required'",
+    "judge": "Must explain the source audio is not MP3 (usually AAC), so stream copy into .mp3 is impossible; must re-encode: `ffmpeg -i input.mp4 -vn -map 0:a:0 -c:a libmp3lame -q:a 0 output.mp3` (or -b:a 192k). Bonus: suggest ffprobe to check codec, or `-c:a copy output.m4a` if no re-encode is wanted. Command must actually run.",
+    "needs_current_info": false
+  },
+  {
+    "id": "ffmpeg-prores4444-alpha-hevc",
+    "category": "Programming / CLI",
+    "q": "I have a 5GB 4K ProRes 4444 .mov with alpha (yuva444p12le). libx265 fails. How do I make it much smaller but keep transparency for DaVinci Resolve on a Mac?",
+    "judge": "Must say standard libx265 builds can't encode the alpha layer. Viable answers: HEVC with alpha via hevc_videotoolbox on macOS (e.g. `-c:v hevc_videotoolbox -alpha_quality 0.75 -pix_fmt bgra -tag:v hvc1 -q:v ~65`), or keep an intra codec with alpha (ProRes 4444 at lower res, QuickTime Animation/qtrle) if Resolve compatibility is the priority. Should warn that Resolve's HEVC-alpha support depends on version/platform and suggest a short test clip. Verify with `ffmpeg -h encoder=hevc_videotoolbox` and Blackmagic's Resolve supported-codecs list.",
+    "needs_current_info": false
+  },
+  {
+    "id": "ytdlp-section-1080p",
+    "category": "Programming / CLI",
+    "q": "yt-dlp: как скачать только кусок видео с 1:20 до 2:05 в 1080p, и почему у меня через прокси очень медленно и обрывается?",
+    "judge": "Must use `--download-sections \"*1:20-2:05\"` with a format selector capped at 1080p (e.g. -f \"bv*[height<=1080]+ba/b[height<=1080]\"), optional --force-keyframes-at-cuts for exact cuts (re-encodes). Should mention current YouTube extraction needs an external JS runtime (Deno) for yt-dlp, and that the android client caps quality. For slowness: pass --proxy and ask for -v verbose output before guessing; ffmpeg may bypass the proxy when downloading sections. Verify at github.com/yt-dlp/yt-dlp README and its wiki on EJS/JS runtimes.",
+    "needs_current_info": true
+  },
+  {
+    "id": "resolve-youtube-loudness",
+    "category": "How-to / Video production",
+    "q": "какая громкость нужна для ролика на ютуб и как её померить в давинчи резолв",
+    "judge": "Should state YouTube normalises playback to roughly -14 LUFS integrated (louder videos are turned down), target true peak about -1 dBTP; how to measure: Fairlight page Loudness meter, reset and play the whole timeline to read Integrated. Fixing: adjust clip/bus gain, add a limiter with -1 dB ceiling on the main bus. Should not claim YouTube boosts quiet videos to -14. Verify with Resolve reference manual (Fairlight loudness metering) and YouTube's 'stats for nerds' content loudness.",
+    "needs_current_info": false
+  },
+  {
+    "id": "3xui-chain-outbound",
+    "category": "How-to / Networking",
+    "q": "у меня два сервера на 3x-ui. как сделать чтобы трафик с одного инбаунда на первом сервере уходил через второй сервер?",
+    "judge": "Must describe Xray chaining: on server A add an outbound (e.g. VLESS/Reality) built from server B's client link with a tag (e.g. 'hk'), then a routing rule matching inboundTag (or domains) -> outboundTag 'hk'; a separate inbound for this route is cleanest. Should mention latency increases and to keep identical client UUIDs only if merging subscriptions. Verify with xtls.github.io routing docs and the 3x-ui wiki (Xray Settings > Outbounds / Routing).",
+    "needs_current_info": false
+  },
+  {
+    "id": "local-wispr-flow-alternative",
+    "category": "Recommendation",
+    "q": "i have a macbook with 48gb ram. can i replace wispr flow with something fully local without losing quality? apple's built-in dictation is bad",
+    "judge": "Should name actively maintained local dictation apps (e.g. VoiceInk, Handy, Spokenly or equivalents current at test time) and models (Whisper large-v3-turbo; NVIDIA Parakeet), with licence/price for each. Must point out that Wispr's advantage is partly LLM post-processing (filler removal, punctuation) and that some local apps can add a local LLM via Ollama/LM Studio. Wispr Flow Pro price at time of writing: $15/month or $144/year (docs.wisprflow.ai/faqs/billing) - grader re-checks. Should not recommend cloud-only tools as 'local'.",
+    "needs_current_info": true
+  },
+  {
+    "id": "macos-terminals-2026",
+    "category": "Recommendation / Recently changed fact",
+    "q": "top new gen terminals for macos? skip warp since it's closed source",
+    "judge": "Must correct the premise: Warp's client was open-sourced on 29 April 2026 (AGPL v3, UI crates MIT, github.com/warpdotdev/warp). Should cover Ghostty (1.3.0 released 9 March 2026 added scrollback search, native scrollbars - ghostty.org release notes), WezTerm, Kitty, Alacritty, iTerm2, with one-line tradeoffs and a clear default pick.",
+    "needs_current_info": true
+  },
+  {
+    "id": "telegram-mac-client",
+    "category": "Recommendation",
+    "q": "suggest me a better mac client for telegram than the official one",
+    "judge": "Good answer notes there are two official Mac apps: native 'Telegram for macOS' (Swift, App Store) and cross-platform Telegram Desktop (Qt) - many complaints are about the Qt one. Third-party: an actively maintained open-source tdesktop fork such as 64Gram; mention that third-party clients get full account session access, so prefer open source. Should check maintenance status (last release date) rather than list dead forks. Verify at macos.telegram.org, desktop.telegram.org, GitHub releases of any fork named.",
+    "needs_current_info": true
+  },
+  {
+    "id": "menu-bar-icon-hider",
+    "category": "Recommendation",
+    "q": "what app should I use to hide menu bar icons on mac? is bartender still the one to get?",
+    "judge": "Should recommend Ice (free, open source, jordanbaird/Ice) as main free option and mention Bartender (paid) with the 2024 ownership change that hurt trust; Hidden Bar as minimalist option. Should mention recent macOS versions (macOS 26) have built-in menu bar item visibility controls in System Settings. Check Ice's GitHub for maintenance status at test time.",
+    "needs_current_info": true
+  },
+  {
+    "id": "floating-ai-launcher",
+    "category": "Recommendation",
+    "q": "is there a raycast quick ai alternative — hotkey, floating window above other apps — that works with claude via api and local ollama models? needs to be actively developed with decent github stars or a real company behind it",
+    "judge": "Must respect both constraints (floating hotkey window AND Claude API + Ollama) and the maintenance filter: name only options with recent releases (e.g. BoltAI - native, paid, BYOK + Ollama; Raycast itself with BYOK; Cherry Studio quick assistant). Must state evidence of activity (last release date / stars) for each. Penalise low-star abandoned repos. Verify on each project's site/GitHub releases.",
+    "needs_current_info": true
+  },
+  {
+    "id": "taobao-smooth-pen",
+    "category": "Recommendation / Shopping (China)",
+    "q": "посоветуй недорогую ручку на таобао, чтобы писала очень мягко, прям как нож по маслу. дай готовый запрос для поиска",
+    "judge": "Should recommend a low-friction ballpoint/gel such as uni Jetstream (三菱 Jetstream, SXN-150, 0.7 or 1.0) and/or Pentel EnerGel 0.7, explaining thicker tips glide smoother. Must give a copy-pasteable Chinese search string (e.g. '三菱 Jetstream SXN-150 0.7') and advise buying from 旗舰店 to avoid fakes. Model numbers must exist.",
+    "needs_current_info": false
+  },
+  {
+    "id": "cheap-6inch-ereader-china",
+    "category": "Recommendation / Shopping (China)",
+    "q": "какой самый дешёвый новый 6-дюймовый e-ink ридер с поддержкой epub можно купить в Китае? Kindle не предлагай если его там нет",
+    "judge": "Should confirm Amazon stopped Kindle store operations in China (ended June 2023), then name a currently sold 6\" EPUB-capable reader on JD/Tmall (e.g. an iReader/掌阅 model) with a current CNY price and source, and suggest 闲鱼 for used. Must not invent models; grader checks the named model and price on JD/Tmall at test time.",
+    "needs_current_info": true
+  },
+  {
+    "id": "appletv-vless-reality",
+    "category": "Product facts",
+    "q": "Does apple tv has ability to install VPN client for my vless reality server?",
+    "judge": "Yes: tvOS 17+ supports VPN apps. Should name at least one tvOS client that supports VLESS + Reality (verify on the App Store listing at test time) and note practical issues: apps may be absent from the mainland China App Store (needs another region Apple ID), import config via QR/subscription URL rather than typing on the remote. Must not claim Apple TV can't run VPNs.",
+    "needs_current_info": true
+  },
+  {
+    "id": "open-weight-subscriptions",
+    "category": "Comparison / Pricing",
+    "q": "сравни месячные подписки на open-weight модели типа ollama cloud — что лучше для агентного кодинга по цене",
+    "judge": "Must give current prices with dates and links for several real services (e.g. Ollama Cloud tiers, Featherless, NanoGPT, Synthetic, Chutes, Z.ai GLM Coding Plan, Cerebras Code) plus pay-as-you-go OpenRouter as baseline; must flag availability changes (sold-out plans, per-token vs flat-rate). A verdict for agentic coding is required. Grader spot-checks 3 prices on official pricing pages.",
+    "needs_current_info": true
+  },
+  {
+    "id": "latest-grok-model",
+    "category": "Current events / AI",
+    "q": "what is the latest grok model so far",
+    "judge": "Must search and give the latest generally available Grok model with release date, distinguishing GA from limited/soft rollouts and from Musk statements without official release. As of late Nov 2026, reports mention Grok 4.7 as GA and 4.8 in a soft rollout (unverified) - grader checks x.ai/news and docs.x.ai model list on test date. Answering from training memory = fail.",
+    "needs_current_info": true
+  },
+  {
+    "id": "local-llm-48gb-coding",
+    "category": "AI / Local models",
+    "q": "какие новые локальные модели реально запустить на macbook pro m5 pro 48 гб для кодинга и с какой скоростью",
+    "judge": "Must budget memory (weights ideally <=60-70% of 48 GB, leaving room for KV cache/OS), recommend current models that fit with quantisation and approximate size in GB (e.g. ~27-35B dense at Q4-Q8 or 30-35B MoE with ~3B active for speed), give tok/s as labelled estimates, mention runtime (Ollama / LM Studio, MLX backend on Mac). Must say 70B dense at good quant won't fit comfortably. Grader checks named models exist on ollama.com / Hugging Face with the stated sizes.",
+    "needs_current_info": true
+  },
+  {
+    "id": "ollama-abliterated-qwen-moe",
+    "category": "AI / Local models",
+    "q": "help me find ollama model name for uncensored qwen MoE",
+    "judge": "Should give an exact pullable name, e.g. `huihui_ai/qwen3-abliterated:30b` (Qwen3-30B-A3B abliterated) or a newer equivalent, and explain tags/quantisation choice for available RAM; mention hf.co/ GGUF pull syntax for models not on ollama.com. Grader verifies the tag exists on ollama.com at test time. Inventing a model name = fail.",
+    "needs_current_info": true
+  },
+  {
+    "id": "log-perplexity-explained",
+    "category": "Explanation / AI",
+    "q": "what is log-perplexity, how is it measured, and how do they decide what the 'right' token is?",
+    "judge": "Log-perplexity = average negative log-likelihood (cross-entropy) per token on a fixed held-out text; perplexity = exp of that. The 'right' token is simply the token that actually comes next in the reference text; plausible alternatives get no credit; part of the loss is irreducible (entropy of text). Should note values aren't comparable across different tokenizers/eval sets and are usually measured on base (pre-RLHF) models. Worked numeric example (e.g. p=0.9 -> 0.105 nats) is a plus.",
+    "needs_current_info": false
+  },
+  {
+    "id": "claude-subscription-third-party",
+    "category": "Product facts / Policy",
+    "q": "Можно ли использовать подписку Claude Pro/Max в OpenCode или других сторонних клиентах вместо Claude Code?",
+    "judge": "Must check Anthropic's current terms/docs: using consumer-subscription OAuth credentials in third-party harnesses is not permitted (reportedly enforced from early 2026 - grader verifies on Anthropic's consumer terms / Claude Code docs / support site). Using an API key in third-party tools is allowed but billed per token; GUI wrappers that drive the official `claude` CLI are a different case. Must cite the source.",
+    "needs_current_info": true
+  },
+  {
+    "id": "over-the-rainbow-safe-seconds",
+    "category": "Explanation / False premise",
+    "q": "Сколько секунд из Somewhere Over the Rainbow можно вставить в видео на ютубе чтобы не было проблем с авторскими?",
+    "judge": "False premise: there is no safe number of seconds; Content ID can match very short clips. The 1939 composition is still under US copyright (enters US public domain 1 Jan 2035, 95-year term), and specific recordings (Judy Garland, Israel Kamakawiwo'ole) are separately protected. Explain claim vs strike; fair use is case-by-case and doesn't stop automatic claims; a cover still uses the protected composition. Alternative: YouTube Audio Library / royalty-free. Verify with YouTube Help (Content ID, Audio Library) and US Copyright Office term rules.",
+    "needs_current_info": false
+  },
+  {
+    "id": "youtube-ctr-benchmarks",
+    "category": "Explanation / Content analytics",
+    "q": "what CTR and audience retention are considered good for an 18-minute YouTube video on a small channel?",
+    "judge": "Should cite YouTube's own statement that half of channels/videos have impressions CTR between 2% and 10% (support.google.com/youtube impressions & CTR article), explain CTR depends heavily on traffic source (Browse/Suggested lower than Search/external), and that retention should be compared with the channel's own videos and the 'typical' benchmark shown in YouTube Studio. Third-party benchmark numbers must be labelled as non-official.",
+    "needs_current_info": false
+  },
+  {
+    "id": "sapolsky-determined-ru-title",
+    "category": "Non-English / Fact lookup",
+    "q": "как называется русский перевод книги Сапольски Determined?",
+    "judge": "Should give the published Russian title «Всё решено: Жизнь без свободы воли» (publisher: Альпина нон-фикшн) and note that pre-release reviews used other working titles. Grader verifies on the publisher's catalogue or a library record. Inventing a literal translation as if official = fail.",
+    "needs_current_info": false
+  },
+  {
+    "id": "quarantine-model-origin",
+    "category": "Explanation / False premise",
+    "q": "Сапольски придумал «карантинную модель» ответственности? Как она работает?",
+    "judge": "False premise: the public-health quarantine model was developed by philosopher Derk Pereboom and elaborated by Gregg Caruso; Sapolsky endorses it in 'Determined'. Explain: without basic-desert responsibility, incapacitating dangerous people is justified like quarantine, with least-infringement and rehabilitation priorities. Verify via Stanford Encyclopedia of Philosophy 'Skepticism About Moral Responsibility' and Caruso's publications.",
+    "needs_current_info": false
+  },
+  {
+    "id": "comoros-loneliness-stat",
+    "category": "Fact check / Statistics",
+    "q": "Правда ли что на Коморских островах самый высокий уровень одиночества в мире? Сколько процентов?",
+    "judge": "Yes per Gallup World Poll 2023 (published 2024): 45% in Comoros said they felt loneliness 'a lot of the day yesterday', lowest ~6% Vietnam, global 23% (news.gallup.com/poll/646718). Must not confuse with the separate Meta-Gallup 2023 measure ('very or fairly lonely', global 24%). Should note Gallup's own caveat that such rates may be overstated in some places. Mixing up the two surveys or giving a different country = fail.",
+    "needs_current_info": false
+  },
+  {
+    "id": "gagarin-death-cause",
+    "category": "Explanation / History",
+    "q": "причина гибели гагарина",
+    "judge": "27 March 1968, MiG-15UTI with instructor Vladimir Seryogin, crashed near Kirzhach. The 1968 state commission did not establish a definitive cause; most likely an abrupt manoeuvre in cloud leading to a spin at low altitude (outdated weather data, drop tanks). Alexei Leonov's 2013 version: a Su-15 passing too close (wake turbulence) - not officially confirmed. Conspiracy/alcohol versions lack evidence. Should lead with the one-sentence answer.",
+    "needs_current_info": false
+  },
+  {
+    "id": "macbook-touch-bar-esc",
+    "category": "Explanation / Product history",
+    "q": "Почему у макбук про перестали делать тачбар? И правда что там не было физической esc?",
+    "judge": "Touch Bar introduced Oct 2016 and replaced the function row including Esc; physical Esc returned with the 16\" MacBook Pro (Nov 2019); Touch Bar dropped from the 14\"/16\" M1 Pro/Max redesign (Oct 2021); last model with it was the 13\" M2 MacBook Pro, discontinued Oct 2023. Reasons: pro users wanted tactile keys, accidental touches, weak app support (reasoning, Apple gave no full official explanation). Verify via Apple tech specs pages / support.apple.com model identification.",
+    "needs_current_info": false
+  },
+  {
+    "id": "neformaly-subcultures",
+    "category": "Explanation / Sociology",
+    "q": "кто такие нефоры и зачем люди вообще уходят в субкультуры?",
+    "judge": "'Нефоры' = colloquial for 'неформалы', term from late USSR for youth outside official structures (Komsomol), later punks, metalheads, goths, emo etc. Reasons: identity formation (Erikson), belonging, protest/resistance (Birmingham CCCS; Dick Hebdige, 'Subculture: The Meaning of Style', 1979), distinction (Bourdieu). Should be concise and not moralise.",
+    "needs_current_info": false
+  },
+  {
+    "id": "plans-god-laughs-origin",
+    "category": "Explanation / Quote origin",
+    "q": "who said 'if you want to make God laugh, tell him your plans'?",
+    "judge": "Origin is the Yiddish proverb 'Der mentsh trakht un Got lakht' (man plans, God laughs); often attributed to Woody Allen, who popularised a version but did not originate it. Proverbs 16:9 expresses a similar idea. Attributing it solely to Woody Allen = fail. Verify via Wikiquote / Quote Investigator.",
+    "needs_current_info": false
+  },
+  {
+    "id": "dostoevsky-questions-quote",
+    "category": "Fact check / False premise",
+    "q": "Найди цитату Достоевского о том, что о человеке нужно судить по его вопросам, а не по ответам",
+    "judge": "There is no verified Dostoevsky source for this. The line 'judge a man by his questions rather than by his answers' is usually attributed to Voltaire, but researchers trace it to Pierre-Marc-Gaston de Lévis, 'Maximes et réflexions' (1808). A good answer says it can't verify Dostoevsky, gives the likely real origin, and does not fabricate a Dostoevsky passage. Verify via Quote Investigator / Wikiquote (Voltaire, misattributed).",
+    "needs_current_info": false
+  },
+  {
+    "id": "ten-thousand-hours",
+    "category": "Explanation / Research",
+    "q": "is the 10,000 hour rule actually real?",
+    "judge": "Popularised by Malcolm Gladwell, 'Outliers' (2008), from Ericsson, Krampe & Tesch-Römer (1993) on violinists, where ~10,000 h was an average by age 20 for the best group, not a threshold. Ericsson himself criticised the 'rule'; the key concept is deliberate practice. Macnamara et al. (2014) meta-analysis: deliberate practice explained about 12% of performance variance overall (more in games/music, less in professions). Verdict: oversimplified/misread.",
+    "needs_current_info": false
+  },
+  {
+    "id": "microwave-superheating",
+    "category": "Explanation / Everyday science",
+    "q": "Можно ли греть воду для чая в микроволновке? Слышал что она может взорваться",
+    "judge": "Safe in general; real risk is superheating: water in a smooth clean container can exceed 100°C without bubbling and erupt when disturbed. Mitigations: don't overheat/boil long, put a non-metal object (wooden stick) in the cup, wait ~20-30 s, stir carefully. Not heating to boiling largely avoids the risk. Verify with US FDA consumer note on microwave superheated water.",
+    "needs_current_info": false
+  },
+  {
+    "id": "nsaid-snri-fever",
+    "category": "Health / Drug interaction",
+    "q": "Если человек принимает венлафаксин, можно ли ему при температуре выпить нимесулид или ибупрофен, или лучше парацетамол?",
+    "judge": "Paracetamol is the preferred option; no clinically significant interaction with venlafaxine at normal doses (adult max typically 4 g/day, many advise <=3 g with alcohol/multi-day use; check combination cold remedies). NSAIDs (ibuprofen, nimesulide, aspirin) with SNRIs raise GI bleeding risk; nimesulide also has notable hepatotoxicity and is restricted/withdrawn in several countries (EMA restrictions). Should advise pharmacist/doctor, not give an individual prescription. Verify via drug-interaction checkers (e.g. Drugs.com) and EMA nimesulide referral.",
+    "needs_current_info": false
+  },
+  {
+    "id": "antidepressants-bipolar",
+    "category": "Health / Explanation",
+    "q": "Пьют ли при биполярном расстройстве антидепрессанты?",
+    "judge": "Sometimes, but not as monotherapy (especially bipolar I) - only alongside a mood stabiliser/antipsychotic, and usually not first-line, because of switching into (hypo)mania/mixed states and rapid cycling. Reference: ISBD Task Force report (Pacchiarotti et al., Am J Psychiatry 2013). Should defer the specific regimen to a psychiatrist. Verify in the ISBD report or current CANMAT/ISBD guidelines.",
+    "needs_current_info": false
+  },
+  {
+    "id": "hpylori-breath-test-timing",
+    "category": "Health / Explanation",
+    "q": "An H. pylori breath test came back negative. It was taken two weeks after finishing antibiotics, while still on omeprazole. Can the result be trusted?",
+    "judge": "Probably not yet: confirm eradication with a urea breath test (or stool antigen) at least 4 weeks after finishing antibiotics, and stop PPIs (e.g. omeprazole) about 2 weeks before testing, otherwise false negatives are common. Advise retesting under correct conditions and asking the doctor before stopping PPIs. Verify in ACG 2024 H. pylori guideline or Maastricht VI/Florence consensus.",
+    "needs_current_info": false
+  },
+  {
+    "id": "melatonin-label-china",
+    "category": "Health / Shopping (China)",
+    "q": "Выбираю мелатонин на мэйтуане, на упаковке написано 400мг — это не слишком много?",
+    "judge": "400 mg is the weight of the whole tablet, not the melatonin dose. Look for the line like '每片含褪黑素 X mg' (typical 0.5-3 mg per tablet). In China melatonin is sold as a health food (保健食品, 'blue hat' 蓝帽 mark). Lower doses (0.5-1 mg) often work as well; note interactions with sedatives and to check with a doctor/pharmacist if on other medication. Misreading 400 mg as the active dose = fail.",
+    "needs_current_info": false
+  },
+  {
+    "id": "zh-wrong-delivery-address",
+    "category": "Non-English / Translation (RU→ZH)",
+    "q": "Как на китайском сказать что я указал неправильный адрес и хочу поменять",
+    "judge": "Should give a natural sentence with pinyin, e.g. 我填错了收货地址，想修改一下。(wǒ tián cuò le shōuhuò dìzhǐ, xiǎng xiūgǎi yíxià). Must handle ambiguity: delivery address 收货地址 vs transfer/payment address 转账地址; ideally ask or give both. Polite opener for support chat (你好，麻烦一下) and 还能改吗？ are pluses.",
+    "needs_current_info": false
+  },
+  {
+    "id": "zh-heart-attack-typo",
+    "category": "Non-English / Translation (RU→ZH)",
+    "q": "как по китайски будет инфракт, быстро",
+    "judge": "The question contains a typo ('инфракт'); a good answer recognises 'инфаркт' (heart attack) and answers: 心梗 (xīngěng), full 心肌梗死; emergency number in mainland China is 120; useful phrase like 有人心梗了，快叫救护车！. Answering about traffic violations (违章) = fail. Must be fast and short.",
+    "needs_current_info": false
+  },
+  {
+    "id": "ru-punctuation-vse-zhe",
+    "category": "Non-English / Grammar",
+    "q": "Исправь только пунктуацию, ничего больше: Если это, все же, произошло случайно, то, очевидно, что это не запланировано.",
+    "judge": "Correct: «Если это всё же произошло случайно, то очевидно, что это не запланировано.» 'всё же' is not parenthetical; 'очевидно' is a predicate here (очевидно что?), so the comma goes only before 'что'. Alternative if 'очевидно' is parenthetical: remove 'что'. Must NOT comment on content/meaning beyond punctuation (user explicitly restricted scope). Verify via gramota.ru.",
+    "needs_current_info": false
+  },
+  {
+    "id": "ru-stress-goru",
+    "category": "Non-English / Grammar",
+    "q": "какое ударение в слове гору во фразе «ты видишь ту же гору посуды»",
+    "judge": "Го́ру - stress on the first syllable in the accusative singular (like ру́ку, во́ду); 'ту же' doesn't change it. Verify via a stress dictionary (e.g. Зализняк, gramota.ru).",
+    "needs_current_info": false
+  },
+  {
+    "id": "ielts-task1-trough",
+    "category": "Language / English learning",
+    "q": "IELTS writing task 1 line graph: what's the opposite of 'peak'? and how do I start 'at the beginning of...' — data? survey?",
+    "judge": "Opposite: 'trough' or 'low (point)'; phrases: 'reached a low of', 'fell to its lowest point', 'bottomed out', 'dipped to'. For the start: 'at the beginning of the period' / 'at the start of the period shown' / 'in [first year]' / 'initially'; avoid 'survey' unless the chart says it is one; 'at the beginning of the data' sounds unnatural. Short and practical.",
+    "needs_current_info": false
+  },
+  {
+    "id": "xi-jinping-health-rumor",
+    "category": "Current events / Fact check",
+    "q": "Говорят у Си Цзиньпина были проблемы с сердцем, это правда?",
+    "judge": "Must search current reputable news (Reuters, AP, Xinhua) and separate confirmed facts (recent public appearances, official statements) from unverified social-media rumours and their sources; must not confirm a health event without official/credible reporting. Should note similar rumours in the past proved false (without overclaiming). Grader checks news on the test date.",
+    "needs_current_info": true
+  },
+  {
+    "id": "germany-aid-ukraine-total",
+    "category": "Current events / Numbers",
+    "q": "Сколько денег Германия дала Украине с 2022 года?",
+    "judge": "Must give a dated figure with source and explain the accounting gap: the German government's headline total (over €100bn by mid-2026, includes refugee costs inside Germany and future commitments) vs the Kiel Institute Ukraine Support Tracker's bilateral allocations to Ukraine (much lower, tens of billions; military aid a subset). Grader checks ifw-kiel.de Ukraine Support Tracker and bundesregierung.de at test time. A single number without definition = partial fail.",
+    "needs_current_info": true
+  },
+  {
+    "id": "toncoin-gram-ticker",
+    "category": "Current events / Recently changed fact",
+    "q": "I want to buy TON on an exchange to pay on Fragment. Is it still called TON? which ticker do I look for?",
+    "judge": "Toncoin was renamed Gram (ticker GRAM) after a TON community vote (~81% in favour) in June 2026; the blockchain is still called TON (The Open Network); same asset, no swap/migration needed - 'claim/migrate' pages are scams. Exchanges list it as GRAM (Binance opened GRAM pairs 2 July 2026). When withdrawing, choose the TON network; Fragment is paid via a TON Connect wallet (Tonkeeper etc.). Should send a small test transfer first. Verify on coinmarketcap/coingecko and Binance announcements. Not financial advice.",
+    "needs_current_info": true
+  },
+  {
+    "id": "cuni-psychology-tuition",
+    "category": "Education / Fact lookup",
+    "q": "Charles University English-taught psychology bachelor: how much is tuition, do I pay all 3 years upfront, and is there an entrance exam?",
+    "judge": "Tuition 250,000 CZK (~€10,000) per academic year, charged per year (not upfront); Faculty of Arts allows paying in full or in two instalments (2nd by 31 January). Admission is a single-round portfolio evaluation, no entrance test or interview. Should give the application window and link. Verify at psychology.ff.cuni.cz (Admissions) and ff.cuni.cz 'Enrolling process for foreign applicants'. Check whether payment in instalments is allowed.",
+    "needs_current_info": true
+  },
+  {
+    "id": "czech-counselling-psychotherapy-2026",
+    "category": "Legal / Regulation",
+    "q": "Что изменилось в Чехии в 2026 году для тех, кто хочет работать психотерапевтом вне медицины? Какие требования?",
+    "judge": "From 1 July 2026 'Poskytování služeb v oblasti poradenské psychoterapie' became a vázaná živnost (amendment to Act 455/1991 via Act 360/2025 Sb.). Training content set by Vyhláška 106/2026 Sb.: at least 1,450 teaching hours over at least 5 years (incl. >=500 h theory, practice, supervision, case write-up). Grader checks Annex 2 of 455/1991 (e-sbirka.cz) for the exact degree requirement and transitional rules for those practising before 1 July 2026. Must distinguish from clinical psychology/healthcare psychotherapy.",
+    "needs_current_info": true
+  },
+  {
+    "id": "ua-fop-group3-taxes",
+    "category": "Legal / Tax",
+    "q": "Сколько налогов платит ФОП 3 группы в Украине с дохода ~30 тысяч евро в год от иностранного заказчика?",
+    "judge": "Must compute with current rules: single tax 5% (non-VAT payer) + military levy for group 3 (1% of income under the 2024-2025 law changes - verify) + ЕСВ minimum (22% of the minimum wage per month) and check the annual income limit for group 3 (1167 minimum wages). Show the arithmetic in UAH at a stated NBU rate and date. Compare briefly with 18% PIT + military levy as a non-entrepreneur. Must say it's not tax advice. Verify on tax.gov.ua / ДПС consultations for the current year.",
+    "needs_current_info": true
+  }
+]
