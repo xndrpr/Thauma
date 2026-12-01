@@ -39,7 +39,7 @@ public struct OllamaProvider: Provider {
             return sorted.enumerated().map { i, m in
                 ModelInfo(providerID: id, providerName: displayName, name: m.name,
                           supportsVision: vision[i].contains("vision"),
-                          supportsThinking: vision[i].contains("thinking"))
+                          effortLevels: Self.effortLevels(model: m.name, thinking: vision[i].contains("thinking")))
             }
         }
     }
@@ -151,7 +151,7 @@ extension OllamaProvider {
             messages.append(msg)
         }
         var body: [String: Any] = ["model": request.model, "messages": messages, "stream": true]
-        if let thinking = request.thinking { body["think"] = Think(on: thinking, model: request.model).json }
+        if let effort = request.effort { body["think"] = Think(effort: effort, model: request.model).json }
         if let keepAlive { body["keep_alive"] = keepAlive }
         if request.webSearch { body["tools"] = WebSearchTool.functionSpecs }
         return body
@@ -170,14 +170,27 @@ extension OllamaProvider {
         }
     }
 
-    /// `think` is a bool for most models, but gpt-oss can't turn reasoning off and takes an effort
-    /// level instead: Think off → "low" (brief reasoning), Think on → "medium".
+    /// gpt-oss takes reasoning levels and can't turn reasoning off; other thinking models are on/off.
+    static func effortLevels(model: String, thinking: Bool) -> [Effort] {
+        guard thinking else { return [] }
+        return model.hasPrefix("gpt-oss") ? [.low, .medium, .high] : [.off, .high]
+    }
+
+    /// `think` is a bool for most models; gpt-oss takes "low" / "medium" / "high".
     enum Think: Equatable {
         case flag(Bool)
         case level(String)
 
-        init(on: Bool, model: String) {
-            self = model.hasPrefix("gpt-oss") ? .level(on ? "medium" : "low") : .flag(on)
+        init(effort: Effort, model: String) {
+            if model.hasPrefix("gpt-oss") {
+                switch effort {
+                case .off, .low: self = .level("low")
+                case .medium: self = .level("medium")
+                case .high, .max: self = .level("high")
+                }
+            } else {
+                self = .flag(effort != .off)
+            }
         }
 
         var json: Any {

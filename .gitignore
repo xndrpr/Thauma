@@ -3,3 +3,5 @@ build/
 .swiftpm/
 .DS_Store
 .build-tests/
+bench/results/claude-workdir/
+bench/results-*.log

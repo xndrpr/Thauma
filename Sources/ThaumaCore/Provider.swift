@@ -49,6 +49,26 @@ public struct ChatMessage: Sendable, Hashable, Identifiable {
     }
 }
 
+/// How hard a model should think, on one scale for every provider. Each model supports a subset
+/// (`ModelInfo.effortLevels`); providers map the level to their own API.
+public enum Effort: String, Codable, Sendable, CaseIterable, Comparable {
+    case off, low, medium, high, max
+
+    var rank: Int { Effort.allCases.firstIndex(of: self)! }
+    public static func < (a: Effort, b: Effort) -> Bool { a.rank < b.rank }
+
+    /// The supported level closest to `wanted` (ties go to the lower, faster level).
+    public static func nearest(_ wanted: Effort, in levels: [Effort]) -> Effort? {
+        levels.min { abs($0.rank - wanted.rank) * 2 + ($0 > wanted ? 1 : 0) < abs($1.rank - wanted.rank) * 2 + ($1 > wanted ? 1 : 0) }
+    }
+
+    /// Display name within a model's level set: a plain on/off model shows "On" instead of "High".
+    public func label(in levels: [Effort]) -> String {
+        if levels == [.off, .high], self == .high { return "On" }
+        return rawValue.capitalized
+    }
+}
+
 public struct ModelInfo: Sendable, Hashable, Identifiable, Codable {
     public let providerID: String
     public let providerName: String
@@ -56,17 +76,19 @@ public struct ModelInfo: Sendable, Hashable, Identifiable, Codable {
     public let name: String
     public var displayName: String
     public var supportsVision: Bool
-    public var supportsThinking: Bool
+    /// Thinking-effort levels this model accepts, low to high. Empty: no control.
+    public var effortLevels: [Effort]
+    public var supportsThinking: Bool { !effortLevels.isEmpty }
     public var id: String { "\(providerID)/\(name)" }
 
     public init(providerID: String, providerName: String, name: String, displayName: String? = nil,
-                supportsVision: Bool = false, supportsThinking: Bool = false) {
+                supportsVision: Bool = false, effortLevels: [Effort] = []) {
         self.providerID = providerID
         self.providerName = providerName
         self.name = name
         self.displayName = displayName ?? name
         self.supportsVision = supportsVision
-        self.supportsThinking = supportsThinking
+        self.effortLevels = effortLevels
     }
 }
 
@@ -74,18 +96,20 @@ public struct ChatRequest: Sendable {
     public var model: String
     public var messages: [ChatMessage]
     public var systemPrompt: String?
-    /// nil: the model has no thinking control, send nothing. true/false: the user's toggle.
-    public var thinking: Bool?
+    /// nil: the model has no thinking control, send nothing. Otherwise one of its `effortLevels`.
+    public var effort: Effort?
+    /// Convenience view of `effort` for on/off providers.
+    public var thinking: Bool? { effort.map { $0 != .off } }
     /// Offer web search. Ollama/OpenAI-compatible get a client-side `web_search` function the app
     /// executes; Anthropic uses its server-side web search tool.
     public var webSearch: Bool
 
-    public init(model: String, messages: [ChatMessage], systemPrompt: String? = nil, thinking: Bool? = nil,
-                webSearch: Bool = false) {
+    public init(model: String, messages: [ChatMessage], systemPrompt: String? = nil, effort: Effort? = nil,
+                thinking: Bool? = nil, webSearch: Bool = false) {
         self.model = model
         self.messages = messages
         self.systemPrompt = systemPrompt
-        self.thinking = thinking
+        self.effort = effort ?? thinking.map { $0 ? .high : .off }
         self.webSearch = webSearch
     }
 }

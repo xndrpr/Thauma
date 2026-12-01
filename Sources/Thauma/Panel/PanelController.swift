@@ -25,6 +25,7 @@ final class PanelController: NSObject, NSWindowDelegate {
 
     init(providers: [any Provider]) {
         session = ChatSession(providers: providers)
+        session.store = ChatStore()
         model = LauncherModel(session: session)
         let size = LauncherLayout.panelSize
         panel = LauncherPanel(contentRect: NSRect(origin: .zero, size: size))
@@ -160,6 +161,20 @@ final class PanelController: NSObject, NSWindowDelegate {
         let mods = event.modifierFlags.intersection([.command, .option, .control, .shift])
         let key = Self.shortcutKey(for: event, typed: event.charactersIgnoringModifiers)
 
+        if model.isBrowsingHistory && mods.isEmpty {
+            switch event.keyCode {
+            case 125: model.moveHistorySelection(by: 1); return true    // ↓
+            case 126: model.moveHistorySelection(by: -1); return true   // ↑
+            case 53: model.toggleHistory(); return true                 // esc closes the list first
+            default: break
+            }
+        }
+        if model.isBrowsingHistory && mods == .command && event.keyCode == 51 {  // ⌘⌫ deletes the chat
+            model.deleteSelectedChat(); return true
+        }
+        if mods == .command && (event.keyCode == 126 || event.keyCode == 125) && !model.isSwitching && !model.isBrowsingHistory {
+            model.browseChats(event.keyCode == 126 ? 1 : -1); return true  // ⌘↑ older, ⌘↓ newer chat
+        }
         if model.isSwitching && mods.isEmpty {
             switch event.keyCode {
             case 125: model.moveSwitcherSelection(by: 1); return true   // ↓
@@ -167,6 +182,17 @@ final class PanelController: NSObject, NSWindowDelegate {
             case 53: model.toggleSwitcher(); return true                 // esc closes the switcher first
             default: break
             }
+        }
+        if model.showsEffortPicker && mods.isEmpty && event.keyCode == 53 {
+            model.toggleEffortPicker(); return true                       // esc closes the slider first
+        }
+        if model.showsEffortPicker && mods.isEmpty, event.keyCode == 123 || event.keyCode == 124 {
+            let levels = session.effortLevels                             // ← → move the slider
+            if let cur = session.currentEffort, let i = levels.firstIndex(of: cur) {
+                let j = event.keyCode == 124 ? min(i + 1, levels.count - 1) : max(i - 1, 0)
+                model.setEffort(levels[j])
+            }
+            return true
         }
         if event.keyCode == 53 /* esc */ && mods.isEmpty {
             // First press stops a running generation; the next one hides.
@@ -183,6 +209,14 @@ final class PanelController: NSObject, NSWindowDelegate {
             return panel.firstResponder?.tryToPerform(Selector(("redo:")), with: nil) ?? false
         }
         guard mods == .command else { return false }
+        // ⌘V with an image on the clipboard attaches it instead of pasting text.
+        if key == "v", !model.isSwitching, !model.isBrowsingHistory {
+            let images = ImagePreparation.fromPasteboard()
+            if !images.isEmpty {
+                images.forEach(model.attachImage)
+                return true
+            }
+        }
         if let key, let action = edit[key] {
             _ = panel.firstResponder?.tryToPerform(action, with: nil)
             return true  // consumed either way: an unhandled ⌘-key would beep
@@ -192,6 +226,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         case "p": togglePin()
         case "n": model.newChat()
         case "k": model.toggleSwitcher()
+        case "y": model.toggleHistory()
         case "t": withAnimation(.smooth(duration: 0.2)) { model.toggleThinking() }
         case "s": withAnimation(.smooth(duration: 0.2)) { model.toggleSearch() }
         default: return false
@@ -207,7 +242,7 @@ final class PanelController: NSObject, NSWindowDelegate {
             return typed
         }
         let usKeys: [UInt16: String] = [45: "n", 35: "p", 40: "k", 17: "t", 1: "s", 47: ".",
-                                        0: "a", 8: "c", 9: "v", 7: "x", 6: "z"]
+                                        0: "a", 8: "c", 9: "v", 7: "x", 6: "z", 16: "y"]
         return usKeys[event.keyCode]
     }
 

@@ -46,6 +46,9 @@ struct ModelSwitcherView: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 12)
+            if let rating = ModelRatings.rating(for: info) {
+                RatingBadge(rating: rating)
+            }
             if info.supportsThinking {
                 Image(systemName: "brain").help("Supports thinking")
             }

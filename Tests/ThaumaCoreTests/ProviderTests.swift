@@ -41,24 +41,27 @@ import Testing
         let body = AnthropicProvider.body(ChatRequest(model: "claude-opus-5-5", messages: msgs, thinking: true),
                                           caps: .modern, fallbacks: true)
         #expect(body["thinking"] as? [String: String] == ["type": "adaptive", "display": "summarized"])
-        #expect(body["output_config"] == nil)
         #expect(body["fallbacks"] as? String == "default")
         #expect(body["stream"] as? Bool == true)
     }
 
-    @Test func thinkingOffNeverSendsDisabled() {
-        let body = AnthropicProvider.body(ChatRequest(model: "claude-opus-5-5", messages: msgs, thinking: false),
-                                          caps: .modern, fallbacks: false)
-        #expect(body["thinking"] == nil)
-        #expect(body["output_config"] as? [String: String] == ["effort": "low"])
+    @Test func effortMapsToAdaptiveThinkingNeverDisabled() {
+        for (effort, expected) in [(Effort.off, "low"), (.low, "low"), (.high, "high"), (.max, "max")] {
+            let body = AnthropicProvider.body(ChatRequest(model: "claude-opus-5-5", messages: msgs, effort: effort),
+                                              caps: .modern, fallbacks: false)
+            #expect(body["thinking"] as? [String: String] == ["type": "adaptive", "display": "summarized"])
+            #expect(body["output_config"] as? [String: String] == ["effort": expected])
+        }
+        #expect(AnthropicProvider.Caps.modern.effortLevels == [.low, .medium, .high, .max])
     }
 
     @Test func olderModelsUseBudgetAndNoEffort() {
         let old = AnthropicProvider.Caps(vision: true, adaptive: false, budget: true, lowEffort: false)
-        let on = AnthropicProvider.body(ChatRequest(model: "claude-haiku-4-5", messages: msgs, thinking: true), caps: old, fallbacks: false)
-        #expect((on["thinking"] as? [String: Any])?["budget_tokens"] as? Int == 8_000)
-        let off = AnthropicProvider.body(ChatRequest(model: "claude-haiku-4-5", messages: msgs, thinking: false), caps: old, fallbacks: false)
+        let on = AnthropicProvider.body(ChatRequest(model: "claude-haiku-4-5", messages: msgs, effort: .high), caps: old, fallbacks: false)
+        #expect((on["thinking"] as? [String: Any])?["budget_tokens"] as? Int == 16_000)
+        let off = AnthropicProvider.body(ChatRequest(model: "claude-haiku-4-5", messages: msgs, effort: .off), caps: old, fallbacks: false)
         #expect(off["thinking"] == nil && off["output_config"] == nil)
+        #expect(old.effortLevels == [.off, .high])
     }
 
     @Test func imagesBecomeBase64BlocksBeforeText() {
@@ -95,8 +98,8 @@ import Testing
     @Test func thinkingOffSendsReasoningEffortNone() {
         let off = OpenAICompatibleProvider.body(ChatRequest(model: "m", messages: [], thinking: false))
         #expect(off["reasoning_effort"] as? String == "none")
-        let on = OpenAICompatibleProvider.body(ChatRequest(model: "m", messages: [], thinking: true))
-        #expect(on["reasoning_effort"] == nil)
+        let on = OpenAICompatibleProvider.body(ChatRequest(model: "m", messages: [], effort: .medium))
+        #expect(on["reasoning_effort"] as? String == "medium")
         let rejected = OpenAICompatibleProvider.body(ChatRequest(model: "m", messages: [], thinking: false), reasoningEffort: false)
         #expect(rejected["reasoning_effort"] == nil)
     }
@@ -125,6 +128,20 @@ import Testing
             OllamaProvider.body(ChatRequest(model: "gpt-oss:20b", messages: [], thinking: on))["think"]
         }
         #expect(try think(false) as? String == "low")
-        #expect(try think(true) as? String == "medium")
+        #expect(try think(true) as? String == "high")
+        let medium = OllamaProvider.body(ChatRequest(model: "gpt-oss:20b", messages: [], effort: .medium))["think"]
+        #expect(medium as? String == "medium")
+        #expect(OllamaProvider.effortLevels(model: "gpt-oss:20b", thinking: true) == [.low, .medium, .high])
+        #expect(OllamaProvider.effortLevels(model: "qwen3.8:27b", thinking: true) == [.off, .high])
+    }
+
+    @Test func nearestEffortAndLabels() {
+        #expect(Effort.nearest(.off, in: [.low, .medium, .high]) == .low)
+        #expect(Effort.nearest(.max, in: [.low, .medium, .high]) == .high)
+        #expect(Effort.nearest(.low, in: [.off, .high]) == .off)
+        #expect(Effort.nearest(.medium, in: [.low, .high]) == .low)   // ties go to the faster level
+        #expect(Effort.nearest(.low, in: []) == nil)
+        #expect(Effort.high.label(in: [.off, .high]) == "On")
+        #expect(Effort.high.label(in: [.low, .medium, .high]) == "High")
     }
 }

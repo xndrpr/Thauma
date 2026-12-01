@@ -23,11 +23,55 @@ public final class Turn: Identifiable {
     /// cited as [N] in the answer.
     public internal(set) var searches: [SearchActivity] = []
     public internal(set) var sources: [SearchResult] = []
+    /// Images attached to the prompt (PNG/JPEG bytes).
+    public let images: [Data]
     public var showsThinking = false
     @ObservationIgnored var thinkingStart: Date?
     @ObservationIgnored let fade = FadeTracker()
+    /// File names of `images` once saved with the chat.
+    @ObservationIgnored var imageNames: [String] = []
 
-    init(prompt: String) { self.prompt = prompt }
+    init(prompt: String, images: [Data] = []) {
+        self.prompt = prompt
+        self.images = images
+    }
+
+    /// Rebuilds a finished turn from history.
+    init(restoring t: StoredTurn, images: [Data]) {
+        prompt = t.prompt
+        self.images = images
+        imageNames = t.images
+        answer = StreamingText(t.answer)
+        thinking = t.thinking
+        thinkingDuration = t.thinkingDuration
+        sources = t.sources
+        searches = t.searches.map { s in
+            let a = SearchActivity(query: s.query, isFetch: s.isFetch)
+            a.state = s.failure.map { .failed($0) } ?? .done(count: s.resultCount ?? 0)
+            return a
+        }
+        switch t.failure {
+        case nil: state = .done
+        case "stopped"?: state = .stopped
+        case let message?: state = .failed(message)
+        }
+    }
+
+    var stored: StoredTurn {
+        var failure: String?
+        if case let .failed(m) = state { failure = m }
+        if state == .stopped { failure = "stopped" }
+        return StoredTurn(
+            prompt: prompt, answer: answer.text, thinking: thinking, thinkingDuration: thinkingDuration,
+            searches: searches.map { s in
+                switch s.state {
+                case let .failed(m): StoredTurn.Search(query: s.query, isFetch: s.isFetch, resultCount: nil, failure: m)
+                case let .done(n): StoredTurn.Search(query: s.query, isFetch: s.isFetch, resultCount: n, failure: nil)
+                case .searching: StoredTurn.Search(query: s.query, isFetch: s.isFetch, resultCount: 0, failure: nil)
+                }
+            },
+            sources: sources, images: imageNames, failure: failure)
+    }
 
     public var isActive: Bool {
         switch state {
@@ -69,10 +113,25 @@ public final class ChatSession {
     }
     public var systemPrompt: String?
     /// Off by default: for quick questions, thinking turns a ~0.1 s first token into 10-40 s.
-    public var thinkingEnabled = UserDefaults.standard.bool(forKey: ChatSession.thinkingKey) {
-        didSet { UserDefaults.standard.set(thinkingEnabled, forKey: Self.thinkingKey) }
+    /// The user's preferred thinking effort. Each model uses its nearest supported level
+    /// (`currentEffort`); the preference itself is kept, so switching models doesn't lose it.
+    public var effort: Effort = ChatSession.savedEffort() {
+        didSet { UserDefaults.standard.set(effort.rawValue, forKey: Self.effortKey) }
     }
-    public var canToggleThinking: Bool { model?.supportsThinking ?? false }
+    public var effortLevels: [Effort] { model?.effortLevels ?? [] }
+    public var currentEffort: Effort? { Effort.nearest(effort, in: effortLevels) }
+    public var canToggleThinking: Bool { !effortLevels.isEmpty }
+    /// On/off view of the effort, for simple callers (developer tools).
+    public var thinkingEnabled: Bool {
+        get { (currentEffort ?? .off) != .off }
+        set { effort = newValue ? .high : .off }
+    }
+
+    private static func savedEffort() -> Effort {
+        let d = UserDefaults.standard
+        if let raw = d.string(forKey: effortKey), let e = Effort(rawValue: raw) { return e }
+        return d.bool(forKey: thinkingKey) ? .high : .off  // migrate the old on/off toggle
+    }
 
     /// Lets the model search the web (a tool it calls when it decides to). Off by default:
     /// each search adds ~1-3 s before the answer.
@@ -87,6 +146,17 @@ public final class ChatSession {
     /// Hard stop for models that keep calling tools anyway.
     static let maxRounds = 6
 
+    // MARK: History state
+    /// Where chats are saved. nil (the default) keeps nothing, e.g. for headless benchmark runs.
+    @ObservationIgnored public var store: ChatStore? {
+        didSet { reloadHistory() }
+    }
+    /// The open chat's id once it has been saved; nil for a new, unsaved chat.
+    public private(set) var chatID: UUID?
+    @ObservationIgnored private var chatCreated = Date.now
+    /// Saved chats, newest first.
+    public private(set) var recentChats: [ChatSummary] = []
+
     @ObservationIgnored public private(set) var lastActivity = Date.distantPast
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
@@ -100,6 +170,7 @@ public final class ChatSession {
 
     private static let modelKey = "selectedModel"
     private static let thinkingKey = "thinkingEnabled"
+    private static let effortKey = "effort"
     private static let searchKey = "searchEnabled"
 
     public init(providers: [any Provider]) {
@@ -153,9 +224,9 @@ public final class ChatSession {
 
     // MARK: Conversation
 
-    public func send(_ prompt: String) {
+    public func send(_ prompt: String, images: [Data] = []) {
         stop()
-        let turn = Turn(prompt: prompt)
+        let turn = Turn(prompt: prompt, images: images)
         let history = messages()
         turns.append(turn)
         lastActivity = .now
@@ -166,14 +237,20 @@ public final class ChatSession {
             return
         }
 
+        if !images.isEmpty && !model.supportsVision {
+            turn.state = .failed("\(model.displayName) can't read images. Pick a model with the eye icon in ⌘K (for example qwen3.8 or inkling-2-mini), or remove the image.")
+            finishStreaming(turn)
+            return
+        }
+
         let searching = searchEnabled && canSearch
         let system = [systemPrompt, searching ? WebSearchTool.systemPrompt() : nil]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
         let request = ChatRequest(
             model: model.name,
-            messages: history + [ChatMessage(role: .user, content: prompt)],
+            messages: history + [ChatMessage(role: .user, content: prompt, images: images)],
             systemPrompt: system.isEmpty ? nil : system,
-            thinking: model.supportsThinking ? thinkingEnabled : nil,
+            effort: currentEffort,
             webSearch: searching
         )
         generation += 1
@@ -356,9 +433,61 @@ public final class ChatSession {
         return true
     }
 
+    /// Starts a new chat. The current one is already saved.
     public func reset() {
         stop()
         turns.removeAll()
+        chatID = nil
+        chatCreated = .now
+    }
+
+    // MARK: History
+
+    public func reloadHistory() {
+        recentChats = store?.list() ?? []
+    }
+
+    /// Opens a saved chat in place of the current one.
+    public func open(_ id: UUID) {
+        guard let store, let chat = store.load(id) else { return }
+        stop()
+        turns = chat.turns.map { t in
+            Turn(restoring: t, images: t.images.compactMap { store.loadImage($0, chat: id) })
+        }
+        chatID = id
+        chatCreated = chat.created
+        lastActivity = .now
+    }
+
+    public func deleteChat(_ id: UUID) {
+        store?.delete(id)
+        if id == chatID { reset() }
+        reloadHistory()
+    }
+
+    /// ⌘↑ / ⌘↓: step to an older (+1) or newer (-1) saved chat. Newer than the newest is a new chat.
+    public func browse(_ step: Int) {
+        let list = recentChats
+        let current = chatID.flatMap { id in list.firstIndex { $0.id == id } } ?? -1
+        let target = current + step
+        if target < 0 {
+            if chatID != nil { reset() }
+        } else if target < list.count {
+            open(list[target].id)
+        }
+    }
+
+    private func persist() {
+        guard let store, !turns.isEmpty else { return }
+        let id = chatID ?? UUID()
+        chatID = id
+        for turn in turns where turn.imageNames.isEmpty && !turn.images.isEmpty {
+            turn.imageNames = turn.images.compactMap { store.saveImage($0, chat: id) }
+        }
+        let chat = StoredChat(id: id, title: ChatStore.title(for: turns[0].prompt), created: chatCreated,
+                              updated: .now, model: model?.name, turns: turns.map(\.stored))
+        store.save(chat)
+        reloadHistory()
     }
 
     /// Starts fresh if the conversation has been idle longer than `interval`.
@@ -372,6 +501,7 @@ public final class ChatSession {
         isStreaming = false
         lastActivity = .now
         onFinish?(turn)
+        persist()
     }
 
     private func messages() -> [ChatMessage] {
@@ -386,7 +516,8 @@ public final class ChatSession {
             } else {
                 reply = "[No answer: stopped by the user.]"
             }
-            return [ChatMessage(role: .user, content: turn.prompt), ChatMessage(role: .assistant, content: reply)]
+            return [ChatMessage(role: .user, content: turn.prompt, images: turn.images),
+                    ChatMessage(role: .assistant, content: reply)]
         }
     }
 }

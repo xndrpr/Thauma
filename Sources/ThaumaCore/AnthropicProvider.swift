@@ -45,7 +45,7 @@ public struct AnthropicProvider: Provider {
                 capabilities.set(caps, for: m.id)
                 all.append(ModelInfo(providerID: id, providerName: displayName, name: m.id,
                                      displayName: m.displayName, supportsVision: caps.vision,
-                                     supportsThinking: caps.adaptive || caps.budget))
+                                     effortLevels: caps.effortLevels))
             }
             after = page.hasMore ? page.lastID : nil
         } while after != nil
@@ -162,17 +162,15 @@ public struct AnthropicProvider: Provider {
             "messages": chat.messages.filter { $0.role == .user || $0.role == .assistant }.map(message),
         ]
         if let system = chat.systemPrompt, !system.isEmpty { body["system"] = system }
-        switch chat.thinking {
-        case true?:
+        if let effort = chat.effort {
             if caps.adaptive {
+                // Current models: thinking is adaptive (it can't be switched off on the newest
+                // ones); effort sets how much. Summaries make the reasoning visible.
                 body["thinking"] = ["type": "adaptive", "display": "summarized"]
-            } else if caps.budget {
-                body["thinking"] = ["type": "enabled", "budget_tokens": 8_000]
+                if caps.lowEffort { body["output_config"] = ["effort": effort == .off ? "low" : effort.rawValue] }
+            } else if caps.budget, effort != .off {
+                body["thinking"] = ["type": "enabled", "budget_tokens": effort >= .high ? 16_000 : 4_000]
             }
-        case false?:
-            if caps.lowEffort { body["output_config"] = ["effort": "low"] }
-        case nil:
-            break
         }
         if fallbacks { body["fallbacks"] = "default" }
         if chat.webSearch {
@@ -221,6 +219,11 @@ extension AnthropicProvider {
         var adaptive: Bool
         var budget: Bool
         var lowEffort: Bool
+
+        var effortLevels: [Effort] {
+            if adaptive { return lowEffort ? [.low, .medium, .high, .max] : [.high] }
+            return budget ? [.off, .high] : []
+        }
 
         /// Assumed when a model wasn't in the list (e.g. restored from settings before loading).
         static let modern = Caps(vision: true, adaptive: true, budget: false, lowEffort: true)

@@ -25,7 +25,77 @@ public final class LauncherModel {
         self.session = session
     }
 
-    public var isExpanded: Bool { !session.turns.isEmpty || isSwitching }
+    public var isExpanded: Bool { !session.turns.isEmpty || isSwitching || isBrowsingHistory }
+
+    // MARK: History (⌘Y)
+
+    public private(set) var isBrowsingHistory = false
+    var historyQuery = "" { didSet { if oldValue != historyQuery { historySelection = 0 } } }
+    var historySelection = 0
+
+    var historyResults: [ChatSummary] {
+        FuzzyMatch.rank(session.recentChats, query: historyQuery) { [$0.title, $0.searchText] }
+    }
+
+    public func toggleHistory() {
+        historyQuery = ""
+        if !isBrowsingHistory {
+            session.reloadHistory()
+            historySelection = 0
+            if isSwitching { isSwitching = false }
+        }
+        withAnimation(LauncherMotion.morph) { isBrowsingHistory.toggle() }
+    }
+
+    public func moveHistorySelection(by delta: Int) {
+        let count = historyResults.count
+        guard count > 0 else { return }
+        historySelection = (historySelection + delta + count) % count
+    }
+
+    func openChat(_ id: UUID) {
+        session.open(id)
+        historyQuery = ""
+        followsTail = false
+        withAnimation(LauncherMotion.morph) { isBrowsingHistory = false }
+    }
+
+    public func confirmHistory() {
+        let results = historyResults
+        guard results.indices.contains(historySelection) else { return }
+        openChat(results[historySelection].id)
+    }
+
+    public func deleteSelectedChat() {
+        let results = historyResults
+        guard results.indices.contains(historySelection) else { return }
+        session.deleteChat(results[historySelection].id)
+        historySelection = min(historySelection, max(historyResults.count - 1, 0))
+    }
+
+    /// ⌘↑ (older) / ⌘↓ (newer) without opening the list.
+    public func browseChats(_ step: Int) {
+        query = ""
+        withAnimation(LauncherMotion.morph) { session.browse(step) }
+    }
+
+    // MARK: Image attachments
+
+    public struct Attachment: Identifiable, Equatable {
+        public let id = UUID()
+        public let data: Data
+    }
+    public private(set) var attachments: [Attachment] = []
+
+    /// Adds an image (any format NSImage reads), downscaled for upload.
+    public func attachImage(_ data: Data) {
+        guard let prepared = ImagePreparation.prepare(data) else { return }
+        withAnimation(.smooth(duration: 0.25)) { attachments.append(Attachment(data: prepared)) }
+    }
+
+    public func removeAttachment(_ id: UUID) {
+        withAnimation(.smooth(duration: 0.2)) { attachments.removeAll { $0.id == id } }
+    }
 
     // MARK: Model switcher (⌘K)
 
@@ -42,6 +112,7 @@ public final class LauncherModel {
     public func toggleSwitcher() {
         switcherQuery = ""
         if !isSwitching {
+            if isBrowsingHistory { isBrowsingHistory = false }
             switcherSelection = session.availableModels.firstIndex { $0.id == session.model?.id } ?? 0
             Task { await session.refreshModels() }
         }
@@ -75,9 +146,22 @@ public final class LauncherModel {
         session.searchEnabled.toggle()
     }
 
+    /// Whether the effort slider is open (it replaces the pills row).
+    public var showsEffortPicker = false
+
+    /// ⌘T: step to the model's next effort level, wrapping around.
     public func toggleThinking() {
-        guard session.canToggleThinking else { return }
-        session.thinkingEnabled.toggle()
+        let levels = session.effortLevels
+        guard !levels.isEmpty, let current = session.currentEffort, let i = levels.firstIndex(of: current) else { return }
+        session.effort = levels[(i + 1) % levels.count]
+    }
+
+    public func setEffort(_ effort: Effort) {
+        session.effort = effort
+    }
+
+    public func toggleEffortPicker() {
+        withAnimation(LauncherMotion.morph) { showsEffortPicker.toggle() }
     }
 
     func transcriptContentHeightChanged(_ height: CGFloat) {
@@ -89,15 +173,19 @@ public final class LauncherModel {
     }
 
     public func submit() {
-        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return }
+        var text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let images = attachments.map(\.data)
+        guard !text.isEmpty || !images.isEmpty else { return }
+        if text.isEmpty { text = "What's in this image?" }
         query = ""
+        attachments = []
         followsTail = true
-        withAnimation(LauncherMotion.morph) { session.send(text) }
+        withAnimation(LauncherMotion.morph) { session.send(text, images: images) }
     }
 
     public func newChat() {
         query = ""
+        attachments = []
         withAnimation(LauncherMotion.morph) { session.reset() }
     }
 }
@@ -110,7 +198,8 @@ public enum LauncherLayout {
     /// Clear margin around the glass so its edge highlights and shadow aren't clipped by the window.
     public static let margin: CGFloat = 24
     public static let pillHeight: CGFloat = 32
-    public static let pillSpace: CGFloat = pillHeight + 10
+    /// Room below the card: the pills row, or the taller effort slider that replaces it.
+    public static let pillSpace: CGFloat = 78 + 10
 
     /// The panel is a fixed canvas sized for the expanded state. The window never resizes; all
     /// growth happens inside SwiftUI so the morph is one continuous animation. Transparent areas

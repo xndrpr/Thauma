@@ -20,7 +20,17 @@ public struct LauncherView: View {
             VStack(alignment: .leading, spacing: 10) {
                 card
                 if model.showsPills {
-                    pills
+                    if model.showsEffortPicker, let current = model.session.currentEffort {
+                        // The effort pill morphs into the slider card (same glassEffectID).
+                        EffortPicker(levels: model.session.effortLevels, selected: current) { level in
+                            model.setEffort(level)
+                        }
+                        .glassEffect(.regular, in: .rect(cornerRadius: 18, style: .continuous))
+                        .glassEffectID("think", in: glass)
+                        .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
+                    } else {
+                        pills
+                    }
                 }
             }
         }
@@ -51,6 +61,9 @@ public struct LauncherView: View {
             if model.isSwitching {
                 ModelSwitcherView(model: model)
                     .transition(.opacity)
+            } else if model.isBrowsingHistory {
+                HistoryView(model: model)
+                    .transition(.opacity)
             } else if expanded {
                 TranscriptView(model: model)
                     .frame(height: model.transcriptHeight, alignment: .top)
@@ -61,6 +74,21 @@ public struct LauncherView: View {
         .frame(width: LauncherLayout.barWidth)
         .glassEffect(.regular, in: .rect(cornerRadius: expanded ? 24 : LauncherLayout.barHeight / 2, style: .continuous))
         .glassEffectID("card", in: glass)
+        // Drop images onto the panel to attach them.
+        .onDrop(of: [.image, .fileURL], isTargeted: nil) { providers in
+            for provider in providers {
+                if provider.hasItemConformingToTypeIdentifier("public.image") {
+                    _ = provider.loadDataRepresentation(for: .image) { data, _ in
+                        if let data { Task { @MainActor in model.attachImage(data) } }
+                    }
+                } else {
+                    _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                        if let url, let data = try? Data(contentsOf: url) { Task { @MainActor in model.attachImage(data) } }
+                    }
+                }
+            }
+            return true
+        }
     }
 
     private var inputRow: some View {
@@ -71,6 +99,10 @@ public struct LauncherView: View {
                 .frame(width: 28, height: 28)
                 .contentShape(.rect)
                 .accessibilityLabel("Drag to move")
+
+            if !model.attachments.isEmpty {
+                AttachmentStrip(model: model)
+            }
 
             // The placeholder is drawn here, not by the text field: AppKit draws a field's own
             // placeholder dimmed until Thauma becomes the active app, which the non-activating
@@ -89,7 +121,11 @@ public struct LauncherView: View {
                     }
                 }
                 .accessibilityLabel(placeholder)
-                .onSubmit { model.isSwitching ? model.confirmSwitch() : model.submit() }
+                .onSubmit {
+                    if model.isSwitching { model.confirmSwitch() }
+                    else if model.isBrowsingHistory { model.confirmHistory() }
+                    else { model.submit() }
+                }
 
             if model.session.isStreaming {
                 Button {
@@ -112,14 +148,20 @@ public struct LauncherView: View {
 
     private var placeholder: String {
         if model.isSwitching { return "Switch model" }
+        if model.isBrowsingHistory { return "Search chats" }
+        if !model.attachments.isEmpty { return "Ask about the image" }
         return model.session.turns.isEmpty ? "Ask anything" : "Ask a follow-up"
     }
 
     /// One field serves both the prompt and the ⌘K model search.
     private var fieldText: Binding<String> {
         Binding(
-            get: { model.isSwitching ? model.switcherQuery : model.query },
-            set: { if model.isSwitching { model.switcherQuery = $0 } else { model.query = $0 } }
+            get: { model.isSwitching ? model.switcherQuery : model.isBrowsingHistory ? model.historyQuery : model.query },
+            set: {
+                if model.isSwitching { model.switcherQuery = $0 }
+                else if model.isBrowsingHistory { model.historyQuery = $0 }
+                else { model.query = $0 }
+            }
         )
     }
 
@@ -136,14 +178,15 @@ public struct LauncherView: View {
                     .frame(maxWidth: 260)
                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 9, weight: .semibold))
             }
-            if model.session.canToggleThinking {
-                let on = model.session.thinkingEnabled
-                pill(id: "think", tinted: on,
-                     help: on ? "Thinking on (⌘T): slower first token, better on hard problems"
-                              : "Thinking off (⌘T): fastest answers",
-                     action: { withAnimation(.smooth(duration: 0.2)) { model.toggleThinking() } }) {
+            if model.session.canToggleThinking, let current = model.session.currentEffort {
+                let levels = model.session.effortLevels
+                pill(id: "think", tinted: current > (levels.first ?? .off),
+                     help: "Thinking effort: \(current.label(in: levels)). Click to adjust, ⌘T to step.",
+                     action: model.toggleEffortPicker) {
                     Image(systemName: "brain")
-                    Text("Think")
+                    Text(current == .off ? "Think" : current.label(in: levels))
+                        .contentTransition(.numericText())
+                    Image(systemName: "chevron.up").font(.system(size: 8, weight: .bold))
                 }
             }
             if model.session.canSearch {
@@ -155,6 +198,9 @@ public struct LauncherView: View {
                     Image(systemName: "globe")
                     Text("Search")
                 }
+            }
+            pill(id: "history", tinted: model.isBrowsingHistory, help: "Chats (⌘Y) · ⌘↑ ⌘↓ to step through", action: model.toggleHistory) {
+                Image(systemName: "clock.arrow.circlepath")
             }
             if model.isPinned {
                 pill(id: "pin", tinted: true, help: "Pinned (⌘P)", action: model.togglePin) {
@@ -223,6 +269,7 @@ struct TurnView: View {
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
+            TurnImages(images: turn.images)
 
             ThinkingView(turn: turn)
             SearchActivityView(searches: turn.searches)

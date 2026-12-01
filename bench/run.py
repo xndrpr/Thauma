@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Runs the research benchmark: every question through every contestant, saving one JSON per answer.
+
+Local models go through Thauma's real pipeline (headless `--ask`, web search on, thinking on).
+Claude goes through the Claude Code CLI in print mode with its own web search tools.
+Resumable: answers already saved are skipped.
+
+    python3 bench/run.py local  [--models m1,m2]   # Ollama models via Thauma
+    python3 bench/run.py claude [--model opus]     # Claude via the claude CLI
+"""
+import argparse, json, os, re, subprocess, sys, time, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / "results" / "answers"
+THAUMA = Path(os.environ.get("THAUMA_BIN", str(ROOT.parent / "build/Thauma.app/Contents/MacOS/Thauma")))
+CLAUDE = Path.home() / ".local/bin/claude"
+QUESTIONS = json.loads((ROOT / "questions.json").read_text())
+
+SYSTEM = ("You are a research assistant. Use web search when the question needs current or specific facts. "
+          "Answer the question directly and concisely, then support it: cite sources inline as [1], [2] and end "
+          "with a numbered list of the source URLs. Say plainly when something is uncertain or a premise is false.")
+
+
+def slug(s):
+    return re.sub(r"[^a-zA-Z0-9.]+", "-", s).strip("-").lower()
+
+
+def save(contestant, qid, data):
+    d = RESULTS / slug(contestant)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{qid}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+def done(contestant, qid):
+    return (RESULTS / slug(contestant) / f"{qid}.json").exists()
+
+
+def warm(model):
+    body = json.dumps({"model": model, "keep_alive": "30m"}).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/generate", data=body), timeout=300).read()
+    except Exception as e:
+        print(f"  warm-up failed: {e}")
+
+
+def run_local(models, pause):
+    for model in models:
+        print(f"\n== {model}", flush=True)
+        warm(model)
+        for q in QUESTIONS:
+            if done(model, q["id"]):
+                continue
+            t0 = time.time()
+            try:
+                out = subprocess.run([str(THAUMA), "--ask", q["q"], "--model", model, "--search", "--think", "--json"],
+                                     capture_output=True, text=True, timeout=600)
+                data = json.loads(out.stdout[out.stdout.index("{"):])
+            except subprocess.TimeoutExpired:
+                data = {"model": model, "state": "failed: timed out after 600 s", "answer": "", "total_s": 600, "sources": [], "searches": []}
+            except Exception as e:
+                data = {"model": model, "state": f"failed: runner error {e}", "answer": "", "total_s": time.time() - t0, "sources": [], "searches": []}
+            data.update(question_id=q["id"], contestant=model, kind="ollama")
+            save(model, q["id"], data)
+            print(f"  {q['id']:24} {data['state'][:40]:40} {data.get('total_s', 0):6.1f}s  {len(data.get('searches', []))} searches", flush=True)
+            time.sleep(pause)  # spread searches out so SearXNG's engines don't rate-limit
+
+
+def run_claude(model, pause):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k not in ("CLAUDECODE",)}
+    cwd = ROOT / "results" / "claude-workdir"
+    cwd.mkdir(parents=True, exist_ok=True)
+    name = f"claude-{model}"
+    print(f"\n== {name}", flush=True)
+    for q in QUESTIONS:
+        if done(name, q["id"]):
+            continue
+        t0 = time.time()
+        cmd = [str(CLAUDE), "-p", q["q"], "--model", model, "--output-format", "json",
+               "--append-system-prompt", SYSTEM, "--allowedTools", "WebSearch", "WebFetch",
+               "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit"]
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=900, cwd=cwd, env=env)
+            r = json.loads(out.stdout)
+            data = {"model": model, "state": "failed: " + str(r.get("result"))[:200] if r.get("is_error") else "done",
+                    "answer": r.get("result", ""), "total_s": time.time() - t0,
+                    "cost_usd": r.get("total_cost_usd"), "models_used": list((r.get("modelUsage") or {}).keys()),
+                    "num_turns": r.get("num_turns"), "sources": [], "searches": []}
+        except Exception as e:
+            data = {"model": model, "state": f"failed: {e}", "answer": "", "total_s": time.time() - t0, "sources": [], "searches": []}
+        data.update(question_id=q["id"], contestant=name, kind="claude")
+        save(name, q["id"], data)
+        print(f"  {q['id']:24} {data['state'][:40]:40} {data['total_s']:6.1f}s", flush=True)
+        time.sleep(pause)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("which", choices=["local", "claude"])
+    ap.add_argument("--models", default="gpt-oss:20b,qwen3.8:27b,inkling-2-mini:latest,eriktonon/lfm2.5-uncensored:24b-a2b")
+    ap.add_argument("--model", default="opus")
+    ap.add_argument("--pause", type=float, default=12)
+    a = ap.parse_args()
+    if a.which == "local":
+        run_local(a.models.split(","), a.pause)
+    else:
+        run_claude(a.model, a.pause)

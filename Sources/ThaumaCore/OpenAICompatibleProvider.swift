@@ -48,7 +48,7 @@ public struct OpenAICompatibleProvider: Provider {
             .sorted()
             // Thinking control is attempted via reasoning_effort (see body(_:)); servers that don't
             // support it are detected on first use and fall back to sending nothing.
-            .map { ModelInfo(providerID: self.id, providerName: displayName, name: $0, supportsThinking: true) }
+            .map { ModelInfo(providerID: self.id, providerName: displayName, name: $0, effortLevels: [.off, .low, .medium, .high]) }
     }
 
     public func stream(_ request: ChatRequest) -> AsyncThrowingStream<StreamEvent, Error> {
@@ -175,7 +175,14 @@ public struct OpenAICompatibleProvider: Provider {
             "stream": true,
             "stream_options": ["include_usage": true],
         ]
-        if reasoningEffort, chat.thinking == false { body["reasoning_effort"] = "none" }
+        if reasoningEffort, let effort = chat.effort {
+            body["reasoning_effort"] = switch effort {
+            case .off: "none"
+            case .low: "low"
+            case .medium: "medium"
+            case .high, .max: "high"
+            }
+        }
         if chat.webSearch { body["tools"] = WebSearchTool.functionSpecs }
         return body
     }
