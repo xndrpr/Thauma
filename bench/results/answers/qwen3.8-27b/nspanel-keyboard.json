@@ -1,0 +1,93 @@
+{
+  "answer": "Here's the core recipe, plus the subtle gotchas that trip people up.\n\n## The essentials\n\nYou **must** use `NSPanel` (not `NSWindow`), and you **must** use the `.nonactivatingPanel` style mask — that flag is only honored on `NSPanel` and its subclasses.\n\n1. **Subclass `NSPanel`** so you can override the key-window behavior.\n2. Add `.nonactivatingPanel` to the style mask so clicking the panel doesn't bring your app to the foreground.\n3. Override `canBecomeKey` to return `true` and `canBecomeMain` to return `false` — this is the piece that lets the panel actually take keyboard input. A non-activating panel that can't become key can't type.\n4. **Make it key with `makeKeyAndOrderFront(_:)`** rather than `orderFront`, which is what gives the panel key focus *without activating your app*.\n5. Set a floating `level` and `collectionBehavior` so it floats above other windows.\n\n```swift\nclass InputPanel: NSPanel {\n    override var canBecomeKey: Bool { true }    // allow keyboard input\n    override var canBecomeMain: Bool { false }  // don't steal the main window\n}\n\nlet panel = InputPanel(\n    contentRect: NSRect(x: 0, y: 0, width: 360, height: 56),\n    styleMask: [.titled, .fullSizeContentView, .nonactivatingPanel],  // .nonactivatingPanel is the key one\n    backing: .buffered,\n    defer: false\n)\npanel.titleVisibility = .hidden\npanel.titlebarAppearsTransparent = true\npanel.isMovableByWindowBackground = true\n\n// Float above everything\npanel.level = .floating            // or .statusBar / .popUpMenu / .mainMenu as needed\npanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]   // also shows over full-screen apps\n\n// Bring up: makes it key WITHOUT activating your app\npanel.makeKeyAndOrderFront(nil)\n```\n\nWith this, typing goes to your panel's first-responder while the previously active app keeps its menu bar — the \"Spotlight-style\" behavior.\n\n## The important nuances\n\n- **It only receives keys while it's key.** A non-activating panel takes keyboard input only after you've made it key (via `makeKeyAndOrderFront`, or a click in it). If the user clicks back into another app, your panel resigns key and stops getting events. To capture keystrokes *system-wide / on a hotkey*, you typically pop the panel up on that hotkey and `makeKeyAndOrderFront` it.\n\n- **`becomesKeyOnlyIfNeeded`** lets a non-activating panel opt out of grabbing key focus until one of its views actually needs to type [6]. Useful if the panel should stay out of the way but jump to key when a text field is focused.\n\n- **Detecting the \"real\" foreground app.** While a non-activating panel is key, `NSApp.isActive` reads `true` even though the other app keeps the menu bar — so if you need to know which app the user was actually in, compare `NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier` against your own PID [10].\n\n- **Receiving events while another window runs modally** is controlled by `NSPanel.hidesOnDeactivate` / the panel's participation in modal sessions [1][8], but that's a separate concern from non-activation.\n\n- **True global keystroke capture** (typing even when your panel isn't key and nothing is focused on it) isn't achievable through window key status alone — for that you need a global event monitor (`NSEvent.addGlobalMonitorForEvents`), an accessibility-based listener, or a CGEventTap. The `makeKeyAndOrderFront` approach above is the right tool when you *do* bring the panel up and want it to type without hijacking the user's app [5][10].\n\nIn short: **`NSPanel` + `.nonactivatingPanel` + `canBecomeKey = true`/`canBecomeMain = false` + `makeKeyAndOrderFront`** is the canonical combination.\n\nSources: [1] NSPanel docs, [2] `nonactivatingPanel`, [5][10] non-activating keyboard-focusable panel (NathanWalker), [6] `becomesKeyOnlyIfNeeded`.",
+  "first_text_s": 48.51890993118286,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "AppKit NSPanel nonactivatingPanel floating receive keyboard input without activating app",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel canBecomeKey canBecomeMain keyboard input non-activating floating",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "gist.github.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "stackoverflow.com",
+      "state": "failed(\"Couldn\\'t read stackoverflow.com\")"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 2,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 3,
+      "title": "Allow an NSWindow (NSPanel) to float above full screen apps",
+      "url": "https://stackoverflow.com/questions/36205834/allow-an-nswindow-nspanel-to-float-above-full-screen-apps"
+    },
+    {
+      "n": 4,
+      "title": "MacOS: how to get NSPanel to resist key focus (with ...",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 5,
+      "title": "Electron: a non-activating, keyboard-focusable panel on macOS",
+      "url": "https://gist.github.com/NathanWalker/d94c3fa8c282766fc9a6bcb0bb51e7ab"
+    },
+    {
+      "n": 6,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 7,
+      "title": "MacOS: how to get NSPanel to resist key focus (with ...",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 8,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 9,
+      "title": "objective c - Make NSPanel/NSWindow resign key manually or ...",
+      "url": "https://stackoverflow.com/questions/30004402/make-nspanel-nswindow-resign-key-manually-or-not-becoming-key"
+    },
+    {
+      "n": 10,
+      "title": "Electron: a non-activating, keyboard-focusable panel on macOS",
+      "url": "https://gist.github.com/NathanWalker/d94c3fa8c282766fc9a6bcb0bb51e7ab"
+    },
+    {
+      "n": 11,
+      "title": "gist.github.com",
+      "url": "https://gist.github.com/NathanWalker/d94c3fa8c282766fc9a6bcb0bb51e7ab"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 4170,
+  "total_s": 81.1123069524765,
+  "question_id": "nspanel-keyboard",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

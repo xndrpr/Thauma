@@ -1,0 +1,138 @@
+{
+  "answer": "## Current MacBook Air Lineup (M5) — As of December 2026\n\nThe current MacBook Air lineup is built around Apple's **M5 chip** and was launched on **March 11, 2026**. It comes in two sizes, and Apple also has a new budget-tier \"MacBook Neo\" at the low end of the MacBook family.\n\n---\n\n### Models & Starting U.S. Prices\n\n| Model | Starting Price (MSRP) | Key Base Specs |\n|---|---|---|\n| **13-inch MacBook Air M5** | **$1,299** *(was $1,099 at launch)* | M5, 10-core CPU, 8-core GPU, 16 GB RAM, 512 GB SSD |\n| **15-inch MacBook Air M5** | **$1,499** *(was $1,299 at launch)* | M5, 10-core CPU, 10-core GPU, 16 GB RAM, 512 GB SSD |\n\n> ⚠️ **Note on pricing:** Apple launched the M5 Air at $1,099 / $1,299 in March 2026 but **raised both prices by $200 in June 2026**, citing memory-chip shortages and rising component costs [17]. Education pricing was $999 (13-inch) / $1,199 (15-inch) at launch. Retailer discounts (Amazon, Best Buy, etc.) can shave up to ~$200 off.\n\n**Color options:** Sky Blue, Midnight, Starlight, Silver.\n\n---\n\n### Key Upgrades Over the M4 MacBook Air\n\n1. **Doubled base storage — 256 GB → 512 GB:** The M4 started at 256 GB; the M5 starts at 512 GB, and the SSD itself is roughly **2× faster** in read/write speed. Configurable up to **4 TB** for the first time in an Air [11][18].\n\n2. **Apple N1 wireless chip (Wi-Fi 7 + Bluetooth 6):** Apple's first custom-designed wireless networking chip, replacing third-party components. Delivers Wi-Fi 7 for faster, more reliable connectivity and Bluetooth 6 for better accessory performance [11][18].\n\n3. **Neural Accelerator in every GPU core:** Each M5 GPU core now has a dedicated Neural Accelerator, giving the Air **up to 4× faster on-device AI performance** versus M4. Apple claims 1.9× faster AI video enhancement over M4 [11].\n\n4. **28% more memory bandwidth:** Unified memory bandwidth jumped from **120 GB/s (M4) to 153 GB/s (M5)**, an unusually large leap for this class, improving multitasking and data-heavy workloads [11].\n\n5. **Third-generation ray tracing & upgraded shader cores:** Better GPU performance for gaming, 3D rendering, and graphics work — Apple claims up to **1.5× faster** ray-traced 3D rendering versus M4 [11][18].\n\n6. **Improved external display support:** Now supports **two external displays at up to 6K/60Hz or 4K/144Hz** simultaneously, and even a single display at 8K/60Hz — an improvement over M4 [13][15].\n\n---\n\n### What Stayed the Same\n\n- **Chassis design:** Same thin, fanless aluminum body introduced in 2022.\n- **Displays:** 13.6-inch or 15.3-inch Liquid Retina (IPS), 500 nits, P3 wide color, True Tone — no OLED or ProMotion (reserved for the MacBook Pro).\n- **Ports:** Two Thunderbolt 4 (USB-C) ports + MagSafe charging (no Thunderbolt 5 on the Air).\n- **Camera:** 12 MP Center Stage with Desk View.\n- **Battery:** Up to 18 hours; 40W Dynamic Power Adapter (60W max) included in the U.S.\n\n---\n\n### The Bigger 2026 MacBook Context\n\nAlongside the M5 Air, Apple introduced the **MacBook Neo** (budget model, A18 Pro chip, starting ~$699–$799) and the **M6 MacBook Pro** (14-inch, starting $1,999). A touchscreen MacBook Pro with OLED is also in the pipeline. No M6 MacBook Air is expected in 2026 [1][17].",
+  "first_text_s": 112.14342391490936,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "MacBook Air 2025 2026 lineup prices upgrades",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "MacBook Air M4 M5 2025 starting price specs",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "the-gadgeteer.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "support.apple.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "MacBook Air M5 2026 13-inch 15-inch starting price specifications",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "macworld.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Apple MacBook Lineup (2026): Complete Comparison Guide",
+      "url": "https://www.macprices.net/apple-macbook-lineup-2026-complete-comparison-guide/"
+    },
+    {
+      "n": 2,
+      "title": "MacBook Air M4 Price Trend 2026 Insights",
+      "url": "https://www.accio.com/business/macbook-air-m4-price-trend"
+    },
+    {
+      "n": 3,
+      "title": "Apple MacBook Air Series Price List (Dec 2026) | Smartprix",
+      "url": "https://us.smartprix.com/laptops/macbook-air-series-list"
+    },
+    {
+      "n": 4,
+      "title": "What’s New in Apple’s 2026 Lineup? 9 Products to Watch For",
+      "url": "https://www.geeky-gadgets.com/new-apple-devices-january-2026/"
+    },
+    {
+      "n": 5,
+      "title": "6 MacBook Air M5 Upgrades That Matter More Than the Price ...",
+      "url": "https://the-gadgeteer.com/2026/03/03/6-macbook-air-m5-upgrades-that-matter-more-than-the-price-increase/"
+    },
+    {
+      "n": 6,
+      "title": "MacBook Air (15-inch, M4, 2025) - Tech Specs - Apple Support",
+      "url": "https://support.apple.com/en-us/122210"
+    },
+    {
+      "n": 7,
+      "title": "MacBook Air M5 Release Date, Specs, and Pricing Details - Geeky",
+      "url": "https://www.geeky-gadgets.com/macbook-air-m5-oled/"
+    },
+    {
+      "n": 8,
+      "title": "M4 MacBook Air: release date, specs, features & pricing",
+      "url": "https://applescoop.org/story/apple-m4-macbook-air-release-date-specs-features-pricing"
+    },
+    {
+      "n": 9,
+      "title": "MacBook Air M5 Release Date, Specs, and Pricing Details - Geeky",
+      "url": "https://www.geeky-gadgets.com/macbook-air-m5-performance/"
+    },
+    {
+      "n": 10,
+      "title": "MacBook Air (15-inch, M5) - Tech Specs - Apple Support",
+      "url": "https://support.apple.com/en-us/126321"
+    },
+    {
+      "n": 11,
+      "title": "the-gadgeteer.com",
+      "url": "https://the-gadgeteer.com/2026/03/03/6-macbook-air-m5-upgrades-that-matter-more-than-the-price-increase/"
+    },
+    {
+      "n": 12,
+      "title": "support.apple.com",
+      "url": "https://support.apple.com/en-us/126321"
+    },
+    {
+      "n": 13,
+      "title": "MacBook Air (13-inch, M5) - Tech Specs - Apple Support",
+      "url": "https://support.apple.com/en-us/126320"
+    },
+    {
+      "n": 14,
+      "title": "13\" vs 15\" MacBook Air M5 Comparison: Which Should",
+      "url": "https://www.geeky-gadgets.com/inch-air-speakers-comparison/"
+    },
+    {
+      "n": 15,
+      "title": "MacBook Air (15-inch, M5) - Tech Specs - Apple Support",
+      "url": "https://support.apple.com/en-us/126321"
+    },
+    {
+      "n": 16,
+      "title": "All 13-Inch & 15-Inch M5 MacBook Air Configurations Are Now",
+      "url": "https://wccftech.com/m5-macbook-air-200-off-amazon/"
+    },
+    {
+      "n": 17,
+      "title": "M5 MacBook Air guide: Price, specs, performance and buying ...",
+      "url": "https://www.macworld.com/article/2655094/m5-macbook-air-design-display-specs-release-price.html"
+    },
+    {
+      "n": 18,
+      "title": "macworld.com",
+      "url": "https://www.macworld.com/article/2655094/m5-macbook-air-design-display-specs-release-price.html"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 743,
+  "total_s": 142.8975259065628,
+  "question_id": "macbook-air",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

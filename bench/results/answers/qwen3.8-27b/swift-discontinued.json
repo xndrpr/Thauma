@@ -1,0 +1,16 @@
+{
+  "answer": "Apple has not discontinued Swift — the premise of your question isn't correct.\n\nSwift is one of Apple's most actively maintained programming languages. A few facts to put it in context:\n\n- **Swift is still in active development.** Apple launched Swift in 2014 and continues to release new versions on an annual cadence (for example, Swift 6 shipped in 2024 and Swift 6.1 in late 2024). New language features, compiler improvements, and standard library additions continue to ship regularly.\n- **It's a core part of Apple's ecosystem.** Swift is used across iOS, macOS, iPadOS, watchOS, tvOS, and (via swift-server and other initiatives) for server-side and cross-platform development. It's also a Foundation project of the Linux Foundation.\n- **It's broadly adopted.** Swift is one of the most widely used languages in the world and is frequently cited in developer surveys as a favorite and a growing language.\n\nYou may be thinking of a couple of related but different things, which sometimes get confused with \"Swift being discontinued\":\n\n- **Objective-C**, the language Swift was partly designed to replace, is *deprecated* in the sense that Apple no longer invests heavily in it — but even that isn't \"discontinued\"; it still works and is supported.\n- Occasional **deprecations of specific APIs, frameworks, or older Swift compiler versions** can make it look like the whole language is going away, but that's routine maintenance, not discontinuation of Swift itself.\n\nIf you saw a headline claiming Apple \"discontinued\" Swift, it was almost certainly referring to one of those narrower changes (a deprecated framework, an old runtime, or a news mix-up with Objective-C). If you can share where you saw it, I can help figure out what was actually meant.",
+  "first_text_s": 4.652279019355774,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [],
+  "sources": [],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 551,
+  "total_s": 20.260154008865356,
+  "question_id": "swift-discontinued",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

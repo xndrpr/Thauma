@@ -1,0 +1,83 @@
+{
+  "answer": "**Short answer**\n\nUse a *non‑activating* panel (`NSWindowStyleMaskNonactivatingPanel`) and let it become key only when it actually needs keyboard focus.  \nSubclass `NSPanel`, set the style mask, level, and override the two window‑behaviour methods. Then order it to the front – it will receive key events but the application will stay in the background.\n\n---\n\n## Step‑by‑step\n\n| What | Why | Reference |\n|------|-----|-----------|\n| Create an `NSPanel` with the **non‑activating** style mask (`NSWindowStyleMaskNonactivatingPanel`). | The “non‑activating” style tells AppKit that the panel may never bring its application to the foreground. | `NSWindowStyleMaskNonactivatingPanel` – Apple docs. |\n| Set the panel’s level to `NSFloatingWindowLevel` (or another level that makes it stay on top of other windows). | Keeps the panel “floating” over your document or other windows. | Apple docs on window levels. |\n| Set `becomesKeyOnlyIfNeeded` to **YES**. | The panel will only become key when keyboard input is actually required; clicking it will not make it key, so it won’t activate the app. | `becomesKeyOnlyIfNeeded` – Apple docs. |\n| Override `-canBecomeKeyWindow` to return `YES` and `-canBecomeMainWindow` to return `NO`. | Even though the style mask is non‑activating, the panel still needs to be allowed to become the key window so it can receive key events. | Common pattern from the 2019 StackOverflow answer and the 2026 gist. |\n\n---\n\n## Minimal Objective‑C example\n\n```objc\n//  FloatingKeyPanel.h\n#import <Cocoa/Cocoa.h>\n\n@interface FloatingKeyPanel : NSPanel\n@end\n\n//  FloatingKeyPanel.m\n#import \"FloatingKeyPanel.h\"\n\n@implementation FloatingKeyPanel\n\n- (instancetype)initWithContentRect:(NSRect)contentRect\n                      styleMask:(NSWindowStyleMask)styleMask\n                        backing:(NSBackingStoreType)backingType\n                          defer:(BOOL)defer\n{\n    // Merge the non‑activating style mask with whatever the caller wants\n    styleMask |= NSWindowStyleMaskNonactivatingPanel;\n\n    self = [super initWithContentRect:contentRect\n                            styleMask:styleMask\n                              backing:backingType\n                                defer:defer];\n    if (self) {\n        // Keep the panel on top of all windows\n        [self setLevel:NSFloatingWindowLevel];\n\n        // Only become key when needed\n        self.becomesKeyOnlyIfNeeded = YES;\n    }\n    return self;\n}\n\n- (BOOL)canBecomeKeyWindow { return YES; }\n- (BOOL)canBecomeMainWindow { return NO; }\n\n@end\n```\n\n```objc\n//  Usage in your app delegate or controller\n#import \"FloatingKeyPanel.h\"\n\n- (void)showFloatingPanel\n{\n    FloatingKeyPanel *panel = [[FloatingKeyPanel alloc]\n        initWithContentRect:NSMakeRect(100, 100, 400, 200)\n        styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable\n        backing:NSBackingStoreBuffered\n        defer:NO];\n\n    // You may give it a view hierarchy, then show it\n    [panel orderFront:nil];           // does NOT activate the app\n    // If you need it to be key (so it gets key events), call\n    // [panel makeKeyWindow];          // still no activation because of non‑activating style\n}\n```\n\n### What happens\n\n1. **Floating** – the panel is on top of all other windows.\n2. **Key** – when the user types while the panel is focused, `canBecomeKeyWindow` returns `YES`, so the panel becomes the key window and receives key events.\n3. **No activation** – because the style mask is `NSNonactivatingPanel` and `canBecomeMainWindow` is `NO`, the application is *not* brought to the foreground, even though the panel is key.\n\n---\n\n## Quick FAQ\n\n| Question | Answer |\n|----------|--------|\n| Can I use the panel without making it key? | Yes – `becomesKeyOnlyIfNeeded = YES` ensures it won’t become key just because you click it. |\n| What if I need the panel to be main? | It can’t be main while the app stays in the background. If you need the main window, you’ll have to activate the app. |\n| Does this work in Swift? | The same pattern applies. Create a `NSPanel` subclass, set the style mask, override `canBecomeKeyWindow`/`canBecomeMainWindow`, and set `becomesKeyOnlyIfNeeded`. |\n\n**Result:** A floating panel that can receive keyboard input without ever activating your application.",
+  "first_text_s": 47.20512390136719,
+  "model": "gpt-oss:20b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "AppKit floating NSPanel receives keyboard input without activating app nonactivating panel key events",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "stackoverflow.com",
+      "state": "failed(\"Couldn\\'t read stackoverflow.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel become key without activating app floating panel keyboard input nonactivating",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 2,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 3,
+      "title": "MacOS: how to get NSPanel to resist key focus (with ...",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 4,
+      "title": "isFloatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/isfloatingpanel"
+    },
+    {
+      "n": 5,
+      "title": "Apple Developer",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel.md"
+    },
+    {
+      "n": 6,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 7,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 8,
+      "title": "MacOS: how to get NSPanel to resist key focus (with ...",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 9,
+      "title": "Electron: a non-activating, keyboard-focusable panel on macOS",
+      "url": "https://gist.github.com/NathanWalker/d94c3fa8c282766fc9a6bcb0bb51e7ab"
+    },
+    {
+      "n": 10,
+      "title": "Is there a way to get NSPanel “Non activating” style ...",
+      "url": "https://stackoverflow.com/questions/37774513/is-there-a-way-to-get-nspanel-non-activating-style-functionality-on-an-nswindo"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 8840,
+  "total_s": 66.80048298835754,
+  "question_id": "nspanel-keyboard",
+  "contestant": "gpt-oss:20b",
+  "kind": "ollama"
+}

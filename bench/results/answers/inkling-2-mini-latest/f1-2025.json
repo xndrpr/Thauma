@@ -1,0 +1,118 @@
+{
+  "answer": "Lando Norris won the 2025 Formula 1 drivers’ championship, driving for McLaren, finishing just 2 points ahead of Max Verstappen in second place. Piastri was third; the title was decided at Abu Dhabi, with Norris’s third-place finish sealing it [7][9][14]. McLaren also took the constructors’ crown [12].",
+  "first_text_s": 66.41268694400787,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "2025 Formula 1 drivers championship winner points margin over second place",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "formula1.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "2025 F1 drivers championship final result Lando Norris points Abu Dhabi",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "2025 Formula 1 championship Norris Verstappen points margin final",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "2025 Drivers' Standings - Formula 1",
+      "url": "https://www.formula1.com/en/results/2025/drivers"
+    },
+    {
+      "n": 2,
+      "title": "Formula 1 standings: Latest Drivers & Constructors",
+      "url": "https://loginarchive.com/formula-1-standings/"
+    },
+    {
+      "n": 3,
+      "title": "F1 standings 2025 - Formula 1 points",
+      "url": "https://www.formula1points.com/season/season-progression/2025"
+    },
+    {
+      "n": 4,
+      "title": "2025 British Grand Prix - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_British_Grand_Prix"
+    },
+    {
+      "n": 5,
+      "title": "2025 F1 Race Results & Season Stats | Formula 1 Dashboard",
+      "url": "https://app.formula1dashboard.com/results/2025/"
+    },
+    {
+      "n": 6,
+      "title": "formula1.com",
+      "url": "https://www.formula1.com/en/results/2025/drivers"
+    },
+    {
+      "n": 7,
+      "title": "Norris secures maiden F1 title in Abu Dhabi with P3 finish",
+      "url": "https://www.formula1.com/en/latest/article/norris-secures-maiden-f1-title-in-abu-dhabi-with-podium-finish-behind.EMJtmvRA0uzmzUC4MZgmw"
+    },
+    {
+      "n": 8,
+      "title": "F1 2025: Lando Norris' Championship Chances in Abu Dhabi",
+      "url": "https://westfielddowntownplan.com/article/f1-2025-lando-norris-championship-chances-in-abu-dhabi-explained"
+    },
+    {
+      "n": 9,
+      "title": "F1 – Norris crowned FIA Formula One World Champion as ...",
+      "url": "https://www.fia.com/news/f1-norris-crowned-fia-formula-one-world-champion-verstappen-takes-abu-dhabi-win"
+    },
+    {
+      "n": 10,
+      "title": "F1 2025: Lando Norris' Championship Chances in Abu Dhabi",
+      "url": "https://lubbil.com/article/f1-2025-lando-norris-championship-chances-in-abu-dhabi-explained"
+    },
+    {
+      "n": 11,
+      "title": "All the key moments from the Abu Dhabi GP - Formula 1",
+      "url": "https://www.formula1.com/en/latest/article/abu-dhabi-lowdown-all-the-key-moments-as-norris-seals-his-debut-title-and.6WLoFRGsfe4fbq1TZeoVIa"
+    },
+    {
+      "n": 12,
+      "title": "F1 Standings 2025: Championship drivers & teams results list",
+      "url": "https://www.f1-fansite.com/f1-results/f1-standings-2025-championship/"
+    },
+    {
+      "n": 13,
+      "title": "Verstappen’s Championship Chances Reach Critical Stage as Las",
+      "url": "https://techplugged.com/verstappen-title-hunt-las-vegas-critical-math/"
+    },
+    {
+      "n": 14,
+      "title": "2025 F1 Championship Standings | TracingInsights",
+      "url": "https://tracinginsights.com/stats/standings/2025"
+    },
+    {
+      "n": 15,
+      "title": "Championship Update: Verstappen and Norris Lead with 62-Point",
+      "url": "https://leading-sport.com/formula-1/championship-update-verstappen-and-norris-lead-with-62-point-margin/5360/"
+    },
+    {
+      "n": 16,
+      "title": "2025 Formula One World Championship - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 7383,
+  "total_s": 68.12549304962158,
+  "question_id": "f1-2025",
+  "contestant": "inkling-2-mini:latest",
+  "kind": "ollama"
+}

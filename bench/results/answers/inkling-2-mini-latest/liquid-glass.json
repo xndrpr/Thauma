@@ -1,0 +1,118 @@
+{
+  "answer": "Liquid Glass is Apple’s new unified design language/material for macOS 26 (macOS Tahoe) — the same system look introduced for iOS 26/iPadOS 26/tvOS 26/visionOS 26/watchOS 26 at WWDC 2025. It is a dynamic translucent “material” that combines the optical properties of glass with a sense of fluidity: elements reflect and refract what is behind them, use lighting/shaders to suggest clear or frosted glass, adapt to light/dark appearance so text and icons remain legible, and form a distinct functional layer for controls and navigation elements. On iOS/iPadOS the material also animates as a drop of liquid with device motion; the macOS focus is more on depth, hierarchy and the glass/blur surface itself. Apple’s HIG says apps should show hierarchy between content and controls, and that Liquid Glass is for controls/navigation rather than every surface. It is not automatically applied to existing apps just by running them on macOS 26; adoption is deliberate. [3][1][2]\n\nWhat developers need to change to adopt it in macOS 26:\n\n- Build/run against the new SDK/Xcode and adopt the Platform 26+ APIs. In SwiftUI that means using the new glass effect (`glassEffect(in:)`) and `GlassEffectContainer`, which groups/morphs glass views into each other based on their geometry; on older systems the effect does not exist natively, so keep a fallback path/styling. [7][8]\n- Replace custom opaque bars/buttons/sidebars with the system glass material for controls and navigation — toolbars, sidebars/panels, tab/control areas, buttons, toggles, sliders, alerts, Dock/Control Center-style surfaces — rather than drawing your own flat or fully opaque “glass”. [2][9]\n- Restructure layouts so controls are a separate functional layer floating over content, not pinned flush to window bezels: use bubbles/floating controls that appear/disappear by context, let the material change shape/size (e.g. a control expanding into a list), and avoid stacking glass on glass. [3]\n- Put real content behind the glass (gradient, image, busy UI); on empty/flat backgrounds the effect looks flat. Keep text/icons legible in light and dark mode and preserve content-vs-controls hierarchy. [3][8]\n- If re-theming branding, you may also reconsider layered/translucent icons with glass-like shimmer and gradients (optionally a clear icon appearance), but that is a visual choice, not a requirement. [3]\n- Test on macOS 26 across light/dark, with busy and quiet backgrounds, and keep a fallback look for older macOS releases.\n\nIn short: Liquid Glass is not a filter you add to an existing window; it is a new system material/design layer. Adopting it means rebuilding the app’s controls/navigation around the new glass APIs, adapting layouts to a floating controls layer, preserving legibility and hierarchy, and testing/falling back for older OSes. [2][7][8][9]",
+  "first_text_s": 47.43669807910919,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 what is it developers adopt",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "macOS Tahoe Liquid Glass developer adopt changes AppKit SwiftUI",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "\"Adopting Liquid Glass\" Apple developer documentation",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 3,
+      "title": "Liquid Glass - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liquid_glass"
+    },
+    {
+      "n": 4,
+      "title": "Liquid Glass Explained: What It Is and How to Customize It",
+      "url": "https://www.macobserver.com/tips/how-to/liquid-glass-explained-what-it-is-and-how-to-customize-it/"
+    },
+    {
+      "n": 5,
+      "title": "What is Apple’s Liquid Glass Design? Everything You Need to ...",
+      "url": "https://www.igeeksblog.com/what-is-liquid-glass/"
+    },
+    {
+      "n": 6,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 7,
+      "title": "Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/swiftui/glass"
+    },
+    {
+      "n": 8,
+      "title": "GitHub - metneo/LiquidGlass: swift, swiftui, ios, macos ...",
+      "url": "https://github.com/metneo/LiquidGlass"
+    },
+    {
+      "n": 9,
+      "title": "macOS 26: Crafting Stunning Interfaces with Liquid Glass in ...",
+      "url": "https://www.swiftyn.com/evolution/macos/2025/macos-26-liquid-glass-appkit-swiftui"
+    },
+    {
+      "n": 10,
+      "title": "Liquid Glass in SwiftUI - Complete Cheatsheet - GitHub",
+      "url": "https://github.com/GonzaloFuentes28/LiquidGlassCheatsheet"
+    },
+    {
+      "n": 11,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 12,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 13,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://ma-kobol-public-prod.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 14,
+      "title": "Liquid Glassを採用 | Apple Developer Documentation",
+      "url": "https://developers.apple.com/jp/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 15,
+      "title": "采用 Liquid Glass | Apple Developer Documentation",
+      "url": "https://developers.apple.com/cn/documentation/technologyoverviews/adopting-liquid-glass"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 5264,
+  "total_s": 63.019287109375,
+  "question_id": "liquid-glass",
+  "contestant": "inkling-2-mini:latest",
+  "kind": "ollama"
+}

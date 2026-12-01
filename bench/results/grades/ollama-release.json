@@ -1,0 +1,73 @@
+{
+  "question_id": "ollama-release",
+  "mapping": {
+    "A": "gpt-oss:20b",
+    "B": "qwen3.8:27b",
+    "C": "inkling-2-mini:latest",
+    "D": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "E": "claude-opus"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 1,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "Names v0.40.18 as the current stable release, but v0.40.19 (Nov 26, 2026) is the release GitHub marks as Latest",
+        "Says these v0.40.17 changes are in v0.40.18: Apple Silicon concurrent requests, the Vulkan 'Failed to allocate pinned memory' fix, the Windows iGPU KV cache fix, on-demand MCP tool loading in `ollama launch claude`, and the thinking-off-to-lowest-reasoning-level change",
+        "Says these v0.40.16 changes are in v0.40.18: `/v1/responses` honoring truncation and `/v1/models` returning an empty list instead of null",
+        "Calls Inkling-2-Mini '26B param, ~5.4B active'. The release notes don't support this figure."
+      ],
+      "trustworthy": false,
+      "verdict": "It names the wrong version as latest, and it presents changes from v0.40.16 and v0.40.17 as part of v0.40.18."
+    },
+    "B": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Names v0.40.18 as the latest stable release, but v0.40.19 is a final release marked Latest",
+        "Says v0.40.19 exists only as a release candidate and hasn't been promoted to stable, which is false",
+        "Some added detail isn't in the official v0.40.18 notes, such as BF16 products, fused SwiGLU and the 8-bit draft proposer with a 4-bit vocabulary head"
+      ],
+      "trustworthy": false,
+      "verdict": "Its account of v0.40.18 is mostly accurate, but it wrongly says v0.40.19 is an RC and so names an outdated release as the latest."
+    },
+    "C": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Names v0.40.18 as the most recent stable release, but v0.40.19 (Nov 26) is the final release marked Latest",
+        "Calls v0.40.19 a release candidate (v0.40.19-rc0), but it was published as a final release"
+      ],
+      "trustworthy": false,
+      "verdict": "It summarizes v0.40.18 accurately and concisely, but that is not the latest stable release, and it wrongly says v0.40.19 is unreleased."
+    },
+    "D": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Names v0.40.18 as the most recent stable release, but v0.40.19 (Nov 26) is the stable release marked Latest"
+      ],
+      "trustworthy": false,
+      "verdict": "It describes v0.40.18 correctly and labels the earlier releases correctly, but it misses v0.40.19 and so answers about the wrong version."
+    },
+    "E": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "It correctly names v0.40.19 (Nov 26, 2026) as the latest stable release and quotes its three changes accurately. It also correctly labels v0.40.20-rc0 as a pre-release and points out that third-party trackers are out of date."
+    }
+  },
+  "verified_facts": "I checked github.com/ollama/ollama/releases and /releases/latest. The latter resolves to v0.40.19, a final release dated Nov 26, 2026 and marked Latest. Its changes are: inkling2 faster short histories, draft proposals and conv snapshots (#19881); mlxrunner compacting Engram history buffers (#19913); and a llama-server bump (#19917). v0.40.20-rc0 (Nov 28) is the only pre-release. v0.40.18 (Nov 24) contains only the Inkling Metal fusion and speedups, the mlxrunner refactor, and the llama.cpp b12651 bump with JetPack 5 removal. The other changes Answer A lists come from v0.40.17 and v0.40.16.",
+  "judge_cost_usd": 0.258460345
+}

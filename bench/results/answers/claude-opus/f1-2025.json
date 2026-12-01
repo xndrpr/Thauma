@@ -1,0 +1,17 @@
+{
+  "model": "opus",
+  "state": "done",
+  "answer": "**Lando Norris won the 2025 Formula 1 drivers' championship with McLaren, by 2 points over Max Verstappen of Red Bull.** Norris finished on 423 points and Verstappen on 421 [1][2][3].\n\n- Norris settled the title at the season finale in Abu Dhabi, where a podium finish was all he needed. It was McLaren's first drivers' title since 2008 [1][4].\n- His McLaren teammate Oscar Piastri was third on 410 points [2][3].\n- McLaren also won the constructors' championship with 833 points [4].\n\n**Sources:**\n1. https://www.si.com/onsi/f1/news/final-f1-standings-as-lando-norris-becomes-world-champion-in-abu-dhabi\n2. https://www.crash.net/f1/news/1088078/1/final-f1-world-championship-points-standings-after-2025-abu-dhabi-grand-prix\n3. https://www.planetf1.com/news/final-f1-points-standings-after-abu-dhabi-grand-prix\n4. https://www.gpfans.com/en/f1-news/1070150/f1-2025-final-standings-lando-norris-ends-max-verstappen-dominance/",
+  "total_s": 15.096612930297852,
+  "cost_usd": 0.17805210000000002,
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "num_turns": 3,
+  "sources": [],
+  "searches": [],
+  "question_id": "f1-2025",
+  "contestant": "claude-opus",
+  "kind": "claude"
+}

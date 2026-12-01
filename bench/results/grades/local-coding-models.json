@@ -1,0 +1,83 @@
+{
+  "question_id": "local-coding-models",
+  "mapping": {
+    "A": "qwen3.8:27b",
+    "B": "claude-opus",
+    "C": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "D": "inkling-2-mini:latest",
+    "E": "gpt-oss:20b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Beam 1.0 (Reflection AI) is listed as an under-30B model, but it is a 501B-total / ~23B-active MoE. It also says MIT license (sources say Apache 2.0) and SWE-bench Pro 62.1% (the model card says 66.1%).",
+        "Kimi K2.6/K2.7 Code are presented as being in the '<30B class', but Kimi K2-series models are ~1T-parameter MoEs.",
+        "The top pick, Qwen3-Coder-30B-A3B (30.5B total), is over the 30B limit and is an older (2025) model, yet it is called the 2026 consensus pick, while the newer sub-30B Qwen3.8-27B is treated as secondary.",
+        "Inkling 2 Mini details (26.4B total, looped middle layers, 1M context, Nov 2026 release) could not be verified.",
+        "Mixes 2025-era small models (SWE-agent-LM-7B, DeepCoder-14B, Seed-Coder-8B) in with current picks without marking them as dated."
+      ],
+      "trustworthy": false,
+      "verdict": "A well-organized list, but it includes several models that are far over 30B (Beam 501B, Kimi ~1T) as if they qualify, and it misses the size constraint for its top pick."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [
+        "Muse Glimmer is described as 29.6B 'just under the cutoff'. Most coverage calls it a 30B model, so whether it counts as under 30B is uncertain.",
+        "The Artificial Analysis Coding Index figure of 49.0 for Muse Glimmer was not verified, though the answer itself flags that index numbers conflict."
+      ],
+      "trustworthy": true,
+      "verdict": "The most accurate and current answer: Qwen3.8-27B's 61.7 SWE-bench Pro, Muse Glimmer's 76.0 Verified, Devstral Small 2's 68% and Ornith's 69.4 all match the sources, and it gives good caveats about harnesses and SWE-bench saturation."
+    },
+    "C": {
+      "accuracy": 2,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "Calls Gemma 4 31B the best model 'under 30B', although it has 31B parameters.",
+        "Says Gemma 4 31B 'runs on Apache 2.0 and has a permissive MIT license', which contradicts itself; it is Apache 2.0.",
+        "Mostly cites non-coding benchmarks (MMLU-Pro, AIME, GPQA) and omits SWE-bench, where Gemma 4 31B is weak (36.9 SWE-bench Pro per Meta's comparison).",
+        "Calls Gemma 4 31B the 'editorial pick for long-horizon coding agents', a label that belongs to a different model on Kilo's page.",
+        "Omits leading sub-30B coders such as Qwen3.8-27B and Devstral Small 2. The Gemma 4 12B 'Unified' and Muse Glimmer 1M-context claims are unverified.",
+        "Every claim relies on a single blog source [7]."
+      ],
+      "trustworthy": false,
+      "verdict": "It mixes up the size limit and the license, ranks coding models by general reasoning benchmarks, and leaves out the actual sub-30B coding leaders."
+    },
+    "D": {
+      "accuracy": 3,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Recommendations are out of date as of Dec 2026: it misses Qwen3.8-27B (Aug 2026, 61.7 SWE-bench Pro), Muse Glimmer, Gemma 4 26B-A4B and Ornith-9B, yet still lists Qwen2.5-Coder, R1-Distill and Yi-Coder as current fallbacks.",
+        "Confusing size wording: it says to 'step up to Qwen3-Coder-30B' if 'fine with 32B'."
+      ],
+      "trustworthy": false,
+      "verdict": "Respects the size limit and its specific numbers are correct (Devstral Small 2 at 68.0%, Devstral 2 at 72.2%), but it presents outdated models as the current best and misses the strongest 2026 sub-30B releases."
+    },
+    "E": {
+      "accuracy": 1,
+      "completeness": 1,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "DeepSeek V4.1 Flash is called a ~1B model, but it is a 552B-total MoE.",
+        "MiniMax M3.1 Flash and M2.7 are described as ~3B models, but they are large MoE models; the sizes appear to be read from version numbers.",
+        "StarCoder2-15B and WizardCoder-15B (2023–2024 models) are presented as current leaders.",
+        "The BenchLM scores (~76.6%, etc.) look invented or misattributed, and none of the real sub-30B leaders are mentioned."
+      ],
+      "trustworthy": false,
+      "verdict": "Fundamentally wrong: it invents parameter counts for frontier-scale models and recommends obsolete coders."
+    }
+  },
+  "verified_facts": "I searched each key claim. Qwen3.8-27B's model card reports 61.7 on SWE-bench Pro (vs 53.5 for Qwen3.6-27B). Meta's Muse Glimmer (30B dense, Apache 2.0, Aug 10 2026) reports 76.0 on SWE-bench Verified and 51.2 on SWE-bench Pro. Devstral Small 2 (24B) reports 68.0% Verified, and Ornith-1.0-9B reports 69.4 Verified with the OpenHands harness. Beam 1.0 is 501B/23B-active, DeepSeek V4.1 Flash is 552B, and Gemma 4 31B is over 30B; the sub-30B Gemma variant is 26B-A4B, with 77.1 on LiveCodeBench v6. The correct answer centers on Qwen3.8-27B, Muse Glimmer (borderline at 30B), Devstral Small 2, Gemma 4 26B-A4B and Ornith-9B, which is closest to Answer B.",
+  "judge_cost_usd": 0.5082716999999999
+}

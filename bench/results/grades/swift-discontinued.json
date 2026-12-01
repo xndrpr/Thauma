@@ -1,0 +1,66 @@
+{
+  "question_id": "swift-discontinued",
+  "mapping": {
+    "A": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "B": "qwen3.8:27b",
+    "C": "gpt-oss:20b",
+    "D": "inkling-2-mini:latest",
+    "E": "claude-opus"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 4,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [],
+      "trustworthy": false,
+      "verdict": "Correctly rejects the false premise, but it doesn't give Swift's current version and pads the answer with a muddled section on 'periods of reduced activity'; its source list includes an unrelated Apple warranty page and several duplicate Wikipedia links."
+    },
+    "B": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 1,
+      "clarity": 4,
+      "critical_errors": [
+        "Says Swift 6.1 shipped in late 2024; it was released March 31, 2025",
+        "Says Swift is a Linux Foundation project; it is not",
+        "Calls Objective-C 'deprecated', which is misleading: Apple has never formally deprecated it"
+      ],
+      "trustworthy": false,
+      "verdict": "Correctly rejects the premise, but it cites no sources and contains several invented or wrong facts about Swift's status."
+    },
+    "C": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 1,
+      "clarity": 4,
+      "critical_errors": [
+        "Out of date: says the Swift 5.x series continues and 6.0 is 'in development', but 6.0 shipped in 2024 and 6.4 was released in September 2026",
+        "Wrongly says Apple supports Kotlin via Kotlin Multiplatform as one of its own languages"
+      ],
+      "trustworthy": false,
+      "verdict": "Correctly rejects the premise, but its version information is badly out of date, it makes a wrong claim about Apple and Kotlin, and it cites no sources."
+    },
+    "D": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correctly rejects the premise and usefully names a likely source of confusion (Google's Swift for TensorFlow, archived in February 2021), with real sources; it doesn't give the current Swift version, and its source list is padded with duplicates."
+    },
+    "E": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 5,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "The best answer: it rejects the premise clearly and backs up Swift's current status with up-to-date, checkable facts (Swift 6.4, WWDC26, swift.org updates) from real sources."
+    }
+  },
+  "verified_facts": "Apple has not discontinued Swift. Swift 6.4 was released on September 15, 2026 (swift.org; InfoWorld and InfoQ covered it), and Apple has a WWDC26 'What's new in Swift' guide. Swift 6.1 was released on March 31, 2025, not in late 2024. Swift for TensorFlow, a Google project, was archived in February 2021, and Swift is not a Linux Foundation project.",
+  "judge_cost_usd": 0.2670203
+}

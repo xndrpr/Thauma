@@ -1,0 +1,93 @@
+{
+  "answer": "# Best Obsidian Plugins to Replace Todoist for Task Management\n\nThe Obsidian task-management ecosystem has matured significantly. Here are the top options, each with a different philosophy:\n\n---\n\n## 1. 🏆 Obsidian Tasks Plugin (Most Popular)\n\nThe go-to open-source plugin for in-vault task management.\n\n**How it works:** Tasks are inline Markdown checkboxes enriched with emoji metadata that live *inside* your notes.\n\n```\n- [ ] Buy groceries 📅 2026-03-29\n- [x] Water the plants 🔁 every week ✅ 2026-07-17\n- [ ] Book flights to Tokyo 📅 2026-07-24 #travel\n- [ ] Renew passport ⏫ 📅 2026-07-20\n```\n\n**Strengths:**\n- Powerful custom query language for filtering and viewing tasks across your entire vault\n- 6 priority levels, due/scheduled/start dates, recurrence, tags\n- Version 8.4+ added a drag-and-drop Column view; 8.6 shipped October 2026 [2]\n- Deep integration — tasks stay embedded in context-rich notes\n- 100% free and open-source\n\n**Limitations:**\n- No native calendar view\n- No local notifications or OS reminders\n- No standalone mobile app (requires learning query syntax)\n- Reads one task format at a time (emoji *or* Dataview bracket format) [2]\n\n**Best for:** Power users who live in Obsidian on desktop and don't need mobile notifications.\n\n---\n\n## 2. TaskNotes (One Note Per Task)\n\nA more structured approach where each task gets its **own Markdown note** with YAML properties (status, priority, dates, projects).\n\n**Strengths:**\n- Task list, kanban, calendar, and agenda views (built on Obsidian's Bases core plugin)\n- Time tracking + built-in Pomodoro timer\n- RRULE recurrence with completion history\n- Rich room for notes, links, and checklists inside each task [2]\n\n**Limitations:**\n- Every task = a separate file (large backlogs = many files)\n- No home-screen widgets or OS reminders\n- Views require the Bases core plugin to be enabled\n- No standalone mobile app (though a separate TaskNotes mobile app is in beta)\n\n**Best for:** People whose tasks carry substantial context (meeting notes, research links, sub-checklists) and who want kanban/calendar views.\n\n---\n\n## 3. Task Genius (Visual Progress)\n\nAdds a visual layer to task management with progress bars and gantt-style views.\n\n**Strengths:**\n- List, kanban, calendar, **and gantt** views\n- Visual progress bars for projects\n- Free; source available under FSL license\n- Task progress tracking and filtering\n- Works alongside the Obsidian Tasks plugin [2]\n\n**Limitations:**\n- No standalone mobile app\n- OS reminders require a separate app\n- Requires configuration to set up views\n- Partial compatibility with the Obsidian Tasks format\n\n**Best for:** People who like seeing *visual progress* and project timelines (gantt-style).\n\n---\n\n## 4. TaskForge (Standalone Mobile-First App)\n\nNot a plugin — a **separate native app** for iPhone, iPad, Mac, Windows, and Android that connects directly to your vault and reads/writes the same Markdown tasks.\n\n**Strengths:**\n- Native apps on all major platforms\n- Interactive home-screen widgets\n- Smart local notifications (reminders even when Obsidian is closed)\n- Kanban boards, calendar views, saved \"Spaces\" with filters\n- Fully compatible with Obsidian Tasks format — reads/writes the same checkboxes [2]\n\n**Limitations:**\n- Not an Obsidian plugin (it's a separate app)\n- Premium features (spaces, calendar widgets, reminders) cost money\n- Requires vault access configuration\n\n**Best for:** People who need **mobile access, widgets, and notifications** to replace the Todoist mobile experience.\n\n---\n\n## 5. Todoist Sync Plugins (Bridge to Actual Todoist)\n\nIf you want to keep using Todoist but pull tasks *into* Obsidian:\n\n- **Todoist Sync Plugin** — bidirectional sync, maps completion, due dates, labels, and comments [6]\n- **Sync Todoist** — syncs Markdown tasks with Todoist, preserves nested outlines, projects, labels [9]\n- **Todoist Text** — integrates Todoist tasks with Markdown checkboxes [7]\n\n**Best for:** People who don't want to fully abandon Todoist but want task visibility inside Obsidian.\n\n---\n\n## Quick Comparison Matrix\n\n| Feature | Obsidian Tasks | TaskNotes | Task Genius | TaskForge |\n|---|---|---|---|---|\n| **Format** | Inline checkboxes | One note per task | Varies | Reads Tasks format |\n| **Kanban** | Column view (8.4+) | ✅ (Bases) | ✅ | ✅ |\n| **Calendar** | ❌ | ✅ (Bases) | ✅ | ✅ |\n| **Gantt** | ❌ | ❌ | ✅ | ❌ |\n| **Mobile app** | ❌ | Beta | ❌ | ✅ Native |\n| **OS Reminders** | ❌ | ❌ | ❌ | ✅ (Premium) |\n| **Notifications** | ❌ | ❌ | ❌ | ✅ (Premium) |\n| **Pricing** | Free | Free | Free | Free + Premium |\n\n---\n\n## Recommended Combinations\n\n- **Desktop-only power user:** Obsidian Tasks plugin alone [2]\n- **Desktop + Mobile:** Obsidian Tasks on desktop + **TaskForge** on mobile (both read/write the same Markdown — no migration needed) [2]\n- **Task-heavy with rich context:** TaskNotes + TaskForge for mobile\n- **Visual project tracking:** Task Genius alongside Obsidian Tasks\n- **Staying with Todoist:** Use a Todoist Sync plugin to mirror tasks into your vault\n\nThe key advantage of the Obsidian ecosystem is that because tasks live in **plain Markdown**, you can mix and match tools freely — no proprietary lock-in, no migration required [2].\n\n> **Tip:** Many users pair **Dataview** queries with the **Templater** plugin to create dynamic daily-note task sections that pull in tasks due today, pending by project, or overdue — effectively recreating Todoist's dashboard experience inside your notes [1][3].",
+  "first_text_s": 31.412761926651,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best Obsidian plugins replace Todoist task management 2025 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian task management plugins comparison Tasks Todoist",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "taskforge.md",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "publish.obsidian.md",
+      "state": "failed(\"Couldn\\'t read publish.obsidian.md\")"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Obsidian Plugins for 2026: Picks by Workflow",
+      "url": "https://www.obsibrain.com/blog/top-obsidian-plugins-in-2026-the-essential-list-for-power-users"
+    },
+    {
+      "n": 2,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 3,
+      "title": "Best Obsidian Plugins in 2026: 36 Plugins I Actually Use ...",
+      "url": "https://softhints.com/best-obsidian-plugins/"
+    },
+    {
+      "n": 4,
+      "title": "Best Obsidian Plugins (2026) - Must-Have Community & AI Plugins",
+      "url": "https://obsidianmate.com/plugins"
+    },
+    {
+      "n": 5,
+      "title": "The Best Obsidian Plugins for 2026 - dsebastien.net",
+      "url": "https://www.dsebastien.net/the-must-have-obsidian-plugins-for-2026/"
+    },
+    {
+      "n": 6,
+      "title": "Todoist Sync - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/todoist-sync-plugin"
+    },
+    {
+      "n": 7,
+      "title": "Task management plugins - Obsidian Hub - Obsidian Publish",
+      "url": "https://publish.obsidian.md/hub/02+-+Community+Expansions/02.01+Plugins+by+Category/Task+management+plugins"
+    },
+    {
+      "n": 8,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 9,
+      "title": "Sync Todoist - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/sync-todoist"
+    },
+    {
+      "n": 10,
+      "title": "Obsidian plugins with #todoist - 11 plugins",
+      "url": "https://www.obsidianstats.com/tags/todoist"
+    },
+    {
+      "n": 11,
+      "title": "taskforge.md",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 941,
+  "total_s": 70.35224795341492,
+  "question_id": "obsidian-todo",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

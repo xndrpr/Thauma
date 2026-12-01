@@ -1,0 +1,75 @@
+{
+  "question_id": "fasting-longevity",
+  "mapping": {
+    "A": "gpt-oss:20b",
+    "B": "claude-opus",
+    "C": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "D": "qwen3.8:27b",
+    "E": "inkling-2-mini:latest"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Says the '16-hour fast → higher cardiovascular death' signal came from UK Biobank. It actually came from the 2024 AHA abstract based on NHANES (over 20,000 US adults), and the UK Biobank source cited is an unrelated paper on the genetics of blood glucose.",
+        "Misdescribes the 2025 Nature Communications 6-month trial (n=41) as showing 16% lower body fat and down-regulated GLP-1-related transcripts in colon biopsies. The paper reports weight effects and no significant change in other cardiometabolic risk factors, and A uses it to back a 'longevity mechanism' signal it does not support.",
+        "Claims human omics evidence of autophagy, mitochondrial biogenesis and SIRT/TFEB activation, and LDL/triglyceride drops of 10–20%. Both are overstated relative to the human data.",
+        "Barely covers the animal evidence, so the animal-vs-human distinction the question needs is weak."
+      ],
+      "trustworthy": false,
+      "verdict": "Its overall conclusion is right (IF has not been shown to extend human lifespan), but it misattributes the key mortality study to UK Biobank and inflates the mechanistic and trial findings, with weak sourcing."
+    },
+    "B": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Accurate and well-calibrated: it separates animal from human evidence, uses CALERIE/DunedinPACE correctly (about 2–3% slower, no change on other clocks), and puts the AHA 91% finding in context with the critique letter from 34 researchers. Minor issue: it describes the Frontiers TRE/healthy-lifespan review as a 'systematic review in older adults'."
+    },
+    "C": {
+      "accuracy": 2,
+      "completeness": 2,
+      "sourcing": 1,
+      "clarity": 3,
+      "critical_errors": [
+        "Says the 2025 BMJ network meta-analysis 'explicitly concluded' that IF has not been shown to extend lifespan. The BMJ paper only studied weight and cardiometabolic outcomes; that framing comes from a gethealthspan.com blog, which is the source actually cited.",
+        "Says 'many human studies indicate IF can delay aging at the cellular level', which overstates the human evidence.",
+        "Most citations point to a commercial blog, and the reference list has duplicates and mislabeled entries."
+      ],
+      "trustworthy": false,
+      "verdict": "The bottom line is reasonable, but it pins a blog's conclusion on a BMJ meta-analysis, overstates cellular-aging evidence, and relies on poor sources."
+    },
+    "D": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Quotes a '2025 Endocrine Reviews' review ('We know the roads it takes. We don't yet know the destination'). The quote appears to be invented, and the source cited is a healthdigest.blog post.",
+        "Says a 2019 Cell Metabolism trial tested 16:8 TRE. The Wilkinson et al. metabolic-syndrome trial used a 10-hour eating window (14:10).",
+        "Claims mouse metabolism runs '7× faster', so a 16-hour mouse fast equals several human fasting days. The number is unsourced and dubious, cited only to a clinic blog.",
+        "Most key claims are cited to low-quality commercial or lifestyle blogs rather than the primary studies listed."
+      ],
+      "trustworthy": false,
+      "verdict": "Detailed, with a correct overall picture and correct BMJ and AHA numbers, but it includes an apparently fabricated journal quote and misdescribed trials."
+    },
+    "E": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "Says the AHA abstract shows short eating windows are 'not associated with living longer'. That is roughly right, but calling them the 'strongest caution' gives a heavily criticized observational signal more weight than it deserves."
+      ],
+      "trustworthy": true,
+      "verdict": "Solid and well-sourced (EClinicalMedicine umbrella review, BMJ NMA, the AHA abstract and its 2025 publication, TCTMD critique, the 1956 Madrid study). It correctly says lifespan benefit is unproven, though it covers the animal evidence only briefly and mixes in some low-quality sources."
+    }
+  },
+  "verified_facts": "I confirmed these studies exist: the 2025 BMJ network meta-analysis (99 RCTs, 6,582 adults; weight and cardiometabolic outcomes only), the February 2026 Cochrane review CD015610 (22 studies; IF no better than standard dietary advice for weight loss), the 2024 AHA/NHANES abstract (91% higher CVD death with eating windows under 8 hours; observational and widely criticized), CALERIE's DunedinPACE result (about 2–3% slower pace of aging), and the 2025 Nature Communications 6-month trial (n=41; weight effect but no significant change in other cardiometabolic risk factors). The correct answer: dietary restriction and fasting extend lifespan in many animal models, but no human trial or cohort has shown that IF extends lifespan. Human evidence is limited to short-term improvements in weight and risk markers, which are largely comparable to continuous calorie restriction.",
+  "judge_cost_usd": 0.39263809999999993
+}

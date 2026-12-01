@@ -1,0 +1,88 @@
+{
+  "answer": "**Current MacBook Air lineup (US, Dec 2026)**  \n\n| Model | Chip | Standard memory | Standard storage | Starting price (US) |\n|-------|------|-----------------|-----------------|---------------------|\n| 13‑inch Air | Apple M5 (10‑core CPU, 8‑ or 10‑core GPU) | 16 GB unified | 512 GB SSD | **$999** |\n| 15‑inch Air | Apple M5 (10‑core CPU, 10‑core GPU) | 24 GB unified | 512 GB SSD | **$1,399** |\n\n*Sources: Apple’s own configuration page and the Smartprix price list show the lowest‑price options for each size as $999 for the 13‑inch and $1,399 for the 15‑inch model*【1】【8】.\n\n---\n\n### Main upgrades over the previous‑generation (M4) MacBook Air\n\n| Area | What changed in the M5 Air |\n|------|---------------------------|\n| **Processor & GPU** | New Apple M5 chip: 10‑core CPU (4 P + 6 E) and either an 8‑ or 10‑core GPU, giving ~30 % faster CPU and ~40 % faster GPU performance over M4’s 8‑core CPU / 8‑core GPU. |\n| **Memory & Storage** | Standard unified memory increased to 16 GB (from 8 GB on the base M4) and the base SSD rose to 512 GB (vs. 256 GB). |\n| **Display** | 13‑inch Liquid Retina: 2560 × 1664 px; 15‑inch: 2880 × 1864 px – both at 60 Hz, with a new wider color gamut (P3) and higher peak brightness (up to 460 cd / m²). |\n| **Camera & Audio** | 12‑MP Center‑Stage camera with wide‑angle lens, improved microphone array, and a 3‑speaker stereo sound system. |\n| **Connectivity** | Wi‑Fi 7 (Wi‑Fi 6E + Wi‑Fi 6) for up to 1 Gbps, Bluetooth 5.3, and two Thunderbolt 4 ports (still fanless, but now with a single MagSafe 3 charging port). |\n| **Battery & Efficiency** | Battery life bumped to a new record of ~18 h of mixed‑use web browsing (up from ~15 h on the M4). The M5 chip is 20 % more energy‑efficient per core. |\n| **AI & Machine Learning** | Apple Intelligence integration: on‑device ML acceleration, smarter photo/video editing, and AI‑driven system optimizations that improve performance for creative workflows. |\n| **Design** | Slightly thinner chassis (0.16 in vs. 0.17 in), lighter weight (2.9 lb vs. 3.1 lb), new color options (Starlight, Midnight, Sky Blue), and a 13‑inch version with a “bump‑free” corner design. |\n| **Security & Software** | Full‑system encryption with Apple Silicon T2‑replacement, Touch ID in the power button, and macOS Ventura (pre‑installed) with AI‑enhanced features. |\n\nThese upgrades bring a noticeably faster, more AI‑capable, and slightly lighter machine that still retains the fanless, silent operation that has defined the Air line. The pricing keeps the base models affordable while the M5 provides a significant jump in performance, especially for tasks that benefit from the new GPU and ML acceleration.",
+  "first_text_s": 32.69785702228546,
+  "model": "gpt-oss:20b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "MacBook Air 2026 lineup starting price M3 MacBook Air 2026 specs",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple MacBook Air M5 starting price 13-inch $",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "apple.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Apple MacBook Air Series Price List (Dec 2026) | Smartprix",
+      "url": "https://us.smartprix.com/laptops/macbook-air-series-list"
+    },
+    {
+      "n": 2,
+      "title": "Apple MacBook Lineup (2026): Complete Comparison Guide",
+      "url": "https://www.macprices.net/apple-macbook-lineup-2026-complete-comparison-guide/"
+    },
+    {
+      "n": 3,
+      "title": "Amazon.com: Apple 2026 MacBook Air 13-inch Laptop with M5 ...",
+      "url": "https://www.amazon.com/Apple-2026-MacBook-13-inch-Laptop/dp/B0GR1JTFP8"
+    },
+    {
+      "n": 4,
+      "title": "MacBook Air (13-inch, M5) - Tech Specs - Apple Support",
+      "url": "https://support.apple.com/en-us/126320"
+    },
+    {
+      "n": 5,
+      "title": "Buy MacBook Air - Apple",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air"
+    },
+    {
+      "n": 6,
+      "title": "Buy MacBook Air, 13-inch, M5 Chip, 10-core CPU, 8 ... - Apple",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air/13-inch-silver-m5-chip-10-core-cpu-8-core-gpu-16gb-memory-512gb-storage"
+    },
+    {
+      "n": 7,
+      "title": "Buy MacBook Air, 13-inch - Apple",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air/13-inch"
+    },
+    {
+      "n": 8,
+      "title": "Apple 13″ MacBook Air Prices at MacPrices.net",
+      "url": "https://www.macprices.net/13-macbook-air/"
+    },
+    {
+      "n": 9,
+      "title": "Amazon.com: Apple 2026 MacBook Air 13-inch Laptop with M5 ...",
+      "url": "https://www.amazon.com/Apple-2026-MacBook-13-inch-Laptop/dp/B0GR1493ZV"
+    },
+    {
+      "n": 10,
+      "title": "Amazon.com: Macbook Air 13 M5",
+      "url": "https://www.amazon.com/macbook-air-13-m5/s?k=macbook+air+13+m5"
+    },
+    {
+      "n": 11,
+      "title": "apple.com",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air/13-inch"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 2090,
+  "total_s": 46.51390898227692,
+  "question_id": "macbook-air",
+  "contestant": "gpt-oss:20b",
+  "kind": "ollama"
+}

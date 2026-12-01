@@ -1,0 +1,83 @@
+{
+  "question_id": "searxng-macos",
+  "mapping": {
+    "A": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "B": "qwen3.8:27b",
+    "C": "gpt-oss:20b",
+    "D": "claude-opus",
+    "E": "inkling-2-mini:latest"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 1,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "There is no `json_api_enabled` setting. The claim that JSON is enabled by default is false: `format=json` returns 403 until `json` is added to `search.formats`.",
+        "The uWSGI command can't work: there is no `searxng/searxng.py`, uWSGI isn't installed, and `--daemonize` is pointed at the settings.yml file.",
+        "`port`, `bind_addresses` and `limiters` are placed at the top level of settings.yml with the wrong names. They belong under `server:`.",
+        "The copy path `searxng-src/utils/...` doesn't match the clone it just made, and `SEARXNG_SETTINGS_PATH` is never set.",
+        "It leaves out the required pre-install packages (pyyaml, msgspec, setuptools, wheel), so the `--no-build-isolation` install is likely to fail.",
+        "It cites a Docker-based macOS guide for a non-Docker setup."
+      ],
+      "trustworthy": false,
+      "verdict": "This answer invents a config key, gets the JSON default backwards and gives a run command that cannot work."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "It leaves out the pyyaml/msgspec pre-install that the official guide requires before `pip install --no-build-isolation -e .`, so the install may fail.",
+        "The npm build of the static frontend is presented as a required step. It isn't needed, because the built assets ship with the repo.",
+        "It points `SEARXNG_SETTINGS_PATH` at the in-repo default settings.yml, which works but mixes your edits into the source tree. I couldn't confirm that the invisi101/searx-mac-local installer exists."
+      ],
+      "trustworthy": false,
+      "verdict": "This is mostly correct and thorough: it explains search.formats and the 403, uses `python -m searx.webapp` on port 8888 and covers the API parameters, but the install steps leave out some dependencies."
+    },
+    "C": {
+      "accuracy": 1,
+      "completeness": 3,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "`gunicorn searxng:app` can't run: the module is `searx` (`searx.webapp:app`), and gunicorn is never installed.",
+        "It clones the repo twice and then creates the venv in an empty `~/searxng` directory, so the steps break.",
+        "The JSON output sample is made up: it uses `snippet`/`engine`/`engine_stats` fields, but real results use `content`/`engines`.",
+        "Go is listed as a dependency for a Valkey client, which is invented.",
+        "The `server.method: POST` advice for API clients and the troubleshooting row 'limiter true → no results' are misleading.",
+        "The pip install leaves out the required pre-install packages."
+      ],
+      "trustworthy": false,
+      "verdict": "The search.formats config is correct, but the server command doesn't work and the sample output is fabricated."
+    },
+    "D": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "It installs pyyaml but not msgspec or typing_extensions before the `--no-build-isolation` editable install, which the current docs require, so the install may fail. It does tell the reader to check the official pip steps if that happens."
+      ],
+      "trustworthy": false,
+      "verdict": "This is correct and minimal: the settings.yml (use_default_settings, secret_key, bind_address, port 8888, search.formats with json) and the run and test commands are right, and SimpleXNG does exist. One pip prerequisite is missing."
+    },
+    "E": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "It says the dev server is 'commonly' on port 8080 and tests with curl on 8080. With use_default_settings the default is 8888, so the test fails.",
+        "It runs `python searx/webapp.py` after only `pip install -r requirements.txt`, without installing the `searx` package itself (`pip install -e .`), so `import searx` will probably fail.",
+        "It claims SearXNG needs Python 3.11 and cites a third-party installer for that. I couldn't confirm the invisi101 installer exists."
+      ],
+      "trustworthy": false,
+      "verdict": "The JSON enablement and settings explanation are good, but the wrong port and the incomplete install mean the steps as written probably won't work."
+    }
+  },
+  "verified_facts": "I checked the official step-by-step install docs. You install pip/setuptools/wheel, pyyaml, msgspec and typing-extensions first, then run `pip install --use-pep517 --no-build-isolation -e .`. SearXNG is pointed at its config with `SEARXNG_SETTINGS_PATH` and launched with `python -m searx.webapp` (or `python searx/webapp.py`); the dev server listens on port 8888 by default. The JSON API needs `json` added under `search.formats` in settings.yml (otherwise format=json returns 403) and a `server.secret_key` must be set. SimpleXNG exists on PyPI and writes its config to `~/.config/simplexng/settings.yml`. Searches didn't confirm the invisi101/searx-mac-local installer exists, and there is no `json_api_enabled` setting and no `searxng:app` module.",
+  "judge_cost_usd": 0.3823691
+}

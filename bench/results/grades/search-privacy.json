@@ -1,0 +1,75 @@
+{
+  "question_id": "search-privacy",
+  "mapping": {
+    "A": "claude-opus",
+    "B": "gpt-oss:20b",
+    "C": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "D": "qwen3.8:27b",
+    "E": "inkling-2-mini:latest"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Accurate and balanced. I confirmed its main claims: Kagi's pricing, that Privacy Pass is not offered on Trial or Starter, that Brave Premium works only in the Brave browser, and that Brave dropped Bing in 2023. It openly flags one point as unverified memory and leaves out Kagi's Professional tier and Brave Premium's price."
+    },
+    "B": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [
+        "Says Brave Search has 'No ad-based revenue' and 'Ads: None (paid)'. In fact the free tier shows ads and Premium ($3/mo) removes them.",
+        "Says DuckDuckGo shows ads 'only on some Duck.ai pages'. In fact DuckDuckGo shows Microsoft-delivered ads in its search results.",
+        "Says Kagi has its 'own crawler + AI-ranked index' as its main source. In fact Kagi relies mostly on third-party providers plus small indexes of its own (Teclis, TinyGem).",
+        "Calls DuckDuckGo the 'best privacy for a free engine' and 'lowest-profile' while also listing Brave without ads, which contradicts its own business-model framing."
+      ],
+      "trustworthy": false,
+      "verdict": "Well formatted, but it gets the business models wrong by claiming neither Brave nor DuckDuckGo shows search ads, and it overstates Kagi's own index."
+    },
+    "C": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "Says Kagi starts 'at $10/month'. In fact the Starter plan is $5/month for 300 searches.",
+        "Says 'Kagi and Brave Search both run their own indexes'. In fact Kagi mostly uses third-party providers.",
+        "Says DuckDuckGo uses 'Startpage/other providers for some traffic'. This is false.",
+        "Its recommendation calls Brave a choice 'without ads', which contradicts its own earlier statement that Brave shows ads.",
+        "Many citations don't support the claims they're attached to, for example Brave's comparison page cited for DuckDuckGo's privacy practices."
+      ],
+      "trustworthy": false,
+      "verdict": "It has the basic structure, but it gets Kagi's pricing wrong, overstates Kagi's index independence, invents a Startpage link for DuckDuckGo, and its sources are weak or don't match the claims."
+    },
+    "D": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Detailed, with correct pricing: Kagi at $5/$10/$25 with a 300-search cap on Starter, and Brave Premium at about $3/mo. The business models and index sources are right. Weak points: it relies heavily on low-quality aggregator sites (factually.co, bushe.co), presents Kagi's 'zero telemetry' claim uncritically, doesn't mention Privacy Pass, and leaves a research preamble at the top."
+    },
+    "E": {
+      "accuracy": 3,
+      "completeness": 5,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Says DuckDuckGo's 'browser/search trackers controversy in 2025'. That controversy was over Microsoft trackers in 2022.",
+        "Says 'DuckDuckGo No-AI scored 55/60' in a 12-query test and cites an SMH article from 2023. DuckDuckGo's No-AI mode didn't exist then, so the figure looks fabricated or misattributed.",
+        "Citation numbers are misaligned throughout. Brave privacy claims are cited to [5], which is a kagi.com URL, and the NYT lawsuit is cited to [7], which is Brave's privacy notice.",
+        "Says Brave's index is '~40B pages claimed'. The November 2026 lawsuit reporting puts it at more than 30 billion pages."
+      ],
+      "trustworthy": false,
+      "verdict": "Rich, mostly correct detail: Kagi's privacy options, Brave's de-identified query logging, and the November 2026 NYT lawsuit are all real. But the citations are scrambled, and it contains a misdated controversy and a doubtful benchmark statistic."
+    }
+  },
+  "verified_facts": "Kagi's plans are Starter at $5/mo for 300 searches, Professional at $10 with unlimited searches, and Ultimate at $25, with a 100-search trial. Privacy Pass is available on Professional and higher plans, not on Starter or Trial. Brave Search runs its own index of more than 30 billion pages, shows privacy-preserving ads, and offers an ad-free Premium at $3/mo that works only in the Brave browser. The NYT and three other papers sued Brave on November 2, 2026. DuckDuckGo gets its results mostly from Bing and shows Microsoft-delivered ads. Its Microsoft tracker controversy dates from 2022.",
+  "judge_cost_usd": 0.43013940000000006
+}

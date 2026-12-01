@@ -1,0 +1,76 @@
+{
+  "question_id": "notion-alternatives-ru",
+  "mapping": {
+    "A": "qwen3.8:27b",
+    "B": "claude-opus",
+    "C": "inkling-2-mini:latest",
+    "D": "gpt-oss:20b",
+    "E": "eriktonon/lfm2.5-uncensored:24b-a2b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 5,
+      "critical_errors": [
+        "Notion AI is described as a $10/user/month add-on. Since 2025, Notion has included AI in its Business plan and no longer sells it as an add-on, so this is outdated.",
+        "It says Coda is 'unlimited for personal use'. Coda's free plan has limits on document size."
+      ],
+      "trustworthy": false,
+      "verdict": "Well organized and mostly accurate: the Obsidian, AppFlowy (5 GB, 2 members) and Anytype (100 MB) figures match current data. A few side claims are outdated, and the sources are mostly SEO blogs with few inline citations."
+    },
+    "B": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "The most accurate answer. It gets Obsidian Sync at $4/month on annual billing, Obsidian's free commercial use since February 2025, and AFFiNE Pro pricing right. It is clear and honest about vendor bias, though it says less about the limits of each free plan."
+    },
+    "C": {
+      "accuracy": 3,
+      "completeness": 5,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "It says commercial use of Obsidian requires a ~$50/user/year license. Since February 2025 that license has been optional.",
+        "It says Anytype 'does not reproduce the familiar block experience', but Anytype's editor is block-based."
+      ],
+      "trustworthy": false,
+      "verdict": "Thorough and well structured, with correct figures for Anytype (100 MB) and AppFlowy (5 GB). But the outdated Obsidian licensing claim is exactly the kind of thing a reader would act on."
+    },
+    "D": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "Capacities is described as having P2P sync and a free plan of '1 GB, 3 users'. Both are false or unsupported.",
+        "The AppFlowy free plan is given as '2 million blocks, 2 AI requests/month'. In fact pages and blocks are unlimited and AI responses number 10–20.",
+        "Anytype's free plan is said to include '3 users', which is invented.",
+        "The Superhuman Docs free limits (5 tables, 2 docs, 500 AI requests) appear to be made up.",
+        "Nuclino's free plan is given as '2 GB, 50 pages'. The actual limit is 50 items and 3 canvases.",
+        "AFFiNE is missing entirely."
+      ],
+      "trustworthy": false,
+      "verdict": "Many of the plan limits are made up or wrong, and the answer is padded with tools that don't fit the question."
+    },
+    "E": {
+      "accuracy": 2,
+      "completeness": 1,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "It leaves out the key personal-knowledge-base options: Logseq, Anytype, AFFiNE, Joplin and Capacities.",
+        "It recommends team or enterprise tools (Confluence, OpenKM, Documize, Slite, Airtable) for a personal knowledge base.",
+        "It presents AppFlowy as purely local, with no mention of its cloud plans."
+      ],
+      "trustworthy": false,
+      "verdict": "Off target. Apart from Obsidian, most of the list is team or enterprise software, and the strong free local-first options are missing."
+    }
+  },
+  "verified_facts": "I checked the main claims against current sources. Obsidian is free, including for commercial use since February 2025 (the $50/year commercial license is optional), and Sync costs $4/month billed annually or $5/month billed monthly. Anytype's free plan gives unlimited local storage and 100 MB of remote sync. AppFlowy's free cloud plan gives unlimited pages and blocks, 5 GB of storage and up to 2 members, and it can also be self-hosted. A good answer recommends Obsidian, Logseq, Anytype, AppFlowy, AFFiNE, Joplin and Capacities and notes which are local-first and which are cloud-based.",
+  "judge_cost_usd": 0.394161
+}

@@ -1,0 +1,68 @@
+{
+  "answer": "# Current MacBook Air lineup, starting U.S. prices, and key upgrades over the previous generation\n\n## Lineup & starting U.S. pricing (2026)\n\nApple currently sells **two** MacBook Air models:\n\n1. **MacBook Air with M5**\n   - 13-inch model: MSRP **$1,299** (U.S.) — launched March 11, 2026; education pricing $1,099 [6]\n   - 15-inch model: MSRP **$1,499** (U.S.) [6]\n\nBoth sizes are offered in Sky Blue, Midnight, Starlight, and Silver. The 13-inch has a Liquid Retina display at 2,560 × 1,664 pixels; the 15-inch is 2,880 × 1,864 pixels. Both have a fanless design, 12MP Center Stage camera, two Thunderbolt 4 ports with MagSafe/headphone jack, up to 18 hours of battery life, and support for up to two external displays [6][7].\n\n## Main upgrades over the previous (M4) generation\n\n**CPU/GPU & AI performance**\n- M5 chip: faster CPU + next‑gen GPU with a Neural Accelerator per core. Apple claims up to **2× faster SSD read/write** vs. the M4, and AI video enhancement up to 6.9× faster than M1 (and 1.9× faster than M4) [6].\n- Unified memory: 28% bandwidth increase over M4; base 16GB across both sizes, configurable up to **4TB** [5][6].\n\n**Storage**\n- Starting storage is now **512GB** — double the previous generation's starting point (M4 came with 256GB) [5]. Options go up to 1TB/2TB/4TB.\n\n**Wireless & audio**\n- Apple N1 wireless chip: **Wi‑Fi 7 and Bluetooth 6** — same as the latest M5 Pro/Max Pros, a step up from prior Air models that had Wi‑Fi 6 [5][6].\n\n**Display**\n- 13.6-inch or 15.3-inch Liquid Retina (no touch), 500 nits, P3 wide color, True Tone; same brightness/color as the previous generation's Liquid Retina display, but with a new chassis and camera upgrades retained [5][7].\n\n**Ports**\n- Thunderbolt 4 on both Air sizes (Thunderbolt 5 is reserved for Pro/desktop). Support for **up to two external displays** while keeping the built‑in screen active; supports dual 6K @ 60Hz or one display per port [5][7].\n\n**Design & battery**\n- Same thin aluminum body introduced in the M4 Air, with a 40W (U.S.) power adapter and up to **18 hours of battery life** — same as before [6].\n\nIn short: the headline changes are the new **M5 chip**, **double starting storage (512GB)**, **Wi‑Fi 7/Bluetooth 6**, longer battery life in practice, and support for dual external displays — while keeping the familiar Liquid Retina display, fanless design, and pricing structure of the M4 Air [6][7].",
+  "first_text_s": 10.233767986297607,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "current MacBook Air lineup 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "macworld.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "macprices.net",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Apple introduces the new MacBook Air with M5 - Apple",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "n": 2,
+      "title": "Apple 2026 MacBook Air 13-inch Laptop with M5 chip: Built for AI ...",
+      "url": "https://www.amazon.com/Apple-2026-MacBook-13-inch-Laptop/dp/B0GR1493ZV"
+    },
+    {
+      "n": 3,
+      "title": "Apple MacBook Lineup (2026): Complete Comparison Guide",
+      "url": "https://www.macprices.net/apple-macbook-lineup-2026-complete-comparison-guide/"
+    },
+    {
+      "n": 4,
+      "title": "Which Mac should you buy in 2026? A complete buyer's guide",
+      "url": "https://applescoop.org/story/which-mac-should-you-buy-2026-complete-buyers-guide"
+    },
+    {
+      "n": 5,
+      "title": "M5 MacBook Air guide: Price, specs, performance and buying advice",
+      "url": "https://www.macworld.com/article/2655094/m5-macbook-air-design-display-specs-release-price.html"
+    },
+    {
+      "n": 6,
+      "title": "macworld.com",
+      "url": "https://www.macworld.com/article/2655094/m5-macbook-air-design-display-specs-release-price.html"
+    },
+    {
+      "n": 7,
+      "title": "macprices.net",
+      "url": "https://www.macprices.net/apple-macbook-lineup-2026-complete-comparison-guide/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 17.85860800743103,
+  "question_id": "macbook-air",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

@@ -1,0 +1,148 @@
+{
+  "answer": "Use the `.nonactivatingPanel` style mask on an `NSPanel`. That's the canonical way: it makes the window behave like a panel that can become key and receive key events while its owning app stays inactive (no menu bar takeover, the previously active app keeps focus).\n\n```swift\nlet panel = NSPanel(\n    contentRect: NSRect(x: 0, y: 0, width: 320, height: 200),\n    styleMask: [.borderless, .nonactivatingPanel], // must be set at creation\n    backing: .buffered,\n    defer: false\n)\npanel.level = .floating          // panels float by default, but be explicit\npanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary] // optional\npanel.becomesKeyOnlyIfNeeded = true   // optional, see below\npanel.makeKeyAndOrderFront(nil)\n```\n\nKey points:\n\n- The mask is only valid for `NSPanel` and its subclasses — not for a plain `NSWindow` [1][15]. Set it in the initializer; toggling the style mask later does not reliably re-apply the nonactivating behavior (AppKit reads it when the window is created) [12].\n- The panel still becomes key and gets keyboard events, but the app never activates — the previously active app keeps the menu bar and focus. That's the entire point of the mask [12].\n- `becomesKeyOnlyIfNeeded` (Apple's docs: \"whether the view needs its panel to become the key window before it can handle keyboard input and navigation\") [7]:\n  - `false` (default): the panel becomes key when clicked.\n  - `true`: the panel resists becoming key on a plain click and only becomes key when a control inside it actually needs keyboard input (e.g., a text field). For a palette-style panel, `true` gives you the \"stays in the background until you type\" behavior.\n- Ensure the panel can become key (`canBecomeKey = true`, which is the usual expectation for a key panel) and that some control inside it becomes the first responder, otherwise clicks land in the window but no key events are delivered.\n\nObjective-C equivalent: `[NSWindowStyleMaskNonactivatingPanel]` in the `styleMask` argument, and `panel.becomesKeyOnlyIfNeeded = YES`.\n\nOne caveat worth knowing: because the panel stays non-activating, the app never becomes the foreground app — so anything that depends on activation (e.g., the menu bar, `applicationDidBecomeActive`, some global hotkeys that require an active app) won't happen. If you need the app to briefly activate for a modal workflow, you want the opposite (`makeKeyAndOrderFront` with no nonactivating mask) instead.",
+  "first_text_s": 110.83997297286987,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "NSPanel isNonactivatingPanel AppKit",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel becomesKeyOnlyIfNeeded keyboard input without activating app",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "NSWindow.StyleMask nonactivatingPanel \"does not activate\"",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel nonactivatingPanel style mask example",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 2,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 3,
+      "title": "NSPanel in AppKit: Definition | NotchStar",
+      "url": "https://www.notchstar.com/glossary/nspanel/"
+    },
+    {
+      "n": 4,
+      "title": "Is there a way to get NSPanel “Non activating” style ...",
+      "url": "https://stackoverflow.com/questions/37774513/is-there-a-way-to-get-nspanel-non-activating-style-functionality-on-an-nswindo"
+    },
+    {
+      "n": 5,
+      "title": "NSPanel.FloatingPanel Property (AppKit) | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/appkit.nspanel.floatingpanel?view=net-macos-27.0-10.0"
+    },
+    {
+      "n": 6,
+      "title": "swift - MacOS: how to get NSPanel to resist key focus (with",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 7,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 8,
+      "title": "apple-dev-docs/documentation/AppKit/nspanel ... - GitHub",
+      "url": "https://github.com/Averyy/apple-dev-docs/blob/main/documentation/AppKit/nspanel/becomeskeyonlyifneeded.md"
+    },
+    {
+      "n": 9,
+      "title": "ios - UIKeyInput is not called when using Japanese keyboard -",
+      "url": "https://stackoverflow.com/questions/12016928/uikeyinput-is-not-called-when-using-japanese-keyboard"
+    },
+    {
+      "n": 10,
+      "title": "swift - NSOpenPanel cannot get focus - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/62324273/nsopenpanel-cannot-get-focus"
+    },
+    {
+      "n": 11,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 12,
+      "title": "The Curious Case of NSPanel's Nonactivating Style Mask Flag",
+      "url": "https://philz.blog/nspanel-nonactivating-style-mask-flag/"
+    },
+    {
+      "n": 13,
+      "title": "NSWindow.StyleMask | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct"
+    },
+    {
+      "n": 14,
+      "title": "Window style on El Capitan - AppleScript - Late Night Software",
+      "url": "https://forum.latenightsw.com/t/window-style-on-el-capitan/876"
+    },
+    {
+      "n": 15,
+      "title": "apple-dev-docs/documentation/AppKit/nswindow/stylemask-swift ...",
+      "url": "https://github.com/Averyy/apple-dev-docs/blob/main/documentation/AppKit/nswindow/stylemask-swift.struct.md"
+    },
+    {
+      "n": 16,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 17,
+      "title": "The Curious Case of NSPanel's Nonactivating Style Mask Flag",
+      "url": "https://philz.blog/nspanel-nonactivating-style-mask-flag/"
+    },
+    {
+      "n": 18,
+      "title": "NSNonactivatingPanelMask | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask"
+    },
+    {
+      "n": 19,
+      "title": "swift - MacOS: how to get NSPanel to resist key focus (with",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 20,
+      "title": "Is there a way to get NSPanel “Non activating” style ...",
+      "url": "https://stackoverflow.com/questions/37774513/is-there-a-way-to-get-nspanel-non-activating-style-functionality-on-an-nswindo"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 17213,
+  "total_s": 124.31820690631866,
+  "question_id": "nspanel-keyboard",
+  "contestant": "inkling-2-mini:latest",
+  "kind": "ollama"
+}

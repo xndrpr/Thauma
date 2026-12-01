@@ -1,0 +1,86 @@
+{
+  "generated": "December 2026",
+  "benchmark": "Thauma research benchmark: real research questions, web search on, graded blind with fact-checking",
+  "models": {
+    "eriktonon/lfm2.5-uncensored:24b-a2b": {
+      "score": 47,
+      "stars": 2.5,
+      "label": "Poor",
+      "summary": "Poor for research: 0 of 12 answers were safe to act on without re-checking.",
+      "median_seconds": 17,
+      "strengths": [
+        "Strong on false premise",
+        "Fast (~17 s per answer)"
+      ],
+      "weaknesses": [
+        "Weak on programming, technical how-to",
+        "44 critical errors (wrong or misleading claims)",
+        "Weak sourcing"
+      ],
+      "trust_rate": 0
+    },
+    "qwen3.8:27b": {
+      "score": 69,
+      "stars": 3.5,
+      "label": "Fair",
+      "summary": "Fair for research: 2 of 12 answers were safe to act on without re-checking.",
+      "median_seconds": 104,
+      "strengths": [
+        "Strong on product facts, technical how-to"
+      ],
+      "weaknesses": [
+        "Weak on false premise, fast-moving tech",
+        "33 critical errors (wrong or misleading claims)",
+        "Slow (~104 s per answer)",
+        "Weak sourcing"
+      ],
+      "trust_rate": 17
+    },
+    "inkling-2-mini:latest": {
+      "score": 69,
+      "stars": 3.5,
+      "label": "Fair",
+      "summary": "Fair for research: 4 of 12 answers were safe to act on without re-checking.",
+      "median_seconds": 88,
+      "strengths": [
+        "Strong on multi-step facts, false premise"
+      ],
+      "weaknesses": [
+        "Weak on product facts, developer explainer",
+        "25 critical errors (wrong or misleading claims)",
+        "Slow (~88 s per answer)"
+      ],
+      "trust_rate": 33
+    },
+    "gpt-oss:20b": {
+      "score": 46,
+      "stars": 2.5,
+      "label": "Poor",
+      "summary": "Poor for research: 1 of 12 answers were safe to act on without re-checking.",
+      "median_seconds": 47,
+      "strengths": [
+        "Strong on multi-step facts"
+      ],
+      "weaknesses": [
+        "Weak on fast-moving tech, developer explainer",
+        "52 critical errors (wrong or misleading claims)",
+        "Weak sourcing"
+      ],
+      "trust_rate": 8
+    },
+    "claude-opus-5-5": {
+      "score": 89,
+      "stars": 4.5,
+      "label": "Excellent",
+      "summary": "Excellent for research: 11 of 12 answers were safe to act on without re-checking.",
+      "median_seconds": 30,
+      "strengths": [
+        "Strong on false premise, multi-step facts"
+      ],
+      "weaknesses": [
+        "6 critical errors (wrong or misleading claims)"
+      ],
+      "trust_rate": 92
+    }
+  }
+}

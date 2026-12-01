@@ -1,0 +1,88 @@
+{
+  "answer": "Here's how to run SearXNG on macOS without Docker and enable its JSON API:\n\n## 1. Install Python dependencies\n\nSearXNG runs as a standalone application using Python + uWSGI + SQLite. Install the required packages:\n\n```bash\nbrew install python3\npip3 install -U typing-extensions requests\n```\n\n## 2. Get SearXNG source code\n\n```bash\ngit clone https://github.com/searxng/searxng /Users/your-username/searxng\ncd searxng\n```\n\n## 3. Create a virtual environment and install SearXNG\n\n```bash\npython3 -m venv .venv\nsource .venv/bin/activate\npip install --use-pep517 --no-build-isolation -e .\n```\n\n## 4. Configure SearXNG\n\nCreate an initial configuration file:\n\n```bash\nmkdir -p /Users/your-username/searxng/config\ncp searxng-src/utils/templates/etc/searxng/settings.yml \\\n   /Users/your-username/searxng/config/settings.yml\n```\n\nEdit `settings.yml` (key settings):\n\n```yaml\n# Required for a minimal setup: server secret key\nserver:\n  secret_key: \"ultrasecretkey\"   # generate your own with openssl rand -hex 16\n\nport: 8080\nbind_addresses: ['127.0.0.1']\n\n# Enable the JSON API (default is enabled)\njson_api_enabled: true\n\n# Optional: limiters, debug, etc.\nlimiters:\n  too_many_requests: 180\n```\n\n## 5. Run SearXNG directly (no Docker/Podman)\n\n```bash\nuwsgi --http :8080 --wsgi-file searxng/searxng.py \\\n      --master -w 4 --processes 2 --local-root /Users/your-username/searxng/data \\\n      --daemonize /Users/your-username/searxng/config/settings.yml\n```\n\nThen verify it's running:\n\n```bash\ncurl http://localhost:8080/\n```\n\n## 6. Enable the JSON API\n\nThe JSON API is enabled by default, but you can explicitly set `json_api_enabled: true` in your `settings.yml`. Once running, the search results are available in several formats — including JSON — via:\n\n- **Search query (JSON format):**\n  ```bash\n  curl \"http://localhost:8080/search?q=searxng&format=json\"\n  ```\n- **Metrics endpoint:**\n  ```bash\n  curl http://localhost:8080/metrics\n  ```\n\nThe API returns results in a structured JSON payload with titles, URLs, snippets, and more for each search engine.\n\n## Summary of the non-Docker approach on macOS\n\n1. `pip install` the dependencies (no Docker/Podman needed)\n2. Clone SearXNG source code\n3. Create a venv and install in editable mode\n4. Configure `settings.yml` with your secret key, port, host, and `json_api_enabled: true`\n5. Launch it directly via uWSGI (`uwsgi --http :8080 ...`)\n6. Hit the server at `http://localhost:8080/search?q=...&format=json` for JSON results\n\nThe entire instance runs as a normal Python process on your Mac — no containers required.",
+  "first_text_s": 12.757560014724731,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG macOS install without Docker enable JSON API",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "docs.searxng.org",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG macOS install without Docker instructions",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Script to Deploy SearXNG Easily on MacOS Using Docker |",
+      "url": "https://pilledtexts.com/searxing-with-docker-macos/"
+    },
+    {
+      "n": 2,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 3,
+      "title": "Installation container - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 4,
+      "title": "Error while enabling the Searxng as web search engine in Open ...",
+      "url": "https://stackoverflow.com/questions/79043814/error-while-enabling-the-searxng-as-web-search-engine-in-open-web-ui"
+    },
+    {
+      "n": 5,
+      "title": "SearXNG/Installation - Wikibooks, open books for an open world",
+      "url": "https://en.wikibooks.org/wiki/SearXNG/Installation"
+    },
+    {
+      "n": 6,
+      "title": "docs.searxng.org",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 7,
+      "title": "Installation container - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 8,
+      "title": "Installation - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/admin/installation.html"
+    },
+    {
+      "n": 9,
+      "title": "Script to Deploy SearXNG Easily on MacOS Using Docker |",
+      "url": "https://pilledtexts.com/searxing-with-docker-macos/"
+    },
+    {
+      "n": 10,
+      "title": "HELP ON INSTALLING SEARXNG. : r/Searx - Reddit",
+      "url": "https://www.reddit.com/r/Searx/comments/1lo0gpo/help_on_installing_searxng/"
+    },
+    {
+      "n": 11,
+      "title": "SearXNG/Installation - Wikibooks, open books for an open world",
+      "url": "https://en.wikibooks.org/wiki/SearXNG/Installation"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 20.69905996322632,
+  "question_id": "searxng-macos",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

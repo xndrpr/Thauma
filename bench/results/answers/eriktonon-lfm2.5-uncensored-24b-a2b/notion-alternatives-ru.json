@@ -1,0 +1,68 @@
+{
+  "answer": "Вот основные бесплатные альтернативы Notion для личной базы знаний в 2026 году, из которых можно выбрать в зависимости от ваших задач:\n\n**Локальные (offline) — лучшие для персонального использования:**\n- **Obsidian** — локальные Markdown-заметки с гиперссылками и связями. Отличный выбор, если вам нужна личная база знаний без интернета, полный контроль над данными и гибкая система связей между заметками.\n- **AppFlowy** — открытый проект с моделью рабочего пространства, позиционируемый как альтернатива Notion.\n\n**Бесплатные со стартовым планом (freemium):**\n- **Airtable** — табличная база данных с гибкими связями и визуализацией. Хороша для структурированных баз знаний, но имеет ограничения на количество записей в бесплатном тарифе.\n- **Coda (Superhuman Docs)** — страницы + база данных, близкая к Notion по философии; бесплатный план даёт возможность начать.\n\n**Документационные инструменты:**\n- **Confluence** — документооборот и база знаний, но в основном заточен под команды.\n- **Slite** — база знаний, ориентированная на командную работу.\n\n**Локальные/самохостинг (полный контроль):**\n- **Documize (Community Edition)** — открытая платформа для знаний с связями между страницами и документами.\n- **OpenKM** — полноценная система управления знаниями с self-hosted вариантом.\n\n**Обзор «10 лучших альтернатив Notion в 2026» (Plane blog, сентябрь 2026):**\nГлавное различие: **Obsidian** особенно рекомендуется как лучший вариант для личной базы знаний — локальные Markdown-заметки с возможностью связывать заметки друг с другом, полный контроль над данными и отсутствие ограничений на запись. Помимо Obsidian, упоминаются **Plane** (хороший гибрид документации и управления работой), **Coda/Superhuman Docs**, **Airtable**, **Slite**, **Confluence** и **AppFlowy**.\n\n**Рекомендация:**\n- Если главная цель — личная база знаний без привязки к команде, **Obsidian** (бесплатный, локальный) — лучший выбор.\n- Если нужен баланс между редактированием, базами и автоматизациями — попробуйте Airtable или Coda (оба с бесплатным тарифом).\n- Если хочется локальный рабочий пространство с AI — **AppFlowy** (open source).\n\nЕсли нужны более подробные сравнения конкретных инструментов, могу найти обзоры их функций и ограничений бесплатных планов.",
+  "first_text_s": 9.086413025856018,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free alternatives to Notion personal knowledge base 2025 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "zapier.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "plane.so",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "The 8 Best Notion Alternatives in 2027 - Zapier",
+      "url": "https://zapier.com/blog/best-notion-alternatives/"
+    },
+    {
+      "n": 2,
+      "title": "13 Best Free & Open Source Knowledge Base Software (2026)",
+      "url": "https://herothemes.com/blog/free-knowledge-base-software/"
+    },
+    {
+      "n": 3,
+      "title": "10 best alternatives for Notion in 2026 | Plane blog",
+      "url": "https://plane.so/blog/10-best-notion-alternatives-in-2026"
+    },
+    {
+      "n": 4,
+      "title": "10 Best Free Notion Alternatives in 2026 (Actually Tested)",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 5,
+      "title": "Is there any alternative to Notion or is it really the best one out there",
+      "url": "https://www.reddit.com/r/Notion/comments/1r3njwq/is_there_any_alternative_to_notion_or_is_it/"
+    },
+    {
+      "n": 6,
+      "title": "zapier.com",
+      "url": "https://zapier.com/blog/best-notion-alternatives/"
+    },
+    {
+      "n": 7,
+      "title": "plane.so",
+      "url": "https://plane.so/blog/10-best-notion-alternatives-in-2026"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 16.702195048332214,
+  "question_id": "notion-alternatives-ru",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

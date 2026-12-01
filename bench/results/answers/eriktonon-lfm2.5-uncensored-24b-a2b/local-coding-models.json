@@ -1,0 +1,68 @@
+{
+  "answer": "Based on recent 2026 benchmarks and rankings of open-weight models under ~30B parameters for coding, the top choices are:\n\n1. **Gemma 4 31B IT** (Google) — The current editorial pick for long-horizon coding agents. Benchmark scores: MMLU-Pro 85.2, AIME 2026 89.2, GPQA Diamond 84.3, LiveCodeBench v6 80.0. Runs on Apache 2.0 and has a permissive MIT license [7]. It is the strongest compact open-weight coding model under 30B.\n\n2. **Gemma 4 26B-A4B** (Google) — A mixture-of-experts variant that activates only ~3.8B parameters per token, reporting MMLU-Pro 82.6, AIME 2026 88.3, GPQA Diamond 82.3, LiveCodeBench v6 77.1. Same Apache 2.0 license [7]. Best if inference cost is the main constraint.\n\n3. **Gemma 4 12B Unified** (Google) — A compact encoder-free multimodal model for coding, with strong results on MMLU-Pro and AIME 2026 [7].\n\n4. **Muse Glimmer 30B** (Meta) — Meta's dense multimodal open-weight release aimed at local agent workflows: sequential tool use, private workflows, and recovery from failed steps. Benchmarked at SWE-bench V 76.0 for code tasks; Apache 2.0 license [7]. Runs on a 1M-token context window.\n\n**Best overall pick:** Gemma 4 31B IT is currently the best open-weight model under 30B parameters for coding, with the strongest benchmark results (AIME 2026 89.2, LiveCodeBench v6 80.0) and permissive licensing [7].\n\n**Runner-up for edge/compact use:** Gemma 4 26B-A4B is the best if you want MoE efficiency while maintaining strong coding benchmarks, since it only activates about 3.8B parameters per token [7].",
+  "first_text_s": 7.286641955375671,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "open weight models under 30B parameters best for coding 2025 2026 benchmarks",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "kilo.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "stob.ai",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Open-Weight AI Models for Coding (2026) - Kilo Code",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 2,
+      "title": "Best Open-Weight AI Models 2026: Gemma 4 & Muse Glimmer | Stob.AI",
+      "url": "https://stob.ai/blog/best-open-weight-ai-models-2026"
+    },
+    {
+      "n": 3,
+      "title": "Curated list of open-weight AI models with commercially ... - GitHub",
+      "url": "https://github.com/xigh/open-weight-models"
+    },
+    {
+      "n": 4,
+      "title": "Open Source LLM Comparison Table (2026) - ComputingForGeeks",
+      "url": "https://computingforgeeks.com/open-source-llm-comparison/"
+    },
+    {
+      "n": 5,
+      "title": "The Best Open Weight Models of Summer 2026 - Fastino.ai",
+      "url": "https://fastino.ai/blog/best-open-weight-models-2026"
+    },
+    {
+      "n": 6,
+      "title": "kilo.ai",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 7,
+      "title": "stob.ai",
+      "url": "https://stob.ai/blog/best-open-weight-ai-models-2026"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 12.317250967025757,
+  "question_id": "local-coding-models",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

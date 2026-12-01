@@ -1,0 +1,82 @@
+{
+  "question_id": "nspanel-keyboard",
+  "mapping": {
+    "A": "inkling-2-mini:latest",
+    "B": "gpt-oss:20b",
+    "C": "claude-opus",
+    "D": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "E": "qwen3.8:27b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "The sample code uses a .borderless style mask and never overrides canBecomeKey. A borderless panel returns false from canBecomeKey, so this panel will not receive keyboard input, which defeats the point of the question.",
+        "It says to 'ensure canBecomeKey = true' as if it were a settable property. canBecomeKey is read-only, so you have to subclass NSPanel and override it.",
+        "The quote attributed to becomesKeyOnlyIfNeeded actually describes NSView.needsPanelToBecomeKey.",
+        "The source list repeats the same links several times and includes unrelated ones, such as the UIKit Japanese keyboard question and the Microsoft .NET docs."
+      ],
+      "trustworthy": false,
+      "verdict": "It names the right style mask, but its main code sample uses a borderless panel without overriding canBecomeKey, so the panel never gets keyboard input."
+    },
+    "B": {
+      "accuracy": 3,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [
+        "All the code is Objective-C, with no Swift example.",
+        "It says canBecomeMainWindow returning NO helps prevent activation. The .nonactivatingPanel style mask is what prevents activation.",
+        "The usage example shows the panel with orderFront and leaves makeKeyWindow commented out, so by default the panel never becomes key and gets no keystrokes.",
+        "It names the mask 'NSNonactivatingPanel', which is not a real constant (the real ones are NSWindowStyleMaskNonactivatingPanel and NSNonactivatingPanelMask).",
+        "It claims becomesKeyOnlyIfNeeded means a click never makes the panel key. In fact the panel still becomes key when the clicked view needs it, such as a text field."
+      ],
+      "trustworthy": false,
+      "verdict": "It has the right ingredients (non-activating mask, canBecomeKeyWindow override, floating level), but the code is Objective-C only and the example as written never makes the panel key."
+    },
+    "C": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 1,
+      "clarity": 5,
+      "critical_errors": [
+        "Minor: it implies panels return false from canBecomeKey by default. That is true for borderless panels, but titled panels return true."
+      ],
+      "trustworthy": true,
+      "verdict": "The most complete and correct answer: valid Swift, the mask set at init, a canBecomeKey override, makeKeyAndOrderFront, an explicit warning against NSApp.activate, and practical notes on Command-key shortcuts and hotkeys. It cites no sources, though."
+    },
+    "D": {
+      "accuracy": 1,
+      "completeness": 1,
+      "sourcing": 2,
+      "clarity": 2,
+      "critical_errors": [
+        "It calls becomesKeyOnlyIfNeeded() as a method. It is a Bool property, so this code does not compile.",
+        "It invents a 'keyboardOnly' property that does not exist.",
+        "It never mentions .nonactivatingPanel, which is the mechanism that actually prevents activation.",
+        "It wrongly says a floating panel must be a child window or a sheet.",
+        "It misstates what Apple's documentation for becomesKeyOnlyIfNeeded says, describing modal-session behavior that actually belongs to worksWhenModal."
+      ],
+      "trustworthy": false,
+      "verdict": "Largely made up: invented APIs, code that won't compile, and the key mechanism is missing."
+    },
+    "E": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 3,
+      "clarity": 5,
+      "critical_errors": [
+        "It says hidesOnDeactivate controls whether a panel gets events while another window runs modally. That is worksWhenModal.",
+        "It uses NSWorkspace.sharedWorkspace, which is the Objective-C name; in Swift it is NSWorkspace.shared.",
+        "Its claim that NSApp.isActive reads true while a non-activating panel is key was not verified and may be wrong."
+      ],
+      "trustworthy": false,
+      "verdict": "The core recipe is correct and the Swift is valid (subclass, .nonactivatingPanel, canBecomeKey override, makeKeyAndOrderFront, floating level), but a few side claims are wrong or unverified."
+    }
+  },
+  "verified_facts": "I did not run any web searches, so everything here was checked against my own knowledge of AppKit, not live sources. The correct approach: create an NSPanel subclass with .nonactivatingPanel in the style mask, set at init time. Override the read-only canBecomeKey property to return true, which a borderless panel needs. Set level to .floating and show the panel with makeKeyAndOrderFront or orderFrontRegardless plus makeKey. Never call NSApp.activate. becomesKeyOnlyIfNeeded is an optional Bool property (default false) that defers key status until a view such as a text field needs it.",
+  "judge_cost_usd": 0.2217058
+}

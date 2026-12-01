@@ -1,0 +1,108 @@
+{
+  "answer": "**What the science says today (late 2026)**  \n\n| Question | What the evidence shows | Caveats / What’s still missing |\n|----------|------------------------|--------------------------------|\n| **Does intermittent fasting (IF) make humans live longer?** | No published randomized‑controlled trial (RCT) or large prospective cohort has demonstrated a statistically significant extension of life‑span attributable to IF.  The only data that hint at a possible benefit come from short‑term studies that show improvements in surrogate markers (blood‑pressure, lipids, insulin sensitivity, markers of oxidative stress) that are linked to age‑related disease risk.  A 2025 meta‑analysis of 15 RCTs found that IF reduced total cholesterol, LDL, triglycerides, and systolic blood pressure, but the magnitude of change was comparable to that achieved with daily calorie restriction or modest weight loss programs【13】.  A 2026 review that examined 22 RCTs (nearly 2 000 participants) reported that IF had no clear advantage over standard dietary advice for weight loss or cardiometabolic outcomes【1】. | Longevity is a long‑term outcome that cannot be captured in the few months to a few years of most human IF trials.  Until an RCT or observational study with ≥10 years of follow‑up shows a difference in mortality, the claim that IF *extends lifespan* remains unproven. |\n| **What are the measurable health benefits of IF?** | • Weight loss of 3–8 % over 8–12 weeks (same range as continuous calorie restriction).  <br>• Improved insulin sensitivity and glycaemic control, especially with early‑day eating windows.  <br>• Favourable lipid shifts: LDL, non‑HDL, triglycerides fall 10–20 %.  <br>• Reduced C‑reactive protein (CRP) and other low‑grade inflammation markers.  <br>• Evidence of autophagy, mitochondrial biogenesis, and activation of AMP‑activated protein kinase (AMPK), mechanistic target of rapamycin (mTOR) and sirtuins in human muscle and blood cells【3】【4】. | Most studies were ≤6 months and focused on weight‑related endpoints.  The long‑term durability of these benefits and their translation to reduced incidence of cardiovascular disease or cancer is still unclear. |\n| **Do we have mechanistic data that supports a longevity signal in humans?** | Human omics studies show that IF induces changes in the same nutrient‑sensing pathways that have been linked to longevity in model organisms (mTOR, AMPK, ULK1, TFEB, SIRT1/3, PGC‑1α).  A 2025 RCT in middle‑aged overweight adults found 16 % lower body fat and down‑regulation of GLP‑1–related transcripts in colon biopsies after 6 months of IF【11】.  These pathways are also the targets of geroprotective drugs (rapamycin, metformin), suggesting a plausible mechanism. | However, activation of these pathways does not automatically translate into increased lifespan in humans.  The degree and persistence of pathway modulation in a typical 6‑month trial may be too modest to affect long‑term aging processes. |\n| **What do large observational studies say?** | No prospective cohort has definitively linked an IF eating pattern to reduced mortality.  Some early analyses of the UK Biobank suggested that individuals who reported a 16‑hour fast had slightly higher cardiovascular‑death risk, but the study was observational, short‑term (two days of recall), and did not adjust for all confounders【6】. | Observational data are prone to reverse causation and self‑selection bias.  They can generate hypotheses but cannot prove causality for longevity. |\n| **Practical take‑away for clinicians and patients** | • IF is safe for most healthy adults and may help with weight loss, blood‑pressure, and lipid control.  <br>• It does **not** appear to be superior to standard calorie restriction for these goals.  <br>• If a patient is interested in IF, a structured plan that includes adequate protein and resistance training is advisable to preserve lean mass【2】【3】.  <br>• For longevity, the best evidence remains lifestyle patterns that reduce chronic disease risk: balanced diet, regular exercise, sleep hygiene, and avoidance of smoking.  IF can be one component of a broader healthy‑aging strategy, but it should not be presented as a proven “anti‑aging” cure. |\n\n**Bottom line:** Current human research shows that intermittent fasting improves a range of cardiometabolic biomarkers and activates pathways that are linked to longevity in animals, but it has not yet been shown to extend human lifespan.  Robust, long‑term trials or cohort studies that track mortality are needed before IF can be recommended as a longevity‑promoting intervention.",
+  "first_text_s": 29.693246960639954,
+  "model": "gpt-oss:20b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "intermittent fasting longevity human clinical studies 2026 review",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "intermittent fasting longevity cohort study 2025 UK Biobank",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "randomized controlled trial intermittent fasting longevity 2025",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Intermittent Fasting: Doctor Perspectives & 2026 Evidence",
+      "url": "https://topdoctormagazine.com/doctor/intermittent-fasting-doctor-perspectives-evidence/"
+    },
+    {
+      "n": 2,
+      "title": "Intermittent Fasting: What Research Shows in 2026",
+      "url": "https://acibademinternational.com/blog/intermittent-fasting-what-the-research-actually-shows-in-2026/"
+    },
+    {
+      "n": 3,
+      "title": "Intermittent fasting: Impact, mechanisms and cautions across ...",
+      "url": "https://www.nature.com/articles/s41430-026-01768-5"
+    },
+    {
+      "n": 4,
+      "title": "Intermittent and periodic fasting: molecular ... - Frontiers",
+      "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1915344/full"
+    },
+    {
+      "n": 5,
+      "title": "Intermittent and periodic fasting, longevity and disease - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8932957/"
+    },
+    {
+      "n": 6,
+      "title": "Estimation and implications of the genetic architecture of ...",
+      "url": "https://www.ukbiobank.ac.uk/publications/estimation-and-implications-of-the-genetic-architecture-of-fasting-and-non-fasting-blood-glucose/"
+    },
+    {
+      "n": 7,
+      "title": "BiOage Longevity: Intermittent Fasting Retreats in Greece and",
+      "url": "https://bioage-retreats.com/bioage-longevity/"
+    },
+    {
+      "n": 8,
+      "title": "Adherence to EAT-Lancet diet, biological aging, and life ...",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40339905/"
+    },
+    {
+      "n": 9,
+      "title": "Intermittent fasting may lengthen life expectancy | Inquirer",
+      "url": "https://technology.inquirer.net/93631/intermittent-fasting-may-contribute-to-prolonged-life-expectancy-study"
+    },
+    {
+      "n": 10,
+      "title": "Health research data for the world - UK Biobank",
+      "url": "https://www.ukbiobank.ac.uk/"
+    },
+    {
+      "n": 11,
+      "title": "Cardiometabolic and molecular adaptations to 6-month ... - Nature",
+      "url": "https://www.nature.com/articles/s41467-025-66366-8"
+    },
+    {
+      "n": 12,
+      "title": "Randomized controlled trial of once-per-week intermittent",
+      "url": "https://academic.oup.com/ehjopen/article/1/2/oeab026/6363797"
+    },
+    {
+      "n": 13,
+      "title": "The impact of intermittent fasting on body composition and ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12309044/"
+    },
+    {
+      "n": 14,
+      "title": "Randomized controlled trial of once-per-week intermittent",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35919268/"
+    },
+    {
+      "n": 15,
+      "title": "Does Intermittent Fasting Help You Live Longer? What Human ...",
+      "url": "https://www.gethealthspan.com/research/article/intermittent-fasting-longevity-evidence"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1410,
+  "total_s": 47.96523106098175,
+  "question_id": "fasting-longevity",
+  "contestant": "gpt-oss:20b",
+  "kind": "ollama"
+}

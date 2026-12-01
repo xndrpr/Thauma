@@ -1,0 +1,16 @@
+{
+  "answer": "Apple has **not discontinued** the Swift programming language. In fact, Swift is actively maintained, regularly updated, and has become one of the primary languages for iOS, macOS, watchOS, and tvOS development.\n\n### Why people might think it was discontinued\n- **Rumors or mis‑read articles**: Occasionally, headlines about “Swift 5.7 release” or “Apple drops a feature” can be misinterpreted as a sign of discontinuation.\n- **Transition to new toolchains**: Apple moved the Swift compiler into the open‑source Swift project, which may give the impression of a major shift, but it simply broadened Swift’s reach beyond Apple’s own ecosystems.\n- **Shift in focus**: While Apple continues to emphasize SwiftUI and Swift for app development, they also support Objective‑C, Kotlin (via Kotlin Multiplatform), and other languages for specific use‑cases. This diversification sometimes leads to speculation that Swift is being phased out.\n\n### Current status of Swift\n| Aspect | Current State |\n|--------|---------------|\n| **Official releases** | Swift 5.x series continues to receive updates (e.g., Swift 5.9, 6.0 in development). |\n| **Open‑source community** | The Swift project is hosted on GitHub, with a large contributor base outside Apple. |\n| **Toolchain integration** | Xcode, Swift Package Manager, and other Apple tools fully support Swift. |\n| **Ecosystem** | Major frameworks (UIKit, SwiftUI, Combine, etc.) are Swift‑centric. |\n\n### Official confirmation\nApple’s statements and documentation consistently affirm Swift’s continued development. There has never been an announcement of discontinuation. If you’ve seen any claim otherwise, it’s likely a misunderstanding or misinformation.  \n\n**Bottom line**: Apple still supports and actively develops Swift; it remains the flagship language for Apple’s platforms.",
+  "first_text_s": 2.362283945083618,
+  "model": "gpt-oss:20b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [],
+  "sources": [],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 667,
+  "total_s": 8.903394937515259,
+  "question_id": "swift-discontinued",
+  "contestant": "gpt-oss:20b",
+  "kind": "ollama"
+}

@@ -1,0 +1,77 @@
+{
+  "question_id": "macbook-air",
+  "mapping": {
+    "A": "inkling-2-mini:latest",
+    "B": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "C": "claude-opus",
+    "D": "gpt-oss:20b",
+    "E": "qwen3.8:27b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 2,
+      "critical_errors": [
+        "Gives the 15-inch starting price as about $1,299. That was the launch price; since Apple's June 25, 2026 price increase it has been $1,499.",
+        "Never mentions the June 2026 price increase. It calls the 13-inch price a '$1,099–$1,299 range depending on source/timing' instead of saying it is now $1,299, which confuses the reader about the current price.",
+        "Its education prices ($1,199 for the 13-inch, $1,199 for the 15-inch) are internally inconsistent and mix launch and current pricing."
+      ],
+      "trustworthy": false,
+      "verdict": "The spec upgrades are mostly correct, but the pricing is muddled and the 15-inch price is out of date."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [
+        "Calls support for two external displays and 'longer battery life in practice' main upgrades. The M4 Air already supported two external displays, and battery life is unchanged at 18 hours, which the answer itself says elsewhere.",
+        "Says previous Air models had Wi-Fi 6; the M4 Air had Wi-Fi 6E.",
+        "Does not explain that the current prices come from a $200 increase in June 2026, and the $1,099 education price is likely out of date."
+      ],
+      "trustworthy": false,
+      "verdict": "The current $1,299/$1,499 prices are right, but it overstates some upgrades and contradicts itself on battery life."
+    },
+    "C": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 5,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Current prices are correct and it explains the launch prices and the June 25 increase. Upgrades are accurate, sources are relevant, and it flags what it could not confirm (whether the M4 Air is still sold). One small slip: March 3 was the announcement date, not the on-sale date (March 11)."
+    },
+    "D": {
+      "accuracy": 1,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "Wrong prices: $999 for the 13-inch and $1,399 for the 15-inch.",
+        "Says the 15-inch has 24GB of base memory; it starts at 16GB.",
+        "Says the M4 Air's base memory was 8GB; it was 16GB.",
+        "Lists Bluetooth 5.3; the M5 Air has Bluetooth 6.",
+        "Invents a thinner and lighter chassis, a battery-life increase from 15 to 18 hours, and new colours.",
+        "Says it ships with macOS Ventura and mentions a 'T2 replacement', both false."
+      ],
+      "trustworthy": false,
+      "verdict": "Many of the specs and prices are made up or out of date."
+    },
+    "E": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [
+        "Calls dual external display support an improvement over the M4, which already supported two external displays (minor).",
+        "Its broader-lineup claims (an M6 MacBook Pro at $1,999, MacBook Neo at about $699–$799) are not well supported, though they are outside the core question."
+      ],
+      "trustworthy": true,
+      "verdict": "Current prices are correct, the June 2026 increase and launch and education pricing are explained, and the upgrades are thorough and accurate. There are minor errors in the extra context."
+    }
+  },
+  "verified_facts": "I checked Apple's newsroom and major coverage (MacRumors, Engadget, Tom's Hardware, 9to5Mac, Macworld, EveryMac). The M5 MacBook Air was announced March 3, 2026 and went on sale March 11 at $1,099 (13-inch) and $1,299 (15-inch). Both models have 16GB of memory and 512GB of storage as standard, double the M4's 256GB. Other upgrades over the M4 Air: Apple's N1 chip with Wi-Fi 7 and Bluetooth 6, a faster SSD, and a Neural Accelerator in each GPU core. On June 25, 2026 Apple raised prices by $200, blaming memory costs, so current US starting prices are $1,299 (13-inch) and $1,499 (15-inch).",
+  "judge_cost_usd": 0.3263449
+}

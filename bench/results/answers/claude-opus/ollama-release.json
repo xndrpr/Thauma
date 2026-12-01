@@ -1,0 +1,17 @@
+{
+  "model": "opus",
+  "state": "done",
+  "answer": "The latest stable Ollama release is **v0.40.19**, published November 26, 2026. It's a small maintenance release with three changes, according to the official GitHub release notes [1]:\n\n- **inkling2 speedups:** faster handling of short conversation histories, plus draft proposals and conversation snapshots (#19881, @dhiltgen).\n- **MLX runner:** Engram history buffers are now compacted, which should reduce memory use on Apple Silicon (#19913, @pdevine).\n- **llama-server bumped:** the bundled llama-server dependency was updated (#19917, @pdevine).\n\nThe notes only list pull request titles, so they don't explain these changes in more detail. Oddly, the release's \"full changelog\" link compares v0.40.18 to v0.40.19-rc0 rather than the final tag, so it might not show every commit.\n\nA pre-release, **v0.40.20-rc0** (November 28), is also out. Its only listed change is another llama-server bump [2].\n\nThird-party trackers name different versions as the latest, such as v0.33.2 [5] or v0.40.18 [4]. Those pages are out of date. Wikipedia agrees that v0.40.19 is the current stable release [3]. For larger recent features, see the earlier 0.40.x releases: v0.40.4 added decision models to the CLI (yes/no questions, classification, rubric scoring), v0.40.9 brought Flint to Linux and Windows, and v0.40.11 added speech generation on macOS through `ollama run` [6].\n\nSources:\n1. [Ollama GitHub – latest release](https://github.com/ollama/ollama/releases/latest)\n2. [Ollama GitHub – releases](https://github.com/ollama/ollama/releases)\n3. [Ollama – Wikipedia](https://en.wikipedia.org/wiki/Ollama)\n4. [ollamaherd.com – Ollama release notes](https://ollamaherd.com/guides/ollama-release-notes)\n5. [localaimaster.com – Ollama version history](https://localaimaster.com/blog/ollama-version-history)\n6. [Model Drop – Ollama updates](https://modeldrop.co/updates/ollama/)",
+  "total_s": 33.35793614387512,
+  "cost_usd": 0.20336362,
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "num_turns": 4,
+  "sources": [],
+  "searches": [],
+  "question_id": "ollama-release",
+  "contestant": "claude-opus",
+  "kind": "claude"
+}

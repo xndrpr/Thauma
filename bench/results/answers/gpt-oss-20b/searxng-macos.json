@@ -1,0 +1,88 @@
+{
+  "answer": "**Running SearXNG on macOS — without Docker and with a JSON‑API**\n\nBelow is a minimal, step‑by‑step recipe that gets a self‑hosted SearXNG instance up on a Mac (macOS 13 or later) and exposes the public JSON API that you can hit from any script, LLM, or front‑end.\n\n> **TL;DR**  \n> ```bash\n> brew install python node go\n> git clone https://github.com/searxng/searxng.git\n> cd searxng\n> python3 -m venv .venv\n> source .venv/bin/activate\n> pip install -e .\n> mkdir -p config\n> cp utils/templates/etc/searxng/settings.yml config/settings.yml\n> # edit config/settings.yml (see below)\n> export SEARXNG_SETTINGS_PATH=\"$(pwd)/config/settings.yml\"\n> gunicorn searxng:app --workers 1 --bind 127.0.0.1:8080\n> ```\n> Open http://127.0.0.1:8080/ in a browser, and test the JSON API with  \n> `curl 'http://127.0.0.1:8080/search?q=python&format=json' | jq .`\n\n---\n\n## 1. Install the basic tools\n\n```bash\n# Homebrew is the easiest way to get everything you need\nbrew install python node go\n```\n\n* **Python 3** – required for SearXNG’s code and dependencies.  \n* **Node.js** – not strictly needed for the core engine, but it is part of the “build‑from‑source” helper scripts in the repo and is required if you want to use the optional image‑proxy.  \n* **Go** – only needed if you want to build the optional Valkey/Redis client or other Go‑based utilities.  It can be omitted; the engine itself runs purely in Python.\n\n> If you already have a working `python3` installation, skip the Homebrew install.\n\n---\n\n## 2. Clone the repository and create a virtual environment\n\n```bash\ngit clone https://github.com/searxng/searxng.git\ncd searxng\n\n# Optional: use a dedicated directory for the instance\nmkdir ~/searxng\ncd ~/searxng\ngit clone https://github.com/searxng/searxng.git\n```\n\n```bash\npython3 -m venv .venv\nsource .venv/bin/activate\n```\n\n> **Why a virtualenv?**  \n> Keeps SearXNG’s dependencies isolated from the rest of the system and makes upgrades painless.\n\n---\n\n## 3. Install SearXNG’s Python packages\n\n```bash\n# The “-e” flag installs the repo in “editable” mode so you can\n# change the source code and see the changes immediately.\npip install -e .\n```\n\n> The `pip install -e .` command pulls all Python dependencies listed in `requirements.txt`.  \n> If you run into a missing C‑extension, the system may need the *Command Line Tools*:\n> ```bash\n> xcode-select --install\n> ```\n\n---\n\n## 4. Create a configuration file\n\n```bash\nmkdir -p config\ncp utils/templates/etc/searxng/settings.yml config/settings.yml\n```\n\nEdit `config/settings.yml` to enable the JSON API and tune the instance to your needs.\n\n```yaml\n# --- Basic settings ----------------------------------------------------------\nserver:\n  method: POST        # POST is recommended for API clients; GET works for browsers\n  limiter: false      # Disable rate limiting for local dev (turn on for production)\n  secret_key: \"CHANGE_ME_TO_A_RANDOM_STRING\"  # Generate a 32‑byte random string\n\n# --- Search options ----------------------------------------------------------\nsearch:\n  formats: [html, json, csv, rss]  # Include json so /search?format=json works\n\n# --- Optional: expose a local Valkey/Redis instance --------------------------------\n# If you want a local cache, install Valkey/Redis and point here\n# cache:\n#   url: \"redis://127.0.0.1:6379\"\n\n# --- UI tweaks ---------------------------------------------------------------\n# public_instances: ...  # Optional: point to public instances if you want a fallback\n\n# --- Security --------------------------------------------------------------------\n# Uncomment the following to enable CSRF protection for POST requests\n# csrf_protection: true\n```\n\n> **How to generate a secret key?**  \n> ```bash\n> python -c \"import secrets; print(secrets.token_urlsafe(32))\"\n> ```\n\n---\n\n## 5. Point SearXNG to the config file\n\n```bash\nexport SEARXNG_SETTINGS_PATH=\"$(pwd)/config/settings.yml\"\n```\n\n> You can add the export to your `~/.bash_profile`, `~/.zshrc`, or a dedicated launch script so it’s always set.\n\n---\n\n## 6. Start the web server\n\nThe simplest, production‑ready way is to run **Gunicorn** (a WSGI HTTP server).  \nYou could also use **uWSGI** or the built‑in Flask development server, but Gunicorn gives you more control and works out‑of‑the‑box on macOS.\n\n```bash\ngunicorn searxng:app --workers 1 --bind 127.0.0.1:8080\n```\n\n* `--workers 1` – one worker is enough for a local dev instance.  \n* `--bind 127.0.0.1:8080` – exposes the service on port 8080; change the port if you prefer.\n\nYou should now see logs similar to:\n\n```\n[2026-12-01 12:34:56 +0000] [1] [INFO] Starting gunicorn 22.0\n[2026-12-01 12:34:56 +0000] [1] [INFO] Listening at: http://127.0.0.1:8080 (1)\n[2026-12-01 12:34:56 +0000] [1] [INFO] Using worker: sync\n```\n\nOpen a browser and go to `http://127.0.0.1:8080/`.  \nYou should see the SearXNG UI.\n\n---\n\n## 7. Test the JSON API\n\n```bash\ncurl 'http://127.0.0.1:8080/search?q=python&format=json' | jq .\n```\n\nYou should see output similar to:\n\n```json\n{\n  \"search_id\": \"abc123\",\n  \"results\": [\n    {\n      \"title\": \"Python.org – The official Python website\",\n      \"url\": \"https://www.python.org/\",\n      \"snippet\": \"Python is a programming language that lets you work quickly …\",\n      \"engine\": \"python\"\n    },\n    …\n  ],\n  \"engine_stats\": {\n    \"total_results\": 42,\n    \"page_number\": 1,\n    \"query_time\": 0.23\n  }\n}\n```\n\n*The `search` endpoint accepts the same query parameters as the UI: `q`, `format`, `categories`, `language`, `pageno`, `safesearch`, etc.*  \nFor a full list of parameters, see the [Search API documentation](https://docs.searxng.org/dev/search_api.html)[5].\n\n---\n\n## 8. (Optional) Persist the instance\n\nIf you want to keep the instance running after you log out, you can:\n\n* Create a **Launch Agent** (`~/Library/LaunchAgents/com.searxng.plist`) that starts Gunicorn with the environment variables you set.  \n* Use **Docker‑less** container tooling such as **Podman** or **k3s** if you prefer an isolated runtime.  \n* Or simply keep a terminal open.\n\n---\n\n### Common pitfalls and quick fixes\n\n| Symptom | Cause | Fix |\n|---------|-------|-----|\n| `ImportError: No module named ...` | Virtualenv not activated | `source .venv/bin/activate` |\n| `ERROR: Cannot bind 127.0.0.1:8080` | Port already in use | Kill the old process (`lsof -i :8080`) or choose another port |\n| JSON 403 Forbidden | `formats` missing `json` in `settings.yml` | Add `json` to the `search.formats` list |\n| No results | `server.limiter` set to `True` | Disable limiter in dev (`server.limiter: false`) |\n\n---\n\n## 9. Summary\n\n1. Install **Python, Node, Go** via Homebrew.  \n2. Clone SearXNG, create a virtualenv, `pip install -e .`.  \n3. Copy the example config, edit it to enable JSON (`formats: [html, json, …]`) and set a secret key.  \n4. Export `SEARXNG_SETTINGS_PATH` to point to your `settings.yml`.  \n5. Run `gunicorn searxng:app --workers 1 --bind 127.0.0.1:8080`.  \n6. Hit the API with `format=json` to consume JSON results.\n\nThat’s it—your SearXNG instance is running locally, fully self‑hosted, and exposes a clean JSON search API without Docker. Happy searching!",
+  "first_text_s": 26.35611593723297,
+  "model": "gpt-oss:20b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG macOS without Docker enable JSON API how to run",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "install searxng macos without docker python virtualenv",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "gitmanual.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Installation container - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 2,
+      "title": "Revisions · SearXNG local setup with JSON API — config ...",
+      "url": "https://gist.github.com/syntaxhacker/8c27f168d609cc690983fa4c26e3dd47/revisions?source=1"
+    },
+    {
+      "n": 3,
+      "title": "docker - Error while enabling the Searxng as web search engine",
+      "url": "https://stackoverflow.com/questions/79043814/error-while-enabling-the-searxng-as-web-search-engine-in-open-web-ui"
+    },
+    {
+      "n": 4,
+      "title": "Can not get json format using API from a docker container #4470",
+      "url": "https://github.com/searxng/searxng/discussions/4470"
+    },
+    {
+      "n": 5,
+      "title": "Search API - SearXNG Documentation (2026.11.28+d96f0ec9b)",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 6,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 7,
+      "title": "Installation - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/admin/installation.html"
+    },
+    {
+      "n": 8,
+      "title": "SearXNG/Installation - Wikibooks, open books for an open world",
+      "url": "https://en.wikibooks.org/wiki/SearXNG/Installation"
+    },
+    {
+      "n": 9,
+      "title": "Installation Script install fails (msgspec) #5343 - searxng - GitHub",
+      "url": "https://github.com/searxng/searxng/issues/5343"
+    },
+    {
+      "n": 10,
+      "title": "How to install searxng on macOS (searxng/searxng) · gitmanual",
+      "url": "https://gitmanual.com/searxng/searxng/macos"
+    },
+    {
+      "n": 11,
+      "title": "gitmanual.com",
+      "url": "https://gitmanual.com/searxng/searxng/macos"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1120,
+  "total_s": 59.71521699428558,
+  "question_id": "searxng-macos",
+  "contestant": "gpt-oss:20b",
+  "kind": "ollama"
+}

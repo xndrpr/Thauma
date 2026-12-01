@@ -1,0 +1,88 @@
+{
+  "answer": "Apple has **not** discontinued Swift — it remains Apple's primary language for all its platforms (iOS, macOS, tvOS, watchOS, visionOS) and continues to be actively developed under the open-source Apache 2.0 license since version 2.2 [11]. The premise of the question is false: Swift has not been discontinued.\n\nThat said, there have been periods when development momentum slowed or was refocused:\n\n- **Pre-release versions (1.x–3.0):** Early releases like Swift 1.x were proprietary and Apple controlled everything. Swift moved to open source in December 2015 [11], but the early previews were not source-compatible with future releases, and some of the design changes introduced between 2.x and 3.0 (a \"source-breaking\" major overhaul) slowed down adoption — a common pattern when a language is being fundamentally redesigned.\n- **Swift 4+ / Swift 5:** After Swift 3's source-incompatible redesign, Apple stabilized on the Swift 4/5 line and kept evolving it slowly. The language has continued to improve steadily (e.g., protocol-oriented programming, concurrency in Swift 5.5+, strict concurrency, macros), so \"discontinuation\" is not accurate.\n- **Ecosystem dynamics:** Some developers feel Swift's momentum lags behind newer languages like Rust or Zig for systems work [3], but that reflects a shift in developer preference and ecosystem adoption, not the language being discontinued.\n\n**Bottom line:** Swift was never discontinued. It is Apple's actively maintained, open-source programming language used across its entire platform family today. If you're asking about a specific period of reduced activity (e.g., between Swift 2.x and 3.0), that was due to an intentional source-breaking redesign and stabilization phase, not abandonment [11].",
+  "first_text_s": 12.13897705078125,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Apple discontinued Swift programming language",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple discontinued Swift 3 timeline why stopped development",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "en.wikipedia.org",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 2,
+      "title": "Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/"
+    },
+    {
+      "n": 3,
+      "title": "Apple's programming language is dwindling! - Using Swift",
+      "url": "https://forums.swift.org/t/apple-s-programming-language-is-dwindling/74321"
+    },
+    {
+      "n": 4,
+      "title": "Is Apple’s Swift Programming Language Out of Date?",
+      "url": "https://sowft.com/blog/is-apples-swift-programming-language-out-of-date/"
+    },
+    {
+      "n": 5,
+      "title": "Swift (programming language) - WikiZero",
+      "url": "https://www.wikizero.org/wiki/en/Swift_(programming_language)"
+    },
+    {
+      "n": 6,
+      "title": "Swift 3.0 Release Process | Swift.org",
+      "url": "https://www.swift.org/blog/swift-3.0-release-process/"
+    },
+    {
+      "n": 7,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 8,
+      "title": "Obtaining service for your Apple product after an expired warranty",
+      "url": "https://support.apple.com/en-us/102772"
+    },
+    {
+      "n": 9,
+      "title": "The Complete History of iOS Development (So Far)",
+      "url": "https://nativitymobile.com/blog/the-complete-history-of-ios-development-so-far/"
+    },
+    {
+      "n": 10,
+      "title": "Swift Language Version History",
+      "url": "https://swiftprogramming.com/swift-language-version-history/"
+    },
+    {
+      "n": 11,
+      "title": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 16.34167504310608,
+  "question_id": "swift-discontinued",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

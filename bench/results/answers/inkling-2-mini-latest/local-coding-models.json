@@ -1,0 +1,118 @@
+{
+  "answer": "Short answer: for **<30B total parameters**, the strongest recent picks are **Mistral Devstral Small 2 (24B dense)** and **OpenAI gpt-oss-20b (~21B total / ~3.6B active)**, with **Qwen2.5-Coder 14B** and **DeepSeek-R1/Coder-Distill 7–14B** as solid sub-30B fallbacks. [4][5]\n\n| Model (total params) | Best use | Evidence / caveat |\n|---|---|---|\n| **Devstral Small 2 — 24B dense** | Best all-round agentic coder under 30B | Vendor-reported **68.0% SWE-bench Verified**; fits a single ~24GB consumer GPU; Apache 2.0. Treat the score as vendor-reported, not independently audited. [4][5] |\n| **gpt-oss-20b — ~21B total** | Memory-efficient agentic coding / tool use on one GPU | Reported **60.7% SWE-bench Verified**; ~16GB VRAM; Apache 2.0. [4][5] |\n| **Qwen2.5-Coder 7B / 14B** | Best all-round local coder if you can stretch to ~32B | Apache 2.0; 14B is the sweet spot for 12–16GB cards; the 32B variant is **not** under 30B. [4] |\n| **DeepSeek-Coder / R1-Distill 7B–14B** | Reasoning-heavy code/refactors | MIT weights (Coder v1 custom); strong small-coder option, but fewer independent SWE-bench numbers than Devstral/gpt-oss. [4] |\n| **GLM Z1 9B** | Agentic coding on consumer hardware | MIT; small but fewer independent scores. [4] |\n| **Codestral ~22B** | Fast fill-in-the-middle autocomplete | Excellent for personal use, but **non-commercial (MNPL)** license — avoid for shipped products. [4] |\n| **Yi-Coder 1.5B / 9B** | Tiny long-context coder | Apache 2.0, 128K-ish context, but much weaker on agentic work. [4] |\n\nImportant boundary: **Qwen3-Coder-30B / Qwen3-Coder-Next / Devstral 2 / Nemotron 3 Super / GLM-5.2 / DeepSeek V4-Pro are not “under 30B”** — they are 30B+ total (or far larger), and the 30B/80B/123B/744B models are the ones leading the headline SWE-bench numbers. Qwen3-Coder-Next (~71.3% Verified via OpenHands) and Devstral 2 (72.2% vendor-reported) beat the sub-30B field, but they exceed 30B total params. [5]\n\nAlso read the benchmark carefully: SWE-bench **Verified** and **Pro** are different tests (Pro is harder), and many top numbers are vendor-reported rather than third-party audited. The community llm-bench result for qwen3-coder:30b is ~59.8/100 coding and ~55.9/100 agentic, but that’s a 30B-class borderline model, not a sub-30B one. [5][6]\n\n**Practical pick:** if you want the best sub-30B coding model today and have one consumer GPU, choose **Devstral Small 2 (24B)**; if you need maximum memory efficiency and tool use on ~16GB, choose **gpt-oss-20b**; if you want Apache-licensed Qwen and are fine with 32B, step up to **Qwen3-Coder-30B** — but strictly under 30B, stay with Devstral Small 2 / gpt-oss-20b. [4][5]",
+  "first_text_s": 74.3941810131073,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best open-weight coding models under 30B parameters benchmarks 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "open source coding LLM 30B 2026 SWE-bench benchmarks Qwen3 Coder",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "kilo.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "layer3labs.io",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "digitalapplied.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "onyx.app",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Self-Hosted LLM Leaderboard 2026 | Open-Weight Model ...",
+      "url": "https://onyx.app/self-hosted-llm-leaderboard"
+    },
+    {
+      "n": 2,
+      "title": "Best Open-Weight AI Models for Coding (2026) - Kilo",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 3,
+      "title": "Open-Source LLM Leaderboard 2026: 90 Models Ranked",
+      "url": "https://benchlm.ai/best/open-source"
+    },
+    {
+      "n": 4,
+      "title": "Best Local LLM for Coding in 2026 (Ranked by VRAM)",
+      "url": "https://www.layer3labs.io/guides/best-local-llm-for-coding"
+    },
+    {
+      "n": 5,
+      "title": "Best Open-Weight Coding Models to Self-Host in 2026",
+      "url": "https://www.digitalapplied.com/blog/best-open-weight-coding-models-self-host-hardware-match-2026"
+    },
+    {
+      "n": 6,
+      "title": "qwen3-coder:30b Benchmarks: Speed, VRAM & Quality | llm-bench.io",
+      "url": "https://llm-bench.io/models/qwen3-coder-30b"
+    },
+    {
+      "n": 7,
+      "title": "SWE-bench Leaderboards",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "n": 8,
+      "title": "Qwen3-Coder-Next Technical Report - arXiv.org",
+      "url": "https://arxiv.org/pdf/2603.00729"
+    },
+    {
+      "n": 9,
+      "title": "Qwen3 Coder Performance Evaluation: A Comparative Analysis ...",
+      "url": "https://eval.16x.engineer/blog/qwen3-coder-evaluation-results"
+    },
+    {
+      "n": 10,
+      "title": "General Compute — Qwen3-Coder: The Best Open-Source Coding ...",
+      "url": "https://www.generalcompute.com/blog/qwen3-coder-the-best-open-source-coding-model"
+    },
+    {
+      "n": 11,
+      "title": "kilo.ai",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 12,
+      "title": "layer3labs.io",
+      "url": "https://www.layer3labs.io/guides/best-local-llm-for-coding"
+    },
+    {
+      "n": 13,
+      "title": "digitalapplied.com",
+      "url": "https://www.digitalapplied.com/blog/best-open-weight-coding-models-self-host-hardware-match-2026"
+    },
+    {
+      "n": 14,
+      "title": "onyx.app",
+      "url": "https://onyx.app/self-hosted-llm-leaderboard"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 7612,
+  "total_s": 93.3030960559845,
+  "question_id": "local-coding-models",
+  "contestant": "inkling-2-mini:latest",
+  "kind": "ollama"
+}

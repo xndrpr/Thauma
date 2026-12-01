@@ -5,3 +5,8 @@ build/
 .build-tests/
 bench/results/claude-workdir/
 bench/results-*.log
+
+# Personal benchmark questions and their results: never commit
+bench/questions-mine.json
+bench/results-mine/
+bench/results-mine-*.log

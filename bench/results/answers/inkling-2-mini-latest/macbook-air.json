@@ -1,0 +1,143 @@
+{
+  "answer": "As of November 30, 2026, the current MacBook Air lineup is the M5 generation — 13‑inch and 15‑inch models, in sky blue, midnight, starlight, and silver.\n\n**Lineup & starting US prices**\n- **13‑inch MacBook Air with M5** — Apple’s store lists it starting at **$1,299** (16GB RAM / 512GB SSD, 8‑core GPU; education pricing around $1,199). Note: launch coverage from March 2026 cited a $1,099 US starting price ($999 education), but Apple’s current store price appears to be $1,299; Amazon had it at $999 on November 28, 2026.\n- **15‑inch MacBook Air with M5** — starting around **$1,299** at launch (education $1,199), configurable up to 4TB; Apple’s current store listings (e.g., 24GB/512GB) run higher.\n\nSo the practical answer: the 13‑inch is in the **$1,099–$1,299** range depending on source/timing, and the 15‑inch starts in the **$1,299** range.\n\n**Main upgrades over the previous generation (M4 MacBook Air, March 2025)**\n- **M5 chip** (10‑core CPU, 8‑ or 10‑core GPU with Neural Accelerator in each core): up to 4x faster AI tasks vs M4, ~1.9x faster Topaz AI video enhancement, 1.5x faster Blender ray‑tracing and Affinity image processing, 153GB/s memory bandwidth (+28% vs M4).\n- **Double starting storage**: 512GB base (up from 256GB), faster SSD (2x read/write), configurable up to 4TB (was 2TB).\n- **Wi‑Fi 7 and Bluetooth 6** via Apple’s new N1 wireless chip.\n- 15‑inch model retains the same 15.3‑inch Liquid Retina design; 13‑inch is 13.6‑inch, 500‑nit, up to 18 hours battery, 12MP Center Stage camera, 2× Thunderbolt 4, fanless — largely unchanged from M4 generation.\n\nCaveat: prices are current as of late November/December 2026 and can vary by configuration and retailer; education pricing is lower for eligible students/educators.",
+  "first_text_s": 46.144514083862305,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "current MacBook Air lineup 2026 starting US prices upgrades M4 M5",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple MacBook Air 2026 release price lineup",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "apple.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "pcguide.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "site:apple.com/macbook-air/ M5 MacBook Air from $1,099 $1,299",
+      "state": "done(count: 2)"
+    },
+    {
+      "fetch": false,
+      "query": "MacBook Air M5 price $1,099 $1,299 education $999 $1,199 2026",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Apple introduces the new MacBook Air with M5 - Apple",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "n": 2,
+      "title": "Apple MacBook Air M5 Tipped for Early 2026 Launch: What to",
+      "url": "https://www.smartprix.com/bytes/apple-macbook-air-m5-tipped-for-early-2026-launch-what-to-expect/"
+    },
+    {
+      "n": 3,
+      "title": "MacBook Neo, iPhone 17e, iPad Air with M4, MacBook Air with ...",
+      "url": "https://www.apple.com/newsroom/2026/03/macbook-neo-iphone-17e-ipad-air-with-m4-and-more-are-now-available/"
+    },
+    {
+      "n": 4,
+      "title": "M5 MacBook Pro And M5 MacBook Air Nearing Mass Production, But",
+      "url": "https://wccftech.com/apple-prepping-m5-macbook-pro-and-m5-macbook-air-2025-launch-uncertain/"
+    },
+    {
+      "n": 5,
+      "title": "MacBook Air M5 vs M4: Which MacBook Air to Buy in 2026",
+      "url": "https://the-gadgeteer.com/2026/05/25/macbook-air-m5-vs-macbook-air-m4/"
+    },
+    {
+      "n": 6,
+      "title": "Apple MacBook Air Series Price List (Dec 2026) | Smartprix",
+      "url": "https://us.smartprix.com/laptops/macbook-air-series-list"
+    },
+    {
+      "n": 7,
+      "title": "Apple MacBook Lineup (2026): Complete Comparison Guide",
+      "url": "https://www.macprices.net/apple-macbook-lineup-2026-complete-comparison-guide/"
+    },
+    {
+      "n": 8,
+      "title": "Apple introduces the new MacBook Air with M5 - Apple",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "n": 9,
+      "title": "M6 MacBook Air: Release Date, Pricing, and What to Expect",
+      "url": "https://www.macrumors.com/2026/06/18/m6-macbook-air-release-date-pricing-what-to-expect/"
+    },
+    {
+      "n": 10,
+      "title": "MacBook Air M5 release date, specs, and price - PC Guide",
+      "url": "https://www.pcguide.com/laptop/macbook-air-m5-release-date-specs-price/"
+    },
+    {
+      "n": 11,
+      "title": "apple.com",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "n": 12,
+      "title": "pcguide.com",
+      "url": "https://www.pcguide.com/laptop/macbook-air-m5-release-date-specs-price/"
+    },
+    {
+      "n": 13,
+      "title": "MacBook Air 13-inch and MacBook Air 15-inch - Apple",
+      "url": "https://www.apple.com/macbook-air/"
+    },
+    {
+      "n": 14,
+      "title": "MacBook Air - Tech Specs - Apple",
+      "url": "https://www.apple.com/macbook-air/specs/"
+    },
+    {
+      "n": 15,
+      "title": "Buy MacBook Air - Education - Apple",
+      "url": "https://www.apple.com/us-edu/shop/buy-mac/macbook-air"
+    },
+    {
+      "n": 16,
+      "title": "Buy MacBook Air - Apple",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air"
+    },
+    {
+      "n": 17,
+      "title": "13-inch M5 MacBook Air hits $999, $300 off and $200 under ...",
+      "url": "https://www.macobserver.com/deals/m5-macbook-air-13-inch-deal-999/"
+    },
+    {
+      "n": 18,
+      "title": "Amazon.com: Apple 2026 MacBook Air 13-inch Laptop with M5 ...",
+      "url": "https://www.amazon.com/Apple-2026-MacBook-13-inch-Laptop/dp/B0GR1493ZV"
+    },
+    {
+      "n": 19,
+      "title": "MacBook Air M5 Price Guide 2026: Deals & Configurations",
+      "url": "https://problack.co/blogs/macbook-air-m5-price-guide-2026"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 2542,
+  "total_s": 57.29123306274414,
+  "question_id": "macbook-air",
+  "contestant": "inkling-2-mini:latest",
+  "kind": "ollama"
+}

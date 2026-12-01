@@ -1,0 +1,218 @@
+{
+  "answer": "# Kagi vs Brave Search vs DuckDuckGo: Privacy & Search Quality\n\n## Quick comparison\n\n| | **Kagi** | **Brave Search** | **DuckDuckGo** |\n|---|---|---|---|\n| Price | Paid (~$5–25/mo) | Free (optional ad-free Premium ~$3/mo) | Free |\n| Index source | Own indexes (Teclis + TinyGem news index) + anonymized calls to major providers (Mojeek, Brave, Yandex, etc.) | Own independent index (~40B pages claimed), built with own crawler + opt-in anonymous browsing data (Web Discovery Project) | Largely Bing for links/images, plus its own crawler |\n| Ads | None | Free tier has private ads; ad-free premium | Yes, via Microsoft |\n| Tracking | Minimal — no click tracking, no ads/trackers | Minimal — no profiling; de-identified query logging | None stored — no IP/cookie/history |\n| AI features | Optional (Quick Answers, Summarize), proxied | Ask Brave (processed server-side) | AI chat separate; \"No-AI\" mode |\n\n## Privacy\n\n**Kagi** takes the strongest \"you are the customer\" stance. It loads no analytics or telemetry, doesn't track which result you click, stores only minimal cookies, and proxies media/Assistant queries through its servers so third parties never see your IP or context. It also offers provable anonymity paths: pseudonymous email, cryptocurrency payment, Tor access, and the Privacy Pass protocol [1]. The trade-off: it's a paid service, so basic account/payment data exists — and anonymity requires deliberately choosing those options rather than being default [2].\n\n**Brave Search** is private by default. It deletes IP addresses within seconds and stores only de-identified query data (query text, device platform, OS, country, language, date) — queries are never grouped by user, device, or IP, and nothing is used to profile you [5]. Local results use your IP transiently without storing it, and ad measurement is anonymous. Caveats: Ask Brave processes your request on its servers, and its index leans partly on opt-in Web Discovery Project contributions — coverage depends on users turning that on [5][7]. (Note: in November 2026, The New York Times sued Brave alleging it copied paywalled articles; this is an unresolved allegation, not a ruling [7].)\n\n**DuckDuckGo** is the strongest on \"no history, ever.\" It doesn't store IPs, cookies, or a search/browsing history by architecture — it's \"privacy by design\" — and uses only anonymous A/B-test pings (with `&atb` parameters) to measure product changes [8][14]. The VPN no-log policy was independently audited in 2025–26 and validated [12]. Caveats: it's funded partly by Microsoft, and its browser/search trackers controversy in 2025 led to increased user controls and transparency reporting [13]. Privacy is strong but partly depends on the product surface (browser vs. standalone search).\n\n## Search quality\n\n**Kagi** is the most curated. Each query fans out to ~a dozen sources — its own indexes plus providers, vertical sources (Wolfram Alpha, Apple, Wikipedia, Open Meteo, Yelp, TripAdvisor) and specialists like Marginalia — and applies algorithms that down-rank ad-heavy/tracker-heavy sites and promote small-web, independent content [2]. This produces distinctive, humane results, though coverage of mainstream/local/niche queries leans on third-party providers, so it's not magically more complete than Google [2][7].\n\n**Brave Search** is the only truly independent, web-scale index of the three (aside from Kagi's own indexes). It's \"nearly comparable\" to Google on general queries and avoids Google's personalization, but it's still smaller and less mature — gaps appear on niche queries, less common languages, local business data, and advanced verticals like maps/image search [6][10]. Ranking quality is community-driven (Goggles lets users customize ranking), and the optional Google Fallback Mixing feature exists for users who want mainstream results [5].\n\n**DuckDuckGo** is free and genuinely usable, but it largely repackages Bing's index rather than ranking independently — so quality is inheritable from Bing, including its spam/ranking choices [7][9]. In a fixed 12-query desktop test, DuckDuckGo No-AI scored 55/60 (vs. Google's 58) — the strongest fully-tested free alternative, though it still trails Google on esoteric/complex queries and is harder to read [9][22]. It does beat Google/Bing on not filtering results by your history — no filter bubble [14].\n\n## Bottom line\n\n- **Best overall privacy, no ads, you're willing to pay:** Kagi — strong anonymity options and the most opinionated quality control, at a real monthly cost and with some dependence on third-party sources.\n- **Best free privacy + independent index:** Brave Search — free, independent, no profiling, though smaller index and ads in the free tier.\n- **Best free, simplest, no-history option:** DuckDuckGo — strongest \"we don't track you\" architecture, but results are largely Bing's, and it's Microsoft-funded.\n\nIf you want maximum independence and don't mind paying, Kagi; if you want free and indie-indexed, Brave; if you want free, no-tracking, no-history, and accept Bing-derived quality, DuckDuckGo. For maps/shopping/niche verticals, none fully replaces Google — most users pair one of these as default with a mainstream engine for those tasks [9].",
+  "first_text_s": 101.35623490810394,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Kagi search privacy features search quality independent index",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Brave Search privacy independent search index no tracking",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "DuckDuckGo privacy independent search quality 2025",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Kagi search sources which search engines Google Bing DuckDuckGo",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "DuckDuckGo search quality compared Google Bing index",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Brave Search quality vs Google independent index comparison",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "help.kagi.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "vucense.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Kagi Search - Better search results. No ads.",
+      "url": "https://kagi.com/"
+    },
+    {
+      "n": 2,
+      "title": "Privacy - Kagi Search",
+      "url": "https://kagi.com/privacy"
+    },
+    {
+      "n": 3,
+      "title": "Kagi: The Paid Search Engine Promising Privacy & Unbiased Results",
+      "url": "https://www.howtogeek.com/would-you-pay-for-a-search-engine-kagi-thinks-so/"
+    },
+    {
+      "n": 4,
+      "title": "Search Sources | Kagi's Docs",
+      "url": "https://help.kagi.com/kagi/search-details/search-sources.html"
+    },
+    {
+      "n": 5,
+      "title": "Kagi Search - A Premium Search Engine",
+      "url": "https://kagi.com/?focus=1"
+    },
+    {
+      "n": 6,
+      "title": "Private Search Engine - Brave Search",
+      "url": "https://search.brave.com/"
+    },
+    {
+      "n": 7,
+      "title": "Brave Search privacy notice | Brave Search",
+      "url": "https://search.brave.com/help/privacy-policy"
+    },
+    {
+      "n": 8,
+      "title": "Brave Search privacy notice | Brave Search",
+      "url": "https://safe.search.brave.com/help/privacy-policy"
+    },
+    {
+      "n": 9,
+      "title": "What is Brave Search? | Brave",
+      "url": "https://brave.com/search/"
+    },
+    {
+      "n": 10,
+      "title": "Brave Search Index & the Right to be Forgotten & to",
+      "url": "https://search.brave.com/help/brave-search-index-right-to-be-forgotten"
+    },
+    {
+      "n": 11,
+      "title": "DuckDuckGo - Protection. Privacy. Peace of mind.",
+      "url": "https://duckduckgo.com/"
+    },
+    {
+      "n": 12,
+      "title": "What Steps Has DuckDuckGo Taken to Strengthen Privacy ...",
+      "url": "https://factually.co/fact-checks/technology/duckduckgo-privacy-steps-2025-response-to-criticism-9d1416"
+    },
+    {
+      "n": 13,
+      "title": "How does DuckDuckGo improve its products while keeping search",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/privacy/atb"
+    },
+    {
+      "n": 14,
+      "title": "DuckDuckGo Privacy Policy",
+      "url": "https://duckduckgo.com/privacy"
+    },
+    {
+      "n": 15,
+      "title": "DuckDuckGo VPN No-Log Policy Audit 2025-2026",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/security-reports/2025-2026-vpn-no-log-policy-audit"
+    },
+    {
+      "n": 16,
+      "title": "11 best alternative search engines to Google in 2026",
+      "url": "https://www.searchenginewatch.com/best-google-alternative-search-engines/"
+    },
+    {
+      "n": 17,
+      "title": "Great Kagi Search Alternatives: Top Web Search Engines in 2026",
+      "url": "https://alternativeto.net/software/kagi-search/"
+    },
+    {
+      "n": 18,
+      "title": "21 Alternative Search Engines You Can Use Instead of Google",
+      "url": "https://www.searchenginejournal.com/alternative-search-engines/271409/"
+    },
+    {
+      "n": 19,
+      "title": "Dumping Google’s enshittified search for Kagi - Ars Technica",
+      "url": "https://arstechnica.com/gadgets/2025/08/enough-is-enough-i-dumped-googles-worsening-search-for-kagi/"
+    },
+    {
+      "n": 20,
+      "title": "Best Private Search Engines 2026: Free and Paid Compared",
+      "url": "https://vucense.com/comparisons-alternatives/best-alternatives/best-private-search-engines-2026/"
+    },
+    {
+      "n": 21,
+      "title": "Google vs Bing vs DuckDuckGo: Which Search Engine Wins?",
+      "url": "https://bemysocial.com/compare-google-bing-duckduckgo-privacy-power-performance/"
+    },
+    {
+      "n": 22,
+      "title": "Is Google Search better than Bing or DuckDuckGo? Is that fair?",
+      "url": "https://www.smh.com.au/technology/is-google-search-better-than-the-rest-and-is-that-fair-20231012-p5ebsk.html"
+    },
+    {
+      "n": 23,
+      "title": "DuckDuckGo vs Google vs Bing: Search Share in 2026",
+      "url": "https://www.thesharpdigital.com/blog/google-vs-bing-vs-duckduckgo"
+    },
+    {
+      "n": 24,
+      "title": "DuckDuckGo vs Google vs Bing: Which Search Engine Offers Better",
+      "url": "https://www.themecircle.net/duckduckgo-vs-google-vs-bing-which-search-engine-offers-better-privacy/"
+    },
+    {
+      "n": 25,
+      "title": "Google vs. Bing vs. DuckDuckGo: The Ultimate Search Engine ...",
+      "url": "https://www.makeuseof.com/google-vs-bing-vs-duckduckgo-ultimate-search-engine/"
+    },
+    {
+      "n": 26,
+      "title": "Brave Search vs Google | Brave",
+      "url": "https://brave.com/compare/google-vs-brave-search/"
+    },
+    {
+      "n": 27,
+      "title": "Brave Search vs Google Search: Index Quality and Priva...",
+      "url": "https://factually.co/fact-checks/electronics-tech/brave-search-vs-google-search-index-quality-privacy-2026-7e399d"
+    },
+    {
+      "n": 28,
+      "title": "The Brave Search API shows exponential growth, emerging as the",
+      "url": "https://brave.com/blog/search-api-growth/"
+    },
+    {
+      "n": 29,
+      "title": "Brave Search vs Google SERP Data: The Real Differences",
+      "url": "https://apiserpent.com/blog/brave-search-vs-google-serp-data"
+    },
+    {
+      "n": 30,
+      "title": "Brave launches most powerful search API for AI to date | Brave",
+      "url": "https://brave.com/blog/most-powerful-search-api-for-ai/"
+    },
+    {
+      "n": 31,
+      "title": "help.kagi.com",
+      "url": "https://help.kagi.com/kagi/search-details/search-sources.html"
+    },
+    {
+      "n": 32,
+      "title": "vucense.com",
+      "url": "https://vucense.com/comparisons-alternatives/best-alternatives/best-private-search-engines-2026/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 8620,
+  "total_s": 133.73701298236847,
+  "question_id": "search-privacy",
+  "contestant": "inkling-2-mini:latest",
+  "kind": "ollama"
+}

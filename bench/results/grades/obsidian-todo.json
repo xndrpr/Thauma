@@ -1,0 +1,80 @@
+{
+  "question_id": "obsidian-todo",
+  "mapping": {
+    "A": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "B": "qwen3.8:27b",
+    "C": "inkling-2-mini:latest",
+    "D": "gpt-oss:20b",
+    "E": "claude-opus"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "Calls Tasks a 'free core plugin'. It is a community plugin.",
+        "Says Tasks is 'Desktop only (mobile: use TaskForge)'. Tasks runs in Obsidian mobile.",
+        "Garbles mobile support: says TaskNotes mobile 'needs TaskForge beta' and that Task Genius has a 'premium for mobile' tier, neither of which is supported.",
+        "Says TaskNotes time tracking and Pomodoro are 'separate'. TaskNotes has them built in.",
+        "Treats Better Task, a small plugin with about 400 downloads, as a top contender; its cost is listed only as 'Free / paid tiers?'",
+        "The table mixes notification info into the 'Mobile access' row, which is confusing."
+      ],
+      "trustworthy": false,
+      "verdict": "Names real plugins but gets several basic facts about platform, cost and features wrong, and relies almost entirely on one vendor blog."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 5,
+      "critical_errors": [
+        "Its claims about TaskForge, mobile and reminders come mainly from TaskForge's own blog, a vendor with an interest in the comparison, and it doesn't say so.",
+        "Minor: 'No standalone mobile app (requires learning query syntax)' runs two unrelated limitations together."
+      ],
+      "trustworthy": false,
+      "verdict": "Accurate, well-organized comparison of Tasks, TaskNotes, Task Genius, TaskForge and the Todoist sync plugins, but nearly every claim rests on one vendor source."
+    },
+    "C": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "Specific version details (8.7.0, the 8.0 change disabling JavaScript in queries) could not be fully verified and are presented with some 'October 2026-era' hedging."
+      ],
+      "trustworthy": true,
+      "verdict": "The most thorough and best-sourced answer: it explains the real tradeoffs between storing each task as a checkbox line and as its own note, the gaps in mobile and reminders, and licensing, with citations to the official plugin pages and GitHub."
+    },
+    "D": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 1,
+      "clarity": 4,
+      "critical_errors": [
+        "Calls Task Genius 'open source'. It uses the FSL license, which is source-available, not open source.",
+        "Says Obsidian mobile access for Tasks, TaskNotes and Task Genius is 'view-only'. Obsidian mobile can edit tasks.",
+        "Claims Tasks has 'RRULE-style support in newer releases' and contradicts itself about a calendar arriving in v8.4. v8.4 added a column view, not a calendar.",
+        "Says TaskNotes 'requires installing Bases'. Bases is a core plugin that only needs to be enabled.",
+        "It has no inline citations, so no claim is tied to a source."
+      ],
+      "trustworthy": false,
+      "verdict": "A clear layout and a sensible Todoist Sync option, but it contains several factual errors and cites nothing inline."
+    },
+    "E": {
+      "accuracy": 4,
+      "completeness": 3,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [
+        "It leaves out Task Genius, a major plugin, and covers Todoist sync plugins only briefly without naming any.",
+        "Its section on what you lose from Todoist is explicitly unsourced, though it is reasonable."
+      ],
+      "trustworthy": true,
+      "verdict": "A clear, honest framing of Tasks vs TaskNotes with accurate details (no time-of-day in Tasks, calendar sync in TaskNotes, Bases required), useful add-ons, and appropriate caution about small plugins, but its coverage is narrower."
+    }
+  },
+  "verified_facts": "Checked: Tasks is a community plugin (not core), runs on mobile, and added a columns view in v8.4.0. TaskNotes stores each task as its own note, its views are powered by Bases, and it has about 1.3M downloads. Task Genius offers Kanban, Gantt, Calendar and List views under the FSL license. TaskForge is a separate companion app that reads and writes Tasks-format Markdown and has a paid premium tier. Better Task is real but tiny (about 407 downloads) and does have a Student Mode and optional notifications. The correct answer: Tasks if you want each task as a checkbox line in a note, TaskNotes if you want each task as its own note with Bases views, Task Genius for visual views like Gantt and progress bars, and Todoist Sync plugins if you want to keep Todoist. No plugin matches Todoist's native mobile app or push reminders.",
+  "judge_cost_usd": 0.3885631
+}

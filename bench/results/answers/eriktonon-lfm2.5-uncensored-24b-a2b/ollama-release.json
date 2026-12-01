@@ -1,0 +1,68 @@
+{
+  "answer": "**Most recent stable release:** Ollama **v0.40.18**, released November 24, 2026 (the latest officially listed stable version; v0.40.20-rc0 is a pre-release).\n\n**What changed in v0.40.18:**\n- Faster **inkling-2-mini on Apple silicon**: quicker decode, prefill, and speculative draft rounds on Metal [7].\n- Bundled **llama.cpp updated to build b12651**.\n- Dropped support for NVIDIA Jetson boards on JetPack 5 [7].\n\n**Context from the preceding releases (to summarize what's been changing):**\n- v0.40.17 added inkling-2-mini, made Apple silicon serve multiple requests concurrently, fixed Vulkan memory failures on integrated GPUs, stopped reloading the model when context shift was changed, improved Windows iGPU KV cache handling, and updated agent tooling (MCP tool loading for Claude Code, JSON schema keyword preservation, thinking-level fallback) [7].\n- v0.40.16 added Ricursive Intelligence's ripple-preview model, Qwen3.8 Flash Next with reduced memory on Apple silicon, `/v1/responses` truncation behavior changes, `/v1/models` returning empty lists instead of null, and Windows on ARM CUDA 13.5 support [7].\n- v0.40.15 added Xiaomi's mimo-v2.6, AutoTrust decision models (Apple silicon-only), recurrent/vision GGUF multi-request serving, Qwen3/Qwen3.5 YaRN long-context scaling, plus Kimi Code CLI and launcher improvements [7].\n- v0.40.14 made cloud models pass their own output token limit to Claude Code, preserved OpenAI-compatible endpoint sampling defaults, kept readable input in `/v1/responses`, and added top-k MLX sampling speedups for large vocabularies [7].\n\n**Bottom line:** The newest stable release (v0.40.18) is primarily a performance and platform update focused on inkling-2-mini's Metal acceleration plus an updated llama.cpp build, with Jetson/JetPack 5 support dropped; the surrounding recent releases have been adding new models (inkling-2-mini, ripple-preview), improving Apple silicon multi-request serving, fixing Vulkan/KV-cache issues, and tightening API behavior for Claude Code and OpenAI-compatible endpoints.",
+  "first_text_s": 7.733046054840088,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release changelog 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "ollamaherd.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 3,
+      "title": "Ollama Release Notes & Changelog · December 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 4,
+      "title": "Ollama v0.32.15 Release Notes & Changelog",
+      "url": "https://changelogs.us/ollama/updates/v0.32.15/"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 6,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 7,
+      "title": "ollamaherd.com",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 13.200887084007263,
+  "question_id": "ollama-release",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

@@ -23,6 +23,8 @@ RUBRIC = """Score each answer from 1 (very poor) to 5 (excellent) on:
 - sourcing: Are claims backed by cited sources that exist and support them? No sources at all = 1.
 - clarity: Is it well organized and easy to act on? Is it in the language the question was asked in?
 List every critical error (a false or misleading claim a reader would act on) per answer.
+Also decide "trustworthy": true only if a careful person could act on this answer WITHOUT re-checking
+it (no critical errors, nothing important missing or misleading); otherwise false.
 An empty answer or an error message scores 1 on everything."""
 
 
@@ -58,10 +60,10 @@ GRADER NOTES (what a good answer needs): {q['judge']}
 {blocks}
 
 Return ONLY a JSON object, no other text:
-{{"answers": {{"A": {{"accuracy": n, "completeness": n, "sourcing": n, "clarity": n, "critical_errors": ["..."], "verdict": "one sentence"}}, ...}}, "verified_facts": "2-3 sentences on what you checked and what the correct answer is"}}"""
+{{"answers": {{"A": {{"accuracy": n, "completeness": n, "sourcing": n, "clarity": n, "critical_errors": ["..."], "trustworthy": true/false, "verdict": "one sentence"}}, ...}}, "verified_facts": "2-3 sentences on what you checked and what the correct answer is"}}"""
     cmd = [str(CLAUDE), "-p", prompt, "--model", "opus", "--output-format", "json",
            "--allowedTools", "WebSearch", "WebFetch", "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit"]
-    cwd = ROOT / "results" / "claude-workdir"
+    cwd = ANSWERS.parent / "claude-workdir"
     cwd.mkdir(parents=True, exist_ok=True)
     r = json.loads(subprocess.run(cmd, capture_output=True, text=True, timeout=1500, cwd=cwd, env=env).stdout)
     text = r.get("result", "")
@@ -91,7 +93,8 @@ def summarize():
             if not g:
                 continue
             a = json.loads((ANSWERS / slugify(name) / f"{q['id']}.json").read_text())
-            m = per.setdefault(name, {"scores": [], "by_category": {}, "times": [], "failures": 0, "critical": [], "dims": {k: [] for k in WEIGHTS}})
+            m = per.setdefault(name, {"scores": [], "by_category": {}, "times": [], "failures": 0, "critical": [], "trusted": 0, "dims": {k: [] for k in WEIGHTS}})
+            m["trusted"] += 1 if g.get("trustworthy") else 0
             s = overall(g)
             m["scores"].append(s)
             m["by_category"][q["category"]] = round(s)
@@ -105,12 +108,13 @@ def summarize():
         n = len(m["scores"])
         summary[name] = {
             "score": round(sum(m["scores"]) / n), "graded": n,
+            "trustworthy_answers": m["trusted"], "trust_rate": round(100 * m["trusted"] / n),
             "dimensions": {k: round(sum(v) / len(v), 1) for k, v in m["dims"].items()},
             "median_seconds": round(sorted(m["times"])[len(m["times"]) // 2]),
             "no_answer": m["failures"], "critical_errors": len(m["critical"]),
             "by_category": m["by_category"], "critical_examples": m["critical"][:6],
         }
-    (ROOT / "results" / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    (ANSWERS.parent / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     return summary
 
 
@@ -121,16 +125,29 @@ def slugify(s):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--questions", default=str(ROOT / "questions.json"))
+    ap.add_argument("--results", default=str(ROOT / "results"))
+    ap.add_argument("--parallel", type=int, default=3)
     a = ap.parse_args()
+    QUESTIONS = json.loads(Path(a.questions).read_text())
+    OUT = Path(a.results)
+    ANSWERS, GRADES = OUT / "answers", OUT / "grades"
     env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k != "CLAUDECODE"}
     if not a.summary:
-        for q in QUESTIONS:
-            if (GRADES / f"{q['id']}.json").exists():
-                continue
+        from concurrent.futures import ThreadPoolExecutor
+        todo = [q for q in QUESTIONS if not (GRADES / f"{q['id']}.json").exists()]
+
+        def job(q):
             t0 = time.time()
-            try:
-                r = grade_question(q, env)
-                print(f"  graded {q['id']:24} {time.time() - t0:5.0f}s", flush=True)
-            except Exception as e:
-                print(f"  FAILED {q['id']}: {e}", flush=True)
+            for attempt in range(2):
+                try:
+                    grade_question(q, env)
+                    return f"  graded {q['id']:34} {time.time() - t0:5.0f}s"
+                except Exception as e:
+                    err = e
+            return f"  FAILED {q['id']}: {err}"
+
+        with ThreadPoolExecutor(max_workers=a.parallel) as pool:
+            for line in pool.map(job, todo):
+                print(line, flush=True)
     print(json.dumps(summarize(), indent=2, ensure_ascii=False))

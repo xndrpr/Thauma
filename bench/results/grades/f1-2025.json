@@ -1,0 +1,65 @@
+{
+  "question_id": "f1-2025",
+  "mapping": {
+    "A": "qwen3.8:27b",
+    "B": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "C": "inkling-2-mini:latest",
+    "D": "claude-opus",
+    "E": "gpt-oss:20b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 2,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Says the margin was 1 point. It was 2 points.",
+        "Gives the final totals as Norris 417 and Verstappen 416. The real totals are 423 and 421."
+      ],
+      "trustworthy": false,
+      "verdict": "Champion, team, the Abu Dhabi decider and the constructors' detail are right, but the points totals and the margin, which the question asks for, are wrong, and the sources are mostly low-quality aggregator sites."
+    },
+    "B": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Says the margin was 1 point. It was 2 points.",
+        "Gives the totals as 417 vs 416 and calls them the 'official standings'. The real totals are 423 vs 421, which are the numbers on the formula1.com and Wikipedia pages it cites."
+      ],
+      "trustworthy": false,
+      "verdict": "It cites the authoritative formula1.com and Wikipedia pages, but its points and margin contradict them, so the key fact is wrong."
+    },
+    "C": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct on champion, team, the 2-point margin over Verstappen, Piastri third and the Abu Dhabi P3, backed by formula1.com and FIA citations; it leaves out the actual points totals and pads the list with some junk sources."
+    },
+    "D": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Fully correct and complete (423 vs 421, a 2-point margin, Piastri third on 410, McLaren's first drivers' title since 2008), with reputable motorsport news sources; it does not cite official F1 or FIA pages."
+    },
+    "E": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct champion, team, totals (423) and 2-point margin, but the claims rest on obscure stats sites rather than official or reputable sources."
+    }
+  },
+  "verified_facts": "A web search found several independent outlets agreeing (Crash.net, PlanetF1, SI, The Race, GPFans, Silverstone, and formula1.com's Abu Dhabi coverage): Lando Norris (McLaren) won the 2025 drivers' title with 423 points, Max Verstappen (Red Bull) was second on 421, and Oscar Piastri was third on 410. Norris clinched it by finishing third at the Abu Dhabi finale on 7 Dec 2025, a race Verstappen won. It was McLaren's first drivers' title since 2008, so A and B's 1-point margin and 417/416 totals are false.",
+  "judge_cost_usd": 0.2326664
+}

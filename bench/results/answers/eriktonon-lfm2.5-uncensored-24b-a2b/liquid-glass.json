@@ -1,0 +1,83 @@
+{
+  "answer": "**Liquid Glass in macOS 26 (Tahoe)**\n\nLiquid Glass is Apple’s new adaptive, translucent material that replaces and reimagines the design of navigational elements — toolbars, navigation bars, tab bars, buttons, toggles, pickers, sliders, and other controls — across all platforms including macOS 26. Unlike a simple blur or static glass effect, Liquid Glass is dynamic: it bends light in real time (lensing), responds to device motion with specular highlights, adapts adaptively to background content and lighting, morphs between states, and flows like liquid. It lives on the **navigation layer** that floats above app content; content itself should not be styled as glass.\n\nKey design properties:\n- **Lensing:** real-time light bending (concentrated reflection/refraction)\n- **Materialization:** elements fade in by modulating lensing\n- **Fluidity / gel-like flexibility with touch responsiveness**\n- **Morphing** between control states\n- **Adaptivity** to background content, color scheme, and size\n\nApple introduced it at WWDC 2025 (June 9) as the central design evolution of iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26, tvOS 26, and visionOS 26.\n\n---\n\n**What developers need to change in their apps**\n\n1. **Use Liquid Glass-modified control APIs.** The standard SwiftUI controls (ToolbarButton, Button, Toggle, Picker, Slider, TabBarButton, NavigationSplitView, TabView, Sheets, etc.) now render with the new material automatically when targeting Platform 26+. You simply use them as-is — the system applies Liquid Glass by default.\n\n2. **Leverage `GlassEffect` and related APIs.** SwiftUI introduces a `.glassEffect()` modifier (e.g., `.glassEffect(.regular, in: .capsule)`, `.glassEffect(.clear)` for the \"clear\" glass variant) that lets you apply regular or clear glass effects to views, with optional tinting and shape parameters. This is how custom controls are brought into the new design language.\n\n3. **Restructure app hierarchy.** NavigationSplitView, TabView, Sheets, and other navigation APIs have been refined for the new design — they now integrate Liquid Glass by default when you build in Xcode 26 SDKs. Rebuild your app with the latest Xcode to see these changes reflected automatically across UI components.\n\n4. **Adopt \"clear\" glass sparingly.** The clear variant (used for small floating controls over media-rich content, e.g., a photo or map) requires specific design conditions: the element sits over media-rich content, content isn't negatively affected by the dimming layer, foreground content is bold and bright, and the glass effect conveys semantic meaning (primary action/state), not decoration. Use `.glassEffect(.clear)` with those constraints.\n\n5. **Respect the \"navigation layer\" rule.** Liquid Glass applies to the navigation overlay, not to content (lists, tables, media). Keep control layers as glass and content as plain — this preserves visual hierarchy between foreground controls and background content.\n\n6. **Use the new SDK/framework changes.** Build with Xcode 26 / Platform 26 SDKs; Apple notes that existing apps will see widespread automatic UI updates across structural components (NavigationSplitView, TabView, Sheets), toolbars, search experiences, and custom glass effects — so many changes happen transparently, but you should verify your controls render correctly.\n\nIn short: the main developer action is to **update to Xcode 26 / Platform 26 SDK** and let the system apply Liquid Glass automatically to all standard controls, while optionally fine-tuning with `.glassEffect` modifiers for custom views. No manual shader work or separate \"Liquid Glass\" API set is needed — it's a design-system-level change baked into SwiftUI’s control rendering on macOS 26.\n\n**Sources:**\n- Apple Developer Technology Overview: Liquid Glass [1]\n- WWDC 2025 video \"Build a SwiftUI app with the new design\" — Adopting Liquid Glass section [7]\n- GitHub reference project describing macOS Platform 26 adoption via pure-SwiftUI [10]",
+  "first_text_s": 8.867599964141846,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 developer API",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 developer changes app adopt SwiftUI API",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "iOS 26 Liquid Glass: Comprehensive Swift/SwiftUI Reference - GitHub",
+      "url": "https://github.com/conorluddy/LiquidGlassReference"
+    },
+    {
+      "n": 3,
+      "title": "swiftui - How to achieve macOS Control Center's Liquid Glass?",
+      "url": "https://stackoverflow.com/questions/79663371/how-to-achieve-macos-control-centers-liquid-glass"
+    },
+    {
+      "n": 4,
+      "title": "Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/swiftui/glass"
+    },
+    {
+      "n": 5,
+      "title": "Build a SwiftUI app with the new design - WWDC25 - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/323/"
+    },
+    {
+      "n": 6,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 7,
+      "title": "Build a SwiftUI app with the new design - WWDC25 - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/323/"
+    },
+    {
+      "n": 8,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 9,
+      "title": "WWDC25: Build a SwiftUI app with the new design | Apple - YouTube",
+      "url": "https://www.youtube.com/watch?v=3MugGCtm26A&vl=en"
+    },
+    {
+      "n": 10,
+      "title": "GitHub - metneo/LiquidGlass: swift, swiftui, ios, macos ...",
+      "url": "https://github.com/metneo/LiquidGlass"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 18.019379019737244,
+  "question_id": "liquid-glass",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

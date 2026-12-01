@@ -1,0 +1,58 @@
+{
+  "answer": "The 2025 Formula 1 Drivers' Championship was won by **Lando Norris**, driving for the **McLaren-Mercedes** team. He finished just **one point ahead of second place** (Max Verstappen). [3][6]\n\nFor context, the official standings showed Norris with 417 points versus Verstappen's 416 — a one-point margin. McLaren also secured the Constructors' Championship that season.",
+  "first_text_s": 6.902500033378601,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "2025 Formula 1 Drivers Championship winner team points margin",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "en.wikipedia.org",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "2025 Drivers' Standings - Formula 1",
+      "url": "https://www.formula1.com/en/results/2025/drivers"
+    },
+    {
+      "n": 2,
+      "title": "F1 Standings 2025: Championship drivers & teams results list",
+      "url": "https://www.f1-fansite.com/f1-results/f1-standings-2025-championship/"
+    },
+    {
+      "n": 3,
+      "title": "2025 Formula One World Championship - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship"
+    },
+    {
+      "n": 4,
+      "title": "2025 F1 Race Results & Season Stats | Formula 1 Dashboard",
+      "url": "https://app.formula1dashboard.com/results/2025/"
+    },
+    {
+      "n": 5,
+      "title": "2026 F1 Drivers Standings - ESPN",
+      "url": "http://www.espn.com/f1/standings"
+    },
+    {
+      "n": 6,
+      "title": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 7.895192980766296,
+  "question_id": "f1-2025",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

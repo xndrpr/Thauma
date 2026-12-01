@@ -1,0 +1,80 @@
+{
+  "question_id": "liquid-glass",
+  "mapping": {
+    "A": "claude-opus",
+    "B": "qwen3.8:27b",
+    "C": "eriktonon/lfm2.5-uncensored:24b-a2b",
+    "D": "inkling-2-mini:latest",
+    "E": "gpt-oss:20b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "This answer is accurate and current. It covers automatic adoption, removing custom backgrounds, the SwiftUI APIs (glassEffect, GlassEffectContainer, .glass/.glassProminent) and the AppKit ones (NSGlassEffectView, NSGlassEffectContainerView), the layout changes and Icon Composer. It also handles the status of UIDesignRequiresCompatibility under the 27 SDKs correctly, and it cites Apple documentation, WWDC session 310 and the developer forums."
+    },
+    "B": {
+      "accuracy": 3,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "It says UIKit adoption is 'not automatic' and needs explicit code. In fact, standard UIKit bars and controls pick up Liquid Glass automatically when rebuilt with the 26 SDK. Only custom glass needs UIGlassEffect.",
+        "It leaves out the AppKit APIs (NSGlassEffectView and NSGlassEffectContainerView), even though the question is about macOS.",
+        "It says nothing about UIDesignRequiresCompatibility or the fact that the opt-out is ignored when building with the 27 SDKs.",
+        "The 'user-facing slider' at WWDC26 is not backed by an Apple source. It cites a secondary techtimes article, and many developer claims rest on Wikipedia."
+      ],
+      "trustworthy": false,
+      "verdict": "The description of the material is reasonable and the WWDC26/macOS 27 context (Golden Gate) is plausible. However, it gets UIKit automatic adoption wrong and it is light on macOS/AppKit specifics."
+    },
+    "C": {
+      "accuracy": 3,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "It lists SwiftUI controls that do not exist, 'ToolbarButton' and 'TabBarButton', as standard controls.",
+        "It ignores AppKit completely (NSGlassEffectView and NSGlassEffectContainerView) even though the question is about macOS.",
+        "It does not mention GlassEffectContainer, removing custom backgrounds, or the compatibility opt-out key.",
+        "Its in-text citation numbers [1][7][10] do not consistently match the source list."
+      ],
+      "trustworthy": false,
+      "verdict": "The core SwiftUI guidance is partly correct (automatic adoption, .glassEffect with regular and clear variants), but it names invented controls and offers almost nothing macOS-specific."
+    },
+    "D": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [
+        "It says Liquid Glass is 'not automatically applied… adoption is deliberate'. This is wrong: standard controls adopt it automatically when the app is rebuilt with the Xcode 26 SDK.",
+        "It suggests reworking controls into Dock- or Control Center-style surfaces and restructuring layouts into floating bubbles. That misrepresents Apple's guidance, which is to rely on system components and remove custom backgrounds.",
+        "It leaves out the AppKit APIs, and it relies on Wikipedia and a GitHub repo for developer claims."
+      ],
+      "trustworthy": false,
+      "verdict": "It describes the material reasonably well, but it gets the key point about automatic adoption backwards and is vague about the APIs."
+    },
+    "E": {
+      "accuracy": 1,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "It invents NSVisualEffectView material '.liquidGlass'. No such material exists; the real API is NSGlassEffectView.",
+        "It invents SwiftUI 'Material.liquidGlass', '.background(.liquidGlass)' and '.material(.liquidGlass)'. The real API is .glassEffect().",
+        "It invents 'NSWindowController.addBehavior(.moveFullScreen)' as a motion API.",
+        "It invents 'LiquidGlass color sets' and a '48×48 pt' icon size requirement.",
+        "It falsely says .ultraThinMaterial and similar materials 'no longer produce the correct visual effect'.",
+        "It does not mention GlassEffectContainer or the fact that standard controls adopt the design automatically."
+      ],
+      "trustworthy": false,
+      "verdict": "The table of APIs is almost entirely invented, so a developer who followed it would end up with code that does not compile."
+    }
+  },
+  "verified_facts": "I checked the developer-facing facts. Liquid Glass (WWDC25) is a translucent material that refracts and adapts, used for the controls and navigation layer, and standard SwiftUI, UIKit and AppKit components adopt it automatically when rebuilt with the Xcode 26 SDK. The real APIs are glassEffect(_:in:), GlassEffectContainer, .buttonStyle(.glass/.glassProminent), NSGlassEffectView, NSGlassEffectContainerView and UIGlassEffect. Apple developer forum posts (threads 832543 and 832710) say the UIDesignRequiresCompatibility opt-out is ignored when building with the 27 SDKs. MacRumors reports that WWDC26 refined Liquid Glass in iOS 27 and macOS 27 'Golden Gate', including sidebar and corner-radius changes. A single search turned these up: https://developer.apple.com/forums/thread/832543, https://developer.apple.com/forums/thread/832710, https://macrumors.com/2026/06/10/how-liquid-glass-is-changing-in-ios-27, https://developer.apple.com/videos/play/wwdc2025/310/",
+  "judge_cost_usd": 0.32203550000000003
+}

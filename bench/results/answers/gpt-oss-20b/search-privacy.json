@@ -1,0 +1,108 @@
+{
+  "answer": "## Quick‑look comparison\n\n| Engine | Privacy (2026) | Search quality (2026) | Notes |\n|--------|----------------|-----------------------|-------|\n| **Kagi** | • Paid, no ads; no personal data or clicks logged.<br>• Minimal cookies, no IP‑linking to searches.<br>• Can be used from a Tor exit, with crypto payments, or with “Privacy Pass” for provable anonymity. | • Own crawler + AI‑ranked index; “lenses” let you filter by domain, time, etc.<br>• No commercial bias – results are ranked for relevance, not ad revenue.<br>• AI assistant (Research mode) can surface deeper information quickly. | Strong privacy **plus** highly‑customizable search, but costs $5‑$25 / month. |\n| **Brave Search** | • “Private usage metrics” are optional; no profiling or sale of data.<br>• Independent index built from scratch, not a Google or Bing “proxy”.<br>• No ad‑based revenue, so no incentive to tweak results for advertisers. | • Fast, clean UI with AI‑powered answers (Ask Brave).<br>• Coverage is growing; still behind Google for breadth but is competitive for the most common queries.<br>• Brave Search API lets you embed it in other products. | Very good privacy for a free engine; quality is improving but still not as deep as paid options. |\n| **DuckDuckGo** | • “Never save or share your search, chat, or browsing history.”<br>• IP addresses are *temporarily* used for security but never logged with searches.<br>• No tracking cookies beyond standard “necessary” ones; optional Duck.ai sync uses end‑to‑end encryption.<br>• VPN, “Personal Information Removal” and “Identity Theft Restoration” are part of the paid subscription. | • Search results are largely from Bing (plus its own index for certain categories).<br>• AI chat (Duck.ai) is integrated, but its answers are not ranked by a proprietary crawler.<br>• Result quality is solid for general queries, but can be less comprehensive than Google/Brave for niche topics. | Best privacy for a free engine; search quality is adequate for most users but not the top‑tier experience. |\n\n---\n\n## Privacy details\n\n| Feature | Kagi | Brave Search | DuckDuckGo |\n|---------|------|--------------|------------|\n| **User profiling** | No profile building; no click‑tracking. | No profile; no data sold. | No profile; no data sold. |\n| **Cookies** | Only essential, minimal (session ID, optional location). | Minimal (necessary only). | Minimal (necessary only). |\n| **IP handling** | IP not stored with queries. | IP not stored with queries. | IP not stored with queries. |\n| **Data collection** | No ad‑tracking, no third‑party analytics. | Optional “private usage metrics” – can be turned off. | No analytics tied to personal data. |\n| **Anonymous payment** | Supports crypto payments; can create a pseudonymous account. | No payment needed for free tier. | Free tier requires no account; subscription uses a random ID. |\n| **Tor & VPN** | Can browse via Tor; optional Privacy Pass for proven anonymity. | No built‑in VPN, but Brave Browser blocks trackers and offers optional VPN. | Offers its own VPN (paid) with no logs. |\n\n**Sources**  \n- Kagi privacy policy: “We do not track which search result you choose to click” and minimal cookies [3].  \n- Brave Search privacy page: “Brave Search doesn’t profile you … we don’t collect it in the first place” [7].  \n- DuckDuckGo privacy policy: “We don’t save or share your search, chat, or browsing history … we don’t log IP addresses with searches” [11].\n\n---\n\n## Search quality details\n\n| Feature | Kagi | Brave Search | DuckDuckGo |\n|---------|------|--------------|------------|\n| **Index** | Own crawler + AI‑ranked results; “lenses” for domain/region/time filtering. | Independent, “built‑from‑scratch” index; still growing. | Primarily Bing index (plus some proprietary coverage). |\n| **Ads** | None (paid). | None (paid). | None (ads only on some “Duck.ai” pages). |\n| **AI integration** | Assistant (Research mode) that can surface deeper insights. | Ask Brave AI answers, integrated in the UI. | Duck.ai chat; separate from search results. |\n| **Customizability** | “Rank controls”, domain blocking/boosting, lenses, bangs. | “Community‑driven ranking options”, filters for images, news. | Basic filters (images, videos, maps) but no deep customisation. |\n| **Result breadth** | Highly relevant for most queries; strong for research‑heavy queries. | Competitive for common queries; still catching up in niche coverage. | Good for everyday searches; may miss deeper or niche content compared to Google/Brave. |\n| **Speed** | Fast, no ads to slow down. | Very fast (often <1 s). | Very fast, especially with CDN caching. |\n\n**Sources**  \n- Kagi feature list: “No ads · Ability to block/boost domains · Lenses · Privacy by design” [4].  \n- Brave Search feature summary: “AI‑powered answers … independent index … no SEO spam” [7].  \n- DuckDuckGo policy notes on Bing‑based results and AI chat [11].\n\n---\n\n## Bottom line\n\n| Engine | Best for | Caveats |\n|--------|----------|---------|\n| **Kagi** | Power users who want full control, no ads, and an AI‑powered assistant. | Monthly fee, still newer than Google/Brave in coverage. |\n| **Brave Search** | Users who value privacy and a free, independent engine that is rapidly improving. | Search breadth still catching up; AI answers are a supplement, not a full replacement. |\n| **DuckDuckGo** | Anyone who wants the lowest‑profile search engine available for free. | Uses Bing for most results; AI chat is separate, not integrated into the results page. |\n\nAll three engines give you a good privacy experience—none logs your IP with queries or sells data—but they differ in cost, customization, and how mature their independent indexes are. Pick **Kagi** if you’re willing to pay for a highly‑customisable, ad‑free experience; choose **Brave Search** if you want strong privacy for free and don’t mind a slightly smaller index; and go with **DuckDuckGo** if you want the best free privacy with a solid, if not‑top‑tier, search quality.",
+  "first_text_s": 19.793988943099976,
+  "model": "gpt-oss:20b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Kagi search engine privacy features 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Brave Search privacy 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "DuckDuckGo privacy policy 2026",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Kagi Search - Better search results. No ads.",
+      "url": "https://kagi.com/"
+    },
+    {
+      "n": 2,
+      "title": "Is Kagi Worth It in 2026? $5-$25/mo Honest Verdict",
+      "url": "https://www.privacyon.com/blog/is-kagi-worth-it-in-2026"
+    },
+    {
+      "n": 3,
+      "title": "Privacy - Kagi Search",
+      "url": "https://kagi.com/privacy"
+    },
+    {
+      "n": 4,
+      "title": "Kagi search features",
+      "url": "https://blog.kagi.com/kagi-features"
+    },
+    {
+      "n": 5,
+      "title": "Kagi (Search Engine) - Page 3 - Privacy Guides Community",
+      "url": "https://discuss.privacyguides.net/t/kagi-search-engine/14172?page=3"
+    },
+    {
+      "n": 6,
+      "title": "Private Search Engine - Brave Search",
+      "url": "https://search.brave.com/"
+    },
+    {
+      "n": 7,
+      "title": "What is Brave Search?",
+      "url": "https://brave.com/search/"
+    },
+    {
+      "n": 8,
+      "title": "Best Privacy Browsers in 2026: Brave, Firefox, Tor, and More ...",
+      "url": "https://www.techrepublic.com/article/news-best-privacy-browsers-2026/"
+    },
+    {
+      "n": 9,
+      "title": "Brave Search - serious privacy issues and deceptive marketing",
+      "url": "https://discuss.privacyguides.net/t/brave-search-serious-privacy-issues-and-deceptive-marketing/31888"
+    },
+    {
+      "n": 10,
+      "title": "How Private Is Brave Search and Brave Browser? A 2026 Privacy ...",
+      "url": "https://factually.co/fact-checks/technology/brave-search-privacy-audit-d849c4"
+    },
+    {
+      "n": 11,
+      "title": "Privacy Policy - DuckDuckGo",
+      "url": "https://duckduckgo.com/privacy"
+    },
+    {
+      "n": 12,
+      "title": "DuckDuckGo Subscription (U.S.) Privacy Policy and Terms of Service",
+      "url": "https://duckduckgo.com/pro/privacy-terms/us"
+    },
+    {
+      "n": 13,
+      "title": "Duck.ai Privacy Policy and Terms of Use - DuckDuckGo",
+      "url": "https://duckduckgo.com/duckai/privacy-terms"
+    },
+    {
+      "n": 14,
+      "title": "Spread Privacy",
+      "url": "https://www.spreadprivacy.com/"
+    },
+    {
+      "n": 15,
+      "title": "DuckDuckGo VPN's 2025-2026 no-logs policy audit is here - Reddit",
+      "url": "https://www.reddit.com/r/duckduckgo/comments/1sl9ni8/duckduckgo_vpns_20252026_nologs_policy_audit_is/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1112,
+  "total_s": 45.716915011405945,
+  "question_id": "search-privacy",
+  "contestant": "gpt-oss:20b",
+  "kind": "ollama"
+}

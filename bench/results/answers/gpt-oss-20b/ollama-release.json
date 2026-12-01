@@ -1,0 +1,88 @@
+{
+  "answer": "**Ollama v0.40.18** – released 24 Nov 2026 – is the current stable version.  The main changes are:\n\n| Category | What changed |\n|----------|--------------|\n| **Model performance** | *Inkling‑2‑Mini* (26 B param, ~5.4 B active) runs noticeably faster on Apple Silicon – quicker decode, pre‑fill, and speculative draft rounds on Metal. |\n| **Engine & libraries** | Updated bundled **llama.cpp** to build b12651 and dropped support for NVIDIA Jetson boards running JetPack 5. |\n| **Apple Silicon improvements** | Apple Silicon now serves several requests concurrently; Vulkan loads models on integrated GPUs that previously failed with “Failed to allocate pinned memory”. |\n| **Windows GPU support** | Windows iGPUs no longer fail to allocate the KV cache for partly‑offloaded models. |\n| **API behaviour** | `/v1/responses` now honors truncation and no longer truncates silently by default; `/v1/models` returns an empty list instead of `null` when no models are installed. |\n| **Agent & tool handling** | `ollama launch claude` loads MCP tools only when Claude Code asks for them; turning “thinking” off now selects the model’s lowest reasoning level. |\n| **Miscellaneous** | *mlx* now fuses Inkling residual mixing on Metal; *mlxrunner* shares tensor helpers and model‑setup across architectures; various bug‑fixes and performance tweaks in the core codebase. |\n\nThese updates bring faster, more efficient inference on both Apple Silicon and Windows, tighten the API contract, and clean up legacy GPU support.  The full changelog is available on the GitHub release page [6] and summarized in the community‑compiled notes [2].",
+  "first_text_s": 25.999922037124634,
+  "model": "gpt-oss:20b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama most recent stable release changes 2026 release notes",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Ollama v0.40.18 release notes GitHub",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 2,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 3,
+      "title": "OpenRouter Release Notes - November 2026 Latest Updates -",
+      "url": "https://releasebot.io/updates/openrouter"
+    },
+    {
+      "n": 4,
+      "title": "Blog · Ollama",
+      "url": "https://ollama.com/blog"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Release Notes & Changelog · November 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 6,
+      "title": "Releases · ollama/ollama - GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 7,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 8,
+      "title": "Ollama Latest Version (v0.33.2) + Version History",
+      "url": "https://localaimaster.com/blog/ollama-version-history"
+    },
+    {
+      "n": 9,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 10,
+      "title": "GitHub - paulrobello/parllama: TUI for Ollama and other LLM",
+      "url": "https://github.com/paulrobello/parllama"
+    },
+    {
+      "n": 11,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1284,
+  "total_s": 32.914101004600525,
+  "question_id": "ollama-release",
+  "contestant": "gpt-oss:20b",
+  "kind": "ollama"
+}

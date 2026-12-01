@@ -1,0 +1,63 @@
+{
+  "answer": "Here are the best Obsidian plugins to replace Todoist for task management, and how they differ:\n\n## Top Contenders\n\n### 1. **Obsidian Tasks** (plugin)\nThe most popular core option. It keeps tasks as checkboxes inside your Markdown notes with emoji metadata (e.g., 📅 due date, 🔁 recurrence, ⏫ priority). Its query language lets you build custom views of tasks directly in Obsidian — for example filtering by due dates or status. **Pros:** deep editor integration, powerful queries, free core plugin [6]. **Cons:** no built-in notifications/reminders, no calendar view (only a drag-and-drop column view as of v8.4), and you need to learn custom query syntax; only reads one task format at a time.\n\n### 2. **TaskNotes**\nSaves each task as its own Markdown note with YAML properties for status, priority, dates, and projects. It provides built-in views — task list, kanban board, calendar, and agenda — all built on Obsidian's Bases core plugin [6]. **Pros:** one note per task (good when tasks carry meeting notes or checklists), rich filtering and grouping via Bases filters [6]. **Cons:** every large backlog becomes many files; needs the Bases core plugin enabled; time-tracking/Pomodoro features are separate.\n\n### 3. **Better Task**\nA more feature-rich alternative with a dashboard: goals, tasks, daily quick tasks, and an at-a-glance view of today's work [3]. It includes optional notifications/reminders (in-app + system), analytics (streaks, activity heatmap, predictions), and even \"Student Mode\" for courses/exams that auto-generates study tasks. **Pros:** goal tracking, visual dashboard, built-in reminders, analytics [3]. **Cons:** adds a separate app layer on top of Obsidian; more setup than the core plugins.\n\n### 4. **TaskGenius**\nRuns inside Obsidian (desktop + mobile) and offers list, kanban, calendar, and gantt views, plus task progress tracking and recurring tasks [6]. **Pros:** visual progress bars for projects, built-in reminder support via a separate app [6]. **Cons:** no native mobile app; needs view/workflow configuration.\n\n## How They Differ\n\n| | Obsidian Tasks | TaskNotes | Better Task | TaskGenius |\n|---|---|---|---|---|\n| **Task format** | Inline checkboxes in notes (emoji style) | One note per task, with YAML properties [6] | Inline tasks + dashboard | Inline checkbox-style tasks |\n| **Views inside Obsidian** | Custom queries/columns [6] | Kanban, calendar, agenda via Bases [6] | Dashboard, list/kanban [3] | Kanban, gantt, calendar [6] |\n| **Mobile access** | Desktop only (mobile: use TaskForge) [6] | Same as Obsidian; mobile needs TaskForge beta [6] | In-app + system notifications [3] | Needs a separate app for OS reminders [6] |\n| **Reminders/notifications** | None built-in [6] | Not native (needs Bases setup) [6] | Optional in-app & system alerts [3] | Via separate reminder app [6] |\n| **Queries/filters** | Custom query language [6] | Filters + saved queries via Bases [6] | Dashboard with filters [3] | Saved queries/filters |\n| **Recurring tasks** | Yes (emoji) [6] | Yes, RRULE in TaskNotes [6] | Yes | Yes |\n| **Cost** | Free core plugin [6] | Free (open source on GitHub) [6] | Free / paid tiers? | Free; premium for mobile [6] |\n\n## Which One Replaces Todoist Best?\n\n- **If you want a lightweight, free desktop-only solution:** use **Obsidian Tasks**. It's the closest direct replacement — just put checkbox tasks in your notes and query them with Obsidian's query syntax.\n- **If each task is a meeting/note that needs its own space:** go with **TaskNotes** so every task becomes a full note you can annotate, link, and organize.\n- **If you want goals + dashboard + reminders in one place:** try **Better Task** — it adds the \"Todoist-like\" experience of daily tasks, quick tasks, progress tracking, and notifications on top of Obsidian.\n- **For visual project management (gantt/kanban):** consider **TaskGenius**, which complements Obsidian Tasks.\n\nA common pattern: use **Obsidian Tasks inside Obsidian** for the core inbox/checklist view plus **TaskForge** as a companion mobile app that reads the same tasks, shows widgets, and sends reminders (premium) — since no single plugin provides everything Todoist does out of the box [6].",
+  "first_text_s": 6.729858994483948,
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Obsidian plugins better than Todoist 2024 2025 task management",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "taskforge.md",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "publish.obsidian.md",
+      "state": "failed(\"Couldn\\'t read publish.obsidian.md\")"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 2,
+      "title": "Task management plugins - Obsidian Hub - Obsidian Publish",
+      "url": "https://publish.obsidian.md/hub/02+-+Community+Expansions/02.01+Plugins+by+Category/Task+management+plugins"
+    },
+    {
+      "n": 3,
+      "title": "Better Task - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/better-task"
+    },
+    {
+      "n": 4,
+      "title": "Conquer Your To-dos With the Best Obsidian Plugins for Task ...",
+      "url": "https://medium.com/obsidian-observer/conquer-your-to-dos-with-the-best-obsidian-plugins-for-task-management-fa3427806110"
+    },
+    {
+      "n": 5,
+      "title": "5 productivity tools I replaced with these free Obsidian plugins",
+      "url": "https://www.xda-developers.com/productivity-tools-replaced-with-free-obsidian-plugins/"
+    },
+    {
+      "n": 6,
+      "title": "taskforge.md",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 0,
+  "total_s": 17.792545914649963,
+  "question_id": "obsidian-todo",
+  "contestant": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "kind": "ollama"
+}

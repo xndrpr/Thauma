@@ -1,0 +1,138 @@
+{
+  "answer": "Based on the latest benchmarks and comparisons available (as of late 2026), here's a roundup of the strongest **open-weight models under 30B parameters** for coding:\n\n---\n\n## Top Picks Under 30B for Coding\n\n### 🏆 Qwen3-Coder-30B-A3B-Instruct\n- **Architecture:** MoE (30.5B total, only ~3.3B active per pass)\n- **Context:** 262K tokens\n- **License:** Apache 2.0\n- **Why it leads:** Widely considered the best all-around local coding model in 2026. It fits on a single 24GB GPU thanks to its MoE efficiency, supports agentic coding loops, and is purpose-built for code tasks [16][11]. It's also available in a \"Next\" variant pushing small hybrid models further on agentic coding [18].\n\n### Beam 1.0 (Reflection AI)\n- **Context:** 1M tokens\n- **License:** MIT\n- **Coding Index:** 32.5 (LLM Stats)\n- **SWE-bench Verified:** 81.6% (the top score on that benchmark)\n- **SWE-bench Pro:** 62.1%\n- **Why it's notable:** Kilo.ai's top editorial pick for long-horizon coding agents, combining strong coding-agent results, a 1M-token context window, and permissive MIT terms [2][3].\n\n### Devstral-Small-2-24B-Instruct (Mistral AI)\n- **Architecture:** Dense 24B\n- **Context:** 256K tokens, multimodal (vision)\n- **License:** Apache 2.0\n- **Why it's notable:** Designed for agentic software-engineering workflows, runs on consumer hardware, and reports results competitive with much larger models. Strong balance of capability and deployment flexibility [11].\n\n### Qwen3.8-27B / Qwen3.6-27B (Alibaba)\n- **Coding Index:** 28.2 (LLM Stats for 3.8 variant)\n- **Context:** 262K tokens\n- **License:** Open-weight\n- **Why it's notable:** Leads on raw benchmark scores among the ~27B class. Part of the broader Qwen3.8 family, which is a top-tier coding model overall [3][16].\n\n### Inkling 2 Mini (Thinking Machines Lab)\n- **Architecture:** Looped MoE (26.4B total, ~3.4B active; middle 12 layers run 3×)\n- **Context:** 1M tokens, multimodal\n- **License:** Apache 2.0 (one of the most permissive)\n- **Coding Index:** 28.1\n- **Why it's notable:** Extremely efficient for its class with a full 1M context window and the most permissive license among top coding models. Released November 2026 [1][3].\n\n### Kimi K2.6 / K2.7 Code (Moonshot AI)\n- **K2.6 Coding Index:** 32.4 | **K2.7 Code:** 27.3\n- **Context:** 262K tokens\n- **License:** Modified MIT\n- **Why it's notable:** K2.6 has one of the highest coding indexes in the <30B class. K2.7 Code is a coding-specialized variant [3].\n\n### Smaller / Niche Options\n| Model | Size | Highlights |\n|---|---|---|\n| **Ornith-1.0-9B** (DeepReinforce) | 9B | Self-scaffolding RL; strong multi-step agentic reasoning [11] |\n| **DeepCoder-14B-Preview** (Agentica) | 14B | Reproducible RL recipe; competitive with o3-mini Low on specific slices [11] |\n| **Seed-Coder-8B** (ByteDance) | 8B | 11.2% resolved rate on OpenHands; model-centric data curation [11] |\n| **SWE-agent-LM-7B** | 7B | Purpose-built for the SWE-agent framework; fine-tuned from Qwen2.5-Coder-7B [11] |\n| **Laguna S 2.1** (Poolside) | <30B | Coding index 27.2; 1M context; low cost [3] |\n| **DeepSeek-Coder-V2-Lite** | <30B | Best value: strong code generation on 10–12GB VRAM; 128K context; 338 languages [16] |\n\n---\n\n## Key Takeaways\n\n1. **For most developers:** **Qwen3-Coder-30B-A3B-Instruct** is the consensus top pick — Apache 2.0, fits a 24GB GPU, and is purpose-built for agentic coding [16].\n2. **For long-horizon agents:** **Beam 1.0** leads on SWE-bench Verified (81.6%) and SWE-bench Pro (62.1%) with an MIT license and 1M context [2][3].\n3. **For hardware-constrained deployments:** **Devstral-Small-2-24B** or **Inkling 2 Mini** (both Apache 2.0) offer strong coding ability with permissive licenses and modest hardware needs [1][11].\n4. **For tight VRAM (<12GB):** **DeepSeek-Coder-V2-Lite** is the best value option [16].\n5. **For IDE autocomplete specifically:** **Codestral** remains the specialist for fill-in-the-middle, low-latency completions inside VS Code/JetBrains [16].\n\n> **Caveat:** Many of these benchmark scores are vendor-reported or measured under specific agent/harness configurations. Independent, standardized comparisons across all models are still evolving, so treat absolute scores with caution and validate on your own workload.",
+  "first_text_s": 96.74113893508911,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best open-weight models under 30B parameters coding benchmarks 2025 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "small open source coding LLM benchmark comparison 2025",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "modal.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "kilo.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "llm-stats.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "\"Qwen3-Coder-30B\" OR \"Devstral-Small-2-24B\" OR \"Ornith-1.0-9B\" coding benchmark SWE-bench 2026",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Open Source LLM Comparison Table (2026) - ComputingForGeeks",
+      "url": "https://computingforgeeks.com/open-source-llm-comparison/"
+    },
+    {
+      "n": 2,
+      "title": "Best Open-Weight AI Models for Coding (2026) - Kilo",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 3,
+      "title": "Open LLM Leaderboard 2026 - Compare Open Source LLM Rankings",
+      "url": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
+    },
+    {
+      "n": 4,
+      "title": "Open-Source LLM Leaderboard 2026: 90 Models Ranked",
+      "url": "https://benchlm.ai/best/open-source"
+    },
+    {
+      "n": 5,
+      "title": "Best Small Open Source Code LLMs for AI Agents in 2026",
+      "url": "https://modal.com/resources/best-small-open-source-code-llms-ai-agents"
+    },
+    {
+      "n": 6,
+      "title": "Best LLMs for Coding (May 2025 Report)",
+      "url": "https://blog.promptlayer.com/best-llms-for-coding/"
+    },
+    {
+      "n": 7,
+      "title": "The Ultimate LLM Benchmark Comparison Guide (2025 Edition)",
+      "url": "https://inference.net/content/llm-benchmark-comparison/"
+    },
+    {
+      "n": 8,
+      "title": "Open LLM Leaderboard 2026 - Compare Open Source LLM Rankings",
+      "url": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
+    },
+    {
+      "n": 9,
+      "title": "The Ultimate 2025 Guide to Coding LLM Benchmarks and ...",
+      "url": "https://www.marktechpost.com/2025/07/31/the-ultimate-2025-guide-to-coding-llm-benchmarks-and-performance-metrics/"
+    },
+    {
+      "n": 10,
+      "title": "Ranking: The Best LLMs for Coding in 2025 (Updated: Jun 2025)",
+      "url": "https://apxml.com/posts/best-llms-for-coding"
+    },
+    {
+      "n": 11,
+      "title": "modal.com",
+      "url": "https://modal.com/resources/best-small-open-source-code-llms-ai-agents"
+    },
+    {
+      "n": 12,
+      "title": "kilo.ai",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 13,
+      "title": "llm-stats.com",
+      "url": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
+    },
+    {
+      "n": 14,
+      "title": "Devstral Small 2 vs. Qwen3 Coder 30B A3B Instruct",
+      "url": "https://artificialanalysis.ai/models/comparisons/devstral-small-2-vs-qwen3-coder-30b-a3b-instruct"
+    },
+    {
+      "n": 15,
+      "title": "Devstral vs. Qwen3-Coder Comparison - SourceForge",
+      "url": "https://sourceforge.net/software/compare/Devstral-vs-Qwen3-Coder/"
+    },
+    {
+      "n": 16,
+      "title": "Best Local LLMs for Coding in 2026 (Ranked) - aiintelreport.com",
+      "url": "https://www.aiintelreport.com/enterprise-ai/best-local-llms-for-coding-2026"
+    },
+    {
+      "n": 17,
+      "title": "Compare Devstral vs. Qwen3-Coder in 2026 - Slashdot",
+      "url": "https://slashdot.org/software/comparison/Devstral-vs-Qwen3-Coder/"
+    },
+    {
+      "n": 18,
+      "title": "GitHub - QwenLM/Qwen3-Coder: Qwen3-Coder is the code version ...",
+      "url": "https://github.com/QwenLM/Qwen3-Coder"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 2657,
+  "total_s": 136.98826396465302,
+  "question_id": "local-coding-models",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

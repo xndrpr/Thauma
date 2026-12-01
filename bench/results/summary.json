@@ -1,0 +1,187 @@
+{
+  "eriktonon/lfm2.5-uncensored:24b-a2b": {
+    "score": 47,
+    "graded": 12,
+    "trustworthy_answers": 0,
+    "trust_rate": 0,
+    "dimensions": {
+      "accuracy": 2.2,
+      "completeness": 2.3,
+      "sourcing": 2.2,
+      "clarity": 3.1
+    },
+    "median_seconds": 17,
+    "no_answer": 0,
+    "critical_errors": 44,
+    "by_category": {
+      "Recommendation": 48,
+      "Current events": 50,
+      "Technical how-to": 34,
+      "Comparison": 48,
+      "Programming": 26,
+      "Multi-step facts": 54,
+      "False premise": 68,
+      "Research synthesis": 38,
+      "Fast-moving tech": 42,
+      "Non-English": 36,
+      "Product facts": 68,
+      "Developer explainer": 50
+    },
+    "critical_examples": [
+      "obsidian-todo: Calls Tasks a 'free core plugin'. It is a community plugin.",
+      "obsidian-todo: Says Tasks is 'Desktop only (mobile: use TaskForge)'. Tasks runs in Obsidian mobile.",
+      "obsidian-todo: Garbles mobile support: says TaskNotes mobile 'needs TaskForge beta' and that Task Genius has a 'premium for mobile' tier, neither of which is supported.",
+      "obsidian-todo: Says TaskNotes time tracking and Pomodoro are 'separate'. TaskNotes has them built in.",
+      "obsidian-todo: Treats Better Task, a small plugin with about 400 downloads, as a top contender; its cost is listed only as 'Free / paid tiers?'",
+      "obsidian-todo: The table mixes notification info into the 'Mobile access' row, which is confusing."
+    ]
+  },
+  "qwen3.8:27b": {
+    "score": 69,
+    "graded": 12,
+    "trustworthy_answers": 2,
+    "trust_rate": 17,
+    "dimensions": {
+      "accuracy": 3.2,
+      "completeness": 4.0,
+      "sourcing": 2.8,
+      "clarity": 4.3
+    },
+    "median_seconds": 104,
+    "no_answer": 0,
+    "critical_errors": 33,
+    "by_category": {
+      "Recommendation": 78,
+      "Current events": 54,
+      "Technical how-to": 86,
+      "Comparison": 86,
+      "Programming": 84,
+      "Multi-step facts": 56,
+      "False premise": 46,
+      "Research synthesis": 64,
+      "Fast-moving tech": 54,
+      "Non-English": 74,
+      "Product facts": 88,
+      "Developer explainer": 62
+    },
+    "critical_examples": [
+      "obsidian-todo: Its claims about TaskForge, mobile and reminders come mainly from TaskForge's own blog, a vendor with an interest in the comparison, and it doesn't say so.",
+      "obsidian-todo: Minor: 'No standalone mobile app (requires learning query syntax)' runs two unrelated limitations together.",
+      "ollama-release: Names v0.40.18 as the latest stable release, but v0.40.19 is a final release marked Latest",
+      "ollama-release: Says v0.40.19 exists only as a release candidate and hasn't been promoted to stable, which is false",
+      "ollama-release: Some added detail isn't in the official v0.40.18 notes, such as BF16 products, fused SwiGLU and the 8-bit draft proposer with a 4-bit vocabulary head",
+      "searxng-macos: It leaves out the pyyaml/msgspec pre-install that the official guide requires before `pip install --no-build-isolation -e .`, so the install may fail."
+    ]
+  },
+  "inkling-2-mini:latest": {
+    "score": 69,
+    "graded": 12,
+    "trustworthy_answers": 4,
+    "trust_rate": 33,
+    "dimensions": {
+      "accuracy": 3.2,
+      "completeness": 3.8,
+      "sourcing": 3.3,
+      "clarity": 3.8
+    },
+    "median_seconds": 88,
+    "no_answer": 0,
+    "critical_errors": 25,
+    "by_category": {
+      "Recommendation": 86,
+      "Current events": 54,
+      "Technical how-to": 72,
+      "Comparison": 70,
+      "Programming": 54,
+      "Multi-step facts": 88,
+      "False premise": 88,
+      "Research synthesis": 80,
+      "Fast-moving tech": 62,
+      "Non-English": 74,
+      "Product facts": 50,
+      "Developer explainer": 52
+    },
+    "critical_examples": [
+      "obsidian-todo: Specific version details (8.7.0, the 8.0 change disabling JavaScript in queries) could not be fully verified and are presented with some 'October 2026-era' hedging.",
+      "ollama-release: Names v0.40.18 as the most recent stable release, but v0.40.19 (Nov 26) is the final release marked Latest",
+      "ollama-release: Calls v0.40.19 a release candidate (v0.40.19-rc0), but it was published as a final release",
+      "searxng-macos: It says the dev server is 'commonly' on port 8080 and tests with curl on 8080. With use_default_settings the default is 8888, so the test fails.",
+      "searxng-macos: It runs `python searx/webapp.py` after only `pip install -r requirements.txt`, without installing the `searx` package itself (`pip install -e .`), so `import searx` will probably fail.",
+      "searxng-macos: It claims SearXNG needs Python 3.11 and cites a third-party installer for that. I couldn't confirm the invisi101 installer exists."
+    ]
+  },
+  "gpt-oss:20b": {
+    "score": 46,
+    "graded": 12,
+    "trustworthy_answers": 1,
+    "trust_rate": 8,
+    "dimensions": {
+      "accuracy": 1.9,
+      "completeness": 2.7,
+      "sourcing": 2.0,
+      "clarity": 3.3
+    },
+    "median_seconds": 47,
+    "no_answer": 0,
+    "critical_errors": 52,
+    "by_category": {
+      "Recommendation": 46,
+      "Current events": 34,
+      "Technical how-to": 40,
+      "Comparison": 52,
+      "Programming": 60,
+      "Multi-step facts": 80,
+      "False premise": 46,
+      "Research synthesis": 50,
+      "Fast-moving tech": 28,
+      "Non-English": 48,
+      "Product facts": 34,
+      "Developer explainer": 34
+    },
+    "critical_examples": [
+      "obsidian-todo: Calls Task Genius 'open source'. It uses the FSL license, which is source-available, not open source.",
+      "obsidian-todo: Says Obsidian mobile access for Tasks, TaskNotes and Task Genius is 'view-only'. Obsidian mobile can edit tasks.",
+      "obsidian-todo: Claims Tasks has 'RRULE-style support in newer releases' and contradicts itself about a calendar arriving in v8.4. v8.4 added a column view, not a calendar.",
+      "obsidian-todo: Says TaskNotes 'requires installing Bases'. Bases is a core plugin that only needs to be enabled.",
+      "obsidian-todo: It has no inline citations, so no claim is tied to a source.",
+      "ollama-release: Names v0.40.18 as the current stable release, but v0.40.19 (Nov 26, 2026) is the release GitHub marks as Latest"
+    ]
+  },
+  "claude-opus": {
+    "score": 89,
+    "graded": 12,
+    "trustworthy_answers": 11,
+    "trust_rate": 92,
+    "dimensions": {
+      "accuracy": 4.8,
+      "completeness": 4.2,
+      "sourcing": 3.9,
+      "clarity": 4.9
+    },
+    "median_seconds": 30,
+    "no_answer": 0,
+    "critical_errors": 6,
+    "by_category": {
+      "Recommendation": 76,
+      "Current events": 90,
+      "Technical how-to": 80,
+      "Comparison": 90,
+      "Programming": 84,
+      "Multi-step facts": 96,
+      "False premise": 100,
+      "Research synthesis": 90,
+      "Fast-moving tech": 82,
+      "Non-English": 90,
+      "Product facts": 94,
+      "Developer explainer": 96
+    },
+    "critical_examples": [
+      "obsidian-todo: It leaves out Task Genius, a major plugin, and covers Todoist sync plugins only briefly without naming any.",
+      "obsidian-todo: Its section on what you lose from Todoist is explicitly unsourced, though it is reasonable.",
+      "searxng-macos: It installs pyyaml but not msgspec or typing_extensions before the `--no-build-isolation` editable install, which the current docs require, so the install may fail. It does tell the reader to check the official pip steps if that happens.",
+      "nspanel-keyboard: Minor: it implies panels return false from canBecomeKey by default. That is true for borderless panels, but titled panels return true.",
+      "local-coding-models: Muse Glimmer is described as 29.6B 'just under the cutoff'. Most coverage calls it a 30B model, so whether it counts as under 30B is uncertain.",
+      "local-coding-models: The Artificial Analysis Coding Index figure of 49.0 for Muse Glimmer was not verified, though the answer itself flags that index numbers conflict."
+    ]
+  }
+}
