@@ -377,20 +377,31 @@ public final class ChatSession {
         let activity = SearchActivity(query: query)
         turn.searches.append(activity)
         do {
-            let results = try await searchEngine.search(query, limit: 5)
+            let results = try await searchEngine.search(query, limit: 6)
             if results.isEmpty { throw WebSearchError.noResults }
-            // Read the top pages concurrently; a slow or failing page is just skipped.
+            // Read the top pages concurrently (GitHub links via its API); a slow or failing page is
+            // skipped. Pages already read earlier in this answer aren't read again.
             let reader = pageReader
+            let known = Set(turn.sources.map(\.url))
+            let toRead = results.prefix(3).filter { !known.contains($0.url) }
             let pages = await withTaskGroup(of: (URL, String?).self) { group in
-                for r in results.prefix(3) { group.addTask { (r.url, await reader.read(r.url)) } }
+                for r in toRead { group.addTask { (r.url, await reader.read(r.url)) } }
                 var out: [URL: String] = [:]
                 for await (url, text) in group { if let text { out[url] = text } }
                 return out
             }
-            let start = turn.sources.count + 1
-            turn.sources += results
+            // A page found again keeps its first number, so citations stay consistent.
+            var numbered: [(n: Int, result: SearchResult)] = []
+            for r in results {
+                if let i = turn.sources.firstIndex(where: { $0.url == r.url }) {
+                    numbered.append((i + 1, r))
+                } else {
+                    turn.sources.append(r)
+                    numbered.append((turn.sources.count, r))
+                }
+            }
             activity.state = .done(count: results.count)
-            return WebSearchTool.format(results, pages: pages, startIndex: start)
+            return WebSearchTool.format(numbered, pages: pages)
         } catch is CancellationError {
             activity.state = .failed("Cancelled")
             return "Search cancelled."

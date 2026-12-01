@@ -63,13 +63,60 @@ import Testing
         """ + String(repeating: "<p>Filler paragraph that is long enough to be kept by the reader heuristics.</p>", count: 10) + "</article></html>"
         let text = PageReader.readableText(html)
         #expect(text.contains("Sunlight scatters off nitrogen"))
+        #expect(text.contains("## Rayleigh scattering"))
         #expect(!text.contains("do not include"))
         #expect(!text.contains("Home About"))
-        #expect(!text.contains("Short."))  // too short to be content
+        #expect(text.components(separatedBy: "Filler paragraph").count == 2)   // repeats collapse to one
+    }
+
+    @Test func keepsShortFactsVersionsAndTables() {
+        // The old reader dropped every line under 30 characters, which threw away exactly these.
+        let html = "<main>" + String(repeating: "<p>Some long introduction text for the release notes page.</p>", count: 8) + """
+        <h2>v0.40.19</h2><span>Latest</span><p>Nov 26</p>
+        <ul><li>Faster prefill</li><li>Fix crash</li></ul>
+        <table><tr><th>Plan</th><th>Price</th></tr><tr><td>Pro</td><td>$15/month</td></tr></table>
+        </main>
+        """
+        let text = PageReader.readableText(html)
+        for fact in ["## v0.40.19", "Latest", "Nov 26", "- Faster prefill", "Plan | Price", "Pro | $15/month"] {
+            #expect(text.contains(fact), "missing \(fact)")
+        }
+    }
+
+    @Test func truncatesLongPagesVisibly() {
+        let html = "<main>" + (0..<500).map { "<p>Line number \($0) with some text.</p>" }.joined() + "</main>"
+        let text = PageReader.readableText(html, limit: 1_000)
+        #expect(text.count < 1_100 && text.hasSuffix("[…page truncated]"))
     }
 
     @Test func decodesNumericEntities() {
         #expect(HTML.decodeEntities("caf&#233; &#x1F600; &amp;") == "café 😀 &")
+    }
+}
+
+@Suite struct GitHubReaderTests {
+    @Test func recognisesRepoAndReleaseURLsOnly() {
+        #expect(PageReader.githubRepo(URL(string: "https://github.com/ollama/ollama/releases")!) == "ollama/ollama")
+        #expect(PageReader.githubRepo(URL(string: "https://github.com/ollama/ollama/releases/tag/v0.40.19")!) == "ollama/ollama")
+        #expect(PageReader.githubRepo(URL(string: "https://github.com/jordanbaird/Ice")!) == "jordanbaird/Ice")
+        #expect(PageReader.githubRepo(URL(string: "https://github.com/ollama/ollama/issues/1")!) == nil)
+        #expect(PageReader.githubRepo(URL(string: "https://example.com/a/b")!) == nil)
+    }
+
+    @Test func marksLatestStableAndPreReleases() {
+        let info = Data(#"{"description":"Run models","stargazers_count":170000,"pushed_at":"2026-11-30T10:00:00Z","archived":false,"license":{"spdx_id":"MIT"}}"#.utf8)
+        let releases = Data(#"[{"tag_name":"v0.40.20-rc0","prerelease":true,"published_at":"2026-11-28T00:00:00Z","body":"rc"},{"tag_name":"v0.40.19","prerelease":false,"published_at":"2026-11-26T00:00:00Z","body":"- inkling2 faster\r\n- llama-server bump"},{"tag_name":"v0.40.18","prerelease":false,"published_at":"2026-11-24T00:00:00Z","body":""}]"#.utf8)
+        let text = PageReader.formatGitHub(repo: "ollama/ollama", info: info, releases: releases)!
+        #expect(text.contains("v0.40.20-rc0 · PRE-RELEASE · published 2026-11-28"))
+        #expect(text.contains("v0.40.19 · STABLE · LATEST STABLE · published 2026-11-26"))
+        #expect(text.contains("v0.40.18 · stable · published 2026-11-24"))
+        #expect(text.contains("Stars: 170000") && text.contains("license: MIT"))
+        #expect(text.contains("inkling2 faster / - llama-server bump"))
+    }
+
+    @Test func flagsArchivedRepos() {
+        let info = Data(#"{"stargazers_count":12,"archived":true}"#.utf8)
+        #expect(PageReader.formatGitHub(repo: "a/b", info: info, releases: Data("[]".utf8))!.contains("ARCHIVED"))
     }
 }
 
@@ -129,9 +176,9 @@ import Testing
         #expect(try JSONDecoder().decode(AnthropicProvider.Event.self, from: Data(failed.utf8)).contentBlock?.results == nil)
     }
 
-    @Test func formatsNumberedResultsForTheModel() {
-        let r = [SearchResult(title: "T", url: URL(string: "https://t.example")!, snippet: "s")]
-        let text = WebSearchTool.format(r, pages: [r[0].url: "page"], startIndex: 3)
-        #expect(text == "[3] T\nURL: https://t.example\ns\nPage excerpt: page")
+    @Test func formatsNumberedResultsWithDatesForTheModel() {
+        let r = SearchResult(title: "T", url: URL(string: "https://t.example")!, snippet: "s", published: "2026-11-26")
+        let text = WebSearchTool.format([(n: 3, result: r)], pages: [r.url: "page"])
+        #expect(text == "[3] T\nURL: https://t.example\nPublished: 2026-11-26\ns\nPage content:\npage")
     }
 }

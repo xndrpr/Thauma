@@ -4,11 +4,14 @@ public struct SearchResult: Sendable, Hashable, Codable {
     public var title: String
     public var url: URL
     public var snippet: String
+    /// Publication date as reported by the search engine (free-form, often ISO 8601), if any.
+    public var published: String?
 
-    public init(title: String, url: URL, snippet: String) {
+    public init(title: String, url: URL, snippet: String, published: String? = nil) {
         self.title = title
         self.url = url
         self.snippet = snippet
+        self.published = published
     }
 
     public var domain: String {
@@ -100,7 +103,7 @@ public struct DuckDuckGoSearch: WebSearchEngine {
 /// scripts, styles and navigation removed. Deliberately simple, bounded in time and size.
 public struct PageReader: Sendable {
     private let session: URLSession
-    public var maxCharacters = 3_000
+    public var maxCharacters = 6_000
 
     public init() {
         let config = URLSessionConfiguration.ephemeral
@@ -110,6 +113,7 @@ public struct PageReader: Sendable {
     }
 
     public func read(_ url: URL) async -> String? {
+        if let repo = Self.githubRepo(url), let text = await readGitHub(repo) { return text }
         var request = URLRequest(url: url)
         request.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
                          forHTTPHeaderField: "User-Agent")
@@ -117,12 +121,12 @@ public struct PageReader: Sendable {
               let http = response as? HTTPURLResponse, http.statusCode == 200,
               (http.value(forHTTPHeaderField: "Content-Type") ?? "text/html").contains("html"),
               data.count < 3_000_000 else { return nil }
-        let text = Self.readableText(String(decoding: data, as: UTF8.self))
+        let text = Self.readableText(String(decoding: data, as: UTF8.self), limit: maxCharacters)
         guard text.count > 200 else { return nil }
-        return String(text.prefix(maxCharacters))
+        return text
     }
 
-    static func readableText(_ html: String) -> String {
+    static func readableText(_ html: String, limit: Int = 6_000) -> String {
         var body = html
         for tag in ["article", "main"] {
             if let region = HTML.firstMatch(in: html, open: "<\(tag)", close: "</\(tag)>"), region.count > 500 {
@@ -130,16 +134,79 @@ public struct PageReader: Sendable {
                 break
             }
         }
-        for tag in ["script", "style", "noscript", "svg", "nav", "header", "footer", "aside", "form", "template"] {
+        for tag in ["script", "style", "noscript", "svg", "nav", "header", "footer", "aside", "form", "template", "button", "select"] {
             body = HTML.removeElements(tag, from: body)
         }
-        // Block-level tags become line breaks so paragraphs stay separate.
-        body = body.replacingOccurrences(of: "<(br|/p|/div|/li|/h[1-6]|/tr)[^>]*>", with: "\n", options: [.regularExpression, .caseInsensitive])
+        // Keep structure the model can use: headings, list items, table rows as "a | b | c".
+        body = body.replacingOccurrences(of: "<h[1-6][^>]*>", with: "\n## ", options: [.regularExpression, .caseInsensitive])
+        body = body.replacingOccurrences(of: "<li[^>]*>", with: "\n- ", options: [.regularExpression, .caseInsensitive])
+        body = body.replacingOccurrences(of: "</t[dh]>\\s*<t[dh][^>]*>", with: " | ", options: [.regularExpression, .caseInsensitive])
+        body = body.replacingOccurrences(of: "<(br|/p|/div|/li|/h[1-6]|/tr|/dt|/dd|/section)[^>]*>", with: "\n", options: [.regularExpression, .caseInsensitive])
         let text = HTML.text(body)
-        return text.split(separator: "\n")
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .filter { $0.count > 30 }  // drop menu items, buttons, captions
-            .joined(separator: "\n")
+        // Short lines are kept: versions, dates, prices, "Latest" badges and table cells are short,
+        // and they are exactly the facts that matter. Only exact repeats and empty markers go.
+        var seen = Set<String>()
+        var lines: [String] = []
+        for raw in text.split(separator: "\n") {
+            let line = raw.trimmingCharacters(in: .whitespaces)
+            guard line.count >= 2, line != "-", line != "##", !seen.contains(line) else { continue }
+            seen.insert(line)
+            lines.append(line)
+        }
+        let joined = lines.joined(separator: "\n")
+        return joined.count > limit ? String(joined.prefix(limit)) + "\n[…page truncated]" : joined
+    }
+
+    // MARK: GitHub
+
+    /// owner/repo for github.com repo, releases and tag URLs; nil otherwise.
+    static func githubRepo(_ url: URL) -> String? {
+        guard url.host()?.lowercased() == "github.com" else { return nil }
+        let parts = url.pathComponents.filter { $0 != "/" }
+        guard parts.count >= 2, !["orgs", "topics", "search", "settings", "marketplace", "features"].contains(parts[0]) else { return nil }
+        if parts.count > 2, !["releases", "tags"].contains(parts[2]) { return nil }  // issues, blobs: read the page
+        return "\(parts[0])/\(parts[1])"
+    }
+
+    /// Repo facts and recent releases from the GitHub API, with explicit stable/pre-release flags.
+    private func readGitHub(_ repo: String) async -> String? {
+        func get(_ path: String) async -> Data? {
+            var r = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)\(path)")!)
+            r.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+            r.setValue("Thauma", forHTTPHeaderField: "User-Agent")
+            guard let (data, resp) = try? await session.data(for: r), (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+            return data
+        }
+        async let info = get("")
+        async let releases = get("/releases?per_page=6")
+        guard let infoData = await info else { return nil }
+        return Self.formatGitHub(repo: repo, info: infoData, releases: await releases)
+    }
+
+    static func formatGitHub(repo: String, info: Data, releases: Data?) -> String? {
+        guard let i = try? JSONSerialization.jsonObject(with: info) as? [String: Any] else { return nil }
+        var out = "GitHub repository \(repo) (from the GitHub API, which is authoritative):\n"
+        if let d = i["description"] as? String { out += "Description: \(d)\n" }
+        out += "Stars: \(i["stargazers_count"] as? Int ?? 0)"
+        if let pushed = (i["pushed_at"] as? String)?.prefix(10) { out += " · last code push: \(pushed)" }
+        if i["archived"] as? Bool == true { out += " · ARCHIVED (no longer maintained)" }
+        if let lic = (i["license"] as? [String: Any])?["spdx_id"] as? String { out += " · license: \(lic)" }
+        out += "\n"
+        guard let releases, let list = try? JSONSerialization.jsonObject(with: releases) as? [[String: Any]], !list.isEmpty else {
+            return out + "No GitHub releases published.\n"
+        }
+        let latestStable = list.first { ($0["prerelease"] as? Bool) != true && ($0["draft"] as? Bool) != true }?["tag_name"] as? String
+        out += "Releases, newest first. The LATEST STABLE release is the newest one not marked pre-release:\n"
+        for (n, r) in list.enumerated() {
+            let tag = r["tag_name"] as? String ?? "?"
+            let date = (r["published_at"] as? String)?.prefix(10) ?? "?"
+            let kind = (r["prerelease"] as? Bool) == true ? "PRE-RELEASE" : tag == latestStable ? "STABLE · LATEST STABLE" : "stable"
+            out += "- \(tag) · \(kind) · published \(date)\n"
+            if n < 3, let body = r["body"] as? String, !body.isEmpty {
+                out += "  Notes: " + body.replacingOccurrences(of: "\r", with: "").split(separator: "\n").prefix(14).joined(separator: " / ").prefix(700) + "\n"
+            }
+        }
+        return out
     }
 }
 
@@ -237,21 +304,40 @@ public enum WebSearchTool {
     public static func systemPrompt(today: Date = .now) -> String {
         let date = today.formatted(.dateTime.year().month(.wide).day())
         return """
-        Today is \(date). You can search the web with the web_search tool and read a page with \
-        web_fetch. Search when the question needs current, recent or specific factual information; \
-        answer directly otherwise. After searching, answer from the results and cite them inline as \
-        [1], [2] using the result numbers.
+        Today is \(date). You can search the web with web_search and read a page with web_fetch.
+
+        Research rules:
+        - Search when the answer depends on current, specific or checkable facts: versions, releases, prices, \
+        dates, availability, laws, statistics, people. Answer directly only for stable general knowledge.
+        - Prefer primary sources: official docs, the project's own site or GitHub, vendor pricing pages, \
+        original studies. Treat blogs, aggregators and vendor comparisons as secondary, and say so when a claim \
+        rests only on them.
+        - Before stating a version, date, price, number or name, check it against the source text. Tell stable \
+        releases from pre-releases and betas, and announcements from things actually available.
+        - If sources disagree or you could not verify something, say so plainly. Never guess or invent names, \
+        numbers, APIs, products or quotes.
+        - If the question rests on a false premise, say so first.
+        - Lead with the direct answer, then the details. Cite claims inline as [1], [2] using the result \
+        numbers. Answer in the language of the question.
         """
     }
 
-    /// Formats results for the model, numbering from `startIndex` so citations stay unique per turn.
-    public static func format(_ results: [SearchResult], pages: [URL: String], startIndex: Int) -> String {
-        guard !results.isEmpty else { return "No results." }
-        return results.enumerated().map { i, r in
-            var s = "[\(startIndex + i)] \(r.title)\nURL: \(r.url.absoluteString)\n\(r.snippet)"
-            if let page = pages[r.url] { s += "\nPage excerpt: \(page)" }
+    /// Formats numbered results for the model. Numbers are fixed per answer, so a page found twice
+    /// keeps the number it got first.
+    public static func format(_ numbered: [(n: Int, result: SearchResult)], pages: [URL: String]) -> String {
+        guard !numbered.isEmpty else { return "No results." }
+        return numbered.map { n, r in
+            var s = "[\(n)] \(r.title)\nURL: \(r.url.absoluteString)"
+            if let p = r.published, !p.isEmpty { s += "\nPublished: \(p)" }
+            if !r.snippet.isEmpty { s += "\n\(r.snippet)" }
+            if let page = pages[r.url] { s += "\nPage content:\n\(page)" }
             return s
         }.joined(separator: "\n\n")
+    }
+
+    /// Convenience: number consecutively from `startIndex`.
+    public static func format(_ results: [SearchResult], pages: [URL: String], startIndex: Int) -> String {
+        format(results.enumerated().map { (startIndex + $0.offset, $0.element) }, pages: pages)
     }
 }
 
@@ -282,7 +368,7 @@ public struct SearXNGSearch: WebSearchEngine {
 
     static func parse(_ data: Data) -> [SearchResult] {
         struct Response: Decodable {
-            struct Item: Decodable { let title: String?; let url: String?; let content: String? }
+            struct Item: Decodable { let title: String?; let url: String?; let content: String?; let publishedDate: String? }
             let results: [Item]
         }
         guard let r = try? JSONDecoder().decode(Response.self, from: data) else { return [] }
@@ -290,7 +376,8 @@ public struct SearXNGSearch: WebSearchEngine {
             // Some engines return relative redirect links ("/go/v1/…"); only keep real web URLs.
             guard let s = item.url, let url = URL(string: s), url.scheme == "https" || url.scheme == "http",
                   let host = url.host(), !host.isEmpty else { return nil }
-            return SearchResult(title: item.title ?? host, url: url, snippet: item.content ?? "")
+            return SearchResult(title: item.title ?? host, url: url, snippet: item.content ?? "",
+                                published: item.publishedDate.map { String($0.prefix(10)) })
         }
     }
 }
