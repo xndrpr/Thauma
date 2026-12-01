@@ -38,6 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     print("[state] thaumaActive=\(NSApp.isActive) frontmost=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "?")"); fflush(stdout)
                 case "effort": model.toggleEffortPicker()
                 case "history": model.toggleHistory()
+                case "preview-test": if let a = model.attachments.first { model.showImage(a.data) }
                 case "attach-test":
                     // A generated test image (never the user's clipboard).
                     let img = NSImage(size: NSSize(width: 400, height: 300), flipped: false) { r in

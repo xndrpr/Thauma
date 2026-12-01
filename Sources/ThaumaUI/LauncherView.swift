@@ -57,7 +57,10 @@ public struct LauncherView: View {
         VStack(spacing: 0) {
             inputRow
                 .frame(height: LauncherLayout.barHeight)
-            if model.isSwitching {
+            if let image = model.previewImage {
+                ImagePreviewView(model: model, data: image)
+                    .transition(.opacity)
+            } else if model.isSwitching {
                 ModelSwitcherView(model: model)
                     .transition(.opacity)
             } else if model.isBrowsingHistory {
@@ -246,7 +249,7 @@ struct TranscriptView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 ForEach(model.session.turns) { turn in
-                    TurnView(turn: turn)
+                    TurnView(turn: turn, onOpenImage: model.showImage)
                 }
             }
             .padding(.horizontal, 22)
@@ -271,6 +274,7 @@ struct TranscriptView: View {
 
 struct TurnView: View {
     let turn: Turn
+    var onOpenImage: (Data) -> Void = { _ in }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -278,7 +282,7 @@ struct TurnView: View {
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
-            TurnImages(images: turn.images)
+            TurnImages(images: turn.images, onOpen: onOpenImage)
 
             ThinkingView(turn: turn)
             SearchActivityView(searches: turn.searches)

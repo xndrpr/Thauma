@@ -193,6 +193,9 @@ final class PanelController: NSObject, NSWindowDelegate {
             default: break
             }
         }
+        if model.previewImage != nil && mods.isEmpty && event.keyCode == 53 {
+            model.closeImage(); return true                                // esc closes the image first
+        }
         if model.showsEffortPicker && mods.isEmpty && event.keyCode == 53 {
             model.toggleEffortPicker(); return true                       // esc closes the slider first
         }

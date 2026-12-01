@@ -25,7 +25,20 @@ public final class LauncherModel {
         self.session = session
     }
 
-    public var isExpanded: Bool { !session.turns.isEmpty || isSwitching || isBrowsingHistory }
+    public var isExpanded: Bool { !session.turns.isEmpty || isSwitching || isBrowsingHistory || previewImage != nil }
+
+    // MARK: Image preview
+
+    /// An image shown large inside the panel (click a thumbnail); nil when closed.
+    public private(set) var previewImage: Data?
+
+    public func showImage(_ data: Data) {
+        withAnimation(LauncherMotion.morph) { previewImage = data }
+    }
+
+    public func closeImage() {
+        withAnimation(LauncherMotion.morph) { previewImage = nil }
+    }
 
     // MARK: History (⌘Y)
 
