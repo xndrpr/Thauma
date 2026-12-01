@@ -82,7 +82,10 @@ public final class ChatSession {
     public var canSearch: Bool { model != nil && model?.providerID != "replay" }
     @ObservationIgnored public var searchEngine: any WebSearchEngine = DuckDuckGoSearch()
     @ObservationIgnored private let pageReader = PageReader()
+    /// Rounds that may run searches; after that, tool calls are answered with "limit reached".
     static let maxSearchRounds = 3
+    /// Hard stop for models that keep calling tools anyway.
+    static let maxRounds = 6
 
     @ObservationIgnored public private(set) var lastActivity = Date.distantPast
     @ObservationIgnored private var task: Task<Void, Never>?
@@ -190,11 +193,12 @@ public final class ChatSession {
                     round += 1
                     var roundRequest = request
                     roundRequest.messages = messages
-                    roundRequest.webSearch = request.webSearch && round <= Self.maxSearchRounds
-                    if request.webSearch && !roundRequest.webSearch {
-                        // Final round: tools are gone, and some models need telling.
+                    // Tools stay available every round: removing them mid-conversation made models
+                    // stop without answering. Past the budget, calls get a "limit reached" result.
+                    let overBudget = round > Self.maxSearchRounds
+                    if request.webSearch && overBudget {
                         roundRequest.messages.append(ChatMessage(role: .system, content:
-                            "Do not call any more tools. Answer the user's question now, using the results above."))
+                            "The search limit is reached. Do not call tools again. Answer the user's question now from the results above."))
                     }
                     var calls: [ToolCall] = []
                     var roundText = ""
@@ -241,12 +245,14 @@ public final class ChatSession {
                     if var filter = textCalls {
                         let rest = filter.finish()
                         if !rest.isEmpty { turn.answer.append(rest); roundText += rest }
-                        if roundRequest.webSearch { calls += filter.calls }
+                        calls += filter.calls
                     }
-                    guard !calls.isEmpty, round <= Self.maxSearchRounds else { break }
+                    guard !calls.isEmpty, round < Self.maxRounds else { break }
                     messages.append(ChatMessage(role: .assistant, content: roundText, toolCalls: calls, thinking: roundThinking))
                     for call in calls {
-                        let result = await self.runTool(call, for: turn)
+                        let result = overBudget
+                            ? "Search limit reached: no more searches. Answer now using the results you already have."
+                            : await self.runTool(call, for: turn)
                         guard gen == self.generation else { return }
                         messages.append(ChatMessage(role: .tool, content: result, toolCallID: call.id, toolName: call.name))
                     }
@@ -369,10 +375,18 @@ public final class ChatSession {
     }
 
     private func messages() -> [ChatMessage] {
+        // Every earlier prompt stays in the history, answered or not, so a follow-up like "why did
+        // you stop?" has context. (Roles must alternate, so a turn without an answer gets a note.)
         turns.flatMap { turn -> [ChatMessage] in
-            guard !turn.answer.isEmpty else { return [] }
-            return [ChatMessage(role: .user, content: turn.prompt),
-                    ChatMessage(role: .assistant, content: turn.answer.text)]
+            let reply: String
+            if !turn.answer.isEmpty {
+                reply = turn.answer.text
+            } else if case let .failed(message) = turn.state {
+                reply = "[No answer: \(message)]"
+            } else {
+                reply = "[No answer: stopped by the user.]"
+            }
+            return [ChatMessage(role: .user, content: turn.prompt), ChatMessage(role: .assistant, content: reply)]
         }
     }
 }

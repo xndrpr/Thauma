@@ -84,7 +84,7 @@ struct SearchActivityView: View {
                         case let .done(count):
                             Text("Searched “\(search.query)”") + Text(count > 0 ? " · \(count) results" : "").foregroundStyle(.tertiary)
                         case let .failed(message):
-                            Text("Search failed: \(message)").foregroundStyle(.red.opacity(0.85))
+                            Text(search.isFetch ? message : "Search failed: \(message)").foregroundStyle(.red.opacity(0.85))
                         }
                     }
                     .font(.system(size: 12, weight: .medium))

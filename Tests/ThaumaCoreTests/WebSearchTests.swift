@@ -37,7 +37,7 @@ import Testing
 
 @Suite struct SearXNGParserTests {
     @Test func parsesJSONResults() {
-        let json = #"{"results":[{"title":"A","url":"https://a.example/x","content":"alpha"},{"title":"bad"}]}"#
+        let json = #"{"results":[{"title":"A","url":"https://a.example/x","content":"alpha"},{"title":"bad"},{"title":"rel","url":"http:///go/v1/AcGeo"},{"title":"rel2","url":"/go/v1/x"}]}"#
         let r = SearXNGSearch.parse(Data(json.utf8))
         #expect(r == [SearchResult(title: "A", url: URL(string: "https://a.example/x")!, snippet: "alpha")])
     }

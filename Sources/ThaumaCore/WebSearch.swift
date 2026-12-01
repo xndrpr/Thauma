@@ -287,8 +287,10 @@ public struct SearXNGSearch: WebSearchEngine {
         }
         guard let r = try? JSONDecoder().decode(Response.self, from: data) else { return [] }
         return r.results.compactMap { item in
-            guard let s = item.url, let url = URL(string: s) else { return nil }
-            return SearchResult(title: item.title ?? url.host() ?? s, url: url, snippet: item.content ?? "")
+            // Some engines return relative redirect links ("/go/v1/…"); only keep real web URLs.
+            guard let s = item.url, let url = URL(string: s), url.scheme == "https" || url.scheme == "http",
+                  let host = url.host(), !host.isEmpty else { return nil }
+            return SearchResult(title: item.title ?? host, url: url, snippet: item.content ?? "")
         }
     }
 }
