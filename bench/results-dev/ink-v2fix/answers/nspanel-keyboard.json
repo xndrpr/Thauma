@@ -1,0 +1,95 @@
+{
+  "answer": "The main tool is `NSPanel.becomesKeyOnlyIfNeeded`. When it's `true`, the panel becomes the key window only when keyboard input is actually required (e.g., a text field inside it is first responder); clicks on the panel don't grab key focus. That's the built-in way to get a floating panel that accepts keyboard input without pulling focus/activation away from your main app. [1][2][3]\n\nTypical setup (Swift):\n\n```swift\nlet panel = NSPanel(\n    contentRect: NSRect(x: 0, y: 0, width: 320, height: 200),\n    styleMask: [.borderless, .nonactivatingPanel],\n    backing: .buffered,\n    defer: false\n)\npanel.becomesKeyOnlyIfNeeded = true\npanel.level = .floating        // or .statusBar / .screenSaver depending on your needs\npanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]\npanel.isFloatingPanel = true\npanel.makeKeyAndOrderFront(nil)\n```\n\nImportant details and caveats:\n\n- Use `.nonactivatingPanel` in the style mask — that's the style that prevents the panel from activating the app when it appears. Without it, showing the panel may activate your app (or bring the app to front).\n- `becomesKeyOnlyIfNeeded = true` is not the default, and Apple explicitly warns against setting it if most of your panel's controls are text fields and there's no non-keyboard way to make the choices (e.g., a clickable list). [1][2] If your panel is mostly text-entry, the \"click doesn't steal key focus\" behavior may not be what you want.\n- If you need the panel to never become key at all (e.g., a display-only HUD), set `ignoresMouseEvents = true` / override `canBecomeKey` to return `false` — but then it won't take keyboard input either, so that's the opposite of your requirement.\n- If your app should never be the frontmost app at all, that's a different layer: `NSApplication.shared.setActivationPolicy(.accessory)` (or `.prohibited` in newer SDKs) — but that affects the whole app, not just the panel.\n- You may also want to handle `becomeKey`/`resignKey` or `windowDidBecomeKey` on the panel to decide what happens on focus loss, and be aware that text-input focus still goes to the panel when it's genuinely needed — that's the intended behavior of the property.\n\nNote that `.nonactivatingPanel` + `becomesKeyOnlyIfNeeded` is the documented, reliable combo; if you're seeing the app activate anyway, the most common cause is the missing `.nonactivatingPanel` style or a panel style that activates on click.",
+  "effort": "off",
+  "first_text_s": 103.31585204601288,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "NSPanel receive keyboard input without activating app canBecomeKey becomesKeyOnlyIfNeeded",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel activates app keyWindow NSApp.activate ignoring activate ignoring other apps accessory policy LSUIElement",
+      "state": "failed(\"The search returned no results.\")"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel does not activate app \"becomesKeyOnlyIfNeeded\" keyboard input",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 2,
+      "title": "apple-dev-docs/documentation/AppKit/nspanel ... - GitHub",
+      "url": "https://github.com/Averyy/apple-dev-docs/blob/main/documentation/AppKit/nspanel/becomeskeyonlyifneeded.md"
+    },
+    {
+      "n": 3,
+      "title": "MacOS: how to get NSPanel to resist key focus (with ...",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 4,
+      "title": "NSPanel.BecomesKeyOnlyIfNeeded Property (AppKit)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/appkit.nspanel.becomeskeyonlyifneeded?view=net-macos-26.2-10.0"
+    },
+    {
+      "n": 5,
+      "title": "needsPanelToBecomeKey | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsview/needspaneltobecomekey"
+    },
+    {
+      "n": 6,
+      "title": "objective c - Make NSPanel/NSWindow resign key manually or ...",
+      "url": "https://stackoverflow.com/questions/30004402/make-nspanel-nswindow-resign-key-manually-or-not-becoming-key"
+    },
+    {
+      "n": 7,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 149.97816908359528,
+  "question_id": "nspanel-keyboard",
+  "grade": {
+    "accuracy": 2,
+    "completeness": 2,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "The code sample makes a `.borderless` NSPanel but never subclasses it to override `canBecomeKey` to return true. A borderless window can't become key by default, so `makeKeyAndOrderFront` will not give it keyboard focus. The text field won't get typing, which defeats the question's whole goal.",
+      "It presents `becomesKeyOnlyIfNeeded` as 'the main tool' for taking keyboard input without activating the app. That property only controls when the panel becomes key. The `.nonactivatingPanel` style mask, set at init, is what prevents app activation, and the overriding `canBecomeKey` is what enables keyboard input.",
+      "It never mentions overriding `canBecomeKey`. It brings up that override only as something to set to `false`, which is the opposite of what's needed.",
+      "It suggests `ignoresMouseEvents = true` as a way to stop a panel from becoming key. That property controls mouse click-through, not key status.",
+      "It says `.prohibited` arrived 'in newer SDKs'. That is misleading: `.prohibited` has existed since macOS 10.6."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer correctly includes `.nonactivatingPanel`, the floating level, `makeKeyAndOrderFront`, and no `NSApp.activate`, but it builds a borderless panel without a `canBecomeKey` override, so it won't take keyboard input, and it wrongly makes `becomesKeyOnlyIfNeeded` the core of the solution."
+  }
+}

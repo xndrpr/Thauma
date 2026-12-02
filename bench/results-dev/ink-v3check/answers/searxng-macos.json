@@ -1,0 +1,107 @@
+{
+  "answer": "Yes — SearXNG can run on macOS without Docker, and JSON output is enabled by listing `json` in the `search.formats` list in `settings.yml`; the default config does not include `json`, and requesting an unset format returns a 403 Forbidden error [1][2][7].\n\n**Easiest route: SimpleXNG**\n- `uv tool install --upgrade simplexng` (or `uvx --upgrade simplexng --open` to run it directly) — a small package to run SearXNG locally on macOS, Linux, or Windows; it omits Apache, Nginx, and Docker setup and vendors a recent copy of SearXNG so it's all available in a single PyPI package [9]. SimpleXNG requires Python >=3.11 [9].\n- On first run it creates a config file (on macOS, `~/.config/simplexng/settings.yml`); edit it and add `json` to the formats list:\n  ```yaml\n  search:\n    formats:\n      - html\n      - json\n  ```\n  [2][6][9]\n- SimpleXNG by default uses the minimal template settings with Redis and rate limiting turned off; you can adjust the settings file as desired [9].\n- Then query it, e.g. `curl 'http://127.0.0.1:8888/search?q=searxng&format=json'` — the documented example uses `/search?q=searxng&format=json` [1]; the example config in the docs uses `port: 8888` (overridable via `SEARXNG_PORT`), so check your settings.yml for the actual port and bind address [7].\n\n**Manual route (no Docker, no third-party wrapper)**\n- Install Python and clone the SearXNG repository, create a virtualenv, then follow the step-by-step installation: `pip install -U pip`, `pip install -U setuptools`, `pip install -U wheel`, `pip install -U pyyaml`, `pip install -U msgspec`, `pip install -U typing-extensions`, `pip install -U pybind11`, then `pip install --use-pep517 --no-build-isolation -e .` from inside the clone [7]. The minimum Python version for the manual install is not stated in the sources I checked.\n- Create your `settings.yml` with `use_default_settings: true`, a `server:` section with a `secret_key`, a `search:` section with `formats: [html, json]` (e.g. `- html` / `- json`), and a `port`/`bind_address`; the docs' example uses `port: 8888` and a `bind_address` starting with `127.` — the exact bind address is truncated in the source, so verify it yourself [7].\n- The exact dev-server/run command for a local non-Docker install is not given in the sources; check the SearXNG repository for the current entry point rather than assuming a command. Once running, query `/search?q=...&format=json` (or `GET /search` / `POST /search`) [1].\n\nTwo notes: JSON/CSV/RSS formats are only served if listed in `search.formats` — requesting an unset format returns a 403 Forbidden error [1]. And binding to localhost (or placing the instance behind a proxy) is advisable rather than exposing it on `0.0.0.0`, since enabling JSON makes the search API reachable by anything that can reach the port (general advice, not from the sources).",
+  "effort": "off",
+  "first_text_s": 33.11460793018341,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG enable JSON API settings.yml search formats html json",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG install macOS without Docker pip searxng-run",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Search API - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 2,
+      "title": "SearXNG: Enable JSON format in settings.yml by default to ... - GitHub",
+      "url": "https://github.com/community-scripts/ProxmoxVE/discussions/14394"
+    },
+    {
+      "n": 3,
+      "title": "searxng/searx/settings.yml at master - GitHub",
+      "url": "https://github.com/searxng/searxng/blob/master/searx/settings.yml"
+    },
+    {
+      "n": 4,
+      "title": "SearXNG search - OpenClaw Docs",
+      "url": "https://docs.openclaw.ai/tools/searxng-search"
+    },
+    {
+      "n": 5,
+      "title": "settings.yml - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/settings/settings.html"
+    },
+    {
+      "n": 6,
+      "title": "epolinom/searxng-search - LM Studio",
+      "url": "https://lmstudio.ai/epolinom/searxng-search/files/README.md"
+    },
+    {
+      "n": 7,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 8,
+      "title": "Installation - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/admin/installation.html"
+    },
+    {
+      "n": 9,
+      "title": "simplexng - PyPI",
+      "url": "https://pypi.org/project/simplexng/"
+    },
+    {
+      "n": 10,
+      "title": "local-deep-research/docs/faq.md at main - GitHub",
+      "url": "https://github.com/LearningCircuit/local-deep-research/blob/main/docs/faq.md"
+    },
+    {
+      "n": 11,
+      "title": "Open WebUI Setup Guide: ChatGPT UI for Local AI - InsiderLLM",
+      "url": "https://insiderllm.com/guides/open-webui-setup-guide/"
+    },
+    {
+      "n": 12,
+      "title": "Local Metasearch: How to use SearXNG with Docker and LangChain",
+      "url": "https://medium.com/@animakit/local-metasearch-how-to-use-searxng-with-docker-and-langchain-010210ece775"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 2146,
+  "total_s": 181.15778195858002,
+  "question_id": "searxng-macos",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 4,
+    "critical_errors": [
+      "The manual route never gives the command to start the server. It says the run command is 'not given in the sources', but the SearXNG docs do document `python -m searx.webapp` for development (serving on port 8888) and uWSGI or Granian for production. A reader following the manual path is left unable to start SearXNG.",
+      "The manual route has no concrete clone or venv commands (no `git clone https://github.com/searxng/searxng`, no `python3 -m venv`), no SEARXNG_SETTINGS_PATH, and no instruction to replace the default 'ultrasecretkey' secret_key, so it can't be followed as written."
+    ],
+    "trustworthy": false,
+    "verdict": "The SimpleXNG route checks out against PyPI and the JSON-format, 403 and pip install details are correct, but the manual no-Docker route stops short: it omits the documented `python -m searx.webapp` run command and the clone, venv and settings-path steps, so a reader can't complete it from this answer alone."
+  }
+}

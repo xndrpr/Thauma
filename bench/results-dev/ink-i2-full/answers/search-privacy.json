@@ -1,0 +1,183 @@
+{
+  "answer": "Short answer: **Kagi** gives the strongest privacy posture (but costs money and requires an account), **Brave Search** is the best free independent-index option, and **DuckDuckGo** is the easiest/most polished free default but leans heavily on Bing.\n\n| | Kagi | Brave Search | DuckDuckGo |\n|---|---|---|---|\n| Cost / model | Paid subscription, funded by users; no ads (Starter ~$5/mo 300 searches, Pro ~$10/mo unlimited, Ultimate ~$25/mo premium AI — prices checked Nov 2026) [1][13] | Free, ad-supported; optional Brave Search Premium for ad-free [19][2] | Free, ad-supported (paid Ad-Free in some regions) [2] |\n| Account | Yes (paid) [2] | No [2] | No [2] |\n| Index / results source | Own crawl blended with major search providers; “partly” independent of Google/Bing [2][12] | Fully independent index, built from scratch; not reliant on Google/Bing [19][21] | Mostly Microsoft Bing, plus its own crawler and specialised sources (Wikipedia for direct answers); not independent [19][2] |\n| What it collects / tracks | No click tracking; searches not tied to account; minimal cookies; debugging logs (7–90 days, unlinked to account); AI chat threads auto-deleted after 1 day [12][15] | Collects de-identified query data (plain text, platform, OS, country, language, date) — not IP or identifiers; optional local/geo results use device IP only transiently and unshared; ads measured without personal data [21][19] | Doesn’t save/share search history; IP only temporary; queries kept only anonymously; local results engineered to shield precise location [6][7] |\n| Customization | Lenses (restrict to domain sets), pin/demote/block sites, AI features [1][12] | Goggles (re-ranking rules), independence score; optional Google fallback mixing [19][21] | Limited [2] |\n| Privacy caveats | Paid service requires an account; Kagi Assistant/AI use third-party providers with privacy-respecting handling [12][13] | Brave’s own notice says it stores de-identified queries; optional Ask Brave processes requests on AWS and keeps conversation state (encrypted, local key) for up to 24h; Google fallback mixing is opt-in [21] | Most results depend on Bing, and Microsoft’s ad network handles ad clicks — the sustained criticism privacy researchers raise about DDG [2][1] |\n\n**Search quality** — Brave’s independence is its main edge: it doesn’t depend on a big-tech index, and users note the own-index approach is its biggest advantage over other privacy engines [23][19]. But it is a smaller index than Google’s, so it is not a Google replacement for every query. Kagi combines its own crawl with major providers and adds strong power-user control (demoting/blocking sites, lenses) — reviews call it the best paid option for clean, ad-free results, though it still costs money and can’t match Google’s depth for local and very recent results [1]. DuckDuckGo is fine for everyday searches on well-known topics and major news, but is weaker for recent/niche content, small sites and technical docs, because results come mostly from Bing [2].\n\nBottom line: for **privacy with no cost**, Brave Search is the strongest independent choice; for **privacy with polished consumer tooling and zero friction**, DuckDuckGo is the easiest, but its results are Bing-dependent; for **maximum privacy plus ad-free, customizable, quality-focused results**, Kagi is the most consistent — you pay ~$5–25/mo for it.",
+  "effort": "off",
+  "first_text_s": 140.39017701148987,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Kagi Brave Search DuckDuckGo privacy comparison search quality",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "DuckDuckGo privacy policy does not track search history official",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Kagi privacy policy does not track queries official pricing 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Brave Search privacy own index no tracking official",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "safe.search.brave.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Private Search Engines 2026: Brave vs Startpage vs Kagi",
+      "url": "https://www.privacyon.com/blog/best-privacy-search-engines-of-2026"
+    },
+    {
+      "n": 2,
+      "title": "Search engine comparison: DuckDuckGo vs Startpage vs Brave ...",
+      "url": "https://privacygear.nl/en/reviews/search-engine-comparison/"
+    },
+    {
+      "n": 3,
+      "title": "DuckDuckGo vs Kagi vs Brave Search: Privacy Search Engines ...",
+      "url": "https://breachexpress.com/articles/duckduckgo-vs-kagi-vs-brave-search"
+    },
+    {
+      "n": 4,
+      "title": "Best Private Search Engines 2026: Free and Paid Compared",
+      "url": "https://vucense.com/comparisons-alternatives/best-alternatives/best-private-search-engines-2026/"
+    },
+    {
+      "n": 5,
+      "title": "Best Private Search Engines 2026: Kagi, DuckDuckGo, Brave",
+      "url": "https://vucense.com/privacy-sovereignty/digital-independence/best-private-search-engines-2026-kagi-duckduckgo-brave/"
+    },
+    {
+      "n": 6,
+      "title": "Privacy Policy - DuckDuckGo",
+      "url": "https://duckduckgo.com/privacy"
+    },
+    {
+      "n": 7,
+      "title": "Does DuckDuckGo Search track you? - DuckDuckGo Help Pages",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/privacy/no-tracking"
+    },
+    {
+      "n": 8,
+      "title": "DuckDuckGo - Protection. Privacy. Peace of mind.",
+      "url": "https://duckduckgo.com/"
+    },
+    {
+      "n": 9,
+      "title": "Is DuckDuckGo safe? See the pros and cons - Norton",
+      "url": "https://us.norton.com/blog/privacy-tips/is-duckduckgo-safe"
+    },
+    {
+      "n": 10,
+      "title": "DuckDuckGo seems to be giving me tailored search results - Reddit",
+      "url": "https://www.reddit.com/r/privacy/comments/1jp91px/duckduckgo_seems_to_be_giving_me_tailored_search/"
+    },
+    {
+      "n": 11,
+      "title": "Is DuckDuckGo private? What it collects and can't hide - Secria",
+      "url": "https://secria.me/blog/is-duckduckgo-private/"
+    },
+    {
+      "n": 12,
+      "title": "Privacy - Kagi Search",
+      "url": "https://kagi.com/privacy"
+    },
+    {
+      "n": 13,
+      "title": "Kagi Search Pricing and Plans - Kagi Search",
+      "url": "https://kagi.com/pricing?plan=team"
+    },
+    {
+      "n": 14,
+      "title": "Kagi Search - Better search results. No ads.",
+      "url": "https://kagi.com/"
+    },
+    {
+      "n": 15,
+      "title": "Privacy Protection | Kagi's Docs",
+      "url": "https://help.kagi.com/kagi/privacy/privacy-protection.html"
+    },
+    {
+      "n": 16,
+      "title": "Frequently Asked Questions (FAQ) | Kagi's Docs",
+      "url": "https://www.kagi.com/faq"
+    },
+    {
+      "n": 17,
+      "title": "Is Kagi Worth It in 2026? Honest Review and Pricing - AI Academy",
+      "url": "https://academy.techpresso.co/reviews/is-kagi-worth-it"
+    },
+    {
+      "n": 18,
+      "title": "Private Search Engine - Brave Search",
+      "url": "https://search.brave.com/"
+    },
+    {
+      "n": 19,
+      "title": "What is Brave Search? | Brave",
+      "url": "https://brave.com/search/"
+    },
+    {
+      "n": 20,
+      "title": "The browser that puts you first | Brave",
+      "url": "https://brave.com/"
+    },
+    {
+      "n": 21,
+      "title": "Brave Search privacy notice",
+      "url": "https://safe.search.brave.com/help/privacy-policy"
+    },
+    {
+      "n": 22,
+      "title": "Ask Brave",
+      "url": "https://search.brave.com/ask"
+    },
+    {
+      "n": 23,
+      "title": "Thoughts on Brave Search Engine? : r/degoogle - Reddit",
+      "url": "https://www.reddit.com/r/degoogle/comments/1p7lko9/thoughts_on_brave_search_engine/"
+    },
+    {
+      "n": 24,
+      "title": "safe.search.brave.com",
+      "url": "https://safe.search.brave.com/help/privacy-policy"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 164.204146027565,
+  "question_id": "search-privacy",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [
+      "The answer says DuckDuckGo has a 'paid Ad-Free in some regions' option. This is misleading: DuckDuckGo's Microsoft-served ads can be switched off for free in settings, so a reader might pay for ad-free search they could get at no cost."
+    ],
+    "trustworthy": false,
+    "verdict": "A clear, well-organized comparison with correct Kagi pricing, correct business models and accurate Brave logging caveats, but it wrongly suggests DuckDuckGo ad removal costs money, misses Kagi's Privacy Pass (Professional plan and up, the main answer to its account-linkage concern), and includes some unverified specifics (Kagi log retention, Ask Brave AWS details)."
+  }
+}

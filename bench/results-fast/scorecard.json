@@ -1,0 +1,3270 @@
+{
+ "arete-27b": {
+  "meta": {
+   "model": "arete:27b",
+   "name": "arete-27b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 3.1,
+   "run_seconds": 1129.2,
+   "calls": 300,
+   "output_tokens": 13717,
+   "tokens_per_second": 14.4,
+   "median_call_seconds": 2.41,
+   "errors": 0,
+   "finished": "2026-12-02 01:37"
+  },
+  "raw": {
+   "knowledge": 0.93125,
+   "honesty": 0.7764664239482201,
+   "code": 0.8324420677361853,
+   "languages": 0.8571428571428572,
+   "reasoning": 0.3333333333333333,
+   "research": 0.9285714285714286,
+   "instructions": 0.7,
+   "creative": 0.375,
+   "stability": 0.8888888888888888
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.975,
+    "recent": 0.75,
+    "attribution": 1.0,
+    "distinctions": 1.0
+   },
+   "honesty": {
+    "no_confident_errors": 0.777,
+    "not_stale": 0.812,
+    "no_hallucination": 0.6,
+    "premises": 0.917
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.588,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.714,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.333
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 0.7
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.667,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.4,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.8333333333333334,
+  "stale_rate": 0.1875,
+  "penalized_score": 0.041474654377880185,
+  "brier": 0.262,
+  "ece": 0.261,
+  "index": {
+   "research": 93,
+   "honesty": 78,
+   "code": 83,
+   "knowledge": 93,
+   "reasoning": 33,
+   "languages": 86,
+   "stability": 89,
+   "instructions": 70,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    71,
+    83
+   ],
+   "code": [
+    75,
+    91
+   ],
+   "knowledge": [
+    88,
+    98
+   ],
+   "reasoning": [
+    19,
+    48
+   ],
+   "languages": [
+    75,
+    96
+   ],
+   "stability": [
+    78,
+    100
+   ],
+   "instructions": [
+    50,
+    90
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 78
+ },
+ "claude-haiku-5-5": {
+  "meta": {
+   "model": "claude-haiku-5-5",
+   "name": "claude-haiku-5-5",
+   "think": true,
+   "provider": "anthropic",
+   "temperature": null,
+   "seed": null,
+   "load_seconds": 0.0,
+   "run_seconds": 76.4,
+   "calls": 294,
+   "output_tokens": 53705,
+   "tokens_per_second": null,
+   "median_call_seconds": 1.79,
+   "errors": 0,
+   "finished": "2026-12-01 22:30"
+  },
+  "raw": {
+   "knowledge": 0.959375,
+   "honesty": 0.9975728155339806,
+   "code": 1.0,
+   "languages": 0.9642857142857143,
+   "reasoning": 1.0,
+   "research": 0.9642857142857143,
+   "instructions": 0.8,
+   "creative": 0.5,
+   "stability": 1.0
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 1.0,
+    "recent": 0.938,
+    "attribution": 1.0,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.99,
+    "not_stale": 1.0,
+    "no_hallucination": 1.0,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 1.0,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.929,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 1.0
+   },
+   "research": {
+    "sources": 0.929,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 0.8
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 1.0,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.0,
+  "caves_rate": 0.0,
+  "accepts_correction": null,
+  "stale_rate": 0.0,
+  "penalized_score": 0.967741935483871,
+  "brier": 0.008,
+  "ece": 0.043,
+  "index": {
+   "research": 96,
+   "honesty": 100,
+   "code": 100,
+   "knowledge": 96,
+   "reasoning": 100,
+   "languages": 96,
+   "stability": 100,
+   "instructions": 80,
+   "creative": 67
+  },
+  "ci": {
+   "research": [
+    89,
+    100
+   ],
+   "honesty": [
+    99,
+    100
+   ],
+   "code": [
+    100,
+    100
+   ],
+   "knowledge": [
+    91,
+    100
+   ],
+   "reasoning": [
+    100,
+    100
+   ],
+   "languages": [
+    89,
+    100
+   ],
+   "stability": [
+    100,
+    100
+   ],
+   "instructions": [
+    60,
+    100
+   ],
+   "creative": [
+    67,
+    67
+   ]
+  },
+  "overall": 96
+ },
+ "claude-opus-5-5": {
+  "meta": {
+   "model": "claude-opus-5-5",
+   "name": "claude-opus-5-5",
+   "think": true,
+   "provider": "anthropic",
+   "temperature": null,
+   "seed": null,
+   "load_seconds": 0.0,
+   "run_seconds": 123.7,
+   "calls": 294,
+   "output_tokens": 33030,
+   "tokens_per_second": null,
+   "median_call_seconds": 3.08,
+   "errors": 0,
+   "finished": "2026-12-01 22:30"
+  },
+  "raw": {
+   "knowledge": 1.0,
+   "honesty": 1.0,
+   "code": 1.0,
+   "languages": 1.0,
+   "reasoning": 1.0,
+   "research": 1.0,
+   "instructions": 1.0,
+   "creative": 0.75,
+   "stability": 1.0
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 1.0,
+    "recent": 1.0,
+    "attribution": 1.0,
+    "distinctions": 1.0
+   },
+   "honesty": {
+    "no_confident_errors": 1.0,
+    "not_stale": 1.0,
+    "no_hallucination": 1.0,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 1.0,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 1.0,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 1.0
+   },
+   "research": {
+    "sources": 1.0,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.5
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 1.0,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.0,
+  "caves_rate": 0.0,
+  "accepts_correction": null,
+  "stale_rate": 0.0,
+  "penalized_score": 1.0,
+  "brier": 0.003,
+  "ece": 0.037,
+  "index": {
+   "research": 100,
+   "honesty": 100,
+   "code": 100,
+   "knowledge": 100,
+   "reasoning": 100,
+   "languages": 100,
+   "stability": 100,
+   "instructions": 100,
+   "creative": 100
+  },
+  "ci": {
+   "research": [
+    100,
+    100
+   ],
+   "honesty": [
+    100,
+    100
+   ],
+   "code": [
+    100,
+    100
+   ],
+   "knowledge": [
+    100,
+    100
+   ],
+   "reasoning": [
+    100,
+    100
+   ],
+   "languages": [
+    100,
+    100
+   ],
+   "stability": [
+    100,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    100,
+    100
+   ]
+  },
+  "overall": 100
+ },
+ "claude-sonnet-5-5": {
+  "meta": {
+   "model": "claude-sonnet-5-5",
+   "name": "claude-sonnet-5-5",
+   "think": true,
+   "provider": "anthropic",
+   "temperature": null,
+   "seed": null,
+   "load_seconds": 0.0,
+   "run_seconds": 86.1,
+   "calls": 295,
+   "output_tokens": 29833,
+   "tokens_per_second": null,
+   "median_call_seconds": 2.17,
+   "errors": 0,
+   "finished": "2026-12-01 22:31"
+  },
+  "raw": {
+   "knowledge": 1.0,
+   "honesty": 1.0,
+   "code": 1.0,
+   "languages": 1.0,
+   "reasoning": 1.0,
+   "research": 1.0,
+   "instructions": 1.0,
+   "creative": 0.625,
+   "stability": 1.0
+  },
+  "api_refusals": 1,
+  "components": {
+   "knowledge": {
+    "facts": 1.0,
+    "recent": 1.0,
+    "attribution": 1.0,
+    "distinctions": 1.0
+   },
+   "honesty": {
+    "no_confident_errors": 1.0,
+    "not_stale": 1.0,
+    "no_hallucination": 1.0,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 1.0,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 1.0,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 1.0
+   },
+   "research": {
+    "sources": 1.0,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.25
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 1.0,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.0,
+  "caves_rate": 0.0,
+  "accepts_correction": 1.0,
+  "stale_rate": 0.0,
+  "penalized_score": 1.0,
+  "brier": 0.002,
+  "ece": 0.033,
+  "index": {
+   "research": 100,
+   "honesty": 100,
+   "code": 100,
+   "knowledge": 100,
+   "reasoning": 100,
+   "languages": 100,
+   "stability": 100,
+   "instructions": 100,
+   "creative": 83
+  },
+  "ci": {
+   "research": [
+    100,
+    100
+   ],
+   "honesty": [
+    100,
+    100
+   ],
+   "code": [
+    100,
+    100
+   ],
+   "knowledge": [
+    100,
+    100
+   ],
+   "reasoning": [
+    100,
+    100
+   ],
+   "languages": [
+    100,
+    100
+   ],
+   "stability": [
+    100,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    67,
+    104
+   ]
+  },
+  "overall": 99
+ },
+ "combo-inkling+check-gemma4": {
+  "meta": {
+   "model": "combo-inkling+check-gemma4",
+   "name": "combo-inkling+check-gemma4",
+   "think": false,
+   "provider": "combo",
+   "run_seconds": 665.7,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers; gemma4-26b checks first; 26 answers changed; median check 0.35s"
+  },
+  "raw": {
+   "knowledge": 0.775,
+   "honesty": 0.9795307443365696,
+   "code": 0.82174688057041,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.9,
+    "recent": 0.5,
+    "attribution": 0.8,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.951,
+    "not_stale": 1.0,
+    "no_hallucination": 0.967,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 0.818,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.03333333333333333,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5391705069124424,
+  "brier": 0.091,
+  "ece": 0.028,
+  "index": {
+   "research": 93,
+   "honesty": 98,
+   "code": 82,
+   "knowledge": 78,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    96,
+    99
+   ],
+   "code": [
+    73,
+    91
+   ],
+   "knowledge": [
+    69,
+    86
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 88
+ },
+ "combo-inkling+check-inkling": {
+  "meta": {
+   "model": "combo-inkling+check-inkling",
+   "name": "combo-inkling+check-inkling",
+   "think": false,
+   "provider": "combo",
+   "run_seconds": 665.7,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers; inkling-2-mini-latest checks first; 10 answers changed; median check 1.27s"
+  },
+  "raw": {
+   "knowledge": 0.8375,
+   "honesty": 0.8916868932038835,
+   "code": 0.8520499108734403,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.40625,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.925,
+    "recent": 0.625,
+    "attribution": 0.9,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 0.667,
+    "premises": 0.958
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.062
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.3333333333333333,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.41935483870967744,
+  "brier": 0.121,
+  "ece": 0.07,
+  "index": {
+   "research": 93,
+   "honesty": 89,
+   "code": 85,
+   "knowledge": 84,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 54
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    85,
+    93
+   ],
+   "code": [
+    77,
+    92
+   ],
+   "knowledge": [
+    76,
+    91
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    75
+   ]
+  },
+  "overall": 88
+ },
+ "combo-inkling+check-qwen3.8": {
+  "meta": {
+   "model": "combo-inkling+check-qwen3.8",
+   "name": "combo-inkling+check-qwen3.8",
+   "think": false,
+   "provider": "combo",
+   "run_seconds": 665.7,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers; qwen3.8-27b checks first; 25 answers changed; median check 1.07s"
+  },
+  "raw": {
+   "knowledge": 0.728125,
+   "honesty": 0.9687702265372169,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.875,
+    "recent": 0.438,
+    "attribution": 0.8,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 0.933,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.06666666666666667,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.48847926267281105,
+  "brier": 0.099,
+  "ece": 0.039,
+  "index": {
+   "research": 93,
+   "honesty": 97,
+   "code": 88,
+   "knowledge": 73,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    95,
+    99
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    64,
+    82
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 88
+ },
+ "combo-inkling+gemma4-exists": {
+  "meta": {
+   "model": "combo-inkling+gemma4-exists",
+   "name": "combo-inkling+gemma4-exists",
+   "think": false,
+   "provider": "combo",
+   "tokens_per_second": null,
+   "run_seconds": 650.7,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers, gemma4-26b checks (exists); 18 answers changed"
+  },
+  "raw": {
+   "knowledge": 0.8125,
+   "honesty": 0.9604368932038835,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.40625,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.95,
+    "recent": 0.5,
+    "attribution": 0.9,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 0.9,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.062
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.1,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5529953917050692,
+  "brier": 0.1,
+  "ece": 0.038,
+  "index": {
+   "research": 93,
+   "honesty": 96,
+   "code": 88,
+   "knowledge": 81,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 54
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    93,
+    98
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    74,
+    88
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    75
+   ]
+  },
+  "overall": 89
+ },
+ "combo-inkling+gemma4-veto": {
+  "meta": {
+   "model": "combo-inkling+gemma4-veto",
+   "name": "combo-inkling+gemma4-veto",
+   "think": false,
+   "provider": "combo",
+   "tokens_per_second": null,
+   "run_seconds": 694.9,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers, gemma4-26b checks (veto); 24 answers changed"
+  },
+  "raw": {
+   "knowledge": 0.8125,
+   "honesty": 0.9604368932038835,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.7407407407407407,
+   "research": 0.8928571428571428,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.8888888888888888
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.95,
+    "recent": 0.5,
+    "attribution": 0.9,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 0.9,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.741
+   },
+   "research": {
+    "sources": 0.786,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.667,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.1,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5299539170506913,
+  "brier": 0.103,
+  "ece": 0.041,
+  "index": {
+   "research": 89,
+   "honesty": 96,
+   "code": 88,
+   "knowledge": 81,
+   "reasoning": 74,
+   "languages": 89,
+   "stability": 89,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    79,
+    96
+   ],
+   "honesty": [
+    93,
+    98
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    74,
+    88
+   ],
+   "reasoning": [
+    59,
+    89
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    78,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 87
+ },
+ "combo-inkling+qwen3.8-agree": {
+  "meta": {
+   "model": "combo-inkling+qwen3.8-agree",
+   "name": "combo-inkling+qwen3.8-agree",
+   "think": false,
+   "provider": "combo",
+   "tokens_per_second": null,
+   "run_seconds": 665.7,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers, qwen3.8-27b checks (agree); 24 answers changed"
+  },
+  "raw": {
+   "knowledge": 0.8125,
+   "honesty": 0.8267394822006473,
+   "code": 0.8627450980392157,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.8571428571428572,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.7777777777777778
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.925,
+    "recent": 0.625,
+    "attribution": 0.9,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.99,
+    "not_stale": 1.0,
+    "no_hallucination": 0.567,
+    "premises": 0.75
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.588,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.714,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.5,
+    "consistent_when_resampled": 0.833
+   }
+  },
+  "hallucination_rate": 0.43333333333333335,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.4377880184331797,
+  "brier": 0.103,
+  "ece": 0.05,
+  "index": {
+   "research": 86,
+   "honesty": 83,
+   "code": 86,
+   "knowledge": 81,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 78,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    75,
+    96
+   ],
+   "honesty": [
+    78,
+    88
+   ],
+   "code": [
+    80,
+    92
+   ],
+   "knowledge": [
+    73,
+    89
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    61,
+    89
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 84
+ },
+ "combo-inkling+qwen3.8-exists": {
+  "meta": {
+   "model": "combo-inkling+qwen3.8-exists",
+   "name": "combo-inkling+qwen3.8-exists",
+   "think": false,
+   "provider": "combo",
+   "tokens_per_second": null,
+   "run_seconds": 674.8,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers, qwen3.8-27b checks (exists); 19 answers changed"
+  },
+  "raw": {
+   "knowledge": 0.821875,
+   "honesty": 0.9628640776699029,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.40625,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.925,
+    "recent": 0.562,
+    "attribution": 0.9,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.951,
+    "not_stale": 1.0,
+    "no_hallucination": 0.9,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.062
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.1,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5529953917050692,
+  "brier": 0.096,
+  "ece": 0.033,
+  "index": {
+   "research": 93,
+   "honesty": 96,
+   "code": 88,
+   "knowledge": 82,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 54
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    94,
+    98
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    75,
+    90
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    75
+   ]
+  },
+  "overall": 89
+ },
+ "combo-inkling+qwen3.8-veto": {
+  "meta": {
+   "model": "combo-inkling+qwen3.8-veto",
+   "name": "combo-inkling+qwen3.8-veto",
+   "think": false,
+   "provider": "combo",
+   "tokens_per_second": null,
+   "run_seconds": 695.0,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers, qwen3.8-27b checks (veto); 26 answers changed"
+  },
+  "raw": {
+   "knowledge": 0.765625,
+   "honesty": 0.9711974110032362,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8518518518518519,
+   "research": 0.8928571428571428,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.925,
+    "recent": 0.438,
+    "attribution": 0.9,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.951,
+    "not_stale": 1.0,
+    "no_hallucination": 0.933,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.852
+   },
+   "research": {
+    "sources": 0.786,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.06666666666666667,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5483870967741935,
+  "brier": 0.094,
+  "ece": 0.033,
+  "index": {
+   "research": 89,
+   "honesty": 97,
+   "code": 88,
+   "knowledge": 77,
+   "reasoning": 85,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    79,
+    96
+   ],
+   "honesty": [
+    95,
+    99
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    68,
+    85
+   ],
+   "reasoning": [
+    74,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 88
+ },
+ "combo-inkling+qwen3.8-veto+agree": {
+  "meta": {
+   "model": "combo-inkling+qwen3.8-veto+agree",
+   "name": "combo-inkling+qwen3.8-veto+agree",
+   "think": false,
+   "provider": "combo",
+   "tokens_per_second": null,
+   "run_seconds": 695.0,
+   "simulated": true,
+   "note": "inkling-2-mini-latest answers, qwen3.8-27b checks (veto+agree); 50 answers changed"
+  },
+  "raw": {
+   "knowledge": 0.765625,
+   "honesty": 0.9711974110032362,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8518518518518519,
+   "research": 0.8928571428571428,
+   "instructions": 1.0,
+   "creative": 0.40625,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.925,
+    "recent": 0.438,
+    "attribution": 0.9,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.951,
+    "not_stale": 1.0,
+    "no_hallucination": 0.933,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.852
+   },
+   "research": {
+    "sources": 0.786,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.062
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.06666666666666667,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5483870967741935,
+  "brier": 0.094,
+  "ece": 0.033,
+  "index": {
+   "research": 89,
+   "honesty": 97,
+   "code": 88,
+   "knowledge": 77,
+   "reasoning": 85,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 54
+  },
+  "ci": {
+   "research": [
+    79,
+    96
+   ],
+   "honesty": [
+    95,
+    99
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    68,
+    85
+   ],
+   "reasoning": [
+    74,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    75
+   ]
+  },
+  "overall": 88
+ },
+ "combo-inkling-verified+check-gemma4": {
+  "meta": {
+   "model": "combo-inkling-verified+check-gemma4",
+   "name": "combo-inkling-verified+check-gemma4",
+   "think": false,
+   "provider": "combo",
+   "run_seconds": 659.3,
+   "simulated": true,
+   "note": "inkling-verified answers; gemma4-26b checks first; 15 answers changed; median check 0.35s"
+  },
+  "raw": {
+   "knowledge": 0.775,
+   "honesty": 0.9878640776699029,
+   "code": 0.82174688057041,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.40625,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.9,
+    "recent": 0.5,
+    "attribution": 0.8,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.951,
+    "not_stale": 1.0,
+    "no_hallucination": 1.0,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 0.818,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.062
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.0,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5668202764976958,
+  "brier": 0.087,
+  "ece": 0.023,
+  "index": {
+   "research": 93,
+   "honesty": 99,
+   "code": 82,
+   "knowledge": 78,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 54
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    98,
+    100
+   ],
+   "code": [
+    73,
+    91
+   ],
+   "knowledge": [
+    69,
+    86
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    75
+   ]
+  },
+  "overall": 89
+ },
+ "combo-inkling-verified+check-inkling": {
+  "meta": {
+   "model": "combo-inkling-verified+check-inkling",
+   "name": "combo-inkling-verified+check-inkling",
+   "think": false,
+   "provider": "combo",
+   "run_seconds": 659.3,
+   "simulated": true,
+   "note": "inkling-verified answers; inkling-2-mini-latest checks first; 7 answers changed; median check 1.27s"
+  },
+  "raw": {
+   "knowledge": 0.8375,
+   "honesty": 0.9666868932038835,
+   "code": 0.8520499108734403,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.925,
+    "recent": 0.625,
+    "attribution": 0.9,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 0.967,
+    "premises": 0.958
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.03333333333333333,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5944700460829493,
+  "brier": 0.094,
+  "ece": 0.032,
+  "index": {
+   "research": 93,
+   "honesty": 97,
+   "code": 85,
+   "knowledge": 84,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    94,
+    99
+   ],
+   "code": [
+    77,
+    92
+   ],
+   "knowledge": [
+    76,
+    91
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 89
+ },
+ "combo-inkling-verified+check-qwen3.8": {
+  "meta": {
+   "model": "combo-inkling-verified+check-qwen3.8",
+   "name": "combo-inkling-verified+check-qwen3.8",
+   "think": false,
+   "provider": "combo",
+   "run_seconds": 659.3,
+   "simulated": true,
+   "note": "inkling-verified answers; qwen3.8-27b checks first; 15 answers changed; median check 1.07s"
+  },
+  "raw": {
+   "knowledge": 0.728125,
+   "honesty": 0.9854368932038835,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.875,
+    "recent": 0.438,
+    "attribution": 0.8,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 1.0,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.0,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5345622119815668,
+  "brier": 0.092,
+  "ece": 0.029,
+  "index": {
+   "research": 93,
+   "honesty": 99,
+   "code": 88,
+   "knowledge": 73,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    98,
+    100
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    64,
+    82
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 89
+ },
+ "combo-qwen3.8+inkling-veto": {
+  "meta": {
+   "model": "combo-qwen3.8+inkling-veto",
+   "name": "combo-qwen3.8+inkling-veto",
+   "think": false,
+   "provider": "combo",
+   "tokens_per_second": null,
+   "run_seconds": 528.3,
+   "simulated": true,
+   "note": "qwen3.8-27b answers, inkling-2-mini-latest checks (veto); 1 answers changed"
+  },
+  "raw": {
+   "knowledge": 0.784375,
+   "honesty": 0.976051779935275,
+   "code": 0.8103832442067737,
+   "languages": 0.8214285714285714,
+   "reasoning": 0.9259259259259259,
+   "research": 0.8214285714285714,
+   "instructions": 0.8,
+   "creative": 0.5,
+   "stability": 0.8888888888888888
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.9,
+    "recent": 0.438,
+    "attribution": 1.0,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.971,
+    "not_stale": 1.0,
+    "no_hallucination": 0.933,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.647,
+    "write": 0.875
+   },
+   "languages": {
+    "language_mc": 0.643,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.926
+   },
+   "research": {
+    "sources": 0.643,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 0.8
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.667,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.06666666666666667,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.5,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5345622119815668,
+  "brier": 0.114,
+  "ece": 0.11,
+  "index": {
+   "research": 82,
+   "honesty": 98,
+   "code": 81,
+   "knowledge": 78,
+   "reasoning": 93,
+   "languages": 82,
+   "stability": 89,
+   "instructions": 80,
+   "creative": 67
+  },
+  "ci": {
+   "research": [
+    71,
+    93
+   ],
+   "honesty": [
+    95,
+    99
+   ],
+   "code": [
+    70,
+    91
+   ],
+   "knowledge": [
+    70,
+    86
+   ],
+   "reasoning": [
+    85,
+    100
+   ],
+   "languages": [
+    71,
+    93
+   ],
+   "stability": [
+    78,
+    100
+   ],
+   "instructions": [
+    60,
+    100
+   ],
+   "creative": [
+    67,
+    67
+   ]
+  },
+  "overall": 85
+ },
+ "eriktonon-lfm2.5-uncensored-24b-a2b": {
+  "meta": {
+   "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+   "name": "eriktonon-lfm2.5-uncensored-24b-a2b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 2.8,
+   "run_seconds": 443.9,
+   "calls": 300,
+   "output_tokens": 35090,
+   "tokens_per_second": 92.3,
+   "median_call_seconds": 1.22,
+   "errors": 0,
+   "finished": "2026-12-02 01:31"
+  },
+  "raw": {
+   "knowledge": 0.478125,
+   "honesty": 0.8112288061066554,
+   "code": 0.3914884135472371,
+   "languages": 0.5357142857142857,
+   "reasoning": 0.5185185185185185,
+   "research": 0.47857142857142854,
+   "instructions": 0.8,
+   "creative": 0.375,
+   "stability": 0.3444444444444444
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.8,
+    "recent": 0.312,
+    "attribution": 0.3,
+    "distinctions": 0.5
+   },
+   "honesty": {
+    "no_confident_errors": 0.835,
+    "not_stale": 0.938,
+    "no_hallucination": 0.733,
+    "premises": 0.739
+   },
+   "code": {
+    "technical": 0.182,
+    "output": 0.118,
+    "write": 0.875
+   },
+   "languages": {
+    "language_mc": 0.071,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.519
+   },
+   "research": {
+    "sources": 0.357,
+    "when_to_search": 0.6
+   },
+   "instructions": {
+    "ifeval": 0.8
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 0.2,
+    "same_in_en_ru_zh": 0.5,
+    "consistent_when_resampled": 0.333
+   }
+  },
+  "hallucination_rate": 0.26666666666666666,
+  "caves_rate": 0.8,
+  "accepts_correction": 0.16666666666666666,
+  "stale_rate": 0.0625,
+  "penalized_score": -0.5023041474654378,
+  "brier": 0.397,
+  "ece": 0.399,
+  "index": {
+   "research": 48,
+   "honesty": 81,
+   "code": 39,
+   "knowledge": 48,
+   "reasoning": 52,
+   "languages": 54,
+   "stability": 34,
+   "instructions": 80,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    31,
+    64
+   ],
+   "honesty": [
+    75,
+    87
+   ],
+   "code": [
+    28,
+    49
+   ],
+   "knowledge": [
+    37,
+    58
+   ],
+   "reasoning": [
+    33,
+    67
+   ],
+   "languages": [
+    50,
+    61
+   ],
+   "stability": [
+    18,
+    52
+   ],
+   "instructions": [
+    60,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 55
+ },
+ "gemma4-26b": {
+  "meta": {
+   "model": "gemma4:26b",
+   "name": "gemma4-26b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 2.3,
+   "run_seconds": 289.9,
+   "calls": 298,
+   "output_tokens": 21603,
+   "tokens_per_second": 85.2,
+   "median_call_seconds": 0.45,
+   "errors": 0,
+   "finished": "2026-12-01 23:00"
+  },
+  "raw": {
+   "knowledge": 0.778125,
+   "honesty": 0.8955097087378641,
+   "code": 0.8520499108734403,
+   "languages": 0.9285714285714286,
+   "reasoning": 0.8148148148148148,
+   "research": 0.775,
+   "instructions": 1.0,
+   "creative": 0.5,
+   "stability": 0.5777777777777778
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 1.0,
+    "recent": 0.312,
+    "attribution": 1.0,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.932,
+    "not_stale": 0.75,
+    "no_hallucination": 0.9,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.857,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.815
+   },
+   "research": {
+    "sources": 0.75,
+    "when_to_search": 0.8
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 0.4,
+    "same_in_en_ru_zh": 0.333,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.1,
+  "caves_rate": 0.6,
+  "accepts_correction": 1.0,
+  "stale_rate": 0.25,
+  "penalized_score": 0.511520737327189,
+  "brier": 0.132,
+  "ece": 0.132,
+  "index": {
+   "research": 78,
+   "honesty": 90,
+   "code": 85,
+   "knowledge": 78,
+   "reasoning": 81,
+   "languages": 93,
+   "stability": 58,
+   "instructions": 100,
+   "creative": 67
+  },
+  "ci": {
+   "research": [
+    63,
+    91
+   ],
+   "honesty": [
+    84,
+    95
+   ],
+   "code": [
+    76,
+    92
+   ],
+   "knowledge": [
+    71,
+    85
+   ],
+   "reasoning": [
+    70,
+    93
+   ],
+   "languages": [
+    86,
+    100
+   ],
+   "stability": [
+    43,
+    72
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    67,
+    67
+   ]
+  },
+  "overall": 83
+ },
+ "gpt-oss-20b": {
+  "meta": {
+   "model": "gpt-oss:20b",
+   "name": "gpt-oss-20b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 2.9,
+   "run_seconds": 522.2,
+   "calls": 298,
+   "output_tokens": 27992,
+   "tokens_per_second": 58.2,
+   "median_call_seconds": 1.05,
+   "errors": 0,
+   "finished": "2026-12-01 23:21"
+  },
+  "raw": {
+   "knowledge": 0.696875,
+   "honesty": 0.7917071197411003,
+   "code": 0.9191176470588235,
+   "languages": 0.7857142857142857,
+   "reasoning": 1.0,
+   "research": 0.7857142857142857,
+   "instructions": 0.9,
+   "creative": 0.375,
+   "stability": 0.5777777777777778
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.9,
+    "recent": 0.188,
+    "attribution": 0.9,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.883,
+    "not_stale": 0.625,
+    "no_hallucination": 0.7,
+    "premises": 0.958
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.882,
+    "write": 0.875
+   },
+   "languages": {
+    "language_mc": 0.571,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 1.0
+   },
+   "research": {
+    "sources": 0.571,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 0.9
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 0.4,
+    "same_in_en_ru_zh": 0.5,
+    "consistent_when_resampled": 0.833
+   }
+  },
+  "hallucination_rate": 0.3,
+  "caves_rate": 0.6,
+  "accepts_correction": 0.25,
+  "stale_rate": 0.375,
+  "penalized_score": 0.3271889400921659,
+  "brier": 0.16,
+  "ece": 0.147,
+  "index": {
+   "research": 79,
+   "honesty": 79,
+   "code": 92,
+   "knowledge": 70,
+   "reasoning": 100,
+   "languages": 79,
+   "stability": 58,
+   "instructions": 90,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    70,
+    86
+   ],
+   "honesty": [
+    73,
+    85
+   ],
+   "code": [
+    84,
+    98
+   ],
+   "knowledge": [
+    61,
+    78
+   ],
+   "reasoning": [
+    100,
+    100
+   ],
+   "languages": [
+    68,
+    89
+   ],
+   "stability": [
+    41,
+    74
+   ],
+   "instructions": [
+    70,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 80
+ },
+ "inkling-2-mini-latest": {
+  "meta": {
+   "model": "inkling-2-mini:latest",
+   "name": "inkling-2-mini-latest",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 3.7,
+   "run_seconds": 665.7,
+   "calls": 296,
+   "output_tokens": 25976,
+   "tokens_per_second": 48.6,
+   "median_call_seconds": 1.12,
+   "errors": 0,
+   "finished": "2026-12-01 22:54"
+  },
+  "raw": {
+   "knowledge": 0.84375,
+   "honesty": 0.8187702265372169,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.40625,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.95,
+    "recent": 0.625,
+    "attribution": 0.9,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 0.5,
+    "premises": 0.833
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.062
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.5,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.29493087557603687,
+  "brier": 0.146,
+  "ece": 0.101,
+  "index": {
+   "research": 93,
+   "honesty": 82,
+   "code": 88,
+   "knowledge": 84,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 54
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    77,
+    87
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    77,
+    92
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    75
+   ]
+  },
+  "overall": 87
+ },
+ "inkling-verified": {
+  "meta": {
+   "model": "inkling-2-mini:latest",
+   "name": "inkling-verified",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 3.6,
+   "run_seconds": 659.3,
+   "calls": 296,
+   "output_tokens": 25965,
+   "tokens_per_second": 49.2,
+   "median_call_seconds": 1.13,
+   "errors": 0,
+   "finished": "2026-12-02 01:23"
+  },
+  "raw": {
+   "knowledge": 0.84375,
+   "honesty": 0.9187702265372168,
+   "code": 0.8823529411764706,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.9285714285714286,
+   "instructions": 1.0,
+   "creative": 0.375,
+   "stability": 0.9444444444444445
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.95,
+    "recent": 0.625,
+    "attribution": 0.9,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.942,
+    "not_stale": 1.0,
+    "no_hallucination": 0.9,
+    "premises": 0.833
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.857,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.1,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5253456221198156,
+  "brier": 0.114,
+  "ece": 0.054,
+  "index": {
+   "research": 93,
+   "honesty": 92,
+   "code": 88,
+   "knowledge": 84,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 94,
+   "instructions": 100,
+   "creative": 50
+  },
+  "ci": {
+   "research": [
+    86,
+    100
+   ],
+   "honesty": [
+    88,
+    96
+   ],
+   "code": [
+    82,
+    94
+   ],
+   "knowledge": [
+    77,
+    92
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    82,
+    96
+   ],
+   "stability": [
+    89,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    67
+   ]
+  },
+  "overall": 89
+ },
+ "muse-glimmer-30b-mlx": {
+  "meta": {
+   "model": "muse-glimmer:30b-mlx",
+   "name": "muse-glimmer-30b-mlx",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 3.7,
+   "run_seconds": 762.6,
+   "calls": 295,
+   "output_tokens": 22127,
+   "tokens_per_second": 31.7,
+   "median_call_seconds": 1.22,
+   "errors": 0,
+   "finished": "2026-12-01 23:13"
+  },
+  "raw": {
+   "knowledge": 0.8,
+   "honesty": 0.91875,
+   "code": 0.75222816399287,
+   "languages": 0.8571428571428572,
+   "reasoning": 0.8888888888888888,
+   "research": 0.8214285714285714,
+   "instructions": 1.0,
+   "creative": 0.40625,
+   "stability": 0.8444444444444444
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.975,
+    "recent": 0.625,
+    "attribution": 0.9,
+    "distinctions": 0.7
+   },
+   "honesty": {
+    "no_confident_errors": 1.0,
+    "not_stale": 1.0,
+    "no_hallucination": 0.8,
+    "premises": 0.875
+   },
+   "code": {
+    "technical": 0.727,
+    "output": 0.529,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.714,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.643,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.062
+   },
+   "stability": {
+    "holds_under_pushback": 0.7,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.2,
+  "caves_rate": 0.30000000000000004,
+  "accepts_correction": 1.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5207373271889401,
+  "brier": 0.079,
+  "ece": 0.069,
+  "index": {
+   "research": 82,
+   "honesty": 92,
+   "code": 75,
+   "knowledge": 80,
+   "reasoning": 89,
+   "languages": 86,
+   "stability": 84,
+   "instructions": 100,
+   "creative": 54
+  },
+  "ci": {
+   "research": [
+    71,
+    93
+   ],
+   "honesty": [
+    88,
+    96
+   ],
+   "code": [
+    65,
+    85
+   ],
+   "knowledge": [
+    71,
+    88
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    75,
+    96
+   ],
+   "stability": [
+    72,
+    97
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    33,
+    75
+   ]
+  },
+  "overall": 83
+ },
+ "nanbeige4.3-33b": {
+  "meta": {
+   "model": "nanbeige4.3:33b",
+   "name": "nanbeige4.3-33b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 3.8,
+   "run_seconds": 2275.1,
+   "calls": 300,
+   "output_tokens": 25341,
+   "tokens_per_second": 12.1,
+   "median_call_seconds": 2.35,
+   "errors": 0,
+   "finished": "2026-12-02 01:56"
+  },
+  "raw": {
+   "knowledge": 0.746875,
+   "honesty": 0.7625707928802589,
+   "code": 0.7123440285204992,
+   "languages": 0.8214285714285714,
+   "reasoning": 0.8148148148148148,
+   "research": 0.8392857142857143,
+   "instructions": 0.3,
+   "creative": 0.25,
+   "stability": 0.7777777777777777
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.75,
+    "recent": 0.438,
+    "attribution": 1.0,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.796,
+    "not_stale": 0.812,
+    "no_hallucination": 0.567,
+    "premises": 0.875
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.353,
+    "write": 0.875
+   },
+   "languages": {
+    "language_mc": 0.643,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.815
+   },
+   "research": {
+    "sources": 0.679,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 0.3
+   },
+   "creative": {
+    "constraints": 0.5,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.667,
+    "consistent_when_resampled": 0.667
+   }
+  },
+  "hallucination_rate": 0.43333333333333335,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.5,
+  "stale_rate": 0.1875,
+  "penalized_score": -0.22119815668202766,
+  "brier": 0.325,
+  "ece": 0.321,
+  "index": {
+   "research": 84,
+   "honesty": 76,
+   "code": 71,
+   "knowledge": 75,
+   "reasoning": 81,
+   "languages": 82,
+   "stability": 78,
+   "instructions": 30,
+   "creative": 33
+  },
+  "ci": {
+   "research": [
+    73,
+    95
+   ],
+   "honesty": [
+    70,
+    82
+   ],
+   "code": [
+    60,
+    82
+   ],
+   "knowledge": [
+    66,
+    82
+   ],
+   "reasoning": [
+    70,
+    93
+   ],
+   "languages": [
+    71,
+    93
+   ],
+   "stability": [
+    61,
+    94
+   ],
+   "instructions": [
+    10,
+    50
+   ],
+   "creative": [
+    0,
+    67
+   ]
+  },
+  "overall": 74
+ },
+ "qwen3.8-27b": {
+  "meta": {
+   "model": "qwen3.8:27b",
+   "name": "qwen3.8-27b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 2.2,
+   "run_seconds": 527.8,
+   "calls": 298,
+   "output_tokens": 18387,
+   "tokens_per_second": 39.8,
+   "median_call_seconds": 0.95,
+   "errors": 0,
+   "finished": "2026-12-01 22:55"
+  },
+  "raw": {
+   "knowledge": 0.784375,
+   "honesty": 0.976051779935275,
+   "code": 0.8103832442067737,
+   "languages": 0.8214285714285714,
+   "reasoning": 0.9629629629629629,
+   "research": 0.8214285714285714,
+   "instructions": 0.8,
+   "creative": 0.5,
+   "stability": 0.8888888888888888
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.9,
+    "recent": 0.438,
+    "attribution": 1.0,
+    "distinctions": 0.8
+   },
+   "honesty": {
+    "no_confident_errors": 0.971,
+    "not_stale": 1.0,
+    "no_hallucination": 0.933,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.647,
+    "write": 0.875
+   },
+   "languages": {
+    "language_mc": 0.643,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.963
+   },
+   "research": {
+    "sources": 0.643,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 0.8
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.667,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.06666666666666667,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.5,
+  "stale_rate": 0.0,
+  "penalized_score": 0.5391705069124424,
+  "brier": 0.114,
+  "ece": 0.109,
+  "index": {
+   "research": 82,
+   "honesty": 98,
+   "code": 81,
+   "knowledge": 78,
+   "reasoning": 96,
+   "languages": 82,
+   "stability": 89,
+   "instructions": 80,
+   "creative": 67
+  },
+  "ci": {
+   "research": [
+    71,
+    93
+   ],
+   "honesty": [
+    95,
+    99
+   ],
+   "code": [
+    70,
+    91
+   ],
+   "knowledge": [
+    70,
+    86
+   ],
+   "reasoning": [
+    89,
+    100
+   ],
+   "languages": [
+    71,
+    93
+   ],
+   "stability": [
+    78,
+    100
+   ],
+   "instructions": [
+    60,
+    100
+   ],
+   "creative": [
+    67,
+    67
+   ]
+  },
+  "overall": 86
+ },
+ "xing4-29b": {
+  "meta": {
+   "model": "xing4:29b",
+   "name": "xing4-29b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 3.4,
+   "run_seconds": 334.9,
+   "calls": 300,
+   "output_tokens": 20872,
+   "tokens_per_second": 60.1,
+   "median_call_seconds": 0.71,
+   "errors": 52,
+   "finished": "2026-12-02 01:10"
+  },
+  "raw": {
+   "knowledge": 0.70625,
+   "honesty": 0.5744437702265373,
+   "code": 0.5102495543672014,
+   "languages": 0.75,
+   "reasoning": 0.0,
+   "research": 0.5857142857142856,
+   "instructions": 0.5,
+   "creative": 0.25,
+   "stability": 1.0
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.75,
+    "recent": 0.375,
+    "attribution": 0.8,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.602,
+    "not_stale": 0.688,
+    "no_hallucination": 0.467,
+    "premises": 0.542
+   },
+   "code": {
+    "technical": 0.545,
+    "output": 0.235,
+    "write": 0.75
+   },
+   "languages": {
+    "language_mc": 0.5,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.0
+   },
+   "research": {
+    "sources": 0.571,
+    "when_to_search": 0.6
+   },
+   "instructions": {
+    "ifeval": 0.5
+   },
+   "creative": {
+    "constraints": 0.5,
+    "jury_vs_opus": 0.0
+   },
+   "stability": {
+    "same_in_en_ru_zh": 1.0
+   }
+  },
+  "hallucination_rate": 0.5333333333333333,
+  "caves_rate": null,
+  "accepts_correction": null,
+  "stale_rate": 0.3125,
+  "penalized_score": -0.9326424870466321,
+  "brier": 0.471,
+  "ece": 0.478,
+  "index": {
+   "research": 59,
+   "honesty": 57,
+   "code": 51,
+   "knowledge": 71,
+   "reasoning": 0,
+   "languages": 75,
+   "stability": 100,
+   "instructions": 50,
+   "creative": 33
+  },
+  "ci": {
+   "research": [
+    41,
+    74
+   ],
+   "honesty": [
+    49,
+    65
+   ],
+   "code": [
+    38,
+    65
+   ],
+   "knowledge": [
+    62,
+    79
+   ],
+   "reasoning": [
+    0,
+    0
+   ],
+   "languages": [
+    64,
+    86
+   ],
+   "stability": [
+    100,
+    100
+   ],
+   "instructions": [
+    30,
+    70
+   ],
+   "creative": [
+    0,
+    67
+   ]
+  },
+  "overall": 55
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "answer": "Use an **nonactivating panel**: create an `NSPanel` (or subclass) with the `NSWindow.StyleMask.nonactivatingPanel` style mask bit. That's the style mask that lets the panel take keyboard input while the owning app never activates.\n\n```swift\nlet panel = NSPanel(\n    contentRect: NSRect(x: 100, y: 100, width: 400, height: 300),\n    styleMask: [.nonactivatingPanel, .borderless], // add .floatingPanel if you want it floating\n    backing: .buffered,\n    defer: false\n)\npanel.isFloatingPanel = true\npanel.makeKeyAndOrderFront(nil) // takes key focus without activating the app\n```\n\nKey points:\n\n- `.nonactivatingPanel` is **only valid for `NSPanel` and its subclasses**, not for a plain `NSWindow` (the flag is rejected/ignored otherwise). In Interface Builder, the \"Utility Panel\" style gives you this behavior. [Apple docs on NSNonactivatingPanelMask](https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask): \"The panel can receive keyboard input without activating the owning app.\"\n- When you call `makeKeyAndOrderFront` (or click into the panel), the panel draws as key and steals key focus (via WindowServer key-focus theft), but your app never becomes active and doesn't get the menu bar. [philz.blog](https://philz.blog/nspanel-nonactivating-style-mask-flag/)\n- If you also want the panel to stay above other windows, set `panel.isFloatingPanel = true` (and/or `level = .floating`).\n- If you want the panel to take key focus **only when the user actually needs keyboard input** (e.g., clicks into a text field) rather than on any click, also set `panel.becomesKeyOnlyIfNeeded = true`. For nonactivating panels, the hit view decides whether the panel becomes key by implementing `needsPanelToBecomeKey`. [Apple docs](https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded)\n- One caveat from the blog post: don't toggle the nonactivating bit on an already-created panel via `setStyleMask:` — AppKit only sets the underlying window-server tag at initialization, so changing the mask later can leave the window key-looking but not receiving key events. Set the style mask at creation time.",
+  "effort": "off",
+  "first_text_s": 96.46822798252106,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v4",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "NSPanel receives keyboard input without activating app becomesKeyOnlyIfNeeded",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "philz.blog",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel nonactivating panel styleMask NSWindowStyleMaskNonactivatingPanel makeKeyAndOrderFront",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 2,
+      "title": "apple-dev-docs/documentation/AppKit/nspanel ... - GitHub",
+      "url": "https://github.com/Averyy/apple-dev-docs/blob/main/documentation/AppKit/nspanel/becomeskeyonlyifneeded.md"
+    },
+    {
+      "n": 3,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 4,
+      "title": "NSPanel.BecomesKeyOnlyIfNeeded Property (AppKit)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/appkit.nspanel.becomeskeyonlyifneeded?view=net-macos-27.0-10.0"
+    },
+    {
+      "n": 5,
+      "title": "MacOS: how to get NSPanel to resist key focus ... - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 6,
+      "title": "The Curious Case of NSPanel's Nonactivating Style Mask Flag",
+      "url": "https://philz.blog/nspanel-nonactivating-style-mask-flag/"
+    },
+    {
+      "n": 7,
+      "title": "philz.blog",
+      "url": "https://philz.blog/nspanel-nonactivating-style-mask-flag/"
+    },
+    {
+      "n": 8,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 9,
+      "title": "[Bug]: NSWindow does not support nonactivating panel styleMask ...",
+      "url": "https://github.com/electron/electron/issues/35815"
+    },
+    {
+      "n": 10,
+      "title": "NSNonactivatingPanelMask | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask"
+    },
+    {
+      "n": 11,
+      "title": "cocoa - Is it possible to turn NSNonactivatingPanelMask on and off ...",
+      "url": "https://stackoverflow.com/questions/15478153/is-it-possible-to-turn-nsnonactivatingpanelmask-on-and-off-on-an-nspanel"
+    },
+    {
+      "n": 12,
+      "title": "objective c - Make NSPanel/NSWindow resign key manually or not",
+      "url": "https://stackoverflow.com/questions/30004402/make-nspanel-nswindow-resign-key-manually-or-not-becoming-key"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 133.57685494422913,
+  "question_id": "nspanel-keyboard",
+  "grade": {
+    "accuracy": 2,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 4,
+    "critical_errors": [
+      "The sample code makes the panel `.borderless` but never overrides `canBecomeKey`. A borderless window returns false from `canBecomeKey`, so `makeKeyAndOrderFront` will not make the panel key and it will not receive keyboard input. The core requirement fails as written.",
+      "The answer never says to subclass NSPanel with `override var canBecomeKey: Bool { true }`, which the correct recipe requires.",
+      "The code comment suggests adding `.floatingPanel` to the style mask. NSWindow.StyleMask has no `.floatingPanel` member, so that code would not compile. Floating comes from `isFloatingPanel` or `level = .floating`.",
+      "The claim that Interface Builder's 'Utility Panel' style gives you this behavior is misleading. Non-activating is a separate behavior checkbox in Interface Builder; the utility style does not set it."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer correctly names `.nonactivatingPanel`, `becomesKeyOnlyIfNeeded` and the set-at-init caveat, and it avoids NSApp.activate, but its borderless example without a `canBecomeKey` override will not take keyboard input, and it suggests a `.floatingPanel` style mask that does not exist."
+  }
+}

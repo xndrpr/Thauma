@@ -1,0 +1,82 @@
+{
+  "answer": "**Liquid Glass** is the new dynamic material introduced with macOS Tahoe 26 (and iOS/iPadOS/watchOS/tvOS 26): a translucent, glass-like material that reflects and refracts its surroundings, reacts to movement with specular highlights, and adapts to content, context, and light/dark environments. It forms a distinct functional layer for controls and navigation elements (buttons, toolbars, sidebars, tab bars, sheets, popovers), giving way to content and morphing as users interact — e.g., slider/toggle knobs turn into Liquid Glass on interaction, and buttons fluidly morph into menus and popovers. In macOS Tahoe 26 specifically, it also appears in the Dock, app icons, widgets, and a transparent menu bar.\n\n**What developers need to change:**\n\n- **Rebuild with the latest Xcode/SDKs** — standard SwiftUI/UIKit/AppKit components (bars, sheets, popovers, controls) adopt Liquid Glass automatically, so most apps need no redesign.\n- **Remove custom backgrounds** in controls and navigation elements (split views, tab bars, toolbars) that would overlay or interfere with Liquid Glass or the scroll edge effect; let the system determine the background.\n- **Review controls** — don't hard-code layout metrics; check shapes/sizes, use system colors (with light/dark and increased-contrast variants), avoid crowding/layering Liquid Glass elements, use `scrollEdgeEffectStyle` for custom bars, and use rounded shapes concentric with containers. Prefer built-in button styles over custom Liquid Glass effects.\n- **Test with display and accessibility settings** — translucency and fluid morphing adapt to reduced-transparency/motion settings and preferred looks; test custom elements, colors, and animations.\n- **Don't overuse Liquid Glass** — apply it sparingly to the most important functional elements, not every custom control.\n- **Reimagine app icons** — design in layers (foreground/middle/background), let the system apply masking/blur/reflection, preview in Icon Composer against the updated grids (rounded rectangle for macOS), and keep elements centered.\n\nSources: [Apple Developer Documentation – Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple newsroom](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/), [Liquid Glass overview](https://developer.apple.com/documentation/technologyoverviews/liquid-glass).",
+  "effort": "off",
+  "first_text_s": 56.81434500217438,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": false,
+    "temperature": 0.3
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 developers adopt changes",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "Apple introduces a delightful and elegant new software design",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+    },
+    {
+      "n": 3,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 4,
+      "title": "Jump Into the Liquid Glass Pool: A MacStories OS 26 App Roundup",
+      "url": "https://www.macstories.net/stories/jump-into-the-liquid-glass-pool-a-macstories-os-26-app-roundup/"
+    },
+    {
+      "n": 5,
+      "title": "Build an AppKit app with the new design - WWDC25 - Videos",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/310/"
+    },
+    {
+      "n": 6,
+      "title": "To designers who like MacOS 26 Liquid Glass, explain this UI - Reddit",
+      "url": "https://www.reddit.com/r/MacOS/comments/1nxad0p/to_designers_who_like_macos_26_liquid_glass/"
+    },
+    {
+      "n": 7,
+      "title": "developer.apple.com",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 67.8490400314331,
+  "question_id": "liquid-glass",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 5,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 4,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer is accurate and well sourced. It follows Apple's adoption guidance: rebuild with the 26 SDKs, remove custom backgrounds, use scrollEdgeEffectStyle and redesign icons in Icon Composer. Nothing in it is invented. It is weak on concrete APIs, because it never names glassEffect(_:in:), GlassEffectContainer, .buttonStyle(.glass/.glassProminent), NSGlassEffectView or NSGlassEffectContainerView. It also says nothing current as of December 2026, such as the UIDesignRequiresCompatibility opt-out no longer being honored once an app is built with the 27 SDK. The Reddit and MacStories citations add little."
+  }
+}

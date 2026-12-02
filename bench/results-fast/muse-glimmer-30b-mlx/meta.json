@@ -1,0 +1,16 @@
+{
+  "model": "muse-glimmer:30b-mlx",
+  "name": "muse-glimmer-30b-mlx",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 3.7,
+  "run_seconds": 762.6,
+  "calls": 295,
+  "output_tokens": 22127,
+  "tokens_per_second": 31.7,
+  "median_call_seconds": 1.22,
+  "errors": 0,
+  "finished": "2026-12-01 23:13"
+}

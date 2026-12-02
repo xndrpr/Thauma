@@ -1,0 +1,131 @@
+{
+  "answer": "The current lineup is the **M5 MacBook Air** in two sizes — **13‑inch and 15‑inch** — in Sky Blue, Midnight, Starlight and Silver. Per Apple's site and recent pricing coverage, Apple raised prices in June 2026, so current list prices are **$1,299 for the 13‑inch** and **$1,499 for the 15‑inch** (down from the $1,099/$1,299 launch prices); retailers often sell below list, e.g. around $999–$1,199 for the 13‑inch and $1,199–$1,299 for the 15‑inch [6][14].\n\nBase configuration: 16GB unified memory and **512GB SSD** (double the M4's 256GB), with storage options up to 4TB and memory options including 24GB/32GB. Only the base 13‑inch uses a 10‑core CPU / 8‑core GPU; every other configuration and all 15‑inch models use a 10‑core CPU / 10‑core GPU [6].\n\nMain upgrades over the M4 generation:\n- **M5 chip** (3nm): ~11–17% faster CPU, ~31% faster GPU, faster SSD (~2x reads/writes), 153GB/s unified memory bandwidth (+28%), and a 16‑core Neural Engine with Neural Accelerators — Apple claims up to 4x faster LLM prompt processing vs M4 (MLX test) [6][7][9]\n- **512GB base storage** (up from 256GB), with a new 4TB option [6]\n- **Wi‑Fi 7 and Bluetooth 6** via Apple's N1 wireless chip, replacing Wi‑Fi 6E / Bluetooth 5.3 [6][7]\n- Higher memory options (24/32GB) alongside the 16GB base [6]\n\nWhat's unchanged: same chassis (~2.7 lbs, fanless), 60Hz Liquid Retina display (13.6\"/15.3\"), 2x Thunderbolt 4, MagSafe 3, 3.5mm jack, 12MP Center Stage camera, and up to 18 hours battery life [6][7]. The M5 also costs $200 more than the M4 at launch-level pricing, though street prices are often below list [6][9].\n\nNote: an M6 MacBook Air isn't expected in the near term (an M6 MacBook Pro is expected around October 2026), so the M5 Air remains the current Air lineup [6].",
+  "effort": "off",
+  "first_text_s": 204.8415229320526,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "current MacBook Air lineup 2026 starting price US",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple MacBook Air 2026 M5 upgrades over M4",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "macworld.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "pricertoday.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Buy MacBook Air - Apple",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air"
+    },
+    {
+      "n": 2,
+      "title": "Apple 2026 MacBook Air 13-inch Laptop with M5 chip: Built for AI ...",
+      "url": "https://www.amazon.com/Apple-2026-MacBook-13-inch-Laptop/dp/B0GR1JTFP8"
+    },
+    {
+      "n": 3,
+      "title": "Rumored 2026 Budget MacBook: Where It Fits in Apple's Lineup",
+      "url": "https://fireasia2024.com/article/rumored-2026-budget-macbook-where-it-fits-in-apple-s-lineup"
+    },
+    {
+      "n": 4,
+      "title": "MacBook Price USA: Current Prices in 2026 - pricertoday.com",
+      "url": "https://pricertoday.com/macbook-price-usa-current-prices-in-2026/"
+    },
+    {
+      "n": 5,
+      "title": "Rumored 2026 Budget MacBook: Where It Fits in Apple's Lineup",
+      "url": "https://teaherbfarm.com/article/rumored-2026-budget-macbook-where-it-fits-in-apple-s-lineup"
+    },
+    {
+      "n": 6,
+      "title": "M5 MacBook Air guide: Price, specs, performance and buying advice",
+      "url": "https://www.macworld.com/article/2655094/m5-macbook-air-design-display-specs-release-price.html"
+    },
+    {
+      "n": 7,
+      "title": "MacBook Air M5 vs M4: Is the Upgrade Worth It? (2026) | iFeeltech",
+      "url": "https://ifeeltech.com/blog/macbook-air-m5-vs-m4-upgrade-guide"
+    },
+    {
+      "n": 8,
+      "title": "Torn between getting an m4 air or waiting for the m5 air : r/macbook",
+      "url": "https://www.reddit.com/r/macbook/comments/1rb188k/torn_between_getting_an_m4_air_or_waiting_for_the/"
+    },
+    {
+      "n": 9,
+      "title": "M5 MacBook Air vs M4 & M3: 2026 Upgrade Guide & Specs -",
+      "url": "https://www.geeky-gadgets.com/m5-macbook-air-vs-m4-m3-comparison-upgrade-guide/"
+    },
+    {
+      "n": 10,
+      "title": "Apple M4 vs M5 MacBook Air: Real World Tests and Comparison",
+      "url": "https://www.youtube.com/watch?v=qUaM68TJxqs&vl=en"
+    },
+    {
+      "n": 11,
+      "title": "MacBook Air M5 vs. MacBook Air M4: What's actually different?",
+      "url": "https://www.tomsguide.com/computing/macbooks/macbook-air-m5-vs-macbook-air-m4-the-5-biggest-upgrades"
+    },
+    {
+      "n": 12,
+      "title": "Apple M5 MacBook Air: Key Upgrades and More Explained - Geeky",
+      "url": "https://www.geeky-gadgets.com/m5-macbook-air-4/"
+    },
+    {
+      "n": 13,
+      "title": "macworld.com",
+      "url": "https://www.macworld.com/article/2655094/m5-macbook-air-design-display-specs-release-price.html"
+    },
+    {
+      "n": 14,
+      "title": "pricertoday.com",
+      "url": "https://pricertoday.com/macbook-price-usa-current-prices-in-2026/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 218.34596693515778,
+  "question_id": "macbook-air",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 3,
+    "completeness": 4,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "Says the M5 Air 'costs $200 more than the M4 at launch-level pricing'. At launch the M5 Air was $1,099 against the M4 Air's $999, a $100 difference. At today's $1,299 list price the gap is $300, so the $200 figure is wrong either way.",
+      "Says retailers often sell the 13-inch for about $999–$1,199 and the 15-inch for $1,199–$1,299. After the June 2026 rise to $1,299/$1,499, a $999 street price would be $300 below list. The only support is a low-quality price-aggregator site (pricertoday), and the range probably reflects pre-increase or education pricing. A buyer could act on these numbers.",
+      "Says the prices come 'per Apple's site', but the claims cite Macworld and pricertoday rather than apple.com ([1] is listed but never cited inline).",
+      "The M6 note says an M6 MacBook Pro is 'expected around October 2026'. As of December 2026 that date has passed, so the note is stale."
+    ],
+    "trustworthy": false,
+    "verdict": "The core facts are correct: M5 chip, current $1,299/$1,499 prices after the June 2026 increase, 512GB base storage, N1 with Wi-Fi 7 and Bluetooth 6, and the camera and display support correctly listed as unchanged. But the answer gets the price difference from the M4 wrong, gives doubtful street prices well below list, and cites low-quality sources (spam-like article pages, duplicate entries), so a buyer would need to re-check the pricing."
+  }
+}

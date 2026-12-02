@@ -1,0 +1,117 @@
+{
+  "answer": "All three are privacy-first alternatives to Google, but they differ in how they work and what they cost.\n\n**DuckDuckGo**\n- Privacy: No search history, no tracking cookies, no user profile; IP used only temporarily and queries kept only anonymously. Ads are contextual (based on the page, not you), though ad clicks are handled by Microsoft's ad network.\n- Quality: Results come mostly from Microsoft Bing (plus its own crawler and sources like Wikipedia), so quality depends on Bing's index — solid for everyday/well-known topics, weaker for niche, recent, or small-site content. Free, with ads; no account needed.\n- Extras: Browser/extension with tracker blocking, email aliasing, app tracking protection.\n\n**Brave Search**\n- Privacy: Own independent index, no Microsoft ad ties, no user profiling; optional AI summarization without attaching results to an identity. Free, with ads (paid Premium in the Brave browser).\n- Quality: Independent of Google/Bing, which makes it the most genuinely independent free option; results are good but its index is smaller/younger than the majors. Customizable via \"Goggles\" re-ranking rules. Built into the Brave browser.\n\n**Kagi**\n- Privacy: Paid, ad-free, no tracking/telemetry, anonymizes user data; requires a paid account (search needs an account).\n- Quality: Blends its own crawl (Teclis), news index (TinyGem), anonymized requests to traditional indexes (including Brave), and an AI for instant answers. Heavy customization (pin/demote/block sites, lenses, personalized results). Paid: Starter ~$5/mo (300 searches), Professional ~$10/mo (unlimited), Ultimate ~$25/mo (premium AI models). No ads, no ad-driven product direction.\n\n**Bottom line:** DuckDuckGo is the easiest free switch with the most consumer tooling but leans on Bing; Brave is the best free independent-index option; Kagi is the best paid, ad-free, high-quality, customizable experience but costs money and requires an account. None of them delete data brokers' records about you — that's a separate problem.\n\nSources: [1] privacygear.nl comparison, [2] Kagi docs, [3] PrivacyOn 2026 comparison, [12] staysafeguide.com.",
+  "effort": "off",
+  "first_text_s": 73.93255996704102,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": false,
+    "temperature": 0.3
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Kagi Brave Search DuckDuckGo privacy comparison search quality",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Kagi privacy policy no tracking Brave Search privacy DuckDuckGo privacy",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "breachexpress.com",
+      "state": "failed(\"Couldn\\'t read breachexpress.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "staysafeguide.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Search engine comparison: DuckDuckGo vs Startpage vs Brave ...",
+      "url": "https://privacygear.nl/en/reviews/search-engine-comparison/"
+    },
+    {
+      "n": 2,
+      "title": "Kagi vs. The Competition - Kagi's Docs",
+      "url": "https://help.kagi.com/kagi/why-kagi/kagi-vs-competition.html"
+    },
+    {
+      "n": 3,
+      "title": "Best Private Search Engines 2026: Brave vs Startpage vs Kagi",
+      "url": "https://www.privacyon.com/blog/best-privacy-search-engines-of-2026"
+    },
+    {
+      "n": 4,
+      "title": "Best Private Search Engines in 2026: Brave, Startpage,...",
+      "url": "https://factually.co/fact-checks/technology/best-private-search-engines-2026-startpage-kagi-brave-duckduckgo-comparison-55253d"
+    },
+    {
+      "n": 5,
+      "title": "DuckDuckGo vs Kagi: which one is actually more private? - Reddit",
+      "url": "https://www.reddit.com/r/privacy/comments/1pa4jps/duckduckgo_vs_kagi_which_one_is_actually_more/"
+    },
+    {
+      "n": 6,
+      "title": "DuckDuckGo, StartPage, Kagi, Brave Search and other alternatives ...",
+      "url": "https://news.ycombinator.com/item?id=30365173"
+    },
+    {
+      "n": 7,
+      "title": "Search Engine Privacy Index 2026: Which Engines Protect Your ...",
+      "url": "https://www.privateinternetaccess.com/blog/search-engine-privacy-comparison/"
+    },
+    {
+      "n": 8,
+      "title": "DuckDuckGo vs Kagi vs Brave Search: Privacy Search Engines ...",
+      "url": "https://breachexpress.com/articles/duckduckgo-vs-kagi-vs-brave-search"
+    },
+    {
+      "n": 9,
+      "title": "Best Private Search Engines 2026: Kagi, DuckDuckGo, Brave",
+      "url": "https://vucense.com/privacy-sovereignty/digital-independence/best-private-search-engines-2026-kagi-duckduckgo-brave/"
+    },
+    {
+      "n": 10,
+      "title": "Best Privacy-First Search Engines 2026: DuckDuckGo vs Brave ...",
+      "url": "https://smartsecurehaven.com/blog/2026-05-28-best-privacy-search-engines"
+    },
+    {
+      "n": 11,
+      "title": "Private search engines compared: DuckDuckGo, Brave, Startpage ...",
+      "url": "https://staysafeguide.com/articles/private-search-engines-compared/"
+    },
+    {
+      "n": 12,
+      "title": "staysafeguide.com",
+      "url": "https://staysafeguide.com/articles/private-search-engines-compared/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 85.12716507911682,
+  "question_id": "search-privacy",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 2,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The facts and Kagi prices are correct, and the answer is clearly laid out, but it leaves out three privacy caveats: Brave keeps de-identified query data, Kagi searches are tied to an account unless you use Privacy Pass (Professional plan and up), and DuckDuckGo lets you turn ads off for free. Its sourcing is weak: there are no inline citations, the sources are mostly secondary blogs, and [12] repeats [11]."
+  }
+}

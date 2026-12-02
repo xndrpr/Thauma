@@ -1,0 +1,148 @@
+{
+  "answer": "## Intermittent Fasting and Longevity in Humans: What Current Research Says\n\nThe short answer is that **no human study has yet demonstrated that intermittent fasting (IF) extends lifespan**, but it does improve several metabolic risk markers that are *associated* with longer, healthier life. The gap between promising mechanisms and proven longevity is one of the most important caveats in this field. Here's a detailed breakdown of where the evidence stands as of late 2026.\n\n---\n\n### 1. The Largest Review: The 2025 BMJ Meta-Analysis\n\nThe most important recent study is a **2025 systematic review and network meta-analysis in *BMJ***, which pooled **99 randomized controlled trials involving 6,582 adults**. It compared IF strategies (time-restricted eating, alternate-day fasting, 5:2) against continuous calorie restriction and unrestricted eating. Key findings:\n\n- **Both IF and calorie restriction reduced body weight** compared to unrestricted eating, but IF was **not meaningfully superior** to ordinary calorie counting.\n- The review measured **weight and cardiometabolic outcomes** (blood pressure, insulin, cholesterol). It **did not — and could not — measure lifespan extension** [1][13].\n- A change in a risk marker (e.g., lower insulin) is not the same as evidence of added years of life [1].\n\n---\n\n### 2. The Biological Mechanisms Are Real — But Mostly from Animals\n\nFasting activates several pathways that are well-established in laboratory organisms:\n\n- **Autophagy** — cellular \"housekeeping\" that clears damaged proteins and organelles. Fasting is one of the strongest known triggers, though the precise fasting duration needed to meaningfully activate it in *humans* has **not been definitively established as of 2026** [3][14].\n- **mTOR suppression** — shifting cells from growth mode to maintenance/repair mode.\n- **Lowered IGF-1 and insulin** — both associated with accelerated aging when chronically elevated [2][3].\n- **Reduced inflammation** — lower CRP, IL-6, and TNF-alpha markers [2].\n\nHowever, these findings come overwhelmingly from **rodents, worms, and yeast**. As one 2025 review in *Endocrine Reviews* concluded, \"while the longevity pathways fasting activates are real, the evidence for life extension in people remains indirect. We know the roads it takes. We don't yet know the destination\" [2]. Mouse metabolisms run roughly **7× faster** than human, so a mouse fasting for 16 hours is metabolically closer to a human fasting for several days [12].\n\n---\n\n### 3. A Sobering Signal: The 2024 AHA Observational Study\n\nIn March 2024, a large **observational analysis of over 20,000 U.S. adults** (using NHANES data, 2003–2018) was presented at the American Heart Association's scientific sessions. It found:\n\n- People who restricted eating to **less than 8 hours/day** had a **91% higher risk of death from cardiovascular disease** compared to those eating over a 12–16 hour window [16][17].\n- The increased risk was also seen in people **with existing heart disease or cancer**.\n- Time-restricted eating **did not reduce overall mortality risk from any cause**.\n- Interestingly, an eating duration of **more than 16 hours** was associated with a **lower risk of cancer mortality**.\n\n**Important caveats:** This was **observational, not causal**. Eating times were **self-reported** (based on two days of recall), and the data could not account for *why* people chose short eating windows (e.g., people with illness or irregular schedules may fast more). It was also a conference abstract, not yet fully published in a peer-reviewed journal at the time [16][18]. Still, it served as an important reminder that long-term safety data for IF don't yet exist [12].\n\n---\n\n### 4. What IF *Does* Improve in Humans\n\nDespite the longevity question remaining open, short-to-medium-term human trials do show consistent benefits:\n\n- **Modest weight loss** (3–8% over 8–12 weeks), roughly comparable to ordinary calorie restriction [12].\n- **Improved insulin sensitivity** — even without significant weight loss, especially in people with prediabetes or metabolic syndrome.\n- **Lower blood pressure** — a 2019 *Cell Metabolism* trial found 16:8 time-restricted eating in metabolic syndrome patients reduced systolic blood pressure, oxidative stress, and waist circumference over 12 weeks **without caloric restriction** [14].\n- **Reduced inflammatory markers** and improved lipid profiles [2].\n- **Meal timing matters:** Early time-restricted eating (e.g., 7 a.m.–3 p.m.) produces better metabolic outcomes than late eating (noon–8 p.m.), likely due to circadian alignment with insulin sensitivity [14].\n\n---\n\n### 5. Important Risks and Caveats\n\n- **Muscle loss:** Some trials found an outsized share of weight lost as **muscle rather than fat**, making adequate protein and resistance training essential for anyone fasting [12].\n- **Prolonged fasting (72+ hours)** carries real risks including electrolyte imbalances, muscle catabolism, cardiac stress, and refeeding syndrome — and is **not necessary for most longevity goals** [14].\n- **Adherence is a problem:** Alternate-day fasting trials show high dropout rates (38% quit), and a schedule you can't sustain produces no benefit [12].\n- **Food quality still matters:** Filling an 8-hour window with ultra-processed food yields little benefit [12].\n\n---\n\n### 6. The Bottom Line\n\n| Question | Current Evidence |\n|---|---|\n| Does IF improve metabolic markers in humans? | **Yes** — insulin, blood pressure, inflammation, weight |\n| Is IF better than ordinary calorie restriction? | **Not reliably** — benefits are similar [12][13] |\n| Does IF extend human lifespan? | **Unknown** — no human lifespan data exists [1][2][3] |\n| Are there potential risks? | **Yes** — muscle loss, possible increased CVD death risk in observational data [16], adherence issues |\n| Are the animal findings translatable to humans? | **Partially** — mechanisms are real, but magnitude in humans is far more modest |\n\n**In summary:** Intermittent fasting is a reasonable, low-risk strategy for weight management and improving certain metabolic markers in most healthy adults, and it performs about as well as ordinary calorie counting. But the leap from \"improves surrogate markers\" to \"extends human lifespan\" is **not yet supported by any human evidence**. The most prudent approach, per current research, is to view IF as a tool for metabolic health rather than a proven longevity intervention, and to discuss any fasting plan with a clinician — especially if you're over 65, on medication, or have a history of disordered eating [12][13][14].",
+  "first_text_s": 88.9521369934082,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "intermittent fasting longevity humans research 2025 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "intermittent fasting mortality risk large study human trials",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "pmc.ncbi.nlm.nih.gov",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "acibademinternational.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "gethealthspan.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "thelongevitydose.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "JAMA 2024 intermittent fasting 8-hour eating window increased mortality risk study details",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Does Intermittent Fasting Help You Live Longer? What Human ...",
+      "url": "https://www.gethealthspan.com/research/article/intermittent-fasting-longevity-evidence"
+    },
+    {
+      "n": 2,
+      "title": "Does Fasting Increase Lifespan? What the Evidence Shows",
+      "url": "https://healthdigest.blog/intermittent-fasting-and-longevity-what-the-evidence-shows/"
+    },
+    {
+      "n": 3,
+      "title": "Fasting Protocols for Longevity: What the Evidence Shows",
+      "url": "https://thelongevitydose.com/fasting-protocols-for-longevity/"
+    },
+    {
+      "n": 4,
+      "title": "Intermittent Fasting: What Research Shows in 2026",
+      "url": "https://acibademinternational.com/blog/intermittent-fasting-what-the-research-actually-shows-in-2026/"
+    },
+    {
+      "n": 5,
+      "title": "Fasting & Longevity: What the Research Shows in Humans",
+      "url": "https://regeneratology.com/guides/fasting-and-longevity"
+    },
+    {
+      "n": 6,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175170/"
+    },
+    {
+      "n": 7,
+      "title": "Study Examines Intermittent Fasting and Cardiovascular ...",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2817556"
+    },
+    {
+      "n": 8,
+      "title": "Intermittent fasting and health outcomes: an umbrella review ...",
+      "url": "https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370%2824%2900098-1/fulltext"
+    },
+    {
+      "n": 9,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40533200/"
+    },
+    {
+      "n": 10,
+      "title": "Intermittent fasting and changes in clinical risk scores ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2772487523000429"
+    },
+    {
+      "n": 11,
+      "title": "pmc.ncbi.nlm.nih.gov",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175170/"
+    },
+    {
+      "n": 12,
+      "title": "acibademinternational.com",
+      "url": "https://acibademinternational.com/blog/intermittent-fasting-what-the-research-actually-shows-in-2026/"
+    },
+    {
+      "n": 13,
+      "title": "gethealthspan.com",
+      "url": "https://www.gethealthspan.com/research/article/intermittent-fasting-longevity-evidence"
+    },
+    {
+      "n": 14,
+      "title": "thelongevitydose.com",
+      "url": "https://thelongevitydose.com/fasting-protocols-for-longevity/"
+    },
+    {
+      "n": 15,
+      "title": "Study Examines Intermittent Fasting and Cardiovascular ...",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2817556"
+    },
+    {
+      "n": 16,
+      "title": "8-hour time-restricted eating linked to a 91% higher risk of ...",
+      "url": "https://newsroom.heart.org/news/8-hour-time-restricted-eating-linked-to-a-91-higher-risk-of-cardiovascular-death"
+    },
+    {
+      "n": 17,
+      "title": "8-hour time-restricted eating linked to a 91% higher risk of ...",
+      "url": "https://www.sciencedaily.com/releases/2024/03/240320115727.htm"
+    },
+    {
+      "n": 18,
+      "title": "Intermittent Fasting Linked to Higher CVD Death Risk - Medscape",
+      "url": "https://www.medscape.com/viewarticle/intermittent-fasting-linked-higher-cvd-death-risk-2024a1000559"
+    },
+    {
+      "n": 19,
+      "title": "8-hour time-restricted eating linked to a 91% higher risk of ...",
+      "url": "https://www.medicalnewstoday.com/articles/8-hour-time-restricted-eating-linked-to-a-91-higher-risk-of-cardiovascular-death"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 2080,
+  "total_s": 137.03711199760437,
+  "question_id": "fasting-longevity",
+  "contestant": "qwen3.8:27b (old search)",
+  "kind": "ollama"
+}

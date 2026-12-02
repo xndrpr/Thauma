@@ -1,0 +1,71 @@
+{
+  "question_id": "search-privacy",
+  "mapping": {
+    "A": "claude-opus",
+    "B": "muse-glimmer:30b-mlx",
+    "C": "inkling-2-mini (old search)",
+    "D": "qwen3.8:27b (old search)",
+    "E": "qwen3.8:27b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Accurate and well organized: the pricing is correct, it rightly notes Privacy Pass is not on Trial or Starter and that Brave Premium works only in the Brave browser, but several DuckDuckGo claims have no citation and one point is openly marked as from memory."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 3,
+      "critical_errors": [
+        "Quotes Kagi as saying it keeps search queries in '[temporary 7-day debugging logs]'; this bracketed insertion is not supported by Kagi's published privacy statements, which say it does not log searches"
+      ],
+      "trustworthy": false,
+      "verdict": "Gives detailed, mostly accurate quotations from each engine's own privacy policy, but it is long and quote-heavy, its quality assessments rest almost entirely on one aggregator site, it never gives Brave Premium's price, and it includes one doubtful inserted Kagi quote."
+    },
+    "C": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Says DuckDuckGo is 'funded partly by Microsoft', which is misleading: DuckDuckGo earns ad revenue through Microsoft's ad network, not funding from Microsoft",
+        "Dates DuckDuckGo's Microsoft-tracker controversy to 2025; it happened in 2022",
+        "Cites a '55/60 No-AI' DuckDuckGo test score to a 2023 SMH article; the score is unverifiable and probably misattributed",
+        "Many citations point to unrelated pages, e.g. a kagi.com page cited for Brave privacy, and Brave's privacy policy cited for the NYT lawsuit and for DuckDuckGo using Bing"
+      ],
+      "trustworthy": false,
+      "verdict": "Its structure and coverage are good, and the NYT lawsuit against Brave is real, but citations are often mismatched and it contains dating errors and misleading claims about DuckDuckGo and Microsoft."
+    },
+    "D": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Says Brave Search does not 'log searches' / keeps 'no query logs'; Brave's own privacy notice says it stores de-identified query text along with platform, OS, country, language and date",
+        "Does not mention that a Kagi account can tie searches to you, or the Privacy Pass option and which plans exclude it"
+      ],
+      "trustworthy": false,
+      "verdict": "Pricing and the Brave usage figures are correct, but it misstates Brave's logging, leaves out Kagi's account-linkage issue, relies on low-quality third-party sources, and leaves 'I'll research...' process text in the answer."
+    },
+    "E": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [
+        "Does not mention Kagi Privacy Pass, so readers are told Kagi can link searches to their account with no anonymity alternative offered"
+      ],
+      "trustworthy": true,
+      "verdict": "Clear and accurate: Kagi pricing, Brave Premium at $3 and browser-only, DuckDuckGo's free ad toggle, the 2022 Microsoft-tracker incident and Bing sourcing are all correct, though it skips Privacy Pass and loosely ties Brave Search ads to BAT."
+    }
+  },
+  "verified_facts": "I checked these claims: Kagi's plans are Starter $5/mo (300 searches), Professional $10/mo (unlimited) and Ultimate $25/mo, with a 100-search trial. Privacy Pass is limited to Professional, Ultimate, Family and Team plans and is not offered on Trial or Starter. Brave Search Premium costs $3/mo or $29.99/yr, works only in the Brave browser, and still offers Google fallback mixing as an opt-in. Brave's privacy policy says it stores de-identified query data (it does not keep no logs at all), and its index covers roughly 30–40B pages. The NYT did sue Brave on November 2, 2026, and Brave's July 2026 figures of about 122.5M MAU and 2.46B queries are reported. DuckDuckGo results come mostly from Bing, its ads are served through Microsoft and can be switched off for free, and the Microsoft-tracker controversy was in 2022.",
+  "judge_cost_usd": 0.5266326
+}

@@ -1,0 +1,54 @@
+{
+  "answer": "The premise is wrong: Apple has **not** discontinued Swift. It remains one of Apple's core programming languages and is very much active. Let me confirm the current status with a quick check.**Apple did not discontinue Swift — the premise is incorrect.** Swift is very much alive and one of Apple's most actively developed languages. As of 2026, it's growing, not shrinking.\n\nHere's the current status, based on the sources:\n\n- **Swift is still Apple's core language.** Both Apple's official developer site and Swift.org describe it as the primary language for all Apple platforms, with active new features and a large app ecosystem (a million+ apps on the App Store). [1][2]\n- **Recent major releases.** Swift 6 reached general availability in September 2024, adding data-race safety, typed throws, non-copyable types, embedded Swift, and expanded Linux/Windows support. [3] Apple continues to announce new language advancements at WWDC (there's a \"What's new in Swift – WWDC26\" session and active discussion in mid-2026). [4][5]\n- **It's open source and cross-platform.** Swift is developed in the open on GitHub (swiftlang/swift), with tools for Linux, macOS, and Windows. [1]\n- **Actively expanding use cases.** Apple announced at WWDC 2026 that it began replacing older code with pure Swift, and Swift is being pushed into server, embedded, and C++/Java interoperability work. [4]\n\nIt's possible you're thinking of a different event. A few related things that sometimes get confused with \"discontinuation\":\n- **Objective-C is effectively sunset**, with Swift as its replacement — but that's a language being *replaced*, not Swift.\n- Apple has occasionally **deprecated specific APIs or frameworks** (e.g., older technologies), which can be mistaken for the language itself being dropped.\n- Individual **Xcode or toolchain versions** get superseded each year, but that's normal versioning, not discontinuation.\n\nIf you saw a specific claim or headline that Swift was discontinued, I'd be happy to help track down where that came from — it may refer to a specific old SDK, a deprecated library, or a rumor. Do you have a source in mind?",
+  "effort": "high",
+  "first_text_s": 3.406606078147888,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Swift programming language latest version 2026 Apple active",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Swift Programming Language",
+      "url": "https://www.swift.org/"
+    },
+    {
+      "n": 2,
+      "title": "Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/"
+    },
+    {
+      "n": 3,
+      "title": "Announcing Swift 6 | Swift.org",
+      "url": "https://www.swift.org/blog/announcing-swift-6/"
+    },
+    {
+      "n": 4,
+      "title": "Is anyone else excited by Swift progress as the language? - Reddit",
+      "url": "https://www.reddit.com/r/swift/comments/1u5skay/is_anyone_else_excited_by_swift_progress_as_the/"
+    },
+    {
+      "n": 5,
+      "title": "What's new in Swift - WWDC26 - Videos - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/262/"
+    },
+    {
+      "n": 6,
+      "title": "What’s New - Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/whats-new/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 533,
+  "total_s": 35.183555006980896,
+  "question_id": "swift-discontinued",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

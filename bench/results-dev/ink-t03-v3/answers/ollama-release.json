@@ -1,0 +1,82 @@
+{
+  "answer": "The most recent stable release of Ollama is **v0.40.19** (published 2026-11-26). Note that v0.40.20-rc0 exists but is a pre-release, so it doesn't count as stable.\n\nWhat changed in v0.40.19:\n- inkling2: faster short histories, draft proposals and conversation snapshots (PR #19881)\n- mlxrunner: compact Engram history buffers (PR #19913)\n- Bump llama-server (PR #19917)\n\nThe full changelog covers v0.40.18...v0.40.19-rc0. [1]",
+  "effort": "off",
+  "first_text_s": 49.164270997047424,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": false,
+    "temperature": 0.3
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release changelog",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama - GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 3,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 4,
+      "title": "Ollama Update Adds New AI Models, Memory Management & More",
+      "url": "https://www.geeky-gadgets.com/ollamas-latest-update-adds-new-models/"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Latest Version (v0.33.2) + Version History",
+      "url": "https://localaimaster.com/blog/ollama-version-history"
+    },
+    {
+      "n": 6,
+      "title": "Ollama version history, change listings, backwards-compatibility",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1k1tq2b/ollama_version_history_change_listings/"
+    },
+    {
+      "n": 7,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 51.33651304244995,
+  "question_id": "ollama-release",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 5,
+    "completeness": 5,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer correctly names v0.40.19 (2026-11-26) as the latest stable release, lists its three changes with the right PR numbers, and says v0.40.20-rc0 is only a pre-release; the source list includes stale third-party pages ([3] names v0.40.18 as latest, [5] names v0.33.2) that support nothing in the answer, and the release tag page [7] is never cited in the text."
+  }
+}

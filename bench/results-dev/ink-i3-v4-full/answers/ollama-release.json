@@ -1,0 +1,105 @@
+{
+  "answer": "The most recent stable release of Ollama is **v0.40.19**, published 2026-11-26 (the newer v0.40.20-rc0 is a pre-release, not stable). It contains three changes:\n\n1. **inkling2: faster short histories, draft proposals and conv snapshots** (PR #19881) — On Metal/Apple silicon, histories under 1024 keys now use the same split attention kernels that served longer histories, instead of widening the whole history to FP32 and building a dense mask per query. Single-request unpadded blocks now use the fused attention merge and gate that batched requests already use. Draft proposals skip candidates less than a tenth as likely as the best one, and an adaptive selector projects only the rows it uses onto the vocabulary — verification still samples from the request's own settings, so outputs are unchanged. Early conv snapshots share one short window instead of copying the whole forward's input. Reported speedups: 1.20× on chat conversation (64.1 → 78.5 tok/s) and 1.26× on a coding task (89.0 → 114.5 tok/s). Other backends are unchanged.\n\n2. **mlxrunner: compact Engram history buffers** (PR #19913) — Memory-layout/buffer change in the MLX runner for Engram history buffers.\n\n3. **Bump llama-server** (PR #19917, referencing llama.cpp bump b12651 → b12701, PR #19916) — Updates the llama.cpp server component.",
+  "effort": "off",
+  "first_text_s": 63.160109996795654,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v4",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release changelog 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Blog · Ollama",
+      "url": "https://ollama.com/blog"
+    },
+    {
+      "n": 3,
+      "title": "Ollama Release Notes & Changelog · December 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 4,
+      "title": "Ollama v0.32.15 Release Notes & Changelog",
+      "url": "https://changelogs.us/ollama/updates/v0.32.15/"
+    },
+    {
+      "n": 5,
+      "title": "Ollama version history, change listings, backwards-compatibility",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1k1tq2b/ollama_version_history_change_listings/"
+    },
+    {
+      "n": 6,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19"
+    },
+    {
+      "n": 7,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/pull/19881"
+    },
+    {
+      "n": 8,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/pull/19913"
+    },
+    {
+      "n": 9,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/pull/19917"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 80.79713809490204,
+  "question_id": "ollama-release",
+  "grade": {
+    "accuracy": 5,
+    "completeness": 5,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "Names the right stable release, v0.40.19 (2026-11-26), and says that v0.40.20-rc0 is only a pre-release; the three changes, the PR numbers and the #19881 details (the under-1024-key Metal split kernels, the one-tenth draft cutoff, and the 1.20× and 1.26× speedups with their tok/s figures) all match the PR pages. Minor issues: 'Apple silicon' slightly narrows what the PR calls Metal; the #19913 description is inferred from its title, since the PR has no description; and the source list has no inline citations and includes irrelevant entries such as the v0.32.15 changelog and a 2025 Reddit thread."
+  }
+}

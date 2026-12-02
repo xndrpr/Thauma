@@ -1,0 +1,170 @@
+{
+  "answer": "Yes — SearXNG doesn't require Docker; it's a Python app you can run directly from source on macOS, and enabling the JSON API is just a settings change.\n\n**Run it without Docker (from source)**\n1. Install Python (e.g. via Homebrew) and git.\n2. Clone the repo and create a virtualenv in your user folder: `git clone https://github.com/searxng/searxng`, then `python3 -m venv searx-pyenv` and activate it.\n3. Install dependencies and SearXNG itself: `pip install -U pip setuptools wheel pyyaml msgspec typing-extensions pybind11`, then `pip install --use-pep517 --no-build-isolation -e .` — this is exactly what the official step-by-step installation does (it uses a virtualenv, not a container) [13].\n4. Create your config at `/etc/searxng/settings.yml` or set `SEARXNG_SETTINGS_PATH` to a file you control. SearXNG looks at `$SEARXNG_SETTINGS_PATH` first, then `/etc/searxng/settings.yml`; if neither exists it falls back to the built-in default [7].\n5. Start the webapp following the \"Check\" section of the step-by-step docs, and hit `http://localhost:8888` (or your chosen port) [13].\n\n**Enable the JSON API**\nIn `settings.yml`, under the `search:` section, add `json` to `formats` (and set `html` too if you want the web UI):\n```yaml\nsearch:\n  formats:\n    - html\n    - json\n```\n`json`, `csv`, and `rss` are the optional formats you can enable; `html` is the default. If a format isn't listed, requesting it returns a 403 Forbidden [18]. Also set a real `server.secret_key` (SearXNG will refuse to run sensibly with the default \"ultrasecretkey\") and point `bind_address` at `127.0.0.1` if you only want local access [13].\n\nThen query it with the API:\n```\ncurl 'http://127.0.0.1:8888/search?q=searxng&format=json'\n```\nThe `/` and `/search` endpoints support both GET and POST, and `format=json` returns results as JSON [8].\n\nA couple of caveats: JSON is disabled by default on public instances because it's often misused by bots — for your own local instance that's fine [9]. And the docs' \"step by step\" guide is written for Linux users with uwsgi as the production server; on macOS you can run the app directly in the virtualenv (the uwsgi daemon setup is optional) — the official docs' Check section is the authoritative reference for starting it [13]. Note I couldn't verify a maintained \"one-click\" macOS installer for non-Docker use beyond a community repo; the from-source route above is what the official docs describe.",
+  "effort": "off",
+  "first_text_s": 116.38928008079529,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG install macOS without Docker JSON API docs",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG settings.yml JSON format enable json output docs",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG installation step by step macOS virtualenv pip uwsgi",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "searxng settings search formats json docs settings_search",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Installation container - SearXNG Documentation (2026.11.30 ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 2,
+      "title": "Installation - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/admin/installation.html"
+    },
+    {
+      "n": 3,
+      "title": "searxng/docs/admin/installation-searxng.rst at master ...",
+      "url": "https://github.com/searxng/searxng/blob/master/docs/admin/installation-searxng.rst"
+    },
+    {
+      "n": 4,
+      "title": "GitHub - invisi101/searx-mac-local: Install and deploy local ...",
+      "url": "https://github.com/invisi101/searx-mac-local"
+    },
+    {
+      "n": 5,
+      "title": "Script To Deploy SearXNG Easily on macOS Using Docker",
+      "url": "https://pilledtexts.com/searxing-with-docker-macos/"
+    },
+    {
+      "n": 6,
+      "title": "Installation — SearXNG Documentation (2025.5.30+37d851fb2)",
+      "url": "https://return42.github.io/searxng/admin/installation.html"
+    },
+    {
+      "n": 7,
+      "title": "settings.yml - SearXNG Documentation (2026.11.9+57ff753ad)",
+      "url": "https://docs.searxng.org/admin/settings/settings.html"
+    },
+    {
+      "n": 8,
+      "title": "Search API - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/dev/search_api.html?highlight=format"
+    },
+    {
+      "n": 9,
+      "title": "Get results in JSON format? · searxng searxng · Discussion ...",
+      "url": "https://github.com/searxng/searxng/discussions/1789"
+    },
+    {
+      "n": 10,
+      "title": "searxng/searx/settings.yml at master - GitHub",
+      "url": "https://github.com/searxng/searxng/blob/master/searx/settings.yml"
+    },
+    {
+      "n": 11,
+      "title": "SearXNG Tool | Nodes | n8n Docs",
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolsearxng"
+    },
+    {
+      "n": 12,
+      "title": "SearXNG启用JSON格式API实现大模型应用联网搜索功能开发_searxng json...",
+      "url": "https://blog.csdn.net/weixin_65552509/article/details/149323853"
+    },
+    {
+      "n": 13,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29 ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 14,
+      "title": "Installation - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/installation"
+    },
+    {
+      "n": 15,
+      "title": "SearxNG/docs/admin/installation-searxng.rst at master ...",
+      "url": "https://github.com/emirebreo/SearxNG/blob/master/docs/admin/installation-searxng.rst"
+    },
+    {
+      "n": 16,
+      "title": "Step by step installation — SearXNG Documentation (2025.5.30 ...",
+      "url": "https://return42.github.io/searxng/admin/installation-searxng.html"
+    },
+    {
+      "n": 17,
+      "title": "Step by step installation — Searx Documentation (Searx-1.1.0.tex)",
+      "url": "https://searx.github.io/searx/admin/installation-searx.html"
+    },
+    {
+      "n": 18,
+      "title": "search: - SearXNG Documentation (2026.11.26+b5605b8f2)",
+      "url": "https://docs.searxng.org/admin/settings/settings_search.html"
+    },
+    {
+      "n": 19,
+      "title": "SearXNG search - OpenClaw",
+      "url": "https://docs.openclaw.ai/tools/searxng-search"
+    },
+    {
+      "n": 20,
+      "title": "SearxNG Search API — LangChain 0.0.149",
+      "url": "https://lagnchain.readthedocs.io/en/stable/ecosystem/searx.html"
+    },
+    {
+      "n": 21,
+      "title": "github.com",
+      "url": "https://github.com/invisi101/searx-mac-local"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 131.76690101623535,
+  "question_id": "searxng-macos",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 3,
+    "critical_errors": [
+      "No false claims, but key steps are missing. The answer never gives the actual start command (`python -m searx.webapp`) and only points to the docs' 'Check' section. It also never says to `cd` into the cloned repo before running `pip install -e .`.",
+      "It shows a settings.yml containing only `search.formats` but never mentions `use_default_settings: true`. A reader who creates a minimal file at SEARXNG_SETTINGS_PATH this way would get a broken or incomplete config.",
+      "Minor: it says SearXNG will 'refuse to run sensibly' with the default secret_key. It doesn't say clearly that the key must be changed for the app to start properly, or show how to generate one (e.g. `openssl rand -hex 32`)."
+    ],
+    "trustworthy": false,
+    "verdict": "The facts it gives are correct and well cited to the official docs (pip install steps, settings path lookup order, formats/403 behavior, secret_key, port 8888), but it leaves out the run command and use_default_settings, so a reader can't get a working local JSON API from it alone."
+  }
+}

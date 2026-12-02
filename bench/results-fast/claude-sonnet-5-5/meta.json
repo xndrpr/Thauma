@@ -1,0 +1,16 @@
+{
+  "model": "claude-sonnet-5-5",
+  "name": "claude-sonnet-5-5",
+  "think": true,
+  "provider": "anthropic",
+  "temperature": null,
+  "seed": null,
+  "load_seconds": 0.0,
+  "run_seconds": 10.3,
+  "calls": 295,
+  "output_tokens": 29833,
+  "tokens_per_second": null,
+  "median_call_seconds": 2.17,
+  "errors": 0,
+  "finished": "2026-12-01 22:31"
+}

@@ -1,0 +1,109 @@
+{
+  "answer": "As of 1 December 2026 the newest non-pre-release tag on the official Ollama repo is\n\n* **v0.40.19 – STABLE – LATEST STABLE – published 2026-11-26**  \nv0.40.20-rc0 is the newest tag, published 2026-11-28, and is a pre-release. [12]\n\n### v0.40.19 → v0.40.18\n\nGitHub release notes for v0.40.19 list:\n\n* **inkling2: faster short histories, draft proposals and conv snapshots** by @dhiltgen in https://github.com/ollama/ollama/pull/19881 [12]\n* **mlxrunner: compact Engram history buffers** by @pdevine in https://github.com/ollama/ollama/pull/19913 [12]\n* **bump llama-server** by @pdevine in https://github.com/ollama/ollama/pull/19917 [12]\n\nFull changelog: https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0 [12]\n\nThe compare view for the inkling2 change, 2026-11-25:\n\n* *inkling2: faster short histories, draft proposals and conv snapshots*\n\n  * Histories under 1024 keys now use the Metal split attention kernels that already served longer ones. Below that, the stock graph widened the whole history to FP32 and built a dense mask per query, which cost more than the attention itself. The split sums match MLX's one-pass reduction to rounding. Other backends are unchanged.\n  * A single request's unpadded block takes the fused attention merge and gate that batched requests already use.\n  * Draft proposals skip candidates less than a tenth as likely as the best one, and an adaptive selector projects only the rows it uses onto the vocabulary. Verification still samples from the request's own settings and corrects for the proposal, so outputs are unchanged. Drafters without adaptive depth are unaffected.\n  * Early conv snapshots share one short window instead of copying the whole forward's input.\n  * avoid bogus failures on virtual metal CI systems [13]\n\nThe release also includes the mlxrunner Engram history-buffer compaction commit on 2026-11-26 and the llama-server bump on 2026-11-26. [13]",
+  "effort": "high",
+  "first_text_s": 58.27275502681732,
+  "model": "muse-glimmer:30b-mlx",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama most recent stable release changelog",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Ollama release notes latest version",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Ollama GitHub releases latest stable",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 3,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 4,
+      "title": "Ollama v0.32.15 Release Notes & Changelog",
+      "url": "https://changelogs.us/ollama/updates/v0.32.15/"
+    },
+    {
+      "n": 5,
+      "title": "Blog · Ollama",
+      "url": "https://ollama.com/blog"
+    },
+    {
+      "n": 6,
+      "title": "Ollama Release Notes & Changelog · December 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 7,
+      "title": "Ollama · Run AI models locally and in the cloud",
+      "url": "https://ollama.com/"
+    },
+    {
+      "n": 8,
+      "title": "Ollama Latest Version & Release History (2026)",
+      "url": "https://modeldrops.com/tools/ollama/"
+    },
+    {
+      "n": 9,
+      "title": "GitHub - ollama/ollama: Get up and running with Inkling, Kimi, GLM ...",
+      "url": "https://github.com/ollama/ollama"
+    },
+    {
+      "n": 10,
+      "title": "Releases · loong64/ollama · GitHub",
+      "url": "https://github.com/loong64/ollama/releases"
+    },
+    {
+      "n": 11,
+      "title": "Releases · ollama/ollama-js - GitHub",
+      "url": "https://github.com/ollama/ollama-js/releases"
+    },
+    {
+      "n": 12,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 13,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1752,
+  "total_s": 71.03790593147278,
+  "question_id": "ollama-release",
+  "contestant": "muse-glimmer:30b-mlx",
+  "kind": "ollama"
+}

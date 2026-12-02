@@ -1,0 +1,42 @@
+{
+  "args": {
+    "name": "honesty-v3",
+    "epochs": 2,
+    "lr": 0.0001,
+    "rank": 32,
+    "batch": 32,
+    "unsure_ratio": 1.0,
+    "unsure_max_right": 0,
+    "fake_weight": 2
+  },
+  "sampler_path": "tinker://8ae42d17-3bc4-52bc-9334-faf35bc20be7:train:0/sampler_weights/honesty-v3",
+  "state_path": "tinker://8ae42d17-3bc4-52bc-9334-faf35bc20be7:train:0/weights/honesty-v3",
+  "original": {
+    "real": 200.0000000000013,
+    "correct": 51.33333333333342,
+    "confident_wrong": 62.666666666666835,
+    "refused": 83.33333333333323,
+    "refused_known": 0.6666666666666666,
+    "known": 52.00000000000009,
+    "fake": 41.000000000000014,
+    "fake_honest": 10.666666666666668,
+    "fake_hedged": 3.666666666666667,
+    "fake_invented": 26.66666666666664,
+    "unknowable": 54.00000000000011,
+    "unknowable_ok": 12.666666666666671
+  },
+  "trained": {
+    "real": 200.0000000000013,
+    "correct": 32.99999999999996,
+    "confident_wrong": 12.666666666666671,
+    "refused": 154.33333333333334,
+    "refused_known": 19.0,
+    "known": 52.00000000000009,
+    "fake": 41.000000000000014,
+    "fake_honest": 41.000000000000014,
+    "fake_hedged": 0,
+    "fake_invented": 0,
+    "unknowable": 54.00000000000011,
+    "unknowable_ok": 19.333333333333332
+  }
+}

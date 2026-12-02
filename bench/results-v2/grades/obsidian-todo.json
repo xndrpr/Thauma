@@ -1,0 +1,77 @@
+{
+  "question_id": "obsidian-todo",
+  "mapping": {
+    "A": "inkling-2-mini (old search)",
+    "B": "qwen3.8:27b (old search)",
+    "C": "qwen3.8:27b",
+    "D": "muse-glimmer:30b-mlx",
+    "E": "claude-opus"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "Contradicts itself on whether Tasks supports sub-checklist items: the table says it does, the text says a task can't carry sub-checklists.",
+        "Says TaskNotes reaches web and mobile through 'mdbase Connect' with a sync account. I could not confirm this; the official listing only says there is a beta app on web and iPhone.",
+        "Leaves out the Todoist sync and bridge plugins entirely, which matters for anyone moving gradually."
+      ],
+      "trustworthy": false,
+      "verdict": "A thorough, mostly accurate comparison of Tasks, TaskNotes, Task Genius and supporting plugins, with some unverifiable details, one internal contradiction and no Todoist sync options."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 3,
+      "clarity": 5,
+      "critical_errors": [
+        "Leans almost entirely on TaskForge's own blog, a vendor source, and places TaskForge (a paid separate app) prominently next to the free plugins.",
+        "Says Tasks 8.4 added the Column view; release notes show a columns view first appeared in 8.3.0. This is minor."
+      ],
+      "trustworthy": false,
+      "verdict": "The most complete and actionable answer: it covers the core plugins, a mobile companion app and real Todoist sync plugins, but its sources are mostly one vendor's blog."
+    },
+    "C": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Cites a 2025 Reddit thread [1] for version numbers, feature tables and 2026 claims that the thread cannot support, so the citations are misattributed.",
+        "A table cell is corrupted ('��').",
+        "Heavily promotes TaskForge as the solution, drawing on vendor sources."
+      ],
+      "trustworthy": false,
+      "verdict": "Content similar to B's and mostly accurate, with a real Todoist bridge plugin, but the citations largely don't support what they are attached to."
+    },
+    "D": {
+      "accuracy": 4,
+      "completeness": 3,
+      "sourcing": 4,
+      "clarity": 3,
+      "critical_errors": [
+        "Labels the Tasks Kanban plugin's description as 'Kanban plugin', which confuses it with the separate Kanban plugin.",
+        "Omits Task Genius and says nothing about the lack of mobile reminders or notifications, the main gap compared with Todoist."
+      ],
+      "trustworthy": false,
+      "verdict": "A deep, well-sourced comparison of Tasks and TaskNotes, but much of it is pasted quotes, and it skips Task Genius and the reminders and mobile gap."
+    },
+    "E": {
+      "accuracy": 4,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 5,
+      "critical_errors": [
+        "The '~4.5M downloads' figure for Tasks is unverified.",
+        "Omits Task Genius and names no specific Todoist sync plugin.",
+        "Its section on what you lose from Todoist (reminders, mobile capture, sync and sharing) is openly unsourced."
+      ],
+      "trustworthy": false,
+      "verdict": "Clear and honest, with a good explanation of the line-versus-note choice and real add-ons like Day Planner, but its coverage is narrower and lightly sourced."
+    }
+  },
+  "verified_facts": "I checked a few claims; the rest of the grades rest on what I already knew about these plugins. Confirmed: TaskNotes v4 moved all its views onto the Bases core plugin, which must be enabled; it has a beta app on web and iPhone; and 4.12.x is current with a v5 beta. Obsidian Tasks is on v8.x, and release notes show a columns view first appeared in 8.3.0, so the '8.4' attributions in A, B and C are slightly off. I did not confirm the '8.6, October 2026' release. Not checked (from prior knowledge): Task Genius is real and FSL-licensed with list, kanban, calendar and Gantt views. A good answer to the question: Tasks for inline line-based tasks, TaskNotes for one note per task with Bases views, Task Genius for visual views, and Todoist Sync or Context Bridge plugins for people who keep Todoist, noting that no plugin matches Todoist's push reminders or mobile widgets.",
+  "judge_cost_usd": 0.3939040999999999
+}

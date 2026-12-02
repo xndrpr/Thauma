@@ -1,0 +1,60 @@
+{
+  "question_id": "liquid-glass",
+  "mapping": {
+    "A": "claude-opus",
+    "B": "qwen3.8:27b (old search)",
+    "C": "inkling-2-mini (old search)",
+    "D": "qwen3.8:27b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "This is the strongest answer: it correctly covers automatic adoption on rebuild, removing custom backgrounds, the real SwiftUI APIs (glassEffect(_:in:), GlassEffectContainer, .glass/.glassProminent) and the real AppKit APIs (NSGlassEffectView, NSGlassEffectContainerView), plus the temporary status of UIDesignRequiresCompatibility, all cited to Apple docs, WWDC and the developer forums; its only gaps are minor, such as not mentioning the macOS 27 glass-opacity slider and one community source."
+    },
+    "B": {
+      "accuracy": 3,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [
+        "Claims UIKit adoption is 'not automatic' and needs explicit UIGlassEffect code. In fact, standard UIKit controls adopt Liquid Glass automatically when rebuilt with the 26 SDK; UIGlassEffect is only for custom views.",
+        "The question is about macOS, yet the answer gives no AppKit APIs at all (no NSGlassEffectView or NSGlassEffectContainerView), and its summary table leaves AppKit out.",
+        "Calls glassmorphism 'popularized by Windows 11's Fluent Design', which is a dubious attribution."
+      ],
+      "trustworthy": false,
+      "verdict": "It names the SwiftUI APIs correctly and its WWDC 2026 notes (macOS 27 Golden Gate, the opacity slider) hold up, but it misstates UIKit adoption, leaves out AppKit entirely, and leans on Wikipedia and tech-news sources with many duplicated citations."
+    },
+    "C": {
+      "accuracy": 2,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 3,
+      "critical_errors": [
+        "Says Liquid Glass 'is not automatically applied' and that adoption 'is deliberate', which implies a rebuild of controls is required. Apple's guidance is that standard controls adopt it automatically when built with the 26 SDK.",
+        "Mentions no AppKit APIs, even though the question is about macOS.",
+        "Lists 'Dock/Control Center-style surfaces' as things apps should replace, which is misleading."
+      ],
+      "trustworthy": false,
+      "verdict": "It describes the material well and mentions glassEffect and GlassEffectContainer, but it gets the central adoption question backwards, omits AppKit, and cites Wikipedia and third-party GitHub repos for key claims."
+    },
+    "D": {
+      "accuracy": 4,
+      "completeness": 3,
+      "sourcing": 4,
+      "clarity": 3,
+      "critical_errors": [
+        "Leaves out the core glass APIs the question is about: SwiftUI glassEffect and GlassEffectContainer, and AppKit NSGlassEffectView and NSGlassEffectContainerView. A developer wanting custom glass gets no direction.",
+        "Its list of 'macOS-specific changes' includes the iOS tab-bar shrinking behaviour."
+      ],
+      "trustworthy": false,
+      "verdict": "The AppKit toolbar, sidebar and scroll-edge guidance from WWDC25 session 310 is accurate and detailed, with good primary sources, but it misses the glass-effect APIs themselves and the text starts with leftover process narration."
+    }
+  },
+  "verified_facts": "The key APIs and claims check out against Apple docs, the WWDC25 sessions and the developer forums. glassEffect(_:in:), GlassEffectContainer, .buttonStyle(.glass/.glassProminent), NSGlassEffectView and NSGlassEffectContainerView all exist. Standard SwiftUI, UIKit and AppKit controls adopt Liquid Glass automatically when rebuilt with the 26 SDKs, and custom NSVisualEffectView backgrounds should be removed. On the forums, Apple staff said the UIDesignRequiresCompatibility opt-out is no longer honored when an app is built with the 27 SDK. At WWDC 2026 Apple announced macOS 27 'Golden Gate' with a system-wide slider for Liquid Glass opacity, which confirms B's WWDC 2026 section.",
+  "judge_cost_usd": 0.34482219999999997
+}

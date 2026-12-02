@@ -1,0 +1,130 @@
+{
+  "answer": "Короткий ответ: для личной базы знаний в 2026 году лучшие бесплатные варианты — **Obsidian** (локальные Markdown-файлы и граф связей), **Logseq** (outliner и граф знаний), **Anytype** (open source, приватность), **AppFlowy** (open source клон Notion) и **Capacities** (объектная база знаний). Если вы из России, стоит добавить локальные сервисы — **Collabis**, **Yonote**, **Weeek**, **Brite**.\n\n**Международные инструменты (бесплатно для личного использования):**\n\n- **Obsidian** — лучший бесплатный вариант для личной базы знаний. Полностью бесплатен для личного использования без лимитов: заметки хранятся как обычные Markdown-файлы на вашем устройстве, нет облака и блокировок. Есть граф связей (двунаправленные ссылки [[wikilinks]]), Canvas, 1800+ плагинов. Платны только синхронизация (Sync ~$5/мес) и публикация. Не подходит для совместной работы [1][2][8].\n- **Logseq** — outliner и граф знаний, полностью бесплатен, работает в России, iOS/Android/веб [8].\n- **Anytype** — open source, P2P-синхронизация, 100 МБ удалённого хранения в бесплатной версии, шифрование end-to-end [2][8].\n- **AppFlowy** — open source клон Notion с полноценным редактором, базами данных и канбан-досками, данные локально; облачная синхронизация — платная [2][8].\n- **Capacities** — объектная модель («second brain»), daily notes, backlinks, офлайн-режим; AI-ассистент и календарь — платные [2][8].\n- **Coda** — документы + таблицы + формулы, бесплатно (unshared), но совместная работа и версии — платные [2].\n\nДля командной работы бесплатно: **Slite** (50 документов, AI-поиск), **Nuclino** (2 ГБ, 50 элементов, 3 доски) [2]. Для управления задачами с большим бесплатным планом — ClickUp (100 МБ хранилища) [2].\n\n**Российские сервисы (работают в РФ, серверы в РФ, бесплатные тарифы):**\n\n- **Collabis** — блочный редактор, задачи, база знаний, встроенный ИИ-агент, импорт из Notion через Markdown/CSV; полностью бесплатен для личного использования и команд до 10 человек [7].\n- **Yonote** — российский клон Notion (на основе Outline), база знаний, каналы/доски, AI-ассистент, бесплатно для личного использования; мобильное приложение отсутствует [7].\n- **Weeek** — база знаний + таск-менеджер, бесплатно для личного использования и команд до 5 человек, но лимиты: 7 проектов и 100 документов [7].\n- **Brite** — задачи + заметки, работает в России, бесплатен [8].\n\nВажно: Notion с сентября 2024 года официально не работает в России, поэтому для российских пользователей особенно актуальны локальные решения и Obsidian/Logseq с локальным хранением данных [7][8].\n\nЕсли нужен один инструмент — Obsidian остаётся самым сильным бесплатным выбором для личной базы знаний; если важны русский интерфейс, серверы в РФ и удобство миграции — Collabis или Yonote.",
+  "effort": "off",
+  "first_text_s": 74.46723401546478,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives personal knowledge base 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "бесплатные альтернативы Notion для личной базы знаний 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "saasprobe.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "vc.ru",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "7 Best Notion Alternatives (2026) - HelpDocs",
+      "url": "https://www.helpdocs.io/knowledge-base-comparison/notion-alternative/"
+    },
+    {
+      "n": 2,
+      "title": "10 Best Free Notion Alternatives in 2026 (Actually Tested)",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 3,
+      "title": "The 12 Best Notion Alternatives in 2026 - Builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 4,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 5,
+      "title": "5 Best Free Notion Alternatives in 2026 (No Sign-Up…",
+      "url": "https://www.rewritepal.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 6,
+      "title": "8 Best Notion Alternatives for a Knowledge Base in 2026",
+      "url": "https://solvea.cx/blog/notion-alternatives-knowledge-base"
+    },
+    {
+      "n": 7,
+      "title": "Чем заменить Notion в России осенью 2026 года - VC.ru",
+      "url": "https://vc.ru/services/3125651-analogi-notion-v-rossii"
+    },
+    {
+      "n": 8,
+      "title": "10 лучших альтернатив Notion 2026 — бесплатные и российские ...",
+      "url": "https://britetodo.com/articles/ru/alternativy-notion"
+    },
+    {
+      "n": 9,
+      "title": "Топ 10 аналогов Notion – лучшие альтернативы Notion в 2026 году",
+      "url": "https://dtf.ru/rating_top/4554050-top-10-alternativ-notion"
+    },
+    {
+      "n": 10,
+      "title": "10 лучших альтернатив Notion в 2026 году",
+      "url": "https://worksection.com/ru/blog/notion-alternatives.html"
+    },
+    {
+      "n": 11,
+      "title": "11 лучших аналогов Notion в России в 2026 году: обзор и ...",
+      "url": "https://vc.ru/services/2687079-luchshie-analogi-notion-v-rossii"
+    },
+    {
+      "n": 12,
+      "title": "Лучшие альтернативы Notion 2026: Бесплатные и с открытым ...",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 13,
+      "title": "saasprobe.com",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 14,
+      "title": "vc.ru",
+      "url": "https://vc.ru/services/3125651-analogi-notion-v-rossii"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 133.23446798324585,
+  "question_id": "notion-alternatives-ru",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "Claims AppFlowy cloud sync is paid ('облачная синхронизация — платная'). AppFlowy's free cloud plan includes sync, reported as unlimited pages, 5 GB and 2 members (from third-party sites; the official pricing page could not be reached). A reader could wrongly rule out AppFlowy for multi-device use.",
+      "States as fact that Anytype gives 100 MB of free remote storage. This figure is unconfirmed: older official docs said 1 GB, and only third-party sites say 100 MB.",
+      "Recommends Brite as a free option using only [8], which is Brite's own blog (britetodo.com). That is a vendor promoting itself, not an independent source.",
+      "Presents Collabis, Yonote and Weeek as alternatives for a personal knowledge base. They are cloud team tools, and their limits and claims (for example, Yonote having no mobile app) rest on a single vc.ru article and were not verified.",
+      "Says Coda is free only for 'unshared' docs. This misstates Coda's free plan, which allows shared docs within size limits, and Coda is a cloud tool that fits poorly as a personal knowledge base."
+    ],
+    "trustworthy": false,
+    "verdict": "The core recommendations (Obsidian, Logseq, Anytype, AppFlowy, Capacities) are sound and the Obsidian pricing is correct, but the answer misstates AppFlowy's free sync, presents an unconfirmed Anytype storage figure as fact, leaves out Joplin and AFFiNE, and relies on secondary or self-promotional sources, with many listed sources never cited."
+  }
+}

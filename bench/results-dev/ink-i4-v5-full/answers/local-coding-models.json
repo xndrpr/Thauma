@@ -1,0 +1,218 @@
+{
+  "answer": "Short answer: the strongest open-weight coding picks under ~30B total parameters right now are the **Qwen 3.6/3.8 27B dense models** (~27B), **Mistral's Devstral Small 2 (24B)**, and **OpenAI's gpt-oss-20b** (21B). The often-cited **Qwen3-Coder-30B-A3B** is technically 30.5B total (3.3B active), so it's just over your 30B line — but it's a strong agentic-coding choice and arguably \"under 30B\" by active parameters.\n\nA few caveats before the list: \"under 30B\" is ambiguous (total vs. active parameters for MoE models), and coding benchmark scores vary a lot by harness, so treat single numbers as indicative, not absolute.\n\n- **Qwen 3.6-27B (Alibaba, 27B dense, Apache 2.0, ~Apr 2026)** — reported ~77.2% on the coding tier in Layer3Labs' benchmark compilation; it's also noted in recent comparisons as a strong local coding model. Qwen 3.8-27B (Aug 2026, 27.8B, Apache 2.0) is the newer dense 27B from the same family. Both are the best dense under-30B open-weight options per current reports [21][3].\n- **Devstral Small 2 (24B, Mistral, Apache 2.0)** — purpose-built for agentic coding: SWE-bench Verified 65.8%, SWE-bench Multilingual 51.6%, Terminal Bench 32.0% per Ollama's model page [25]. An independent SWE-bench re-run shows ~56.4% [26], so expect real-world numbers below the vendor-reported figure. Very practical: runs on a single machine.\n- **gpt-oss-20b (OpenAI, 21B MoE, Apache 2.0)** — SWE-bench Verified 60.7% (OpenAI-reported), coding category score ~33.6/100 on BenchLM (#153/180), with a much weaker agentic/terminal profile (Terminal-Bench Hard 10.6%). Fine for general coding, not for long agentic sessions [20][19].\n- **Qwen3-Coder-30B-A3B (Alibaba, 30.5B total / 3.3B active, Apache 2.0)** — slightly over 30B total but MoE with 3.3B active and a 262K context window; strong SWE-bench results and very cost-efficient per token. If you accept active-parameter sizing, it's one of the best coding options in this class [1][13].\n- **Smaller/specialist options:** Ornith-1.0-9B (self-scaffolding RL, competitive reported results at 9B) and DeepCoder-14B-Preview (open RL recipe, reports close to o3-mini Low on a specific benchmark slice) — both are newer, niche, and benchmark-heavy claims are largely vendor/self-reported [1]. Qwen3.6-35B-A3B (35B total / 3B active) is also attractive but exceeds 30B total.\n\nNotable near-misses just over the line: Gemma 4 (31B, reported ~80.0% LiveCodeBench and 2150 Codeforces Elo) and Qwen3-Coder-30B-A3B — both worth a look if the 30B ceiling is flexible [21][13].\n\nPractical takeaway: if you want the best dense under-30B coding model, start with Qwen 3.6/3.8-27B; if you want purpose-built agentic software engineering with easy local deployment, Devstral Small 2; if you want MoE efficiency at the edge of the budget, Qwen3-Coder-30B-A3B or gpt-oss-20b (general coding, weaker agentic). Whatever you pick, run it on your own repository — harness differences and contamination effects mean no published score settles the choice [21].",
+  "effort": "off",
+  "first_text_s": 121.7150650024414,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "open-weight models under 30B parameters best for coding benchmarks 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "best open source coding LLM under 30B SWE-bench 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "kilo.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Qwen3-Coder-30B-A3B benchmark scores SWE LiveCodeBench",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "gpt-oss-20b coding benchmark SWE-bench LiveCodeBench score",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Devstral Small 2 24B benchmark SWE-bench LiveCodeBench results",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Small Open Source Code LLMs for AI Agents in 2026",
+      "url": "https://modal.com/resources/best-small-open-source-code-llms-ai-agents"
+    },
+    {
+      "n": 2,
+      "title": "LLM Leaderboard & AI Model Benchmarks — Nov 2026 | BenchLM",
+      "url": "https://benchlm.ai/"
+    },
+    {
+      "n": 3,
+      "title": "Open Source LLM Comparison Table (2026) - ComputingForGeeks",
+      "url": "https://computingforgeeks.com/open-source-llm-comparison/"
+    },
+    {
+      "n": 4,
+      "title": "Kilo - Best Open-Weight AI Models for Coding (2026)",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 5,
+      "title": "Open LLM Leaderboard 2026 - Compare Open Source LLM Rankings",
+      "url": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
+    },
+    {
+      "n": 6,
+      "title": "AI Model Benchmarks August 2026: Open-Weight Models Catch the ...",
+      "url": "https://www.gmicloud.ai/en/blog/ai-model-benchmarks-august-2026-open-weight-models-catch-the-frontier"
+    },
+    {
+      "n": 7,
+      "title": "Best LLM for Coding (November 2026): SWE-bench ...",
+      "url": "https://benchlm.ai/coding"
+    },
+    {
+      "n": 8,
+      "title": "Open-Source LLM Leaderboard 2026: 90 Models Ranked",
+      "url": "https://benchlm.ai/best/open-source"
+    },
+    {
+      "n": 9,
+      "title": "Best LLM for Coding in 2026: Claude vs GPT-5.5 vs GLM-5.2",
+      "url": "https://www.layer3labs.io/guides/best-llm-for-coding"
+    },
+    {
+      "n": 10,
+      "title": "Best Local LLM for Coding in 2026 (Ranked by VRAM)",
+      "url": "https://www.layer3labs.io/guides/best-local-llm-for-coding"
+    },
+    {
+      "n": 11,
+      "title": "Best LLM for Coding in 2026: 9 Models Ranked - DataCamp",
+      "url": "https://www.datacamp.com/blog/best-llm-for-coding"
+    },
+    {
+      "n": 12,
+      "title": "kilo.ai",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 13,
+      "title": "Qwen3 Coder 30B A3B Instruct: Intelligence, Performance ...",
+      "url": "https://artificialanalysis.ai/models/qwen3-coder-30b-a3b-instruct"
+    },
+    {
+      "n": 14,
+      "title": "Qwen/Qwen3-Coder-30B-A3B-Instruct · SWE-bench Verified Repro",
+      "url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/discussions/30"
+    },
+    {
+      "n": 15,
+      "title": "Qwen3 30B A3B Benchmarks, Pricing & Context Window",
+      "url": "https://llm-stats.com/models/qwen3-30b-a3b"
+    },
+    {
+      "n": 16,
+      "title": "qwen3-coder:30b Benchmarks: Speed, VRAM & Quality | llm-bench.io",
+      "url": "https://llm-bench.io/models/qwen3-coder-30b"
+    },
+    {
+      "n": 17,
+      "title": "Qwen 3 A3B 30B Benchmarks - RankedAGI",
+      "url": "https://rankedagi.com/models/qwen-3-30b-a3b"
+    },
+    {
+      "n": 18,
+      "title": "Qwen3-Coder 30B & 480B: VRAM, Benchmarks, Ollama Setup",
+      "url": "https://localaimaster.com/models/qwen-3-coder"
+    },
+    {
+      "n": 19,
+      "title": "gpt-oss-20b Benchmark Scores & Evals | BenchmarkList",
+      "url": "https://benchmarklist.com/models/openai-gpt-oss-20b/"
+    },
+    {
+      "n": 20,
+      "title": "GPT-OSS 20B Benchmarks & Speed (November 2026) | BenchLM.ai",
+      "url": "https://benchlm.ai/models/gpt-oss-20b"
+    },
+    {
+      "n": 21,
+      "title": "AI Coding Benchmark Results 2026: Real SWE-bench Scores",
+      "url": "https://www.layer3labs.io/guides/ai-coding-benchmarks"
+    },
+    {
+      "n": 22,
+      "title": "SWE-bench Leaderboards",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "n": 23,
+      "title": "GPT-OSS 20B benchmark scores · benchgap",
+      "url": "https://benchgap.net/model/gpt-oss-20b"
+    },
+    {
+      "n": 24,
+      "title": "Devstral 2 · Benchmark & Comparison",
+      "url": "https://devstral2.dev/en/devstral-2-benchmark"
+    },
+    {
+      "n": 25,
+      "title": "devstral-small-2:24b",
+      "url": "https://ollama.com/library/devstral-small-2:24b"
+    },
+    {
+      "n": 26,
+      "title": "Devstral Small 2 24B Instruct 2512 Benchmarks — Scores ...",
+      "url": "https://llmrun.dev/model/mistralai-devstral-small-2-24b-instruct-2512/benchmarks"
+    },
+    {
+      "n": 27,
+      "title": "mistralai/Devstral-Small-2-24B-Instruct-2512 · Hugging Face",
+      "url": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+    },
+    {
+      "n": 28,
+      "title": "Devstral Small 2: Intelligence, Performance & Price Analysis",
+      "url": "https://artificialanalysis.ai/models/devstral-small-2"
+    },
+    {
+      "n": 29,
+      "title": "devstral-small-2 - ollama.com",
+      "url": "https://ollama.com/library/devstral-small-2"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 145.76612496376038,
+  "question_id": "local-coding-models",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "The answer leaves out Muse Glimmer-30B (29.6B dense, Apache 2.0, Aug 2026, 76.0 on SWE-bench Verified). It is under 30B and one of the current leaders.",
+      "It lists Gemma 4 only as a 'near-miss' at 31B. It never mentions Gemma 4 26B-A4B, which is under 30B and scores 77.1 on LiveCodeBench v6.",
+      "It gives Devstral Small 2's SWE-bench Verified score as 65.8%. The verified figure is 68.0%.",
+      "It describes Qwen3.6-27B's 77.2 as a vague 'coding tier' score from a Layer3Labs compilation. The number is actually Meta's SWE-bench Verified figure, so the benchmark is mislabeled.",
+      "It names Qwen3.8-27B, the newest leading model, but gives none of its benchmark results (61.7 on SWE-bench Pro), so the top pick is unsupported.",
+      "It presents older models as current options: DeepCoder-14B-Preview (early 2025) and Qwen3-Coder-30B-A3B (mid-2025), which is also over 30B. Neither is flagged as dated."
+    ],
+    "trustworthy": false,
+    "verdict": "The main picks (Qwen 27B, Devstral Small 2, gpt-oss-20b) are real and roughly right, but the answer leaves out the leading Muse Glimmer-30B and the in-range Gemma 4 26B-A4B, gets Devstral's SWE-bench score wrong, mislabels Qwen3.6's score, and pads the list with dated models."
+  }
+}

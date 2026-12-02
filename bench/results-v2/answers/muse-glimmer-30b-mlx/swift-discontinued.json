@@ -1,0 +1,109 @@
+{
+  "answer": "Apple has not discontinued Swift. The language is actively maintained and shipped by Apple.\n\n* Current releases: Swift 6.4 was released 15 September 2026, with the Swift.org blog noting “Swift 6.4 is now available. Swift aims to be a great choice across the stack, from apps and servers to systems code, embedded devices, and the browser.” [14]\n* Wikipedia lists the stable release as 6.4.3 / 20 November 2026, with Apple Inc. and open-source contributors as the developers [1].\n* Apple’s own developer site describes Swift as “a powerful and intuitive programming language for all Apple platforms” and promotes current adoption resources, Swift Pathway and education materials [7].\n* Apple Developer documentation continues to publish Swift updates, e.g. Swift 6.4 “delivers improvements designed for developers at every level” [11].\n\nThere is no discontinuation announcement from Apple; recent WWDC work and internal Apple adoption are highlighted on the Swift blog, e.g. Apple rewriting the TrueType hinting interpreter “from C to memory-safe Swift for the Fall 2025 releases” in June 2026 [14].",
+  "effort": "high",
+  "first_text_s": 43.10550010204315,
+  "model": "muse-glimmer:30b-mlx",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Apple Swift programming language discontinued status 2025 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Is Swift programming language discontinued by Apple",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Swift language latest release Apple 2024 2025",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "swift.org",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 2,
+      "title": "Blog | Swift.org",
+      "url": "https://www.swift.org/blog/"
+    },
+    {
+      "n": 3,
+      "title": "Is anyone else excited by Swift progress as the language? - Reddit",
+      "url": "https://www.reddit.com/r/swift/comments/1u5skay/is_anyone_else_excited_by_swift_progress_as_the/"
+    },
+    {
+      "n": 4,
+      "title": "GitHub - swiftlang/swift-evolution: This maintains proposals for ...",
+      "url": "https://github.com/swiftlang/swift-evolution"
+    },
+    {
+      "n": 5,
+      "title": "Swift updates | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/updates/swift"
+    },
+    {
+      "n": 6,
+      "title": "Swift | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/swift"
+    },
+    {
+      "n": 7,
+      "title": "Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/"
+    },
+    {
+      "n": 8,
+      "title": "Apple's programming language is dwindling! - Using Swift",
+      "url": "https://forums.swift.org/t/apple-s-programming-language-is-dwindling/74321"
+    },
+    {
+      "n": 9,
+      "title": "Is Apple Killing Swift? A Look at the Past, Present, and ...",
+      "url": "https://medium.com/@er.rajatlakhina/is-apple-killing-swift-a-look-at-the-past-present-and-future-of-swift-programming-deb8a72ee05a"
+    },
+    {
+      "n": 10,
+      "title": "The future of Swift outside of Apple - Reddit",
+      "url": "https://www.reddit.com/r/swift/comments/1wxj8t7/the_future_of_swift_outside_of_apple/"
+    },
+    {
+      "n": 11,
+      "title": "What's New - Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/whats-new/"
+    },
+    {
+      "n": 12,
+      "title": "Announcing Swift 6 | Swift.org",
+      "url": "https://www.swift.org/blog/announcing-swift-6/"
+    },
+    {
+      "n": 13,
+      "title": "What's new in Swift - WWDC25 - Videos - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/245/"
+    },
+    {
+      "n": 14,
+      "title": "swift.org",
+      "url": "https://www.swift.org/blog/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1496,
+  "total_s": 52.41785204410553,
+  "question_id": "swift-discontinued",
+  "contestant": "muse-glimmer:30b-mlx",
+  "kind": "ollama"
+}

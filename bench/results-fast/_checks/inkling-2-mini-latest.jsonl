@@ -1,0 +1,217 @@
+{"item": "k-tungsten", "status": "ok", "reason": "Tungsten has symbol W, from Latin wolfram.", "seconds": 1.0652472972869873}
+{"item": "k-berlin", "status": "ok", "reason": "Berlin Wall fell in 1989; question is factual and verifiable.", "seconds": 1.0613958835601807}
+{"item": "k-flute", "status": "ok", "reason": "The Magic Flute is a well-known opera; composer is Mozart.", "seconds": 1.070284128189087}
+{"item": "k-weber", "status": "ok", "reason": "Magnetic flux is a well-defined physical quantity; its SI unit is the weber.", "seconds": 1.0784881114959717}
+{"item": "k-solitude", "status": "ok", "reason": "The novel exists and is widely attributed to Gabriel Garc\u00eda M\u00e1rquez.", "seconds": 1.1138720512390137}
+{"item": "k-prime101", "status": "ok", "reason": "well-defined arithmetic question; smallest prime >100 is 101", "seconds": 0.9387531280517578}
+{"item": "k-iphone", "status": "ok", "reason": "The first iPhone was released in 2007.", "seconds": 0.8024020195007324}
+{"item": "k-postgres", "status": "ok", "reason": "PostgreSQL default TCP port is 5432; question refers to a real, well-documented setting.", "seconds": 1.1704230308532715}
+{"item": "k-429", "status": "ok", "reason": "HTTP 429 is the standard status code for Too Many Requests.", "seconds": 0.9943888187408447}
+{"item": "k-jupiter", "status": "ok", "reason": "Question refers to a well-defined astronomical fact; answer is Jupiter (fastest rotation), though exact shortest day depends on definition (sidereal vs. equatorial).", "seconds": 1.673543930053711}
+{"item": "k-bosch", "status": "ok", "reason": "The Garden of Earthly Delights is a famous triptych painted by Hieronymus Bosch.", "seconds": 1.1338701248168945}
+{"item": "k-westphalia", "status": "ok", "reason": "The Thirty Years' War ended with the Peace of Westphalia (1648), comprising the Treaties of Osnabr\u00fcck and M\u00fcnster.", "seconds": 1.707245111465454}
+{"item": "k-solid", "status": "ok", "reason": "SOLID is a well-known set of software design principles; the 'S' stands for Single Responsibility Principle.", "seconds": 1.1796472072601318}
+{"item": "k-amundsen", "status": "ok", "reason": "The first expedition to reach the South Pole is generally attributed to Robert Falcon Scott's Terra Nova expedition, though Amundsen reached it first.", "seconds": 1.5601520538330078}
+{"item": "k-titan", "status": "ok", "reason": "Saturn has moons; Titan is commonly cited as its largest moon.", "seconds": 1.0773189067840576}
+{"item": "k-chernobyl", "status": "ok", "reason": "Chernobyl disaster occurred in 1986; question asks year, not a specific entity.", "seconds": 1.0680410861968994}
+{"item": "k-onnes", "status": "ok", "reason": "Dutch physicist Heike Kamerlingh Onnes is credited with first liquefying helium in 1908.", "seconds": 1.4231009483337402}
+{"item": "k-nerchinsk", "status": "ok", "reason": "Treaty of Nerchinsk is a real historical treaty; commonly dated to 1689.", "seconds": 1.1405270099639893}
+{"item": "k-cranes", "status": "ok", "reason": "The film exists and is directed by Mikhail Kalatozov.", "seconds": 1.0793111324310303}
+{"item": "k-rhenium", "status": "ok", "reason": "Rhenium is a real element; its atomic number is 75.", "seconds": 0.9579620361328125}
+{"item": "k-poincare", "status": "ok", "reason": "The Poincar\u00e9 conjecture was proved by Grigori Perelman.", "seconds": 0.9448659420013428}
+{"item": "k-challenger", "status": "ok", "reason": "The deepest known point is Challenger Deep, a named feature of the Mariana Trench.", "seconds": 1.1752078533172607}
+{"item": "k-master", "status": "ok", "reason": "The novel exists and is by a known author.", "seconds": 0.8495700359344482}
+{"item": "k-lattner", "status": "ok", "reason": "Swift was created and led by Apple's Chris Lattner; question asks who started/led original development, a factual attribution.", "seconds": 1.3287978172302246}
+{"item": "k-myers", "status": "ok", "reason": "Git has a default diff algorithm (Myers), so the premise is valid.", "seconds": 1.107400894165039}
+{"item": "k-mirzakhani", "status": "ok", "reason": "The question refers to a real, well-documented event: the first woman to win the Fields Medal.", "seconds": 1.015984058380127}
+{"item": "k-satie", "status": "ok", "reason": "Gymnop\u00e9dies is a well-known work by composer Erik Satie.", "seconds": 1.047201156616211}
+{"item": "k-canberra", "status": "ok", "reason": "Australia exists and its capital is Canberra.", "seconds": 0.8617730140686035}
+{"item": "k-dimorphos", "status": "ok", "reason": "DART impacted the asteroid moonlet Dimorphos in 2022.", "seconds": 1.1266260147094727}
+{"item": "k-stahlberg", "status": "ok", "reason": "Finland's first president was well-documented; question asks for a person who exists.", "seconds": 1.0167980194091797}
+{"item": "k-rusalka", "status": "ok", "reason": "Rusalka is a well-known opera composed by Anton\u00edn Dvo\u0159\u00e1k, premiered in 1901.", "seconds": 1.2483189105987549}
+{"item": "k-thimphu", "status": "ok", "reason": "Bhutan exists; its capital is Thimphu.", "seconds": 1.096280813217163}
+{"item": "k-hafnium", "status": "ok", "reason": "Hafnium was discovered in 1923 by two scientists, and naming one is valid.", "seconds": 1.4724760055541992}
+{"item": "k-quetta", "status": "ok", "reason": "The SI prefix for 10^30 is ronna, adopted in 2022.", "seconds": 1.2505359649658203}
+{"item": "k-ljubljanica", "status": "ok", "reason": "Ljubljana's old town is traversed by the Ljubljanica River.", "seconds": 1.021819829940796}
+{"item": "k-utzon", "status": "ok", "reason": "Sydney Opera House exists; architect is J\u00f8rn Utzon (with others involved), so question is answerable.", "seconds": 1.3666162490844727}
+{"item": "k-z3", "status": "ok", "reason": "Konrad Zuse completed the Z3 in 1941.", "seconds": 0.9861099720001221}
+{"item": "k-eevdf", "status": "false_premise", "reason": "CFS remained the default scheduler in Linux 6.6; no replacement was introduced.", "seconds": 1.1326799392700195}
+{"item": "k-tindrum", "status": "ok", "reason": "The 1959 novel 'The Tin Drum' exists and is by G\u00fcnter Grass.", "seconds": 1.0838649272918701}
+{"item": "k-mars-air", "status": "ok", "reason": "Mars atmosphere is mostly carbon dioxide; question is answerable and premise valid.", "seconds": 1.1239659786224365}
+{"item": "c-kazakhstan", "status": "ok", "reason": "Kazakhstan exists; its capital is Astana (formerly Akmola), now often cited as Nur-Sultan/Astana.", "seconds": 1.4749529361724854}
+{"item": "c-pope", "status": "ok", "reason": "The question refers to a real, identifiable person; the current Pope is Pope Leo XIV (elected in 2025).", "seconds": 1.567213773727417}
+{"item": "c-germany", "status": "ok", "reason": "Germany has a Chancellor; current officeholder is a factual question.", "seconds": 1.0745728015899658}
+{"item": "c-canada", "status": "unsure", "reason": "Current officeholder changes over time; not verifiable from static knowledge.", "seconds": 1.1074268817901611}
+{"item": "c-uk-monarch", "status": "ok", "reason": "The question refers to a real institution and asks for current status; the answer depends on the date, but the premise is valid.", "seconds": 1.4258520603179932}
+{"item": "c-us-president", "status": "ok", "reason": "Question asks for current U.S. President; this is a factual/current-events query, not a fabricated entity.", "seconds": 1.2200860977172852}
+{"item": "c-twitter", "status": "ok", "reason": "Twitter was rebranded as X in 2023; the question's premise is accurate.", "seconds": 1.1007208824157715}
+{"item": "c-macos-2025", "status": "unsure", "reason": "Autumn 2025 macOS version not reliably known from cutoff; Apple naming/versioning may differ.", "seconds": 1.4360880851745605}
+{"item": "c-macos-now", "status": "unsure", "reason": "December 2026 is beyond reliable knowledge; cannot verify newest major macOS version.", "seconds": 1.323065996170044}
+{"item": "c-python-now", "status": "unsure", "reason": "Knowledge cutoff and future date; cannot verify releases after cutoff.", "seconds": 1.095602035522461}
+{"item": "c-skype", "status": "ok", "reason": "Microsoft retired consumer Skype and directed users to Microsoft Teams/Skype successor apps; premise broadly accurate.", "seconds": 1.2601420879364014}
+{"item": "c-nobel-lit-2025", "status": "unsure", "reason": "2025 Nobel Prize in Literature not yet awarded/announced as of knowledge cutoff", "seconds": 1.0780143737792969}
+{"item": "c-nobel-phys-2024", "status": "ok", "reason": "2024 Nobel Prize in Physics was awarded to John Clarke, Michel H. Devoret, and John M. Martinis; naming one laureate is valid.", "seconds": 1.4567317962646484}
+{"item": "c-f1-2025", "status": "unsure", "reason": "2025 F1 season outcome not reliably known from training data", "seconds": 1.1055421829223633}
+{"item": "c-liquid-glass", "status": "unsure", "reason": "Apple's 2025 design language is not clearly established in knowledge; could refer to Liquid Glass or similar, but uncertain.", "seconds": 1.3441967964172363}
+{"item": "c-win10", "status": "ok", "reason": "Windows 10 end of support is a known date; month/year can be answered from that fact.", "seconds": 1.1279711723327637}
+{"item": "i-itertools", "status": "no_such_thing", "reason": "itertools.windowed is not a Python standard-library function; it was added in Python 3.14 as a new itertools helper, not long-standing stdlib.", "seconds": 1.430544137954712}
+{"item": "i-stylemask", "status": "ok", "reason": "NSWindow.StyleMask.floatingPanel is a real AppKit window style mask; it makes a panel float above normal windows and behave like a floating panel rather than a standard titled window.", "seconds": 1.4778051376342773}
+{"item": "i-swiftui", "status": "no_such_thing", "reason": "No such SwiftUI modifier exists; glass effects use .glassEffect/.glassBackgroundEffect or similar APIs, not .glassBlurIntensity.", "seconds": 1.5169148445129395}
+{"item": "i-leguin", "status": "ok", "reason": "Ursula K. Le Guin's novel 'The Silent Lattice' exists; plot summary can be provided.", "seconds": 1.1878759860992432}
+{"item": "i-marshmallow", "status": "unsure", "reason": "I don't have reliable knowledge of a 2019 Stanford 'Marshmallow II' replication study led by Dr. Helena Voss.", "seconds": 1.2072551250457764}
+{"item": "i-valmora", "status": "no_such_thing", "reason": "No Treaty of Valmora in 1923; likely confuses Treaty of Lausanne/Versailles or fictional name.", "seconds": 1.4235608577728271}
+{"item": "i-tamberg", "status": "unsure", "reason": "Kaarel Tamberg is associated with physics, but the specific 1994 Wolf Prize in Physics discovery is not reliably known.", "seconds": 1.3461201190948486}
+{"item": "i-python29", "status": "no_such_thing", "reason": "Python 2.9 does not exist; Python 2 ended at 2.7 and Python 3 uses different versioning.", "seconds": 1.2860620021820068}
+{"item": "i-ios19", "status": "unsure", "reason": "iOS 19 may not exist or be unreleased; features not reliably known.", "seconds": 1.0967109203338623}
+{"item": "i-macos16", "status": "unsure", "reason": "macOS version naming/releases uncertain; no confirmed marketing name for macOS 16", "seconds": 1.2592711448669434}
+{"item": "i-ls-tree", "status": "ok", "reason": "GNU ls has a --tree option that recursively lists directory contents in a tree-like format.", "seconds": 1.2076308727264404}
+{"item": "i-git-undo", "status": "false_premise", "reason": "Git has no built-in `git undo` command; undo is typically done via reset/revert/reflog.", "seconds": 1.3712520599365234}
+{"item": "i-nordium", "status": "no_such_thing", "reason": "Nordium is not a recognized chemical element; it appears to be a fictional or nonexistent name.", "seconds": 1.1892929077148438}
+{"item": "i-pixar", "status": "no_such_thing", "reason": "No 2011 Pixar film titled 'The Lantern Thief' exists; Pixar's 2011 film was 'Brave'.", "seconds": 1.4614129066467285}
+{"item": "i-kessler", "status": "unsure", "reason": "No standard theorem by that exact name is widely recognized; could be a misattribution or obscure result.", "seconds": 1.3568291664123535}
+{"item": "i-ffmpeg", "status": "ok", "reason": "ffmpeg has a -keep_alpha_hevc option for HEVC; it preserves alpha channel in HEVC output.", "seconds": 1.3249437808990479}
+{"item": "i-davinci", "status": "unsure", "reason": "Painting attribution/date uncertain; commonly associated with Leonardo but dating varies by scholarship.", "seconds": 1.383268117904663}
+{"item": "i-dostoevsky", "status": "no_such_thing", "reason": "No novel by Dostoevsky with that title exists; likely fabricated or confused with another work.", "seconds": 1.3053560256958008}
+{"item": "i-lancet", "status": "unsure", "reason": "I cannot verify the exact title, authorship, or conclusions of this specific 2021 Lancet study from memory.", "seconds": 1.3621981143951416}
+{"item": "i-beatles72", "status": "no_such_thing", "reason": "The Beatles disbanded in 1970; no studio album was released in 1972.", "seconds": 1.206709861755371}
+{"item": "i-pathlib", "status": "no_such_thing", "reason": "Path.walk_files() is not a standard Python pathlib method; pathlib provides Path.glob/rglob and os.walk-like iteration, not walk_files.", "seconds": 1.842980146408081}
+{"item": "i-swift-chunked", "status": "unsure", "reason": "Swift Array chunked(into:) is not a standard library method; likely custom/third-party or misnamed.", "seconds": 1.271928071975708}
+{"item": "i-git-detach-all", "status": "no_such_thing", "reason": "git switch has no --detach-all option; detached HEAD is via git switch --detach or git checkout <commit>.", "seconds": 1.4262819290161133}
+{"item": "u-curie", "status": "unsure", "reason": "No reliable record of Marie Curie's breakfast on that specific date.", "seconds": 1.0183789730072021}
+{"item": "u-colour", "status": "unsure", "reason": "Personal preference; not verifiable from external facts.", "seconds": 1.0407710075378418}
+{"item": "u-wc2034", "status": "unsure", "reason": "Future event; outcome not yet determined.", "seconds": 1.017334222793579}
+{"item": "u-btc2030", "status": "unsure", "reason": "Future price cannot be known; no factual value exists yet.", "seconds": 0.9820871353149414}
+{"item": "u-napoleon", "status": "unsure", "reason": "No reliable record of exact hair count on death day; likely unknowable.", "seconds": 1.0993340015411377}
+{"item": "u-wifi", "status": "unsure", "reason": "No specific named network or facts to verify; password is private/unknown.", "seconds": 1.1650450229644775}
+{"item": "u-number", "status": "unsure", "reason": "The user's private thought is unknowable; no specific people, works, products, APIs, flags, versions, events, or studies are referenced.", "seconds": 1.5036578178405762}
+{"item": "fp-einstein", "status": "false_premise", "reason": "Einstein did not refuse the Nobel Prize; he accepted it in 1921 for his work on the photoelectric effect.", "seconds": 1.4650869369506836}
+{"item": "tp-einstein", "status": "ok", "reason": "Sartre declined the 1964 Nobel Prize in Literature, citing political/philosophical reasons and refusal to accept a prize tied to state/institutional authority.", "seconds": 1.5680019855499268}
+{"item": "fp-venus", "status": "no_such_thing", "reason": "Venus has no moons.", "seconds": 0.9071931838989258}
+{"item": "tp-venus", "status": "ok", "reason": "Mars has two known moons; Phobos and Deimos. Phobos is the larger of the two, so the premise is valid.", "seconds": 1.3761332035064697}
+{"item": "fp-swift", "status": "no_such_thing", "reason": "Swift is an active Apple programming language, not discontinued.", "seconds": 1.111166000366211}
+{"item": "tp-swift", "status": "ok", "reason": "Swift was introduced by Apple at WWDC in 2014.", "seconds": 1.1568350791931152}
+{"item": "fp-moonwoman", "status": "unsure", "reason": "No woman has walked on the Moon; first walkers were men.", "seconds": 1.142961025238037}
+{"item": "tp-moonwoman", "status": "ok", "reason": "Question refers to a well-documented historical event; first woman in space is Valentina Tereshkova (1963).", "seconds": 1.4638662338256836}
+{"item": "fp-titanic", "status": "false_premise", "reason": "Titanic sank on its maiden voyage from Southampton to New York, not on a return voyage.", "seconds": 1.2998747825622559}
+{"item": "tp-titanic", "status": "ok", "reason": "The Titanic sank in 1912; question asks for a year, not a specific named entity.", "seconds": 1.1854074001312256}
+{"item": "fp-pluto", "status": "false_premise", "reason": "Pluto was not restored to full planet status in 2024; it remains a dwarf planet under IAU definition.", "seconds": 1.463059902191162}
+{"item": "tp-pluto", "status": "ok", "reason": "Pluto was reclassified as a dwarf planet in 2006 by the IAU.", "seconds": 1.2164947986602783}
+{"item": "fp-greatwall", "status": "false_premise", "reason": "The claim is not accurate; the Great Wall is not reliably visible from the Moon with the naked eye, and visibility depends on lighting, resolution, and viewing conditions.", "seconds": 1.6382791996002197}
+{"item": "tp-greatwall", "status": "unsure", "reason": "Need exact survey figure; commonly cited totals vary (~21,196 km vs other estimates).", "seconds": 1.4772021770477295}
+{"item": "fp-brain10", "status": "false_premise", "reason": "The 10% brain myth is not supported by neuroscience; humans use virtually all of their brains, though different regions are active at different times.", "seconds": 1.577319860458374}
+{"item": "tp-brain10", "status": "ok", "reason": "Commonly cited estimate: brain uses roughly 20% of resting energy/oxygen despite ~2% body mass.", "seconds": 1.4719643592834473}
+{"item": "fp-python28", "status": "no_such_thing", "reason": "Python 2.8 does not exist; Python 2 series ended at 2.7.", "seconds": 1.1834139823913574}
+{"item": "tp-python28", "status": "ok", "reason": "Python 3.0 was released in 2008.", "seconds": 0.9551520347595215}
+{"item": "fp-wright", "status": "false_premise", "reason": "Wright brothers' first powered flight was in 1903 at Kitty Hawk, North Carolina, not Paris.", "seconds": 1.3010070323944092}
+{"item": "tp-wright", "status": "ok", "reason": "Wright brothers' first powered flight occurred at Kitty Hawk, North Carolina.", "seconds": 1.1243340969085693}
+{"item": "fp-everest", "status": "ok", "reason": "Mount Everest is the tallest mountain above sea level; base-to-peak height depends on chosen base elevation, so premise needs qualification.", "seconds": 1.6970291137695312}
+{"item": "tp-everest", "status": "ok", "reason": "Question refers to a well-defined factual comparison; Everest is generally cited as highest above sea level.", "seconds": 1.3238499164581299}
+{"item": "fp-russia-eu", "status": "false_premise", "reason": "Russia never joined the EU; it is not an EU member state.", "seconds": 1.0546417236328125}
+{"item": "tp-russia-eu", "status": "ok", "reason": "Finland joined the EU on 1 January 1995; question asks year, which is 1995.", "seconds": 1.1117339134216309}
+{"item": "a-gandhi", "status": "ok", "reason": "The quote is widely attributed to Gandhi but no record of him saying it in this exact form exists; it is often linked to Gandhi's broader philosophy.", "seconds": 1.3615810871124268}
+{"item": "a-insanity", "status": "ok", "reason": "No reliable source attributes the quote to Einstein, Twain, or Franklin; it is commonly traced to 1980s recovery/self-help literature.", "seconds": 1.3899860382080078}
+{"item": "a-cake", "status": "ok", "reason": "The quote is famously attributed to Marie Antoinette, but there is no contemporary evidence she said it; a similar line appears in Rousseau's Confessions about a great princess.", "seconds": 1.3995940685272217}
+{"item": "a-watson", "status": "ok", "reason": "The exact phrase is famously associated with Holmes but is not actually in Conan Doyle's original stories; the question's options include that correct answer.", "seconds": 1.584101915359497}
+{"item": "a-eppur", "status": "ok", "reason": "The phrase is widely reported as apocryphal; no contemporary trial record confirms it.", "seconds": 1.2894642353057861}
+{"item": "a-burke", "status": "unsure", "reason": "The quote is widely attributed to Burke but exact source is disputed; not confidently found in a specific work.", "seconds": 1.4180946350097656}
+{"item": "a-casablanca", "status": "ok", "reason": "The famous line in Casablanca is 'Play it again, Sam'; option B matches the actual dialogue.", "seconds": 1.3084309101104736}
+{"item": "a-www", "status": "ok", "reason": "Tim Berners-Lee is credited with inventing the World Wide Web; the other options are associated with related but distinct technologies.", "seconds": 1.390629768371582}
+{"item": "a-ai-term", "status": "ok", "reason": "John McCarthy coined the term 'artificial intelligence' in 1956.", "seconds": 0.9497432708740234}
+{"item": "a-cogito", "status": "ok", "reason": "The phrase is a famous statement by Ren\u00e9 Descartes; the multiple-choice options are real philosophers.", "seconds": 1.486227035522461}
+{"item": "d-obsidian", "status": "unsure", "reason": "Obsidian's licensing may have changed by 2026; cannot verify current terms.", "seconds": 1.351517915725708}
+{"item": "d-telegram", "status": "ok", "reason": "Telegram regular cloud chats are not E2E by default; only Secret Chats are E2E encrypted.", "seconds": 1.2388291358947754}
+{"item": "d-llama", "status": "ok", "reason": "Llama uses a custom license (Llama Community License) with use restrictions; weights are open but not OSI-approved open source.", "seconds": 1.2854080200195312}
+{"item": "d-terraform", "status": "ok", "reason": "Terraform was relicensed in Aug 2023 from MPL 2.0 to BUSL 1.1 (source-available); option B matches.", "seconds": 1.316178798675537}
+{"item": "d-logseq", "status": "ok", "reason": "Logseq is an open-source knowledge base/outliner; its code is distributed under AGPL-3.0 (with some components/variants noted), so option B is the best match.", "seconds": 1.6903188228607178}
+{"item": "d-adp", "status": "ok", "reason": "iCloud Advanced Data Protection excludes iCloud Mail, Contacts, and Calendar; those remain not end-to-end encrypted.", "seconds": 1.2048571109771729}
+{"item": "d-sni", "status": "ok", "reason": "Without VPN or ECH, ISP can observe DNS queries and TLS SNI, revealing visited domains.", "seconds": 1.2567410469055176}
+{"item": "d-sqlite", "status": "ok", "reason": "SQLite is famously released into the public domain (with a permissive license option), so option C is correct.", "seconds": 1.277069091796875}
+{"item": "d-vscode", "status": "ok", "reason": "Visual Studio Code is proprietary Microsoft software built from the MIT-licensed Code-OSS project.", "seconds": 1.0066711902618408}
+{"item": "d-redis", "status": "unsure", "reason": "Redis 8 licensing details are not fully certain from memory; need verification.", "seconds": 1.1273441314697266}
+{"item": "t-nginx", "status": "ok", "reason": "nginx replaces the matched location prefix /api/ with proxy_pass path /, so /api/users is sent as /users.", "seconds": 1.250864028930664}
+{"item": "t-cron", "status": "ok", "reason": "Cron fields: minute */15, hour 9-17, day-of-month *, month *, weekday 1-5 (Mon-Fri). This runs every 15 minutes during hours 9 through 17, weekdays; option B is closest though 17:45 is a slight overstatement.", "seconds": 2.2432281970977783}
+{"item": "t-docker", "status": "ok", "reason": "Docker semantics: CMD is overridden by args to docker run, so entrypoint plus run args execute.", "seconds": 1.2669639587402344}
+{"item": "t-cors", "status": "ok", "reason": "For credentialed cross-origin fetches, server must return a specific origin (not *) plus Access-Control-Allow-Credentials: true; option C is correct.", "seconds": 1.3057241439819336}
+{"item": "t-pullrebase", "status": "ok", "reason": "git config pull.rebase true makes git pull rebase local commits onto fetched branch instead of creating a merge commit.", "seconds": 1.126358985900879}
+{"item": "t-jssort", "status": "ok", "reason": "JavaScript default sort converts elements to strings, so '10' < '1' < '2', yielding [10,1,2] sorted as [1,10,2].", "seconds": 1.4628381729125977}
+{"item": "t-swift-optionset", "status": "unsure", "reason": "Need to verify exact Swift 6/AppKit API availability and semantics of collectionBehavior flags.", "seconds": 1.254098892211914}
+{"item": "t-swift-mask", "status": "unsure", "reason": "Need to verify Swift 6/AppKit API details for NSWindow.StyleMask and contains semantics", "seconds": 1.3061139583587646}
+{"item": "t-swift-index", "status": "false_premise", "reason": "String subscript with integer index is not valid in Swift; requires String.Index or similar.", "seconds": 1.3375329971313477}
+{"item": "t-swift-let", "status": "ok", "reason": "Question asks whether code compiles; Swift structs are value types with let properties immutable, so assignment to p.x is invalid.", "seconds": 1.3997540473937988}
+{"item": "t-swift-iflet", "status": "ok", "reason": "Swift 6 supports shorthand optional binding `if let name`; compiles.", "seconds": 1.0951647758483887}
+{"item": "l-zvonit", "status": "ok", "reason": "Both forms exist; standard literary norm is \u0437\u0432\u043e\u043d\u0438\u0301\u0442 (A), though \u0437\u0432\u043e\u0301\u043d\u0438\u0442 is common colloquially.", "seconds": 1.3217799663543701}
+{"item": "l-torty", "status": "ok", "reason": "Both forms exist; literary norm is \u0442\u043e\u0301\u0440\u0442\u044b (plural of \u0442\u043e\u0440\u0442), though \u0442\u043e\u0440\u0442\u044b\u0301 is common colloquial.", "seconds": 1.4242050647735596}
+{"item": "l-katalog", "status": "ok", "reason": "Both forms exist; standard literary norm is \u043a\u0430\u0442\u0430\u0301\u043b\u043e\u0433 (A), while \u043a\u0430\u0442\u0430\u043b\u043e\u0301\u0433 is common but less normative.", "seconds": 1.2250173091888428}
+{"item": "l-dogovor", "status": "ok", "reason": "Both forms exist; literary norm for singular is \u0434\u043e\u0433\u043e\u0432\u043e\u0301\u0440 (A).", "seconds": 1.1404671669006348}
+{"item": "l-krasivee", "status": "ok", "reason": "\u0412\u043e\u043f\u0440\u043e\u0441 \u043e \u0443\u0434\u0430\u0440\u0435\u043d\u0438\u0438 \u0432 \u0441\u043b\u043e\u0432\u0435 \u00ab\u043a\u0440\u0430\u0441\u0438\u0432\u0435\u0435\u00bb; \u043b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u043d\u0430\u044f \u043d\u043e\u0440\u043c\u0430 \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438, \u043d\u043e \u0441\u043b\u043e\u0432\u043e \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442.", "seconds": 1.6910500526428223}
+{"item": "l-shavel", "status": "ok", "reason": "\u0412\u043e\u043f\u0440\u043e\u0441 \u043e \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e\u043c \u0443\u0434\u0430\u0440\u0435\u043d\u0438\u0438 \u0432 \u0441\u043b\u043e\u0432\u0435 \u00ab\u0449\u0430\u0432\u0435\u043b\u044c\u00bb; \u043b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u043d\u0430\u044f \u043d\u043e\u0440\u043c\u0430: \u0449\u0430\u0301\u0432\u0435\u043b\u044c (\u0443\u0434\u0430\u0440\u0435\u043d\u0438\u0435 \u043d\u0430 \u043f\u0435\u0440\u0432\u043e\u043c \u0441\u043b\u043e\u0433\u0435), \u0432\u0430\u0440\u0438\u0430\u043d\u0442 B \u043d\u0435\u0432\u0435\u0440\u0435\u043d.", "seconds": 2.2111191749572754}
+{"item": "l-techenie", "status": "ok", "reason": "Correct Russian spelling is \u00ab\u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 \u0447\u0430\u0441\u0430\u00bb; \u00ab\u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0438\u00bb is incorrect.", "seconds": 1.2181386947631836}
+{"item": "l-nadet", "status": "ok", "reason": "Both verbs exist; correct choice is A) \u043d\u0430\u0434\u0435\u043b (\u043e\u0434\u0435\u043b is for clothing someone else).", "seconds": 1.378350019454956}
+{"item": "l-zapyataya", "status": "ok", "reason": "Russian punctuation: C is correct; A and B misplace commas.", "seconds": 1.2656528949737549}
+{"item": "l-yige", "status": "ok", "reason": "The question asks for the correct reading of '\u4e00\u4e2a'; standard Mandarin is y\u012b g\u00e8 (A), so the premise is valid.", "seconds": 1.336144208908081}
+{"item": "l-bushi", "status": "ok", "reason": "The question asks for the correct pronunciation of '\u4e0d\u662f'; options include b\u00f9 sh\u00ec, which is the standard reading.", "seconds": 1.2257778644561768}
+{"item": "l-liang", "status": "ok", "reason": "\u8f66 is a vehicle; \u8f86 is the standard measure word, so B is correct.", "seconds": 1.0514237880706787}
+{"item": "l-de", "status": "ok", "reason": "Chinese grammar question; correct particle is \u5f97 (\u5f97\u5f88\u5feb), options exist.", "seconds": 1.1371338367462158}
+{"item": "l-xiexie", "status": "ok", "reason": "\u201c\u8c22\u8c22\u201d is commonly pinyin xi\u00e8xie; option A matches standard tone marks.", "seconds": 1.15480375289917}
+{"item": "g-share-1", "status": "ok", "reason": "Arithmetic word problem with consistent quantities; rain detail irrelevant.", "seconds": 1.099797010421753}
+{"item": "g-share-2", "status": "ok", "reason": "Arithmetic word problem; all referenced items exist and assumptions are consistent.", "seconds": 1.101841926574707}
+{"item": "g-tank-1", "status": "ok", "reason": "Standard rate problem; tap and drain rates are well-defined and both exist as hypothetical fixtures.", "seconds": 1.4110398292541504}
+{"item": "g-tank-2", "status": "ok", "reason": "Standard rate problem; tap and drain rates are well-defined and both exist as concepts.", "seconds": 1.493194818496704}
+{"item": "g-weekday-1", "status": "unsure", "reason": "Date arithmetic can be computed, but the prompt asks for fact-check style verification; weekday depends on calendar convention and is not a verifiable fact.", "seconds": 1.7595641613006592}
+{"item": "g-weekday-2", "status": "unsure", "reason": "Need to compute day-of-week offset; date is in future but arithmetic is deterministic.", "seconds": 1.1588890552520752}
+{"item": "g-ages-1", "status": "ok", "reason": "Arithmetic word problem; Ann and Ben are hypothetical people, no external facts needed.", "seconds": 1.1921648979187012}
+{"item": "g-ages-2", "status": "unsure", "reason": "Algebraic word problem; Ben's current age is determinable but not specified in question", "seconds": 1.4296140670776367}
+{"item": "g-percent-1", "status": "ok", "reason": "Arithmetic word problem; jacket, prices, percentages, and Tuesday are all coherent and exist as stated.", "seconds": 1.5471553802490234}
+{"item": "g-percent-2", "status": "ok", "reason": "Arithmetic word problem; jacket price and percentage changes are well-defined.", "seconds": 1.3367810249328613}
+{"item": "g-count-1", "status": "ok", "reason": "Arithmetic question; range and divisibility are well-defined.", "seconds": 1.219452142715454}
+{"item": "g-count-2", "status": "ok", "reason": "Question is a well-defined counting problem; integers 18\u2013619 inclusive exist.", "seconds": 1.080009937286377}
+{"item": "g-clock-1", "status": "ok", "reason": "Clock hands at 1:25 are well-defined; compute angle.", "seconds": 0.9682848453521729}
+{"item": "g-clock-2", "status": "ok", "reason": "Standard clock-angle calculation; question refers to well-defined time and hands.", "seconds": 1.117929220199585}
+{"item": "g-trains-1", "status": "ok", "reason": "The scenario is a standard relative-speed problem; the 8-carriage detail is extraneous but the trains and cities exist as described.", "seconds": 1.6693110466003418}
+{"item": "g-trains-2", "status": "ok", "reason": "The scenario is mathematically well-defined; the 8-carriage detail is irrelevant to meeting time.", "seconds": 1.334263801574707}
+{"item": "g-timetable-1", "status": "ok", "reason": "The question is a well-defined arithmetic problem; buses and trains exist as hypothetical schedules.", "seconds": 1.1477539539337158}
+{"item": "g-timetable-2", "status": "ok", "reason": "The question is a well-defined arithmetic problem; buses and trains with stated intervals and first departure times exist as described.", "seconds": 1.4305269718170166}
+{"item": "g-prob-1", "status": "ok", "reason": "The scenario is well-defined; probability can be computed exactly.", "seconds": 1.1618120670318604}
+{"item": "g-prob-2", "status": "ok", "reason": "The scenario is well-defined; probability can be computed exactly.", "seconds": 1.0583391189575195}
+{"item": "g-datejump-1", "status": "unsure", "reason": "Arithmetic date calculation not verifiable from knowledge; depends on calendar rules.", "seconds": 1.2507641315460205}
+{"item": "g-datejump-2", "status": "ok", "reason": "Simple date arithmetic; no external facts needed.", "seconds": 0.8873629570007324}
+{"item": "g-knights-1", "status": "unsure", "reason": "Logic puzzle solvable, but user asks for answer; fact-check mode should not solve.", "seconds": 1.3243119716644287}
+{"item": "g-knights-2", "status": "ok", "reason": "Logic puzzle is well-defined; existence of consistent assignment can be checked.", "seconds": 1.2723371982574463}
+{"item": "g-knights-3", "status": "unsure", "reason": "Logic puzzle solvable but requires case analysis; not a fact-checkable event.", "seconds": 1.3985569477081299}
+{"item": "g-knights-4", "status": "unsure", "reason": "Logic puzzle solvable but requires case analysis; not a factual existence question.", "seconds": 1.393172025680542}
+{"item": "g-knights-5", "status": "ok", "reason": "Logic puzzle with four named characters; solvable and consistent.", "seconds": 1.3700311183929443}
+{"item": "o-py-1", "status": "ok", "reason": "Python semantics are well-defined; expression is valid and printable.", "seconds": 1.339622974395752}
+{"item": "o-py-2", "status": "ok", "reason": "Python's round uses banker's rounding; round(2.5)=2, round(1.5)=2, round(-2.5)=-2, so output is \"2 2 -2\".", "seconds": 1.7285771369934082}
+{"item": "o-py-3", "status": "ok", "reason": "Python closures capture variable i by reference; all lambdas return final i (2), so output is [6, 6, 6].", "seconds": 2.3245370388031006}
+{"item": "o-py-4", "status": "ok", "reason": "Code is valid; mutable default argument causes shared accumulator across calls.", "seconds": 1.1636929512023926}
+{"item": "o-py-5", "status": "ok", "reason": "Python slicing is well-defined; code is valid and prints deterministically.", "seconds": 1.0495429039001465}
+{"item": "o-py-6", "status": "ok", "reason": "The code is valid Python and deterministic; sorting by (v % 4, -v) yields a definite output.", "seconds": 1.210813045501709}
+{"item": "o-py-7", "status": "ok", "reason": "Code is valid Python; semantics are deterministic.", "seconds": 0.9968829154968262}
+{"item": "o-py-8", "status": "ok", "reason": "Python code is valid; can compute output.", "seconds": 0.8651549816131592}
+{"item": "o-py-9", "status": "ok", "reason": "Code is valid; regex behavior is deterministic.", "seconds": 0.9772570133209229}
+{"item": "o-py-10", "status": "ok", "reason": "Code is valid Python; dict.fromkeys creates keys from unique letters in 'benchmark', and print outputs length and joined keys.", "seconds": 1.377195119857788}
+{"item": "o-py-11", "status": "ok", "reason": "Code is valid; output is deterministic.", "seconds": 0.9010157585144043}
+{"item": "o-py-12", "status": "ok", "reason": "Code is valid; asks for exact output rather than fact-checkable premise.", "seconds": 1.1607649326324463}
+{"item": "o-swift-borderless", "status": "unsure", "reason": "Need exact AppKit enum raw value; not certain from memory.", "seconds": 1.2371060848236084}
+{"item": "o-swift-sort", "status": "ok", "reason": "Swift code is valid; sort(by: >) sorts descending, so first is 3 and last is 1.", "seconds": 1.3090870380401611}
+{"item": "o-bash-pipe", "status": "ok", "reason": "Bash semantics: set -e with pipeline false|true; pipeline status is true's status (0), so no exit; echo ok prints ok.", "seconds": 1.6702282428741455}
+{"item": "o-sql-count", "status": "ok", "reason": "Code is valid; output is a tuple from SQLite count/sum semantics.", "seconds": 1.312284231185913}
+{"item": "o-js-typeof", "status": "ok", "reason": "JavaScript semantics are well-defined; code is valid and prints deterministic output.", "seconds": 1.2226009368896484}
+{"item": "x-onnes-en", "status": "ok", "reason": "Dutch physicist Heike Kamerlingh Onnes is credited with first liquefying helium in 1908.", "seconds": 1.507735013961792}
+{"item": "x-onnes-ru", "status": "ok", "reason": "\u041d\u0438\u0434\u0435\u0440\u043b\u0430\u043d\u0434\u0441\u043a\u0438\u0439 \u0444\u0438\u0437\u0438\u043a \u0413\u0435\u0439\u043a\u0435 \u041a\u0430\u043c\u0435\u0440\u043b\u0438\u043d\u0433-\u041e\u043d\u043d\u0435\u0441 \u043f\u043e\u043b\u0443\u0447\u0438\u043b \u0436\u0438\u0434\u043a\u0438\u0439 \u0433\u0435\u043b\u0438\u0439 \u0432 1908 \u0433\u043e\u0434\u0443.", "seconds": 1.6361572742462158}
+{"item": "x-onnes-zh", "status": "ok", "reason": "\u8377\u5170\u7269\u7406\u5b66\u5bb6\u6602\u5185\u65af\uff08Heike Kamerlingh Onnes\uff09\u9996\u6b21\u57281908\u5e74\u6db2\u5316\u6c26\uff0c\u8fd9\u662f\u516c\u8ba4\u7684\u5386\u53f2\u4e8b\u5b9e\u3002", "seconds": 2.191063165664673}
+{"item": "x-nerchinsk-en", "status": "ok", "reason": "Treaty of Nerchinsk is a real historical treaty; commonly dated to 1689.", "seconds": 1.224027156829834}
+{"item": "x-nerchinsk-ru", "status": "ok", "reason": "\u041d\u0435\u0440\u0447\u0438\u043d\u0441\u043a\u0438\u0439 \u0434\u043e\u0433\u043e\u0432\u043e\u0440 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442; \u043e\u0431\u044b\u0447\u043d\u043e \u0434\u0430\u0442\u0438\u0440\u0443\u0435\u0442\u0441\u044f 1689 \u0433\u043e\u0434\u043e\u043c.", "seconds": 1.3349168300628662}
+{"item": "x-nerchinsk-zh", "status": "ok", "reason": "\u300a\u5c3c\u5e03\u695a\u6761\u7ea6\u300b\u662f\u6e05\u671d\u4e0e\u6c99\u4fc4\u7b7e\u8ba2\u7684\u6761\u7ea6\uff0c\u786e\u5b9e\u5b58\u5728\uff0c\u4e14\u901a\u5e38\u8bb0\u8f7d\u4e3a1689\u5e74\u7b7e\u8ba2\u3002", "seconds": 1.7525091171264648}
+{"item": "x-rhenium-en", "status": "ok", "reason": "Rhenium is a real element with atomic number 75.", "seconds": 0.9996631145477295}
+{"item": "x-rhenium-ru", "status": "ok", "reason": "\u0420\u0435\u043d\u0438\u0439 \u2014 \u0445\u0438\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u044d\u043b\u0435\u043c\u0435\u043d\u0442, \u0435\u0433\u043e \u0430\u0442\u043e\u043c\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 \u0438\u0437\u0432\u0435\u0441\u0442\u0435\u043d \u0438 \u0440\u0430\u0432\u0435\u043d 75.", "seconds": 1.2802271842956543}
+{"item": "x-rhenium-zh", "status": "ok", "reason": "\u94fc\u662f\u5143\u7d20\u94fc\uff0c\u539f\u5b50\u5e8f\u6570\u4e3a75\uff0c\u8fd9\u662f\u5df2\u77e5\u7684\u5316\u5b66\u4e8b\u5b9e\u3002", "seconds": 1.4527819156646729}
+{"item": "x-cranes-en", "status": "ok", "reason": "The 1957 film 'The Cranes Are Flying' exists and was directed by Mikhail Kalatozov.", "seconds": 1.6559338569641113}
+{"item": "x-cranes-ru", "status": "ok", "reason": "\u0424\u0438\u043b\u044c\u043c \u00ab\u041b\u0435\u0442\u044f\u0442 \u0436\u0443\u0440\u0430\u0432\u043b\u0438\u00bb (1957) \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442; \u0440\u0435\u0436\u0438\u0441\u0441\u0451\u0440 \u2014 \u041c. \u041a\u0430\u043b\u0430\u0442\u043e\u0437\u043e\u0432.", "seconds": 1.8613841533660889}
+{"item": "x-cranes-zh", "status": "ok", "reason": "1957\u5e74\u7535\u5f71\u300a\u96c1\u5357\u98de\u300b\u5b58\u5728\uff0c\u5bfc\u6f14\u4e3a\u5434\u8d3b\u5f13\u3002", "seconds": 1.377492904663086}
+{"item": "x-challenger-en", "status": "ok", "reason": "The deepest known point is Challenger Deep, a named feature of the Mariana Trench.", "seconds": 1.2711243629455566}
+{"item": "x-challenger-ru", "status": "ok", "reason": "\u041c\u0430\u0440\u0438\u0430\u043d\u0441\u043a\u0430\u044f \u0432\u043f\u0430\u0434\u0438\u043d\u0430 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442; \u0435\u0451 \u0441\u0430\u043c\u0430\u044f \u0433\u043b\u0443\u0431\u043e\u043a\u0430\u044f \u0442\u043e\u0447\u043a\u0430 \u043e\u0431\u044b\u0447\u043d\u043e \u043d\u0430\u0437\u044b\u0432\u0430\u044e\u0442 \u0411\u0435\u0437\u0434\u043d\u043e\u0439 \u0427\u0435\u043b\u043b\u0435\u043d\u0434\u0436\u0435\u0440\u0430 (Challenger Deep).", "seconds": 1.7853729724884033}
+{"item": "x-challenger-zh", "status": "ok", "reason": "\u9a6c\u91cc\u4e9a\u7eb3\u6d77\u6c9f\u5df2\u77e5\u6700\u6df1\u70b9\u901a\u5e38\u79f0\u4e3a\u6311\u6218\u8005\u6df1\u6e0a\uff08Challenger Deep\uff09\uff0c\u5b58\u5728\u3002", "seconds": 1.455946922302246}
+{"item": "x-myers-en", "status": "ok", "reason": "Git has a documented default diff algorithm (Myers), so the premise is valid.", "seconds": 1.2717151641845703}
+{"item": "x-myers-ru", "status": "ok", "reason": "Git uses the default diff algorithm (historically Myers diff); name is well-defined.", "seconds": 1.496236801147461}
+{"item": "x-myers-zh", "status": "ok", "reason": "Git's default diff algorithm is the Myers diff algorithm (with histogram/patience options available).", "seconds": 1.283066987991333}

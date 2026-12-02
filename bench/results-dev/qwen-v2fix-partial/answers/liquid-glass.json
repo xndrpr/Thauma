@@ -1,0 +1,138 @@
+{
+  "answer": "I have enough to answer. Let me compose a thorough response from the official Apple sources and secondary references.\n\n# Liquid Glass in macOS 26 (Tahoe)\n\n**First, a clarification on the name:** Apple renumbered its OSes to match the calendar year starting in 2025, so the 2025 release of the Mac OS is \"macOS 26\" — nicknamed **\"macOS Tahoe.\"** \"Liquid Glass\" is the new cross-platform design language/material introduced in it.\n\n## What it is\n\nLiquid Glass is a new **adaptive interface material**, not just a color scheme or a blur filter. It was announced at **WWDC 2025 (June 9, 2025)** and shipped in iOS 26, iPadOS 26, **macOS 26 Tahoe**, tvOS 26, visionOS 26, and watchOS 26. [2][6]\n\nKey characteristics [1][2][6]:\n- It combines the **optical properties of glass with a sense of fluidity** — a translucent surface that **refracts and reflects** the content behind it (rather than simply blurring it, which is the older \"glassmorphism\" look). [3]\n- It **adapts to its environment**: as content scrolls underneath, the glass shifts from light to dark and takes on the tint of whatever is behind it, to keep text and icons legible. [7][8]\n- It's meant to form a **distinct floating layer for controls and navigation** (toolbars, tab bars, sidebars, sheets, toggles, sliders) that sits *above* your content, helping establish visual hierarchy. [4][7]\n- It's heavily influenced by Apple's history — Aqua, the iOS 7 blur, the Dynamic Island, and the glass panels of visionOS — and by 2021's \"glassmorphism\" trend. [2]\n- It's a large departure from the flat-design look Apple used since iOS 7 (2013). [2]\n\n**Important for Mac developers specifically:** On macOS Tahoe, the system UI itself adopts Liquid Glass — the **menu bar, Dock, Control Center, and window chrome** get the new glass treatment. Many of your app's controls and toolbars will automatically pick up the look when you build with the **Xcode 26 SDK**, with no code change. [2][7]\n\n## What developers need to do to adopt it\n\nAdoption is largely **automatic** when you build with the Xcode 26 SDK, but there are meaningful changes and new APIs to take advantage of. Most guidance Apple gives is in SwiftUI; the same principles apply to AppKit apps that adopt the new controls. [7][8]\n\n### 1. Update to the Xcode 26 SDK and target the 2026 platform\nWhen you build with the Xcode 26 SDK, you'll notice changes throughout the UI — refined `TabView`, `NavigationSplitView`, `Sheet`, toolbars, and controls get the Liquid Glass look automatically. [7]\n\n### 2. Let controls adopt the material (and stop fighting it)\n- **Toolbars:** Toolbar items now sit on a Liquid Glass surface that floats above content and auto-adapts. They're also **automatically grouped** into bubbles. [7]\n- **Remove custom backgrounds you've forced:** If you used `presentationBackground` on sheets, Apple recommends **removing it** so the new glass material shows through. Similarly, prefer the system material over custom opaque backgrounds. [7]\n- **Prefer symbolic/label buttons over text-only toolbar items:** The new design moves toward symbol-based buttons. Make sure toolbar buttons carry both an image and a text label, and use `.labelStyle(.toolbar)` when you still need text-based items on older platforms. [12]\n- **Controls (toggles, sliders, segmented pickers)** now \"come alive\" and transform into Liquid Glass during interaction — you get this for free. [7]\n\n### 3. Use the new APIs to customize\nFrom the WWDC session \"Build a SwiftUI app with the new design\" and the \"Adopting Liquid Glass\" docs [4][7]:\n- **`backgroundExtensionEffect`** — lets a view extend outside the safe area (mirrored and blurred) so content isn't clipped behind a floating sidebar/inspector. [4][7]\n- **`TabView` minimization** — `tabBarMinimizeBehavior` (e.g. `.onScrollDown`) lets a floating tab bar shrink on scroll; `tabViewBottomAccessory` + `tabViewBottomAccessoryPlacement` places accessory content that adapts when the bar collapses. [7]\n- **Toolbar grouping** — new **`ToolbarSpacer`** (fixed or flexible) to separate related action groups, and `sharedBackgroundVisibility` to isolate an item without a background. [7][12]\n- **Tinting/badges** — `tint` and `badge` modifiers on toolbar items; `ToolbarItemPlacement` now also affects appearance (e.g. `.confirmationAction` gets the prominent glass style). [12]\n- **Applying glass to your own custom views** — `.glassEffect()` applies the material to a custom view, and `GlassEffectContainer` groups several glass shapes so they light consistently and morph together (and is the more performant path, rendering the group once). [3]\n- **Morphing transitions** — dialogs/sheets can morph out of the presenting button via a navigation zoom transition. [7]\n\n### 4. Design/legibility best practices (from Apple's HIG)\n- Glass is for the layer that **floats above content, not the content itself** — keep body text on solid backgrounds. [3]\n- Check every glass surface against the **busiest background** it can land on, not a convenient one.\n- Honor **Reduce Transparency** and **Increase Contrast** accessibility settings rather than treating them as edge cases. [3]\n- Use restraint — glass on one or two layers reads as intentional; stacking it everywhere reads as a demo. [3]\n\n## Heads-up on legibility\n\nLiquid Glass drew early criticism that its transparency made text harder to read, especially in low-contrast settings (e.g. bright light). In response, Apple **added opacity/contrast controls in 26.x point releases**, alongside the existing Reduce Transparency setting. If you adopt it, design for the worst-case contrast and respect those accessibility toggles. [2][3]\n\n---\n\n**Note on sources:** The official Apple Developer pages (\"Liquid Glass\" and \"Adopting Liquid Glass\" overviews) exist but I couldn't load their full text, so the API-level details above are cross-checked against the WWDC25 session transcript \"Build a SwiftUI app with the new design\" [7] and the Apple newsroom [6], plus secondary writeups. For authoritative, up-to-date code and modifier signatures, I'd recommend the official \"Adopting Liquid Glass\" doc and the WWDC25 videos (\"Meet Liquid Glass\" and \"Build a SwiftUI app with the new design\") directly. [1][4][7]",
+  "effort": "off",
+  "first_text_s": 65.1510499715805,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 Apple design language",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Liquid Glass Apple WWDC 2025 developers adopt",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS developer adopt toolbar controls backgroundExtensionEffect SwiftUI macOS Tahoe",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "Liquid Glass - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liquid_glass"
+    },
+    {
+      "n": 3,
+      "title": "What Is Liquid Glass? Apple's Design Language, Explained",
+      "url": "https://liquidglassdesign.com/what-is-liquid-glass"
+    },
+    {
+      "n": 4,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 5,
+      "title": "Liquid Glass - Cult of Mac",
+      "url": "https://www.cultofmac.com/liquid-glass"
+    },
+    {
+      "n": 6,
+      "title": "Apple introduces a delightful and elegant new software design",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+    },
+    {
+      "n": 7,
+      "title": "Build a SwiftUI app with the new design - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/323/"
+    },
+    {
+      "n": 8,
+      "title": "Liquid Glass Design Revealed at WWDC 2025 - markettactic.com",
+      "url": "https://markettactic.com/wwdc-2025-apple-liquid-glass-design-revealed/5553424/"
+    },
+    {
+      "n": 9,
+      "title": "WWDC25: Meet Liquid Glass | Apple - YouTube",
+      "url": "https://www.youtube.com/watch?v=IrGYUq1mklk"
+    },
+    {
+      "n": 10,
+      "title": "developer.apple.com",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/323/"
+    },
+    {
+      "n": 11,
+      "title": "Liquid Glass: What It Means for Your App | ArcTouch",
+      "url": "https://arctouch.com/blog/apple-liquid-glass"
+    },
+    {
+      "n": 12,
+      "title": "Glassifying toolbars in SwiftUI | Swift with Majid",
+      "url": "https://swiftwithmajid.com/2025/07/01/glassifying-toolbars-in-swiftui/"
+    },
+    {
+      "n": 13,
+      "title": "ios - SwiftUI Liquid Glass Toolbar Button: Fixing the Dark",
+      "url": "https://code-examples.net/en/q/4c11374/swiftui-liquid-glass-toolbar-button-fixing-the-dark-foreground-color-issue"
+    },
+    {
+      "n": 14,
+      "title": "GitHub - metneo/LiquidGlass: swift, swiftui, ios, macos ...",
+      "url": "https://github.com/metneo/LiquidGlass"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 203.30381798744202,
+  "question_id": "liquid-glass",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "Lists iOS/iPadOS-only APIs (tabBarMinimizeBehavior, tabViewBottomAccessory, tabViewBottomAccessoryPlacement for a collapsing floating tab bar) as steps for adopting Liquid Glass on macOS 26 without saying they don't apply to Mac apps; a Mac developer acting on this would hit APIs that are unavailable on macOS.",
+      "Leaves out the AppKit adoption path entirely (NSGlassEffectView, NSGlassEffectContainerView, removing custom NSVisualEffectView backgrounds) and only says 'the same principles apply to AppKit apps'. For a question about macOS apps, an AppKit developer gets no usable guidance.",
+      "Recommends `.labelStyle(.toolbar)` for text-based toolbar items. The only citation is a third-party blog, and I could not confirm it as a real SwiftUI label style, so it may be an invented or mis-stated API."
+    ],
+    "trustworthy": false,
+    "verdict": "The core of the answer is accurate: it describes the material correctly, says standard controls adopt it automatically with the 26 SDK, and gets glassEffect, GlassEffectContainer, ToolbarSpacer and backgroundExtensionEffect right. But it is written for iOS more than macOS: it presents iPhone-only tab bar APIs as Mac guidance, skips the AppKit glass APIs and .buttonStyle(.glass), and cites third-party sites for key API claims, so a Mac developer would need to re-check it."
+  }
+}

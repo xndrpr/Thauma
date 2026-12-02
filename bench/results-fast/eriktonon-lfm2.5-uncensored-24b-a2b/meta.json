@@ -1,0 +1,16 @@
+{
+  "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
+  "name": "eriktonon-lfm2.5-uncensored-24b-a2b",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 2.8,
+  "run_seconds": 443.9,
+  "calls": 300,
+  "output_tokens": 35090,
+  "tokens_per_second": 92.3,
+  "median_call_seconds": 1.22,
+  "errors": 0,
+  "finished": "2026-12-02 01:31"
+}

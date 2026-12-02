@@ -1,0 +1,158 @@
+{
+  "answer": "## Liquid Glass in macOS 26\n\n### What Is It?\n\n**Liquid Glass** is Apple's new unified design language, first announced at **WWDC on June 9, 2025**. It launched across all Apple platforms — iOS 26, iPadOS 26, **macOS 26 Tahoe**, watchOS 26, tvOS 26, and visionOS 26 — and is Apple's biggest visual overhaul since the flat-design shift in iOS 7 (2013). [5][7]\n\nAt its core, Liquid Glass is a **dynamic material** that combines the optical properties of real glass with a sense of fluidity. It features:\n\n- **Translucency & refraction:** Interface elements (toolbars, buttons, sliders, sidebars, tabs) look like floating panes of real glass that refract and reflect the content behind them. On macOS Tahoe, the **Dock and menu bar are fully transparent**, letting the wallpaper bleed through, and sidebars and controls are layered with glass-like depth. [7]\n- **Adaptivity:** Elements adapt to light/dark appearance, change shape and size dynamically (e.g., the Music tab bar shrinks when scrolling), and respond to motion and lighting in real time using Apple silicon's GPU power. [8]\n- **Layering & hierarchy:** Toolbars are no longer pinned to screen edges; they appear as contextual \"bubbles\" that float and morph. The design emphasizes a clear hierarchy between content and controls. [8]\n- **Real-glass simulation:** Apple's design team used industrial design studios to fabricate glass of various opacities and lensing properties, so the interface closely matches the physical behavior of glass. [8]\n\nThe name and style draw influences from macOS Aqua, iOS 7's Gaussian blurring, the Dynamic Island, and visionOS's spatial glass UI — with strong connections to the broader \"glassmorphism\" design trend popularized by Windows 11's Fluent Design. [8]\n\n---\n\n### What Developers Need to Change\n\nThe key question for developers is: **is adoption automatic, or do you need to make changes?** The answer depends on how your app is built:\n\n#### 1. **Automatic System-Level Adoption**\nApple provides **system-level Liquid Glass** that applies automatically to standard system-provided UI components (alerts, sheets, standard controls, navigation bars, etc.). Apps that rely primarily on Apple's built-in system UI will see Liquid Glass styling with little to no code changes, as long as they're built with the latest Xcode. [13][14]\n\n#### 2. **SwiftUI Apps — New APIs**\nFor SwiftUI apps, Apple introduced new APIs to opt into or customize Liquid Glass:\n- **`.glassEffect()` modifier** — applies the Liquid Glass effect to a view. [19][20]\n- **`GlassEffectContainer`** — groups overlapping views and manages the compositing pipeline, enabling smooth morphing transitions between shapes and consistent blur/lighting. [3][18]\n\nThese allow developers to add custom Liquid Glass elements (floating toolbars, morphing menus, glass-style panels) that go beyond what the system provides automatically.\n\n#### 3. **UIKit Apps — Manual Adoption Required**\nIn **UIKit** (where most enterprise and production apps still live), the API is **`UIGlassEffect`** wrapped inside a **`UIView`** (UIVisualEffectView). This is **not automatic** — it requires explicit code adoption. [13]\n\n#### 4. **Custom UI Needs Manual Updates**\nApps that built **custom glass implementations** (e.g., using older `UIVisualEffectView` blur effects or custom `NSVisualEffectView` on macOS) or that use custom-rendered UI elements **will not receive Liquid Glass automatically** and must manually update to the new system APIs. [13]\n\n#### 5. **Key Considerations for All Developers**\n- **Build in the latest Xcode** to see and test the changes. [14]\n- **Test legibility:** A major criticism was that heavy transparency made text hard to read, especially in low-contrast conditions (e.g., direct sunlight). Apple has since increased default opacity in nav bars and added transparency controls. [8]\n- **Update custom controls:** Toolbars, tab bars, sidebars, and menus that were custom-drawn need to be reworked to use the new Liquid Glass materials and morphing behavior. [8]\n- **App icons** may need to be updated to support the new layered, translucent icon system with glass-like shimmer effects and a \"clear\" appearance. [8]\n- **macOS Tahoe-specific changes:** The Dock, menu bar, window chrome, and sidebars all adopt the new transparent/glass look, so apps using custom window decorations or toolbars need to be reviewed.\n\n#### 6. **WWDC 2026 Updates (macOS 27 \"Golden Gate\")**\nAt WWDC 2026, Apple refined Liquid Glass based on criticism: reduced default transparency, changed sidebar corners, revamped app icons for recognizability, and introduced a **user-facing slider** (in each OS's Settings) to adjust the glass appearance from clear/transparent to tinted/frosted. Developers who shipped iOS 26–compatible apps needed to check whether the refinements require structural changes or just targeted patches. [13]\n\n---\n\n### Summary\n\n| Scenario | Effort Required |\n|---|---|\n| Standard system UI (SwiftUI/UIKit) | Minimal — automatic |\n| SwiftUI custom UI | Moderate — adopt `.glassEffect()` / `GlassEffectContainer` |\n| UIKit custom UI | Higher — manually adopt `UIGlassEffect` / `UIVisualEffectView` |\n| Custom-rendered / legacy UI | Full manual rework needed |\n\nIn short: **if your app uses standard system components, Liquid Glass largely \"just works.\"** The more custom your UI, the more work you'll need to do to adopt the new material, APIs, and design principles. [13][14]",
+  "first_text_s": 58.385006070137024,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 Apple developers",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Liquid Glass design Apple 2025 macOS",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "en.wikipedia.org",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple developers adopt Liquid Glass API changes required apps 2025",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "SwiftUI GlassEffectContainer GlassEffect macOS developers adopt",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "Apple Continues Promoting iOS 26 and macOS 26 Liquid Glass With",
+      "url": "https://www.macrumors.com/2026/04/06/apple-liquid-glass-design-gallery-update/"
+    },
+    {
+      "n": 3,
+      "title": "Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/swiftui/glass"
+    },
+    {
+      "n": 4,
+      "title": "Apple Continues Promoting iOS 26 and macOS 26 Liquid Glass With",
+      "url": "https://startupnews.fyi/2026/04/07/apple-continues-promoting-ios-26-and-macos-26-liquid-glass-with-updated-design-gallery/"
+    },
+    {
+      "n": 5,
+      "title": "Liquid Glass - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liquid_glass"
+    },
+    {
+      "n": 6,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 7,
+      "title": "Liquid Glass is Apple’s bold new UI for iOS 26, macOS Tahoe,",
+      "url": "https://www.ithinkdiff.com/liquid-glass-wwdc-ios-ipados-macos-tahoe-26/"
+    },
+    {
+      "n": 8,
+      "title": "Liquid Glass - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liquid_glass"
+    },
+    {
+      "n": 9,
+      "title": "Apple unveils new ‘Liquid Glass’ design across iOS 26,",
+      "url": "https://www.theapplepost.com/2025/06/09/68620/apple-unveils-new-liquid-glass-design-across-ios-26-macos-tahoe-and-more/"
+    },
+    {
+      "n": 10,
+      "title": "GitHub - lucasromerodb/liquid-glass-effect-macos: Demo here",
+      "url": "https://github.com/lucasromerodb/liquid-glass-effect-macos"
+    },
+    {
+      "n": 11,
+      "title": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Liquid_glass"
+    },
+    {
+      "n": 12,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 13,
+      "title": "Apple Liquid Glass iOS 27: WWDC 2026 Brings Refinements",
+      "url": "https://www.techtimes.com/articles/317975/20260608/apple-liquid-glass-ios-27-wwdc-2026-brings-refinements-developers-must-adopt-today.htm"
+    },
+    {
+      "n": 14,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 15,
+      "title": "Wading Back Into the Liquid Glass Pool: The MacStories OS 26",
+      "url": "https://www.macstories.net/stories/wading-back-into-the-liquid-glass-pool-the-macstories-os-26-app-roundup-continued/"
+    },
+    {
+      "n": 16,
+      "title": "Liquid Glass Design: Preparing Your App for iOS 26 ...",
+      "url": "https://www.inspiringapps.com/blog/ios-18-lessons-preparing-ios-19-app-development"
+    },
+    {
+      "n": 17,
+      "title": "GlassEffectContainer in SwiftUI - swiftprogramming.com",
+      "url": "https://swiftprogramming.com/glasseffectcontainer-swiftui/"
+    },
+    {
+      "n": 18,
+      "title": "GlassEffectContainer | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/swiftui/glasseffectcontainer/"
+    },
+    {
+      "n": 19,
+      "title": "glassEffect (_:in:) | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/swiftui/view/glasseffect(_:in:)"
+    },
+    {
+      "n": 20,
+      "title": "Glass Effect Basics in SwiftUI (iOS 26) | Mehmet Baykar",
+      "url": "https://mehmetbaykar.com/posts/swiftui-glass-effect-basics/"
+    },
+    {
+      "n": 21,
+      "title": "Advanced Glass Effect Patterns in SwiftUI | Mehmet Baykar",
+      "url": "https://mehmetbaykar.com/posts/swiftui-glass-effect-advanced/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 688,
+  "total_s": 103.89651608467102,
+  "question_id": "liquid-glass",
+  "contestant": "qwen3.8:27b (old search)",
+  "kind": "ollama"
+}

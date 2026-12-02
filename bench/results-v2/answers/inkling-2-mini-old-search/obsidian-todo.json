@@ -1,0 +1,158 @@
+{
+  "answer": "Short answer: **Obsidian Tasks** is the closest drop-in replacement for Todoist, with **TaskNotes** and **Task Genius** as strong alternatives, and a supporting stack (Dataview, Kanban, Calendar, Periodic Notes, QuickAdd) to recreate the daily-driver experience. Here's how they differ as of late 2026.\n\n## The core task-management plugins\n\n| Plugin | Data model | Views | Notable features | License/status |\n|---|---|---|---|---|\n| **Tasks** | Inline `- [ ]` checkboxes with metadata (emoji or Dataview format) | Custom query blocks (list/table), drag-and-drop Column view since v8.4 | Due dates, recurrence, priorities (6 levels), statuses, done dates, sub-checklist items, full-vault queries | Free, open source; very actively maintained (v8.6 Oct 2026; 8.7.0 in the release notes) [2][18][19][21] |\n| **TaskNotes** | One Markdown note per task (YAML frontmatter: status, priority, dates, projects, contexts) | Task list, kanban, calendar, agenda, mini-calendar, pomodoro, relationships — all built on Obsidian's **Bases** core plugin | Time tracking, Pomodoro timer, RRULE recurrence with per-instance completion tracking, Google Calendar/Outlook sync, ICS subscriptions, reminders (in-app), natural-language parsing, task link overlays | Free; v4+ requires Bases enabled; note-based, so big backlogs = many files [2][14] |\n| **Task Genius** | Inline tasks (inline icons/context menus) | List, kanban, calendar, Gantt | Progress bars, custom statuses, filtering, recurring tasks | Free; FSL license; no standalone mobile app [2][17] |\n| **Dataview** (complementary) | Query any note/frontmatter | SQL-like tables, lists, dashboards | Not a task manager itself, but the standard way to build a \"today\" dashboard from tasks/projects [6][12] | Free, open source [6] |\n| **Kanban** (complementary) | One note per card on a board | Trello-style drag-and-drop columns | Project boards, not task execution; pairs well with Tasks/Dataview [6][12] | Free, open source [6] |\n| **Calendar** + **Periodic Notes** (supporting) | Daily/weekly/monthly notes | Sidebar calendar, periodic notes with templates | Date navigation and time-based structure rather than task tracking [6][12] | Free, open source [6] |\n| **QuickAdd** (supporting) | — | Fast capture from notes/templates | One-click task/note creation — helps make \"inbox capture\" frictionless [6][12] | Free, open source [6] |\n\n## How they actually differ\n\n**Inline vs. note-per-task.** Tasks keeps everything as checkbox lines with emoji/Dataview metadata — fastest to write, but it can't carry long notes or checklists inside a task, and its query language has a learning curve (one format at a time: emoji *or* Dataview) [2][19][21]. TaskNotes gives each task a full note (body text, links, sub-checklists), with properties used by Bases views — great for meaty tasks, but a large backlog means many files, and the views require the Bases core plugin on [2][14].\n\n**Views and workflow.** Tasks is strongest for *querying*: custom filters across the vault (\"overdue, tagged #work, priority high\") anywhere in your notes [19][21]. TaskNotes is strongest for *visual/scheduled work*: kanban, calendar with drag-to-reschedule, agenda, time tracking and Pomodoro [2][14]. Task Genius adds progress bars, Gantt/calendar/kanban views and is easy to configure visually, but needs setup and format-compatibility checks [2][17]. Kanban alone is a project-board replacement for Trello/Asana-style boards, not a task manager [6].\n\n**Recurrence and dates.** Tasks supports due/scheduled dates and recurrence; TaskNotes uses RRULE strings with per-instance completion history (e.g., a recurring weekly task keeps a log of which instances are done) [2][14]. Both handle priorities and statuses; Task Genius adds custom statuses and progress tracking [2][17].\n\n**Mobile and reminders — the biggest gap vs. Todoist.** None of these plugins ships Todoist-style push notifications or home-screen widgets: they run inside the Obsidian app, so nothing fires with Obsidian closed [2][14]. TaskNotes is in Beta on web/iPhone/Android via mdbase Connect (needs a sync account) [14]. Task Genius runs in Obsidian mobile but has no standalone app [2]. Tasks and Dataview run in Obsidian mobile but are query/note tools, not a task app [2][6]. If you need reminders and widgets, the common workaround is the Tasks plugin on desktop + a vault-connected mobile app (e.g., TaskForge, which reads the same Tasks-format Markdown) — that's a separate app, not a plugin [2].\n\n**Maintenance and safety signals.** Tasks is very actively developed (v8.7.0, October 2026-era; breaking change in 8.0 — JavaScript execution in task queries is disabled by default, must be re-enabled explicitly [1][18][22]). TaskNotes has moved v4+ onto Bases, which means it depends on a core plugin being enabled and is worth checking after updates [2][14]. Task Genius is FSL-licensed (free, not OSI open source) and needs configuration [2][17]. Always check release notes before updating a query-heavy setup.\n\n## Recommendation by use case\n\n- **Want the closest Todoist replacement (desktop-first):** Tasks, optionally plus Dataview for a dashboard and QuickAdd for capture. Best for inbox/checklist workflows. [2][6][19]\n- **Want a task-per-note with calendar/kanban/time tracking:** TaskNotes (v4+, Bases-based). Best for meaty tasks, projects, and scheduled work. [2][14]\n- **Want visual project tracking with progress/Gantt:** Task Genius, optionally alongside Tasks. [2][17]\n- **Want Trello-style boards + daily notes:** Kanban + Calendar + Periodic Notes as a supporting layer. [6][12]\n\n**Caveats:** No Obsidian plugin fully replicates Todoist's push reminders, native mobile app, or home-screen widgets — those remain the biggest Todoist features you lose, and are the main reason some users pair a desktop plugin with a mobile app [2][14]. Also, everything stays in plain Markdown, so switching tools or combining them costs nothing (no proprietary lock-in) [2].\n\nSources: [1], [2], [6], [12], [13], [14], [17], [18], [19], [21], [22].",
+  "first_text_s": 65.8564521074295,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best Obsidian plugins for task management replace Todoist 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian Tasks plugin vs Kanban plugin vs Periodic Notes vs QuickAdd vs Calendar",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "taskforge.md",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "aiproductivity.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian community plugins task management \"Tasks\" \"TaskNotes\" \"Task Genius\" comparison 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "obsidian tasks plugin GitHub releases 2026 version 8",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Obsidian Plugins for 2026: Picks by Workflow",
+      "url": "https://www.obsibrain.com/blog/top-obsidian-plugins-in-2026-the-essential-list-for-power-users"
+    },
+    {
+      "n": 2,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 3,
+      "title": "The Best Obsidian Plugins for 2026 - dsebastien.net",
+      "url": "https://www.dsebastien.net/the-must-have-obsidian-plugins-for-2026/"
+    },
+    {
+      "n": 4,
+      "title": "Best Obsidian Plugins (2026) - Must-Have Community & AI Plugins",
+      "url": "https://obsidianmate.com/plugins"
+    },
+    {
+      "n": 5,
+      "title": "Best Obsidian Plugins in 2026: 36 Plugins I Actually Use ...",
+      "url": "https://softhints.com/best-obsidian-plugins/"
+    },
+    {
+      "n": 6,
+      "title": "Obsidian Productivity Plugins: Tasks, Dataview, Templater",
+      "url": "https://aiproductivity.ai/blog/obsidian-plugins-productivity/"
+    },
+    {
+      "n": 7,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 8,
+      "title": "Conquer Your To-dos With the Best Obsidian Plugins for Task ...",
+      "url": "https://medium.com/obsidian-observer/conquer-your-to-dos-with-the-best-obsidian-plugins-for-task-management-fa3427806110"
+    },
+    {
+      "n": 9,
+      "title": "These Obsidian Plugins Changed My WorkFlow - Medium",
+      "url": "https://medium.com/@theo-james/these-obsidian-plugins-changed-my-workflow-e90f9f4a15d6"
+    },
+    {
+      "n": 10,
+      "title": "The Best Obsidian Plugins for 2026 - dsebastien.net",
+      "url": "https://www.dsebastien.net/the-must-have-obsidian-plugins-for-2026/"
+    },
+    {
+      "n": 11,
+      "title": "taskforge.md",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 12,
+      "title": "aiproductivity.ai",
+      "url": "https://aiproductivity.ai/blog/obsidian-plugins-productivity/"
+    },
+    {
+      "n": 13,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 14,
+      "title": "TaskNotes - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/tasknotes"
+    },
+    {
+      "n": 15,
+      "title": "Beste Obsidian-Task-Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/de/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 16,
+      "title": "Inline Task Integration | TaskNotes",
+      "url": "https://tasknotes.dev/obsidian/features/inline-tasks/"
+    },
+    {
+      "n": 17,
+      "title": "Obsidian plugins with #project-management - 19 plugins",
+      "url": "https://www.obsidianstats.com/tags/project-management"
+    },
+    {
+      "n": 18,
+      "title": "Releases · obsidian-tasks-group/obsidian-tasks · GitHub",
+      "url": "https://github.com/obsidian-tasks-group/obsidian-tasks/releases"
+    },
+    {
+      "n": 19,
+      "title": "GitHub - obsidian-tasks-group/obsidian-tasks: Task management ...",
+      "url": "https://github.com/obsidian-tasks-group/obsidian-tasks"
+    },
+    {
+      "n": 20,
+      "title": "GitHub Tasks - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/github-tasks"
+    },
+    {
+      "n": 21,
+      "title": "Tasks - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/obsidian-tasks-plugin"
+    },
+    {
+      "n": 22,
+      "title": "Changelog - Tasks User Guide - Obsidian Publish",
+      "url": "https://publish.obsidian.md/tasks/What+is+New/Changelog"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 6278,
+  "total_s": 106.86899209022522,
+  "question_id": "obsidian-todo",
+  "contestant": "inkling-2-mini (old search)",
+  "kind": "ollama"
+}

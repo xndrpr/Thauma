@@ -1,0 +1,215 @@
+{
+  "answer": "Short answer: **Qwen3.8-27B** is the strongest *verified* open-weight coding model under 30B right now, followed by **Ornith-1.0-9B** and **Devstral-Small-2-24B** — with the caveat that nearly every sub-30B number in this space is vendor- or maker-reported, and independent replication is still thin.\n\n**Best verified option (dense, Apache 2.0)**\n- **Qwen3.8-27B** (Alibaba, Aug 2026, dense ~27.8B, 262K context): independent vals.ai sweep (2026-08-20, mini-swe-agent bash-only harness) gives **86.0% SWE-bench Verified** (14th of 86 systems, ±1.55) — described as the highest-scoring OSI-licensed open-weight model at this size. Vendor-reported: 61.7% SWE-bench Pro, 73.0 Terminal-Bench 2.1, 90.3 LiveCodeBench v6. Note the vendor and independent figures differ (Alibaba publishes no SWE-bench Verified number), so treat the 86.0% as independent but single-harness. [13][14]\n\n**Strong self-reported / maker-reported contenders**\n- **Ornith-1.0-9B** (DeepReinforce, 9B dense): self-reported **69.4% SWE-bench Verified**, 42.9% SWE-bench Pro, 43.1% Terminal-Bench 2.1, 63.1% ClawEval — matches or beats Gemma 4-31B (52.0 / 42.1). Independent verification still pending, and the 9B line is already superseded by Ornith-1.5-9B. [24][25][26]\n- **Devstral-Small-2-24B** (Mistral, 24B dense, Apache 2.0): reported **68.0% SWE-bench Verified** and 55.7% SWE-bench Multilingual, plus vision support; larger Devstral 2 (123B) reaches 72.2%. [1][12]\n- **DeepCoder-14B-Preview** (Agentica, 14B): RL-trained, reported competitive with o3-mini Low on its benchmark slice; reproducible RL assets. Modest independent data. [12]\n- **Seed-Coder-8B-Instruct** (ByteDance): reported 11.2% on OpenHands, strongest of ~8B baselines. [12]\n- **Qwen3.6-35B-A3B** is often cited for this class (73.4% SWE-bench Verified, 3B active) but is **35B total** — just over your 30B cutoff — and its SWE-bench figure used Alibaba's internal scaffold, not the standard harness. [19][20] Similarly, Qwen3-Coder-30B-A3B is ~30.5B total, and Muse Glimmer 30B (29.6B) lags (SWE-bench Pro 51.2, Terminal-Bench 51.7, vendor-reported). [4][14][7]\n\n**Caveats**: benchmark scores in this class are rarely comparable across harnesses (SWE-bench Verified vs. SWE-bench Pro vs. Terminal-Bench measure different things), most are self-reported, and harness changes routinely shift scores by several points. If you need an independent number, Qwen3.8-27B's 86.0% is the only one above that I can tie to a non-vendor run. For edge/local deployment, Ornith-1.0-9B is the most interesting bet despite its unverified provenance.",
+  "effort": "off",
+  "first_text_s": 125.99491703510284,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "open weight coding models under 30B parameters benchmark 2026 SWE-bench",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "best open source coding model 2025 2026 under 30B parameters",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "modal.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Qwen3.6-27B Qwen3.8-27B SWE-bench Verified coding benchmark",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Qwen3.6-35B-A3B SWE-bench Verified 73.4% benchmark",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Ornith-1.0-9B benchmark SWE-bench coding results",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Open Source Models for SWE-Bench-Style Coding Agents in 2026",
+      "url": "https://modal.com/resources/best-open-source-models-swe-bench-coding-agents"
+    },
+    {
+      "n": 2,
+      "title": "Kilo - Best Open-Weight AI Models for Coding (2026)",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 3,
+      "title": "SWE-bench Leaderboards",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "n": 4,
+      "title": "Best Small Open Source Code LLMs for AI Agents in 2026",
+      "url": "https://modal.com/resources/best-small-open-source-code-llms-ai-agents"
+    },
+    {
+      "n": 5,
+      "title": "Best Open-Weight Coding Models to Self-Host in 2026",
+      "url": "https://www.digitalapplied.com/blog/best-open-weight-coding-models-self-host-hardware-match-2026"
+    },
+    {
+      "n": 6,
+      "title": "Best Local LLMs for Coding in 2026 (Ranked) - aiintelreport.com",
+      "url": "https://www.aiintelreport.com/enterprise-ai/best-local-llms-for-coding-2026"
+    },
+    {
+      "n": 7,
+      "title": "Open Source LLM Comparison Table (2026) - ComputingForGeeks",
+      "url": "https://computingforgeeks.com/open-source-llm-comparison/"
+    },
+    {
+      "n": 8,
+      "title": "Open LLM Leaderboard 2026 - Compare Open Source LLM Rankings",
+      "url": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
+    },
+    {
+      "n": 9,
+      "title": "Best Open-Source LLM Models in 2026: Coding, Local, Agentic ...",
+      "url": "https://huggingface.co/blog/daya-shankar/open-source-llms"
+    },
+    {
+      "n": 10,
+      "title": "Best Open Source LLM Leaderboard 2026 | Open Source Model ...",
+      "url": "https://onyx.app/open-llm-leaderboard"
+    },
+    {
+      "n": 11,
+      "title": "New and Recently Released 3b, 13b, 30b, and 70b Parameter ...",
+      "url": "https://llm-explorer.com/list/?recent"
+    },
+    {
+      "n": 12,
+      "title": "modal.com",
+      "url": "https://modal.com/resources/best-small-open-source-code-llms-ai-agents"
+    },
+    {
+      "n": 13,
+      "title": "Qwen3.8-27B Coding Benchmark: SWE-bench Score",
+      "url": "https://genztech.blog/models/qwen3-8-27b/"
+    },
+    {
+      "n": 14,
+      "title": "Qwen3.8-27B Benchmarks: every test where Alibaba's 27B",
+      "url": "https://regolo.ai/qwen3-8-27b-benchmarks-every-test-where-alibabas-27b-model-beats-claude-opus-4-6-max/"
+    },
+    {
+      "n": 15,
+      "title": "Qwen3.8-27B Benchmarks & Speed (November 2026) | BenchLM.ai",
+      "url": "https://benchlm.ai/models/qwen3-8-27b"
+    },
+    {
+      "n": 16,
+      "title": "Qwen 3.8 Benchmarks: What's Actually Verified So Far",
+      "url": "https://www.yottalabs.ai/post/qwen-3-8-benchmarks-what-is-verified-2026"
+    },
+    {
+      "n": 17,
+      "title": "Qwen3.8-27B Benchmarks: #1 Open Model on Image-to-WebDev",
+      "url": "https://www.orcarouter.ai/blog/qwen-3-8-27b-benchmarks"
+    },
+    {
+      "n": 18,
+      "title": "Qwen3.6-35B-A3B: 73.4% SWE-Bench, Runs Locally",
+      "url": "https://www.buildfastwithai.com/blogs/qwen3-6-35b-a3b-review"
+    },
+    {
+      "n": 19,
+      "title": "Qwen3.6-35B-A3B: 73.4% SWE-Bench, Runs Locally",
+      "url": "https://blog.buildfastwithai.com/qwen3-6-35b-a3b-review"
+    },
+    {
+      "n": 20,
+      "title": "Qwen3.6-35B-A3B Benchmarks & Speed (November 2026)",
+      "url": "https://benchlm.ai/models/qwen3-6-35b-a3b"
+    },
+    {
+      "n": 21,
+      "title": "Qwen3-Coder 480B A35B Instruct Pricing | AnotherWrapper",
+      "url": "https://anotherwrapper.com/tools/llm-pricing/qwen3-coder-480b-a35b-instruct"
+    },
+    {
+      "n": 22,
+      "title": "Qwen3.6-35B-A3B: Benchmarks, Pricing & Context Window",
+      "url": "https://llm-stats.com/models/qwen3.6-35b-a3b"
+    },
+    {
+      "n": 23,
+      "title": "Qwen3.6-35B-A3B: Agentic Coding Power, Now Open to All -",
+      "url": "https://www.alibabacloud.com/blog/qwen3-6-35b-a3b-agentic-coding-power-now-open-to-all_603043"
+    },
+    {
+      "n": 24,
+      "title": "Ornith 1.0 Benchmarks — SWE-Bench & Terminal-Bench",
+      "url": "https://ornith.site/benchmarks/"
+    },
+    {
+      "n": 25,
+      "title": "Ornith-1.0: Self-Scaffolding LLMs for Agentic Coding | Ornith",
+      "url": "https://ornith.ai/ornith_1_0.html"
+    },
+    {
+      "n": 26,
+      "title": "Ornith-1.0-9B Benchmarks & Context (November 2026)",
+      "url": "https://benchlm.ai/models/ornith-1-0-9b"
+    },
+    {
+      "n": 27,
+      "title": "From Gemma and Qwen to Ornith 1.0: the open-source flywheel |",
+      "url": "https://discretestack.com/blog/from-gemma-and-qwen-to-ornith-1-0-the-open-source-flywheel"
+    },
+    {
+      "n": 28,
+      "title": "Ornith-1.0-9B vs SWE-1.7: Benchmarks & Cost | BenchLM.ai",
+      "url": "https://benchlm.ai/compare/ornith-1-0-9b-vs-swe-1-7"
+    },
+    {
+      "n": 29,
+      "title": "Ornith-1.5 Is a Free Open-Source Model That Claims to Rival",
+      "url": "https://startupfortune.com/ornith-15-is-a-free-open-source-model-that-claims-to-rival-claude-opus-48/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 174.16079306602478,
+  "question_id": "local-coding-models",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "It says Muse Glimmer-30B 'lags' and puts it among the also-rans. In fact it is one of the current leaders under 30B: 76.0 on SWE-bench Verified and 51.2 on SWE-bench Pro, which beats Qwen3.6-27B's 50.2. The answer quotes only its weaker Terminal-Bench number, so a reader would wrongly pass it over.",
+      "It ranks Ornith-1.0-9B second, above Devstral Small 2 (24B, 68.0 on SWE-bench Verified), even though it admits Ornith's 69.4 is self-reported and unverified. The current leaders are Qwen3.8-27B, Muse Glimmer-30B and Devstral Small 2.",
+      "It says Qwen3.8-27B's 86.0% is the only independent number it can find. But gpt-oss-20b (60.7 on SWE-bench Verified, independently reproduced at 60.4) has one too, and the answer leaves that model out entirely. Gemma 4 26B-A4B (77.1 on LiveCodeBench v6) is also missing as a sub-30B option.",
+      "It puts the vals.ai entry at 14th of 86 systems. The vals.ai archive shows rank 15, and vals.ai has since stopped running SWE-bench Verified because it is saturated, which the answer doesn't mention. This is minor, but the answer leans on that run as its main independent evidence.",
+      "The Muse Glimmer figures are cited to [14], a page about Qwen3.8-27B. The comparison of Ornith with Gemma 4-31B (52.0 / 42.1) gives no benchmark labels and doesn't clearly match Gemma 4-31B's published scores."
+    ],
+    "trustworthy": false,
+    "verdict": "Its top pick, Qwen3.8-27B, is right and well hedged, and most of its numbers are real, but it wrongly dismisses Muse Glimmer-30B, ranks a self-reported 9B model too high and leaves out gpt-oss-20b and Gemma 4 26B-A4B, so the overall ranking would mislead a reader."
+  }
+}

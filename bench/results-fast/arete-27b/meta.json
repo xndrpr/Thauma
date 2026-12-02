@@ -1,0 +1,16 @@
+{
+  "model": "arete:27b",
+  "name": "arete-27b",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 3.1,
+  "run_seconds": 1129.2,
+  "calls": 300,
+  "output_tokens": 13717,
+  "tokens_per_second": 14.4,
+  "median_call_seconds": 2.41,
+  "errors": 0,
+  "finished": "2026-12-02 01:37"
+}

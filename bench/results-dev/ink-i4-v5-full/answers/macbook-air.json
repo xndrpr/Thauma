@@ -1,0 +1,145 @@
+{
+  "answer": "**Current MacBook Air lineup (M5, introduced March 2026):** Apple sells two models — a 13-inch and a 15-inch MacBook Air with the M5 chip, in sky blue, midnight, starlight and silver, in 16GB/512GB base configurations (upgradable to 32GB memory and 4TB storage).\n\n**Starting US prices (as of December 1, 2026):**\n- 13-inch: $1,299 (launched at $1,099 in March 2026; Apple raised prices June 25, 2026, citing a memory-chip shortage — $1,199 for education)\n- 15-inch: $1,499 (launched at $1,299; $1,199 education at launch)\n\nNote: Apple kept the M4 13-inch MacBook Air available at $999 at launch, but it's no longer the current lineup's new model — the M5 is the current generation.\n\n**Main upgrades over the M4 generation:**\n- **M5 chip** (10-core CPU, up to 10-core GPU): Apple claims up to 4× faster AI tasks than the M4 Air, up to 6.9× faster AI video enhancement in Topaz Video, up to 6.5× faster 3D rendering in Blender, up to 2.7× faster image processing in Affinity; unified memory bandwidth up from 120GB/s to 153GB/s (+28%)\n- **Doubled starting storage**: 512GB standard (vs. 256GB), with 2× faster SSD read/write and a 4TB max configuration (vs. 2TB)\n- **New N1 wireless chip**: Wi-Fi 7 and Bluetooth 6 (vs. Wi-Fi 6E / Bluetooth 5.3)\n- **12MP Center Stage camera** (Desk View), replacing the 1080p sensor\n- **Battery**: up to 18 hours of video\n- AI/Apple Intelligence capabilities via macOS Tahoe\n\nWhat did *not* change: design, 13.6\"/15.3\" Liquid Retina display, 16GB base memory / 32GB ceiling, two Thunderbolt 4 ports, fanless design.",
+  "effort": "off",
+  "first_text_s": 127.57099795341492,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Apple MacBook Air 2026 lineup starting price US",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "MacBook Air 2026 new features upgrades M4 M5",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "9to5mac.com",
+      "state": "failed(\"Couldn\\'t read 9to5mac.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "Apple price increase June 2026 MacBook Air $1,299 $1,499",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Buy MacBook Air - Apple",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air"
+    },
+    {
+      "n": 2,
+      "title": "Apple introduces the new MacBook Air with M5 - Apple",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "n": 3,
+      "title": "Apple announces significant price increases for MacBooks ...",
+      "url": "https://9to5mac.com/2026/06/25/apple-price-increases-mac-ipad-more/"
+    },
+    {
+      "n": 4,
+      "title": "MacBook Air: Should You Buy? Reviews, Features, Deals and More",
+      "url": "https://www.macrumors.com/roundup/macbook-air/"
+    },
+    {
+      "n": 5,
+      "title": "Mac prices in 2026: every model Apple sells, from $699",
+      "url": "https://applescoop.org/story/mac-prices-2026-every-model-macbook-neo-air-pro-imac-mac-mini-studio"
+    },
+    {
+      "n": 6,
+      "title": "Amazon.com: Apple 2026 MacBook Air 13-inch Laptop with M5 ...",
+      "url": "https://www.amazon.com/Apple-2026-MacBook-13-inch-Laptop/dp/B0GR1JTFP8"
+    },
+    {
+      "n": 7,
+      "title": "M5 MacBook Air vs M4 MacBook Air: What’s actually changed?",
+      "url": "https://9to5mac.com/2026/03/03/m5-macbook-air-vs-m4-macbook-air-whats-actually-changed/"
+    },
+    {
+      "n": 8,
+      "title": "MacBook Air M5 vs M4 (2026): Should You Upgrade or Buy the ...",
+      "url": "https://www.theresmac.com/blog/MacBook-Air-M5-vs-M4-2026"
+    },
+    {
+      "n": 9,
+      "title": "MacBook Air M5 vs. MacBook Air M4: What's actually different?",
+      "url": "https://www.tomsguide.com/computing/macbooks/macbook-air-m5-vs-macbook-air-m4-the-5-biggest-upgrades"
+    },
+    {
+      "n": 10,
+      "title": "MacBook Air M5 vs M4: Is the Upgrade Worth It? (2026)",
+      "url": "https://ifeeltech.com/blog/macbook-air-m5-vs-m4-upgrade-guide"
+    },
+    {
+      "n": 11,
+      "title": "Apple MacBook Air 13-Inch (2026, M5) Review: A Familiar ...",
+      "url": "https://www.pcmag.com/reviews/apple-macbook-air-13-inch-2026-m5"
+    },
+    {
+      "n": 12,
+      "title": "MacBook Air M5 vs M4: What’s Different in 2026?",
+      "url": "https://www.laptopoutlet.co.uk/blog/macbook-air-m5-vs-m4-2026.html"
+    },
+    {
+      "n": 13,
+      "title": "Apple Has Raised Prices on 14 Products, Including MacBooks ...",
+      "url": "https://www.macrumors.com/2026/06/29/apple-raised-prices-on-14-products/"
+    },
+    {
+      "n": 14,
+      "title": "All June 2026 Apple Price Hikes: EveryMac.com",
+      "url": "https://everymac.com/systems/by_shipping/june-2026-apple-price-hike.html"
+    },
+    {
+      "n": 15,
+      "title": "Mac Prices Went Up June 2026: What Changed and What to Buy",
+      "url": "https://www.jdhodges.com/blog/mac-price-increase-june-2026/"
+    },
+    {
+      "n": 16,
+      "title": "Your Next iPad and Mac Are Going to Cost More. Here's Every ...",
+      "url": "https://www.cnet.com/tech/mobile/apple-price-increase-june-2026-ipad-mac-neo-news/"
+    },
+    {
+      "n": 17,
+      "title": "Apple and Microsoft are raising their prices by hundreds of ...",
+      "url": "https://www.cbsnews.com/news/apple-price-hikes-macbook-ipad-2026/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 138.37618100643158,
+  "question_id": "macbook-air",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 3,
+    "completeness": 4,
+    "sourcing": 4,
+    "clarity": 4,
+    "critical_errors": [
+      "Lists the 12MP Center Stage camera with Desk View as an M5 upgrade that 'replaced the 1080p sensor'. The M4 MacBook Air already had this camera, so this is not new on the M5.",
+      "Lists 'up to 18 hours of video' battery life under the upgrades. The M4 Air was already rated the same, so this presents an unchanged spec as an upgrade.",
+      "Gives $1,199 as the 13-inch education price after the June 25 price rise, a figure the verified facts do not cover. It also gives no post-rise education price for the 15-inch, so the education pricing is unclear and partly unsupported."
+    ],
+    "trustworthy": false,
+    "verdict": "The lineup, the current $1,299/$1,499 prices, the June 2026 price rise and the main upgrades (512GB base storage, the N1 chip with Wi-Fi 7 and Bluetooth 6, and up to 4× AI performance) are correct, but the answer presents the camera and battery as new on the M5 when the M4 already had them, so the upgrade list cannot be trusted without re-checking."
+  }
+}

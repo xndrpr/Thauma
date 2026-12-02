@@ -1,0 +1,35 @@
+{
+  "answer": "It didn’t. Swift is not discontinued; Apple still develops and open-sources it, and it remains Apple’s main language for iOS, macOS, watchOS, tvOS, and related platforms. If you saw a claim that Swift was “discontinued,” it likely confuses it with a different language, a deprecated feature, or a specific project/tool.",
+  "effort": "off",
+  "first_text_s": 7.056984066963196,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": false,
+    "temperature": 0.3
+  },
+  "search": true,
+  "searches": [],
+  "sources": [],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 8.864883065223694,
+  "question_id": "swift-discontinued",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 5,
+    "completeness": 3,
+    "sourcing": 1,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer correctly rejects the false premise and accurately says Apple still develops and open-sources Swift as its main language for its platforms; it cites no sources and could have mentioned the current release (Swift 6.4, September 2026)."
+  }
+}

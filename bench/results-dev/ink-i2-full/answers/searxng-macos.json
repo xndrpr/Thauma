@@ -1,0 +1,134 @@
+{
+  "answer": "Short answer: install SearXNG as a normal Python app (venv + `pip install`) on your Mac, and enable the `json` format in `settings.yml` under `search:`. SearXNG’s own docs recommend a container or uWSGI-based setup, but on macOS the simple no-Docker route is to run it from a virtualenv.\n\n**1. Install dependencies**\n- Install Homebrew if you don’t have it, then `brew install python` (or install Python from python.org). Xcode Command Line Tools are also needed for compiling some dependencies.\n- Clone the repo: `git clone https://github.com/searxng/searxng`\n- Create a virtualenv and install SearXNG into it:\n```bash\npython3 -m venv searx-pyenv\nsource searx-pyenv/bin/activate\npip install -U pip setuptools wheel\npip install -U pyyaml msgspec typing-extensions pybind11\ncd searxng\npip install --use-pep517 --no-build-isolation -e .\n```\nThis mirrors the “Step by step installation” in the official docs, which you can adapt for macOS by skipping the systemd/uWSGI-service parts.\n\n**2. Create the config**\nCreate a `settings.yml` (e.g. `~/searxng-config/settings.yml`) with at least:\n```yaml\nuse_default_settings: true\ngeneral:\n  instance_name: \"SearXNG\"\n  debug: false\nserver:\n  secret_key: \"some-long-random-string\"\nsearch:\n  formats: [html, json]   # lowercase; remove json to deny it\n```\nNotes:\n- `search:` is the section that controls output formats; requesting an unset format returns a 403 Forbidden.\n- `server: secret_key` is required — set a real random value, not the placeholder.\n- You can also set `server: base_url` if you want correct inbound links.\n\nPoint the app at it via `SEARXNG_SETTINGS_PATH=/path/to/settings.yml` (the same env var the docs use), and run the app. The docs’ production route is uWSGI (`uwsgi --ini searxng.ini` with `module = searx.webapp`), but on macOS a venv + the app’s own dev runner is the common lightweight option; if you want uWSGI, `brew install uwsgi` and a small ini pointing at your venv and `searx.webapp` works.\n\n**3. Enable and use the JSON API**\n- With `formats: [html, json]` in `settings.yml`, hit the API like:\n```bash\ncurl 'http://127.0.0.1:8888/search?q=searxng&format=json'\n```\n- Supported formats are `json`, `csv`, `rss` (plus `html`), all lowercase in the `search:` section. Many public instances disable these; your local instance won’t.\n- Note that `/` and `/search` both accept GET and POST; GET expects query params, POST expects form data.\n\n**Caveats / things I couldn’t verify**\n- SearXNG doesn’t ship an official macOS-specific installer; the docs assume Linux (uWSGI/systemd), so macOS setup is “adapted from the Linux steps,” and you may need to tweak paths/permissions.\n- I could not verify a specific “run it directly” command for the dev runner from the docs I read; the reliable documented entry point is the uWSGI `searx.webapp` module. If the direct runner doesn’t work on your machine, the uWSGI route is the documented one.\n- Public instances commonly disable the JSON format, so if you ever use a public instance (rather than your local one), `format=json` may return 403.\n\nSources: [SearXNG search API docs](https://docs.searxng.org/dev/search_api.html), [SearXNG step-by-step installation docs](https://docs.searxng.org/admin/installation-searxng.html), [SearXNG uWSGI docs](https://docs.searxng.org/admin/installation-uwsgi.html).",
+  "effort": "off",
+  "first_text_s": 85.99865400791168,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG enable JSON API settings json format macOS install without Docker",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG macOS install without Docker uwsgi Homebrew",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG macOS run brew install python without docker",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Search API - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 2,
+      "title": "Can not get json format using API from a docker container #4470",
+      "url": "https://github.com/searxng/searxng/discussions/4470"
+    },
+    {
+      "n": 3,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 4,
+      "title": "JSON Engine - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/dev/engines/json_engine.html"
+    },
+    {
+      "n": 5,
+      "title": "SearXNG - Open WebUI",
+      "url": "https://docs.openwebui.com/features/chat-conversations/web-search/providers/searxng/"
+    },
+    {
+      "n": 6,
+      "title": "Revisions · SearXNG local setup with JSON API — config ...",
+      "url": "https://gist.github.com/syntaxhacker/8c27f168d609cc690983fa4c26e3dd47/revisions?source=1"
+    },
+    {
+      "n": 7,
+      "title": "uWSGI - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/installation-uwsgi.html"
+    },
+    {
+      "n": 8,
+      "title": "SearXNG works from terminal but not as an uWSGI daemon #3052",
+      "url": "https://github.com/searxng/searxng/discussions/3052"
+    },
+    {
+      "n": 9,
+      "title": "Installation - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/installation"
+    },
+    {
+      "n": 10,
+      "title": "Installation container — SearXNG Documentation",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 11,
+      "title": "Installation - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/admin/installation.html"
+    },
+    {
+      "n": 12,
+      "title": "Brew Install Python · Mac Install Guide · 2026",
+      "url": "https://mac.install.guide/python/brew"
+    },
+    {
+      "n": 13,
+      "title": "How to make macOS use the Python interpreter installed by ...",
+      "url": "https://stackoverflow.com/questions/18419500/how-to-make-macos-use-the-python-interpreter-installed-by-homebrew"
+    },
+    {
+      "n": 14,
+      "title": "How can I install a previous version of Python 3 in macOS using ...",
+      "url": "https://stackoverflow.com/questions/51125013/how-can-i-install-a-previous-version-of-python-3-in-macos-using-homebrew"
+    },
+    {
+      "n": 15,
+      "title": "How do you install Python without Homebrew on a Mac? - Quora",
+      "url": "https://www.quora.com/How-do-you-install-Python-without-Homebrew-on-a-Mac"
+    },
+    {
+      "n": 16,
+      "title": "How to Install Python on Mac (macOS) in 2026 - Python Guides",
+      "url": "https://pythonguides.com/install-python-on-mac/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 108.14061295986176,
+  "question_id": "searxng-macos",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "Never gives the command that actually starts the server (`python -m searx.webapp` with SEARXNG_SETTINGS_PATH set) and wrongly says the direct runner is undocumented. It points readers to uWSGI instead, so the core 'run it' step is missing or misleading.",
+      "The suggested uWSGI route gives no working ini: no http socket or port, no venv path, no chdir. Readers would not end up with the server on 127.0.0.1:8888, which is what the curl example assumes."
+    ],
+    "trustworthy": false,
+    "verdict": "The install commands and the settings.yml/JSON-format guidance are correct and current, but the answer leaves out the documented `python -m searx.webapp` launch step and offers only a vague uWSGI alternative, so a reader can't get a working instance without checking elsewhere."
+  }
+}

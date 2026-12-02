@@ -1,0 +1,98 @@
+{
+  "answer": "## Most Recent Stable Release of Ollama: **v0.40.18** (November 24, 2026)\n\nAs of today (December 1, 2026), the latest **stable** release of Ollama is **v0.40.18**. Newer versions (v0.40.19 and v0.40.20) exist only as release candidates (RC), not stable releases yet. [1][11]\n\n### Key Changes in v0.40.18\n\n- **Faster `inkling-2-mini` on Apple Silicon** — The release focuses heavily on performance improvements for the `inkling-2-mini` model (a 26B-parameter model from Thinking Machines, added in v0.40.17). Specifically, it adds optimized Metal kernels for faster **decode**, **prefill**, and **speculative draft rounds** on Apple Silicon GPUs. These include short BF16 products, deduplicated expert gathers with fused SwiGLU, fused loop controllers, and an 8-bit draft proposer with a 4-bit vocabulary head. [1][7]\n\n- **Inkling residual mixing fused on Metal** — The `mlx` runner now fuses Inkling's residual mixing operations on the GPU. [1]\n\n- **Shared model setup across architectures** — The `mlxrunner` now shares tensor helpers and model setup logic across different architectures, reducing code duplication. [1]\n\n- **llama.cpp updated to build b12651** — The bundled `llama.cpp` backend was bumped to a newer build. [1]\n\n- **JetPack 5 support dropped** — Ollama removed support for NVIDIA Jetson boards running JetPack 5. (JetPack 6 support remains, as indicated by the `ollama-linux-arm64-jetpack6.tar.zst` artifact.) [1]\n\n### Recent Context (v0.40.17 → v0.40.18)\n\nFor broader context, the preceding release **v0.40.17** (Nov 10) introduced `inkling-2-mini` itself, added concurrent request serving on Apple Silicon, fixed Vulkan/iGPU memory allocation bugs, and improved `ollama launch claude` agent integration. v0.40.18 is essentially a performance follow-up polishing the Inkling experience on Metal. [11]\n\n> **Note:** v0.40.19-rc0 and v0.40.20-rc0 have been published as release candidates but have not yet been promoted to stable. [1][7]",
+  "first_text_s": 50.96572995185852,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release changelog 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Ollama most recent version release notes",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "ollamaherd.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 3,
+      "title": "Ollama v0.32.15 Release Notes & Changelog",
+      "url": "https://changelogs.us/ollama/updates/v0.32.15/"
+    },
+    {
+      "n": 4,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Release Notes & Changelog · November 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 6,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 7,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 8,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 9,
+      "title": "Ollama Release Notes & Changelog · November 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 10,
+      "title": "Ollama Latest Version & Release History (2026)",
+      "url": "https://modeldrops.com/tools/ollama/"
+    },
+    {
+      "n": 11,
+      "title": "ollamaherd.com",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 12,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1297,
+  "total_s": 65.34541690349579,
+  "question_id": "ollama-release",
+  "contestant": "qwen3.8:27b (old search)",
+  "kind": "ollama"
+}

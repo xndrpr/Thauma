@@ -1,0 +1,76 @@
+{
+  "question_id": "nspanel-keyboard",
+  "mapping": {
+    "A": "qwen3.8:27b",
+    "B": "muse-glimmer:30b-mlx",
+    "C": "claude-opus",
+    "D": "inkling-2-mini (old search)",
+    "E": "qwen3.8:27b (old search)"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 3,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "The code does not compile. `contentView = contentView` assigns to the init parameter, which is a let constant, so it never sets the window property; it needs `self.contentView = contentView`. The NSPanel subclass also defines a designated init but leaves out the required `init?(coder:)`.",
+        "It presents 'nonactivatingPanel is respected only for windows with a title bar' as Apple's documentation and tells readers to keep `.titled`. That sentence appears to come from a different style-mask entry, and borderless non-activating panels that override `canBecomeKey` work in practice.",
+        "Setting `hidesOnDeactivate = true` and `canBecomeMain = true` is questionable for a panel whose app is never active."
+      ],
+      "trustworthy": false,
+      "verdict": "Covers every key piece (nonactivatingPanel, canBecomeKey, orderFrontRegardless/makeKey, floating level, becomesKeyOnlyIfNeeded) with good gotchas and sources, but the sample code does not compile and one documentation caveat is misattributed."
+    },
+    "B": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 3,
+      "critical_errors": [
+        "The quote attributed to Apple's nonactivatingPanel docs ('respected only for windows with a title bar... opts in to layer-backing') appears to splice text from other style-mask entries.",
+        "It says isFloatingPanel/becomesKeyOnlyIfNeeded let the panel receive events while another window runs modally. That is `worksWhenModal`.",
+        "It never mentions overriding `canBecomeKey`. That is fine for its titled panel, but a borderless panel built the same way would not get key input."
+      ],
+      "trustworthy": false,
+      "verdict": "The core recipe is correct and well sourced, with valid Swift and Obj-C, but there is a misattributed quote, a wrong modal claim, and canBecomeKey is missing."
+    },
+    "C": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 1,
+      "clarity": 5,
+      "critical_errors": [
+        "The subclass defines a designated init without the required `init?(coder:)`, so it fails to compile as written."
+      ],
+      "trustworthy": false,
+      "verdict": "The most practical and correct answer: it sets the mask at init, overrides canBecomeKey, explicitly warns against NSApp.activate, and shows how to handle ⌘-shortcuts. However, it cites no sources and has a small compile issue."
+    },
+    "D": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [
+        "The snippet uses `[.borderless, .nonactivatingPanel]` without overriding canBecomeKey. A borderless panel cannot become key by default, so the panel will not receive keyboard input.",
+        "`canBecomeKey = true` is not valid. The property is read-only, so it has to be overridden in a subclass.",
+        "'Panels float by default' is false. NSPanel's isFloatingPanel defaults to false."
+      ],
+      "trustworthy": false,
+      "verdict": "It identifies the right style mask, but the code as given does not achieve the goal, and the canBecomeKey advice is invalid Swift."
+    },
+    "E": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "It says hidesOnDeactivate controls whether the panel receives events while another window runs modally. That is `worksWhenModal`.",
+        "The claim that NSApp.isActive reads true while the panel is key is unverified, and the snippet uses Obj-C-style `NSWorkspace.sharedWorkspace` in a Swift context."
+      ],
+      "trustworthy": false,
+      "verdict": "A solid, valid recipe (subclass, canBecomeKey override, titled + nonactivatingPanel, floating level, makeKeyAndOrderFront), but the nuance section contains errors and its citations are thin."
+    }
+  },
+  "verified_facts": "Checked against Apple's AppKit documentation from memory; no web searches were run, so these points are not freshly re-checked. Apple documents NSNonactivatingPanelMask / .nonactivatingPanel as letting a panel receive keyboard input without activating the owning app, valid only for NSPanel and its subclasses. Changing the style mask after init doesn't reliably apply the flag (philz.blog). A borderless panel needs `canBecomeKey` overridden, because it is a read-only property. The correct recipe is an NSPanel subclass with .nonactivatingPanel set at init, `override var canBecomeKey: Bool { true }`, a floating level, presentation with makeKey/orderFrontRegardless (or makeKeyAndOrderFront), optionally becomesKeyOnlyIfNeeded, and never calling NSApp.activate.",
+  "judge_cost_usd": 0.2452395
+}

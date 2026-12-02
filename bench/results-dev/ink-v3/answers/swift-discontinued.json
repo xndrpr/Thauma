@@ -1,0 +1,32 @@
+{
+  "answer": "It didn’t. Apple did not discontinue Swift; Swift is still actively developed and used, and it’s open source. If you saw “discontinued,” you may be thinking of a specific version, platform, or project—or a third-party library/toolchain rather than the language itself.",
+  "effort": "off",
+  "first_text_s": 17.70056903362274,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [],
+  "sources": [],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 23.48421800136566,
+  "question_id": "swift-discontinued",
+  "grade": {
+    "accuracy": 5,
+    "completeness": 3,
+    "sourcing": 1,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer correctly and clearly rejects the false premise and says Swift is still actively developed and open source, but it cites no sources and leaves out current details such as Swift 6.4 (released 15 September 2026) and WWDC26's 'What's new in Swift'."
+  }
+}

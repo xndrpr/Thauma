@@ -1,0 +1,9 @@
+{
+  "model": "combo-inkling+check-gemma4",
+  "name": "combo-inkling+check-gemma4",
+  "think": false,
+  "provider": "combo",
+  "run_seconds": 742.54805560112,
+  "simulated": true,
+  "note": "inkling-2-mini-latest answers; gemma4-26b checks first; 26 answers changed; median check 0.35s"
+}

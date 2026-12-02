@@ -1,0 +1,137 @@
+{
+  "answer": "# Бесплатные альтернативы Notion для личной базы знаний в 2026 году\n\nСразу уточню: в 2026 году бесплатных инструментов для личной базы знаний (PKM) стало заметно больше, и многие из них — локальные, open-source и без подписки. Ниже — реально проверенные в обзорах 2026 года варианты, сгруппированные по подходам.\n\n## Лучшие для «второго мозга» / связанных заметок (local-first)\n\n- **Obsidian** — самый сильный бесплатный вариант для личной базы знаний. Полностью бесплатно для личного использования: все заметки — обычные Markdown-файлы на вашем устройстве, без аккаунта, без лимитов. Связи через `[[wikilinks]]`, граф, 1800+ плагинов, Canvas для визуального мышления. Минусы: нет встроенной collaboration, есть кривая обучения (Markdown, плагины), синхронизация между устройствами — платная (Sync $5/мес) или ручная через Syncthing/iCloud/Dropbox. [1][7]\n- **Logseq** — open-source (AGPL-3.0) «outliner»: заметки как вложенные буллеты с двунаправленными ссылками, дневником по умолчанию и графом. Данные — Markdown-файлы, портативны, есть встроенный Git, Syncthing, iCloud. 45k+ звёзд на GitHub. Для больших графов может проседать по производительности. [9][10][11]\n- **Joplin** — «блокнот» из Markdown-документов с тегами, поиском и шифрованием. Лучшая история E2EE-синхронизации (Joplin Cloud, self-hosted server, WebDAV, Nextcloud, OneDrive). Открытый код, надёжный, для длинных заметок и документации. [11][12]\n- **Trilium Notes** — иерархический редактор для больших персональных баз знаний: глубокая структура дерева, скриптинг/автоматизация, шифрование, self-hosting через Docker. Открытый код (AGPL-3.0), 38k+ звёзд. Кривая обучения покруче, ориентирован на «старшую» базу заметок. [9][10]\n\n## «Notion-клоны» (блок-редактор + базы данных)\n\n- **AppFlowy** — open-source клон Notion без облачной зависимости: редактор, базы данных, kanban, выбор AI-модели; всё локально, cloud-sync — опционально платный. [1][7]\n- **AFFiNE** — open-source, local-first, объединяет документы и whiteboards/canvas. Хорош для тех, кто хочет «Notion-стиль», но без потери контроля над данными. [2]\n- **Anytype** — приватная база знаний на блоках (blocks/types) с E2E-шифрованием и P2P-синхронизацией; локально — безлимитно, удалённый sync — 100 МБ бесплатно. [1][7]\n\n## Простые / лёгкие варианты\n\n- **HackMD** — быстрый редактор Markdown с real-time collaboration, популярен у разработчиков; для перманентного сохранения нужен бесплатный аккаунт, AI нет. [8]\n- **Notion (бесплатный тариф)** — если не нужны AI и большие файлы, бесплатный план всё ещё приличен для личного использования (бесконечные страницы, шаблоны); лимиты: история блоков 7 дней, загрузка до 5 МБ, AI платный. [8]\n\n## Что выбрать (коротко)\n\n| Нужно | Инструмент |\n|---|---|\n| Локальная база знаний, владение данными, максимальный контроль | **Obsidian** или **Logseq** |\n| Длинные заметки + надёжная E2EE-синхронизация | **Joplin** |\n| Огромная структурированная база, скрипты | **Trilium Notes** |\n| Блоки + базы данных в стиле Notion, open-source | **AppFlowy** / **AFFiNE** / **Anytype** |\n| Просто быстро написать и поделиться | **HackMD** |\n\n**Главный тренд 2026 года:** почти все сильные бесплатные варианты — local-first и с открытым кодом (Obsidian, Logseq, Joplin, Trilium, AppFlowy, AFFiNE, Anytype). Главный компромисс — **синхронизация между устройствами**: в бесплатном виде это либо ручная настройка (Syncthing/iCloud/Git), либо платная добавка. Для collaboration-сценариев и AI эти инструменты слабее, но для личной базы знаний они подходят лучше, чем бесплатный Notion. [1][11]\n\nОговорка: рейтинги из агрегаторов (saasprobe, buildin, builder.io) — вторичные источники; цены и лимиты проверяйте на официальных страницах, так как они быстро меняются.\n\nХотите, могу углубиться в один из инструментов (например, как настроить Obsidian или Joplin под конкретный сценарий) — скажите, какой вам ближе.",
+  "effort": "off",
+  "first_text_s": 264.98640501499176,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives personal knowledge base 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Notion alternatives free knowledge management 2026 Obsidian Joplin",
+      "state": "failed(\"The search returned no results.\")"
+    },
+    {
+      "fetch": true,
+      "query": "saasprobe.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "rewritepal.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Logseq Joplin Freeplane Trilium personal knowledge base free 2026",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "10 Best Free Notion Alternatives in 2026 (Actually Tested)",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 2,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 3,
+      "title": "The 12 Best Notion Alternatives in 2026 - builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 4,
+      "title": "5 Best Free Notion Alternatives in 2026 (No Sign-Up…",
+      "url": "https://www.rewritepal.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 5,
+      "title": "8 Best Notion Alternatives for a Knowledge Base in 2026",
+      "url": "https://solvea.cx/blog/notion-alternatives-knowledge-base"
+    },
+    {
+      "n": 6,
+      "title": "12 Best Notion Alternatives in 2026 (Free & Paid, Tested)",
+      "url": "https://get-alfred.ai/blog/best-notion-alternatives"
+    },
+    {
+      "n": 7,
+      "title": "saasprobe.com",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 8,
+      "title": "rewritepal.com",
+      "url": "https://www.rewritepal.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 9,
+      "title": "Logseq vs Trilium Notes (2026): Which Open-Source One Should ...",
+      "url": "https://swaptosaas.com/vs/logseq-vs-trilium/"
+    },
+    {
+      "n": 10,
+      "title": "Logseq vs Trilium Notes: Self-Hosted Comparison (2026)",
+      "url": "https://selfhostindex.com/compare/logseq-vs-trilium/"
+    },
+    {
+      "n": 11,
+      "title": "Logseq LLM vs Joplin LLM: Local AI Setup Guide 2026",
+      "url": "https://www.promptquorum.com/power-local-llm/local-llm-with-logseq-and-joplin"
+    },
+    {
+      "n": 12,
+      "title": "Best Open-Source Note-Taking Apps (2026): 9 Picks",
+      "url": "https://toolradar.com/guides/best-open-source-note-taking-apps"
+    },
+    {
+      "n": 13,
+      "title": "Best Open Source Note-Taking Apps in 2026: 9 Compared",
+      "url": "https://www.opensourcealternatives.to/blog/best-open-source-note-taking-apps"
+    },
+    {
+      "n": 14,
+      "title": "Logseq vs Trilium Notes (2026): Which Is Better?",
+      "url": "https://osssoftware.org/compare/logseq-vs-trilium-notes/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 398.23159396648407,
+  "question_id": "notion-alternatives-ru",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 4,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "Obsidian appears in the list of open-source tools under 'Главный тренд 2026 года'. Obsidian is proprietary freeware and its code is not open.",
+      "Anytype is also listed as open-source. Its code is published under its own 'Any Source Available License', which is not an open-source licence.",
+      "Obsidian is described as free 'для личного использования', which suggests work use needs a paid licence. Since 20 Feb 2025 the commercial licence has been optional, so Obsidian is free for all uses, including work.",
+      "AppFlowy is said to have only paid cloud sync. It also has a free cloud plan (reported as unlimited pages, 5 GB and 2 members), so the claim is misleading.",
+      "The answer gives Anytype's free remote sync limit as exactly 100 MB, citing only an aggregator. The figure is unconfirmed: older official docs said 1 GB.",
+      "Logseq is described only as storing Markdown files. It does not mention the newer database (SQLite-based) version, which changes how portable the data is.",
+      "Obsidian Sync is given as $5/month with no mention that it costs about $4/month when billed annually."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer is in Russian and lists the right core tools (Obsidian, Logseq, Joplin, AppFlowy, AFFiNE, Anytype) with useful trade-offs, but it calls Obsidian and Anytype open-source, understates Obsidian's free licence and misstates AppFlowy's cloud pricing; it also leaves out Capacities and leans almost entirely on secondary aggregator sites, some cited twice and others never used."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "inkling-2-mini:latest",
+  "flags": "--prompt v5 --sources",
+  "qids": [
+    "notion-alternatives-ru",
+    "obsidian-todo",
+    "local-coding-models",
+    "macbook-air",
+    "nspanel-keyboard",
+    "search-privacy",
+    "searxng-macos"
+  ]
+}

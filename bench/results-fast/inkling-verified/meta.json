@@ -1,0 +1,16 @@
+{
+  "model": "inkling-2-mini:latest",
+  "name": "inkling-verified",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 3.6,
+  "run_seconds": 659.3,
+  "calls": 296,
+  "output_tokens": 25965,
+  "tokens_per_second": 49.2,
+  "median_call_seconds": 1.13,
+  "errors": 0,
+  "finished": "2026-12-02 01:23"
+}

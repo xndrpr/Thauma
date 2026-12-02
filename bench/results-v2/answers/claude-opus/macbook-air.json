@@ -1,0 +1,17 @@
+{
+  "model": "opus",
+  "state": "done",
+  "answer": "The current MacBook Air is the **M5 model**, sold in 13‑inch and 15‑inch sizes. US prices start at **$1,299 for the 13‑inch and $1,499 for the 15‑inch** [1][2][3].\n\n**Prices and lineup**\n- **The M5 Air launched on March 3, 2026** at $1,099 (13\") and $1,299 (15\"). That was already $100 more than the M4 models [4][5].\n- **Apple raised the price of both sizes by $200 on June 25, 2026.** It blamed higher memory costs. The MacBook Pro and MacBook Neo went up the same day [3][6].\n- **The base model** has a 10‑core CPU, an 8‑core GPU and 16GB of memory [1].\n- **Below and above the Air:** the cheapest Mac is the MacBook Neo at $699, and the base 14\" MacBook Pro starts at $1,999 [2][3].\n- **I couldn't confirm whether the older 13\" M4 Air is still for sale.** At the M5 launch, Apple kept it on sale at $999 [4]. I found nothing on what happened to it after the June price rise, so check Apple's store.\n- **Some prices are inconsistent.** One Macworld table lists a different price for a 15\" 1TB configuration than the $200 rise would give [7], and stores often discount these models.\n\n**Main upgrades over the M4 Air**\n- **M5 chip:** Apple says it handles AI model (LLM) prompts up to 4× faster than the M4 Air [4][5].\n- **Twice the base storage** at the March 2026 launch prices [4][5].\n- **Apple's N1 wireless chip:** adds Wi‑Fi 7 and Bluetooth 6, up from Wi‑Fi 6E and Bluetooth 5.3 [4].\n- **Faster SSD and a more powerful charger** [4][8].\n- **What didn't change:** the design, display and four colors are the same as the M4 model. There's no OLED screen and no thinner body [4][9].\n\nIn short, this is a chip, storage and wireless update in the same body as the M4. Since the June increase, it costs $300 more to start than the M4 Air did at its launch.\n\n**Sources**\n1. https://www.macrumors.com/roundup/macbook-air/\n2. https://applescoop.org/story/mac-prices-2026-every-model-macbook-neo-air-pro-imac-mac-mini-studio\n3. https://www.macrumors.com/2026/06/25/apple-just-increased-prices/\n4. https://www.engadget.com/computing/laptops/macbook-air-m5-vs-macbook-air-m4-whats-changed-beyond-the-apple-silicon-185256565.html\n5. https://9to5mac.com/2026/03/03/m5-macbook-air-vs-m4-macbook-air-whats-actually-changed/\n6. https://daringfireball.net/linked/2026/06/25/apple-raises-prices\n7. https://www.macworld.com/article/3134747/should-you-buy-macbook-air-now.html\n8. https://www.tomsguide.com/computing/macbooks/macbook-air-m5-vs-macbook-air-m4-the-5-biggest-upgrades\n9. https://gizmodo.com/m5-macbook-air-hands-on-all-of-the-changes-are-under-the-hood-2000729533",
+  "total_s": 37.33635187149048,
+  "cost_usd": 0.28924539999999993,
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "num_turns": 6,
+  "sources": [],
+  "searches": [],
+  "question_id": "macbook-air",
+  "contestant": "claude-opus",
+  "kind": "claude"
+}

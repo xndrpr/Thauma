@@ -1,0 +1,108 @@
+{
+  "answer": "Коротко: для личной базы знаний в 2026 году чаще всего берут Obsidian или Logseq, если важны локальные файлы и полная собственность; Anytype — если хочется “приватный аналог Notion” без управления файлами; AppFlowy — если нужен самый близкий к Notion интерфейс с таблицами/страницами. Для Teams/документов есть и другие, но для личной базы они вторичны.\n\n| Инструмент | Бесплатно | Для кого | Компромиссы |\n|---|---|---|---|\n| Obsidian | Core-приложение бесплатно для личного использования, офлайн, без аккаунта | Личная база знаний, исследователи, писатели, разработчики | Нет штатной совместной работы; базы данных — через плагины; официальный Sync ~$4/мес, Publish ~$8/мес; не open source, но данные — обычные Markdown-файлы |\n| Logseq | Бесплатно и open source | Мысль-поток, дневники, связанные заметки | Меньше плагинов/ polish, менее готовая совместная работа |\n| Anytype | Free personal plan, local-first, шифрование | Приватный “Notion” без облачного владения | Другая модель объектов, ~неделя на освоение; не OSI-лицензия; paid-тарифы для хранилища/совместной работы |\n| AppFlowy | Hosted Free plan (1 workspace до 2 участников, unlimited pages/blocks, 5 GB storage) + self-host | Близкий к Notion набор страниц/таблиц/board view | Меньше интеграций/шаблонов; self-host требует админ-работы |\n| AFFiNE | Free local/cloud Basic-варианты | Заметки + визуальные canvas/whiteboards | Licensing требует внимания; не полная замена Notion |\n| Capacities | Hosted free Basic plan | Объекты, типы записей, ссылки, личная база | Hosted, не самохостинг |\n| Joplin | Бесплатное приложение; опциональный платный cloud | Простые открытые блокноты, офлайн, много синков | Не богатая база данных; sharing зависит от настройки |\n| Docmost | Open-source self-hosted | Собственная self-hosted вики | Для личного использования избыточен; сервер/бэкапы/обновления — на вас |\n\nНесколько практических замечаний:\n- Если главный критерий — “личная база, которую я владею”, Obsidian или Logseq обычно сильнее: заметки остаются переносимыми файлами, а не строками у вендора. Obsidian — для wiki/графа/plugins; Logseq — для outliner/дневников [8][11].\n- Если нужен именно Notion-подобный опыт “pages + databases” и вы не хотите вручную хранить файлы, берите AppFlowy как первый кандидат; Anytype — если важнее приватность и шифрование, но готовы к другой логике объектов [7][11].\n- Не путайте с командными инструментами вроде ClickUp/Nuclino/Docmost: они полезны, но для личной базы знаний обычно тяжелее и менее чисты по дизайну [11].\n- Проверьте экспорт перед миграцией: страницы переносятся обычно легче, чем связи/формулы/кнопки/rollup/автоматизации; папка Markdown не равна работающей базе Notion [11].\n- Заметка: бесплатный план Notion для одного пользователя в 2026 ещё довольно велик — unlimited pages/blocks, а Plus/Business нужны для истории/загрузок/AI; поэтому смену стоит рассматривать, когда именно какой-то конкретный предел вас цепляет, а не “вообще” [8].\n\nЕсли коротко: начните с Obsidian (максимум контроля), Logseq (если любите дневники/граф), AppFlowy (если нужен Notion-like интерфейс), Anytype (если приватность и шифрование важнее удобства).",
+  "effort": "off",
+  "first_text_s": 86.72025692462921,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives personal knowledge base 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Notion alternatives 2026 free local markdown personal wiki",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "lynote.ai",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "The 8 Best Notion Alternatives in 2027 - Zapier",
+      "url": "https://zapier.com/blog/best-notion-alternatives/"
+    },
+    {
+      "n": 2,
+      "title": "10 best alternatives for Notion in 2026 | Plane blog",
+      "url": "https://plane.so/blog/10-best-notion-alternatives-in-2026"
+    },
+    {
+      "n": 3,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 4,
+      "title": "Is there any alternative to Notion or is it really the best one out there",
+      "url": "https://www.reddit.com/r/Notion/comments/1r3njwq/is_there_any_alternative_to_notion_or_is_it/"
+    },
+    {
+      "n": 5,
+      "title": "The 12 Best Notion Alternatives in 2026 - builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 6,
+      "title": "Best Notion alternatives in 2026 - Setapp",
+      "url": "https://setapp.com/lifestyle/notion-alternatives"
+    },
+    {
+      "n": 7,
+      "title": "Notion Alternatives in 2026: Privacy-First and Local Options",
+      "url": "https://ertiqah.com/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 8,
+      "title": "Notion Alternatives for Personal Use in 2026 - doitify.com",
+      "url": "https://doitify.com/planning/best-notion-alternatives-for-personal-use/"
+    },
+    {
+      "n": 9,
+      "title": "Notion alternatives: Free 2026 guide for teams & privacy",
+      "url": "https://runfreetools.com/blog/best-notion-alternatives"
+    },
+    {
+      "n": 10,
+      "title": "Best Notion Alternatives 2026: Free and Open-Source Picks",
+      "url": "https://lynote.ai/blog/free-notion-alternatives"
+    },
+    {
+      "n": 11,
+      "title": "lynote.ai",
+      "url": "https://lynote.ai/blog/free-notion-alternatives"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 117.95255994796753,
+  "question_id": "notion-alternatives-ru",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 2,
+    "clarity": 3,
+    "critical_errors": [
+      "Obsidian is described as free 'для личного использования', which understates its terms. Since 20 Feb 2025 the commercial license is optional, so Obsidian is free for all uses, including work. The Sync price (~$4/month) is correct only for annual billing; monthly billing is $5."
+    ],
+    "trustworthy": true,
+    "verdict": "The answer lists the right free tools (Obsidian, Logseq, Anytype, AppFlowy, AFFiNE, Capacities, Joplin) with mostly accurate local-first and pricing notes. It understates Obsidian's free-use terms, relies on third-party blogs with sparse and duplicated citations ([10] and [11] are the same page), and mixes English into the Russian text."
+  }
+}

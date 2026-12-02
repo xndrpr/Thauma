@@ -1,0 +1,18 @@
+{
+  "model": "inkling-2-mini:latest",
+  "flags": "--prompt v4 --sources",
+  "qids": [
+    "obsidian-todo",
+    "ollama-release",
+    "searxng-macos",
+    "search-privacy",
+    "nspanel-keyboard",
+    "f1-2025",
+    "swift-discontinued",
+    "fasting-longevity",
+    "local-coding-models",
+    "notion-alternatives-ru",
+    "macbook-air",
+    "liquid-glass"
+  ]
+}

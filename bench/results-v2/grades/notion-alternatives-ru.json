@@ -1,0 +1,59 @@
+{
+  "question_id": "notion-alternatives-ru",
+  "mapping": {
+    "A": "qwen3.8:27b",
+    "B": "claude-opus",
+    "C": "qwen3.8:27b (old search)",
+    "D": "inkling-2-mini (old search)"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Says commercial use of Obsidian needs a ~$50/year license. That requirement was dropped on 20 Feb 2025, and Obsidian is now free for all uses.",
+        "Lists Craft and Slite under 'Российские аналоги', but neither is Russian.",
+        "Implies that AppFlowy charges for sync. Its free cloud plan already includes sync (about 5 GB, up to 2 members)."
+      ],
+      "trustworthy": false,
+      "verdict": "A solid, well-organized list with useful context for Russia, but the Obsidian licensing claim is out of date and the Russian section is muddled; it also leans on a vendor blog (Weeek) and leaves out Joplin."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "The most accurate answer. It correctly says Obsidian has been free for work since February 2025, gives sensible pricing notes and warns about vendor-written reviews, but it gives fewer details on free-tier limits (Anytype, AppFlowy) and says nothing about Notion's availability in Russia."
+    },
+    "C": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Gives Notion AI as a $10/user/month add-on. The add-on was dropped in 2025, and AI is now bundled into the Business plan.",
+        "Says Coda is 'unlimited for personal use', but Coda's free plan has limits on document size.",
+        "Calls AppFlowy a 'quick notes + tasks + calendar' tool, which is a questionable recommendation."
+      ],
+      "trustworthy": false,
+      "verdict": "Detailed and well structured, with mostly correct AppFlowy and Anytype limits, but it has outdated claims about Notion and Coda and no inline citations."
+    },
+    "D": {
+      "accuracy": 3,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [
+        "Says commercial use of Obsidian needs a ~$50/user/year license. The license has been optional since February 2025."
+      ],
+      "trustworthy": false,
+      "verdict": "The most complete answer: it covers all six expected tools plus Joplin, compares them well and has good citations, but it repeats the outdated Obsidian commercial-license claim."
+    }
+  },
+  "verified_facts": "Obsidian's own blog and license page confirm that the commercial license became optional on 20 Feb 2025, so Obsidian is free for all uses. Sync costs about $4/month billed annually or $5/month billed monthly. Third-party pricing sites say AppFlowy's free cloud plan gives unlimited pages, 5 GB and 2 members; I couldn't reach AppFlowy's official pricing page to confirm. Anytype's free remote backup is given as 100 MB on third-party sites, while older Anytype docs said 1 GB, so the current figure is unconfirmed. The core correct answer is Obsidian, Logseq, Anytype, AppFlowy, AFFiNE, Joplin and Capacities, all with free local or personal use.",
+  "judge_cost_usd": 0.34151929999999997
+}

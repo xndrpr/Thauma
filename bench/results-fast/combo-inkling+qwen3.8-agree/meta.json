@@ -1,0 +1,10 @@
+{
+  "model": "combo-inkling+qwen3.8-agree",
+  "name": "combo-inkling+qwen3.8-agree",
+  "think": false,
+  "provider": "combo",
+  "tokens_per_second": null,
+  "run_seconds": 1193.5,
+  "simulated": true,
+  "note": "inkling-2-mini-latest answers, qwen3.8-27b checks (agree); 24 answers changed"
+}

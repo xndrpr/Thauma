@@ -1,0 +1,119 @@
+{
+  "answer": "Short version: Brave is the best free private default (independent index, but it keeps de-identified query data), DuckDuckGo is the most polished free consumer option but leans on Microsoft Bing for results, and Kagi is the best *paid*, ad-free experience with strong result control but a smaller index, paid account (so not anonymous), and a price that adds up. None of them remove the personal data brokers already publish about you.\n\nPrivacy\n\n- Brave Search: runs its own web index (plus an opt-in \"Web Discovery Project\" from users) rather than renting Google/Bing results [2][4]. Its policy says it deletes IP addresses within seconds and keeps de-identified query data, including the query text — i.e., it is not zero-log [4]. It is free (ad-free Premium at $3/month or $29.99/year) and has no Microsoft advertising ties [1][4]. Note: Brave Browser users can contribute anonymized visit data via WDP, opt-in only [4].\n- DuckDuckGo: free, easy default, stores no personal profile; per policy, no search history or tracking cookies, IP used temporarily, queries kept only anonymously [2]. Ads are context-based (from the page you're viewing, not who you are), and ad clicks go through Microsoft's ad network, which DuckDuckGo says has committed not to tie them to a profile [2]. Caveat: most links/images come from Microsoft Bing, and the Microsoft advertising relationship has drawn sustained criticism [1][2][4]. Measured by one independent test (Nov 2026): 0 cookies and no third parties on the homepage/search, with DuckDuckGo's own usage pixels [2].\n- Kagi: paid ($5 Starter/300 searches, $10 Professional unlimited, $25 Ultimate; 100-search trial; ~10% annual discount). No ads, no user profiling, results ranked on relevance and your own preferences rather than advertisers [1][7][8]. It does not log queries to a user profile by default and does not sell data, but because you hold a paid account tied to payment info, it is not anonymous the way an unauthenticated search is — Kagi could in principle link queries to you if legally compelled [7]. Measured (Nov 2026): 0 cookies on the homepage, Cloudflare bot check, search requires an account [2].\n\nSearch quality\n\n- Brave: strong for most people; independent index means results are not inherited from Google/Bing spam or ranking quirks. Independent comparisons call it the best overall private pick for its own index [1][4]. Weakness: it is not Google; some local/very recent results favor Google.\n- DuckDuckGo: works well for everyday searches for well-known topics, products, major-media news; falls short on recent/niche content, small sites, and technical documentation from less-known projects, because results depend heavily on Bing [2].\n- Kagi: ad-free, no sponsored links pushing organic results down, custom lenses (forums, academic, custom domain whitelists), and per-domain rank/pin/block controls — the features most users cite as why they stick with it [1][7]. Blends its own crawler with several commercial APIs; good for technical/academic/research queries where first pages are SEO spam. Weaknesses: smaller index in some verticals, so obscure/hyperlocal queries can still favor Google or Startpage; no native mobile browser; and the Starter 300-search cap is tight for daily users [2][7][8]. AI features (Assistant, Research mode, Universal Summarizer) are optional; premium models and Research mode are Ultimate-only, and Assistant runs on a monthly dollar allowance [7][8]. One review found it strongest for judgement-heavy queries (checking errors, comparing documents, filtering SEO pages) and weaker where conversational cited answers are needed — Perplexity-style tools still win there [6].\n\nCaveats and bottom line\n\n- These are mostly vendor claims plus secondary reviews; none of these companies has an independent audit of its logging behavior, so treat \"no tracking\" as a promise, not a verified fact [2][4][5].\n- If you search heavily and want ad-free, controllable results, Kagi is worth $10–25/month; if you want privacy free, Brave Search is the best default (independent index, no Microsoft ties), with DuckDuckGo a close, very polished free option if you accept Bing-sourced results and Microsoft ad handling [1][4].\n- None of these engines deletes the people-search profiles and data already published about you — that's a separate problem that a search engine cannot fix [1][7].\n\nSources: [1] PrivacyOn (Nov 2026), [2] PrivacyGear search-engine comparison (Nov 2026, incl. measured cookie tests), [4] Vucense private-search comparison (Nov 2026), [6] Kagi review 2026 (perplexityaimagazine.com), [7] PrivacyOn \"Is Kagi Worth It in 2026\" (Oct 2026), [8] Kagi review (academy.techpresso.co, Oct 2026).",
+  "effort": "off",
+  "first_text_s": 145.31287705898285,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Kagi Brave Search DuckDuckGo privacy comparison search quality",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Kagi search quality independent review 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "breachexpress.com",
+      "state": "failed(\"Couldn\\'t read breachexpress.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "vucense.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Private Search Engines 2026: Brave vs Startpage vs Kagi",
+      "url": "https://www.privacyon.com/blog/best-privacy-search-engines-of-2026"
+    },
+    {
+      "n": 2,
+      "title": "Search engine comparison: DuckDuckGo vs Startpage vs Brave ...",
+      "url": "https://privacygear.nl/en/reviews/search-engine-comparison/"
+    },
+    {
+      "n": 3,
+      "title": "DuckDuckGo vs Kagi vs Brave Search: Privacy Search Engines ...",
+      "url": "https://breachexpress.com/articles/duckduckgo-vs-kagi-vs-brave-search"
+    },
+    {
+      "n": 4,
+      "title": "Best Private Search Engines 2026: Free and Paid Compared",
+      "url": "https://vucense.com/comparisons-alternatives/best-alternatives/best-private-search-engines-2026/"
+    },
+    {
+      "n": 5,
+      "title": "Best Private Search Engines 2026: Kagi, DuckDuckGo, Brave",
+      "url": "https://vucense.com/privacy-sovereignty/digital-independence/best-private-search-engines-2026-kagi-duckduckgo-brave/"
+    },
+    {
+      "n": 6,
+      "title": "Kagi Search Review 2026: Pay or Skip? - perplexityaimagazine.com",
+      "url": "https://perplexityaimagazine.com/ai-tools/kagi-search-review-2026/"
+    },
+    {
+      "n": 7,
+      "title": "Is Kagi Worth It in 2026? $5-$25/mo Honest Verdict",
+      "url": "https://www.privacyon.com/blog/is-kagi-worth-it-in-2026"
+    },
+    {
+      "n": 8,
+      "title": "Is Kagi Worth It in 2026? Honest Review and Pricing",
+      "url": "https://academy.techpresso.co/reviews/is-kagi-worth-it"
+    },
+    {
+      "n": 9,
+      "title": "Kagi Review 2026: Is a Paid Search Engine Still Worth It?",
+      "url": "https://aiindigo.com/blog/kagi-review-2026-is-a-paid-search-engine-still-worth-it"
+    },
+    {
+      "n": 10,
+      "title": "Kagi Search Review 2026: Is It Worth Paying For? - flaru.in",
+      "url": "https://flaru.in/kagi-search-review/"
+    },
+    {
+      "n": 11,
+      "title": "Kagi Review 2026: Pricing, Pros, Cons and Alternatives",
+      "url": "https://aipresso.com/reviews/kagi-review"
+    },
+    {
+      "n": 12,
+      "title": "vucense.com",
+      "url": "https://vucense.com/comparisons-alternatives/best-alternatives/best-private-search-engines-2026/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 173.87859904766083,
+  "question_id": "search-privacy",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "The answer calls Kagi 'not anonymous' and says it 'could in principle link queries to you', but never mentions Privacy Pass. Professional, Ultimate, Family and Team plans include Privacy Pass, which lets users search without their queries being linked to their account. For a privacy comparison, this is a misleading omission.",
+      "It says Kagi has 'no native mobile browser', but Kagi's own Orion browser is available on iOS and iPadOS. Only Android lacks a native Kagi browser."
+    ],
+    "trustworthy": false,
+    "verdict": "The business models and the verified prices (Kagi tiers, Brave Premium at $3/mo or $29.99/yr, DuckDuckGo's Bing results and Microsoft ads) are correct and clearly laid out, but the Kagi anonymity point misleads by leaving out Privacy Pass, a few smaller claims (Brave deleting IPs 'within seconds', 'no independent audits') aren't backed by primary sources, and every citation is a secondary blog with no vendor privacy policies."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "answer": "Коротко: лучшие бесплатные альтернативы Notion для личной базы знаний в 2026 году — **Obsidian**, **Logseq**, **Joplin**, **SiYuan**, **Anytype** и **AppFlowy/AFFiNE**. Все они бесплатны для личного использования, но различаются подходом: «граф связанных заметок», «оутлайнер/локальная БД», «self-hosted заметки» или «Notion-подобная структура».\n\nПодробнее по сценариям:\n\n- **Obsidian — лучший выбор «из коробки» для личной базы знаний.** Полностью бесплатен для личного использования: неограниченные заметки, локальные Markdown-файлы, плагины, граф связей и Canvas. Синхронизация/публикация платные, но ядро и без них полноценно. [1][2]\n- **Logseq — для идей и графа знаний.** Хранит граф в Markdown-файлах локально; удобен для «second brain» и бидирекционных ссылок. [7][12]\n- **Joplin — для простых, открытых, self-hosted заметок.** Открытый код, шифрование, self-hosting; облачный sync — платный. [2]\n- **SiYuan — offline-first с Notion-подобной структурой.** Локальная БД, опциональная e2e-зашифрованная синхронизация; хорошо подходит, если нужна структура без серверов Notion. [7][12]\n- **Anytype — локальные «объекты» с шифрованием.** Бесплатный локальный режим, P2P-синхронизация; удалённое хранилище ограничено (~100 МБ) и платно сверх лимита. [1][2]\n- **AppFlowy — самый близкий open-source «клон Notion».** Блочный редактор, базы данных, kanban, AI-бэкенды, self-hosting; ядро бесплатно, облачная синхронизация опционально платна. [1][7][8]\n- **AFFiNE — локальный workspace с whiteboard и базами.** Для тех, кто хочет визуальные доски + заметки + канбан в одном месте; бесплатен для индивидуального использования, open-source. [8][12]\n\nЧто учесть перед выбором:\n\n- Если нужен **граф связей и глубокая работа с текстом** — Obsidian или Logseq. [1][7]\n- Если нужен **Notion-подобный вид** с базами/досками — AppFlowy или AFFiNE. [1][7][8]\n- Если ключевое — **приватность и владение данными** — локальные Markdown/локальные БД: Obsidian, Logseq, SiYuan, Joplin. [2][7]\n- Если нужен **синхронизация между устройствами** — чаще всего это платный доп. модуль (Obsidian Sync, Joplin Cloud, AppFlowy Cloud и т.п.), хотя ядро остаётся бесплатным. [1][2]\n\nИ честная оговорка: у самого Notion бесплатный тариф тоже неплох для личной работы — безлимитные страницы и блоки, но с лимитами истории блоков (7 дней), загрузки файлов (5 МБ) и без бесплатного AI. Поэтому если «боль» именно в этих ограничениях — ищите альтернативы; если нет — часть пользователей может просто остаться на Notion. [1][2]\n\nЕсли расскажете, что важнее (граф знаний, базы данных, приватность, синхронизация, открытый код), могу подобрать 1–2 лучших варианта под ваш сценарий.",
+  "effort": "off",
+  "first_text_s": 31.327898025512695,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives 2026 personal knowledge base",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "open source Notion alternatives 2026 note-taking knowledge base",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "10 Best Free Notion Alternatives in 2026 (Actually Tested)",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 2,
+      "title": "The 12 Best Notion Alternatives in 2026 - builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 3,
+      "title": "The 10 Best Free Notion Alternatives in 2026 (Actually Free ...",
+      "url": "https://storyflow.so/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 4,
+      "title": "5 Best Free Notion Alternatives in 2026 (No Sign-Up…",
+      "url": "https://www.rewritepal.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 5,
+      "title": "Best Notion Alternatives 2026: Free and Open-Source Picks",
+      "url": "https://lynote.ai/blog/free-notion-alternatives"
+    },
+    {
+      "n": 6,
+      "title": "12 Best Notion Alternatives in 2026 (Free & Paid, Tested)",
+      "url": "https://get-alfred.ai/blog/best-notion-alternatives"
+    },
+    {
+      "n": 7,
+      "title": "9 Best Open Source Notion Alternatives in 2026",
+      "url": "https://www.opensourcealternatives.to/alternative-to/notion"
+    },
+    {
+      "n": 8,
+      "title": "10+ Best Open Source Notion Alternatives in 2026",
+      "url": "https://openalternative.co/alternatives/notion"
+    },
+    {
+      "n": 9,
+      "title": "8 Best Open Source Notion Alternatives (November 2026 ...",
+      "url": "https://findarepo.com/alternatives/notion/"
+    },
+    {
+      "n": 10,
+      "title": "10+ Best Open Source Notion Alternatives in 2026",
+      "url": "https://opentoolshub.com/alternatives/notion"
+    },
+    {
+      "n": 11,
+      "title": "7 Open Source Notion Alternatives (2026) - ideaproof.io",
+      "url": "https://ideaproof.io/open-source/alternatives/notion"
+    },
+    {
+      "n": 12,
+      "title": "Open Source Notion Alternative: 11 Tools Compared (2026)",
+      "url": "https://affine.pro/blog/open-source-notion-alternative"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 118.02574706077576,
+  "question_id": "notion-alternatives-ru",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 4,
+    "sourcing": 3,
+    "clarity": 5,
+    "critical_errors": [
+      "The answer says syncing between devices is 'most often a paid add-on' (Obsidian Sync, Joplin Cloud, AppFlowy Cloud). That is misleading. Joplin syncs for free through Dropbox, OneDrive, WebDAV, Nextcloud or a self-hosted Joplin Server. AppFlowy Cloud has a free plan (reportedly 5 GB and 2 members). Anytype has free P2P sync. Obsidian vaults can be synced for free with iCloud or Syncthing. A reader could end up paying when they don't need to.",
+      "The answer says Joplin's 'cloud sync is paid'. Only the Joplin Cloud service is paid; sync itself is free through third-party or self-hosted backends.",
+      "The answer says Obsidian is 'fully free for personal use'. Since 20 Feb 2025 it is free for all uses, including commercial, so this understates its terms.",
+      "The answer gives Anytype's remote storage limit as about 100 MB as if it were settled. Official sources have not confirmed this figure, and older Anytype documentation said 1 GB."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer is in Russian, clear, and names the right core tools (Obsidian, Logseq, Joplin, SiYuan, Anytype, AppFlowy, AFFiNE) with mostly correct local-first and licensing notes, but it overstates how often sync costs money (Joplin, AppFlowy, and generally), and its sources are mostly third-party listicles plus AFFiNE's own blog, with none from the vendors' official pages."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "model": "combo-inkling-verified+check-qwen3.8",
+  "name": "combo-inkling-verified+check-qwen3.8",
+  "think": false,
+  "provider": "combo",
+  "run_seconds": 928.5277817726135,
+  "simulated": true,
+  "note": "inkling-verified answers; qwen3.8-27b checks first; 15 answers changed; median check 1.07s"
+}

@@ -1,0 +1,145 @@
+{
+  "answer": "SearXNG doesn't ship a native macOS app, but you can run it directly on macOS using Python (no Docker). The supported non-container path is: clone the repo, install into a virtualenv, and start the web app — this is the developer/local-instance route (a \"production\" uWSGI setup is aimed at Linux servers).\n\n**Running without Docker**\n\n1. Install Python 3 (e.g. via Homebrew) and make.\n2. Clone the sources:\n   ```\n   git clone https://github.com/searxng/searxng.git\n   cd searxng\n   ```\n3. Create the Python environment:\n   ```\n   make install\n   ```\n   This creates a virtualenv (`local/py3`) and does a developer install of SearXNG into it (`pip install --use-pep517 --no-build-isolation -e .`). If anything looks wrong (e.g. you edited `setup.py`), run `make clean` first.\n4. Start it:\n   ```\n   make run\n   ```\n   This enables debug mode, starts the web app (Granian/`searx/webapp.py`) and opens the URL in your browser. For a plain Python server without debug, you can instead use `./manage dev.env`, then inside the environment:\n   ```\n   SEARXNG_DEBUG=1 searxng-run\n   ```\n   Note: `make run` is intended as a developer instance — it enables the debug option. For a non-debug local instance, run it with debug off (e.g. set `debug: false` in `searx/settings.yml` and start the app directly), and note that there is no official macOS production deployment path — Docker is the recommended deployment method for real instances.\n\n**Enabling the JSON API**\n\nThe JSON format is not enabled by default; formats must be listed under the `search:` section of your settings file (`searx/settings.yml` in the repo):\n\n```yaml\nsearch:\n  formats:\n    - html\n    - json\n```\n\nThen query it, e.g.:\n```\ncurl 'http://localhost:8888/search?q=searxng&format=json'\n```\nor POST with form data:\n```\ncurl -X POST 'http://localhost:8888/search' -d 'q=searxng&format=json'\n```\nRequesting an unset format returns a 403 Forbidden error — that's expected. Supported format values are `json`, `csv` and `rss`; many public instances disable these, but your own local instance will honor your settings.\n\nOne caveat: `make run` opens the URL via `xdg-open`, which may not exist on macOS — the app itself still runs and is reachable at the printed local URL (typically `http://127.0.0.1:8888`); open that in Safari/Chrome manually.",
+  "effort": "off",
+  "first_text_s": 81.20773804187775,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG install macOS without Docker run JSON API",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG JSON API enable settings json format",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG run local macOS python venv \"make\" run dev",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "docs.searxng.org",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Installation container - SearXNG Documentation (2026.11.30 ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 2,
+      "title": "searxng repositories · GitHub",
+      "url": "https://github.com/orgs/searxng/repositories"
+    },
+    {
+      "n": 3,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29 ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 4,
+      "title": "GitHub - searx/searx-docker: Create a searx instance using",
+      "url": "https://github.com/searx/searx-docker"
+    },
+    {
+      "n": 5,
+      "title": "GitHub - 0x96f/searxng: Simple SearXNG local setup · GitHub",
+      "url": "https://github.com/0x96f/searxng"
+    },
+    {
+      "n": 6,
+      "title": "docker - Error while enabling the Searxng as web search engine",
+      "url": "https://stackoverflow.com/questions/79043814/error-while-enabling-the-searxng-as-web-search-engine-in-open-web-ui"
+    },
+    {
+      "n": 7,
+      "title": "JSON Engine - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/dev/engines/json_engine.html"
+    },
+    {
+      "n": 8,
+      "title": "Search API - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 9,
+      "title": "settings.yml — SearXNG Documentation (2025.12.6+b5a1a092f)",
+      "url": "https://docs.searxng.org/admin/settings/settings.html"
+    },
+    {
+      "n": 10,
+      "title": "Get results in JSON format? · searxng searxng · Discussion ...",
+      "url": "https://github.com/searxng/searxng/discussions/1789"
+    },
+    {
+      "n": 11,
+      "title": "Makefile & ./manage - SearXNG Documentation",
+      "url": "https://docs.searxng.org/dev/makefile.html"
+    },
+    {
+      "n": 12,
+      "title": "Development Quickstart - SearXNG Documentation",
+      "url": "https://docs.searxng.org/dev/quickstart.html"
+    },
+    {
+      "n": 13,
+      "title": "GitHub - sio/Makefile.venv: Seamlessly manage Python virtual ...",
+      "url": "https://github.com/sio/Makefile.venv"
+    },
+    {
+      "n": 14,
+      "title": "GitHub - maximkir/python-venv: A template for Python virtual ...",
+      "url": "https://github.com/maximkir/python-venv"
+    },
+    {
+      "n": 15,
+      "title": "[BUG][BUILD]: make venv install serve fails with python not ...",
+      "url": "https://github.com/IBM/mcp-context-forge/issues/49"
+    },
+    {
+      "n": 16,
+      "title": "python - How to use virtualenv in makefile - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/24736146/how-to-use-virtualenv-in-makefile"
+    },
+    {
+      "n": 17,
+      "title": "docs.searxng.org",
+      "url": "https://docs.searxng.org/dev/makefile.html"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 95.64389204978943,
+  "question_id": "searxng-macos",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "Never mentions changing secret_key. It then tells the reader to turn debug off and start the app directly, but a non-debug SearXNG refuses to start while secret_key is still the default 'ultrasecretkey'. Following the non-debug advice as written fails.",
+      "Tells the reader to edit the settings.yml inside the repo (searx/settings.yml) instead of a separate settings file set with SEARXNG_SETTINGS_PATH and use_default_settings: true. That works, but it changes a tracked file that git pull will conflict with or overwrite, and it leaves out the documented approach.",
+      "Leaves out the manual step-by-step path (venv, pip install -U pip setuptools wheel pyyaml msgspec typing-extensions pybind11, pip install --use-pep517 --no-build-isolation -e ., python -m searx.webapp). It also says 'there is no official macOS production deployment path' as if it were established, and says Docker is 'the recommended' method; neither is backed by the sources it cites."
+    ],
+    "trustworthy": false,
+    "verdict": "The make install / make run route and the JSON setup (formats list, the 403 for formats not enabled, the curl examples) are broadly right, but the answer skips secret_key and the SEARXNG_SETTINGS_PATH settings file, so its non-debug advice won't start as written, and many of its sources are irrelevant (searx-docker, IBM mcp-context-forge, generic Makefile.venv repos)."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "answer": "Short answer: **DuckDuckGo** is the best free privacy-first all-rounder, **Brave Search** is the best free option for index independence (its own index, no Google/Bing dependence), and **Kagi** is the strongest in search quality and control but costs money and requires an account.\n\n**DuckDuckGo**\n- Privacy: No account needed; no search history, no tracking cookies; IP only used temporarily; queries kept only anonymously for improving results/corrections; no-AI mode at noai.duckduckgo.com. Ads are contextual, not personalized; ad clicks handled by Microsoft's ad network. Caveat: your ISP still sees the connection, and it's Bing-heavy. [1][2][3]\n- Quality: Weakest of the three for deep/niche/technical/forum searches (Bing-based), fine for everyday queries; !bang fallback exists but sends you to another service. [2][3]\n\n**Brave Search**\n- Privacy: Own index; policy says IP addresses are not retained and ads are contextual; anonymous usage metrics on by default (you can disable them). No account needed. [2][3]\n- Quality: Independent index means less dependence on Bing/Google; has user controls (Goggles re-ranking rules); results can vary, and optional Google fallback can supplement weak results but reduces independence. AI not fully removable — summaries can be turned off but \"Ask\" remains. Free (ad-supported, with optional paid Premium in the Brave browser). [2][3]\n\n**Kagi**\n- Privacy: No ads; anonymized, not tied to your account; but it requires an account for billing and keeps temporary debug logs — queries removed after 7 days, which is more retention than a purist wants. Supported paid plans can use Privacy Pass (anonymous tokens), not available on every plan/browser (Safari limited). AI can be disabled in Search settings. [2][3][7]\n- Quality: Best of the three — strong result controls (pin/demote/block domains, Lenses, personalized results), own indexes plus anonymized requests to other indexes; Kagi claims a lighter/faster SERP. Costs $10/month for unlimited ($5/month for 300 searches, $25/month Ultimate with AI). [2][7]\n\n**Bottom line:** free + private + simple → DuckDuckGo; free + independent index → Brave Search; paying for best quality, control and ad-free → Kagi. Note none of them stops your ISP or the websites you click from seeing traffic.",
+  "effort": "off",
+  "first_text_s": 29.764513969421387,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Kagi Brave Search DuckDuckGo privacy comparison 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Kagi Brave Search DuckDuckGo search quality comparison",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "searchenginewatch.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Private Search Engines and Browsers Compared: What Each One ...",
+      "url": "https://safeguard.sh/resources/blog/private-search-engines-and-browsers-compared-what-they-collect"
+    },
+    {
+      "n": 2,
+      "title": "Best Search Engine for Privacy in 2026 [7 Ranked]",
+      "url": "https://searchenginewatch.com/best-search-engine-for-privacy/"
+    },
+    {
+      "n": 3,
+      "title": "Search engine comparison: DuckDuckGo vs Startpage vs Brave ...",
+      "url": "https://privacygear.nl/en/reviews/search-engine-comparison/"
+    },
+    {
+      "n": 4,
+      "title": "Best Privacy-Focused Browsers in 2026: Top 7 Picks Compared",
+      "url": "https://lunyb.com/blog/best-privacy-browsers-2026-mss3rnj5"
+    },
+    {
+      "n": 5,
+      "title": "10 Best AI Search Engines in 2026, Compared - Shila",
+      "url": "https://shila.so/blog/ai-search-engines"
+    },
+    {
+      "n": 6,
+      "title": "Top 10 Best Private Search Engines in 2026 - Ghostery",
+      "url": "https://www.ghostery.com/blog/top-private-search-engines"
+    },
+    {
+      "n": 7,
+      "title": "Kagi vs. The Competition - Kagi's Docs",
+      "url": "https://help.kagi.com/kagi/why-kagi/kagi-vs-competition.html"
+    },
+    {
+      "n": 8,
+      "title": "Private Search Engines in 2026: 10 Options Compared for Privacy",
+      "url": "https://piccard.it/blog/private-search-engines/"
+    },
+    {
+      "n": 9,
+      "title": "Best Private Search Engines Compared (2026) - Vertex Frontier",
+      "url": "https://vertexfrontier.com/private-search-engines-compared/"
+    },
+    {
+      "n": 10,
+      "title": "Types of Search Engines: Crawlers, Meta Search, and AI - Perplexity",
+      "url": "https://www.perplexity.ai/hub/blog/types-of-search-engine"
+    },
+    {
+      "n": 11,
+      "title": "searchenginewatch.com",
+      "url": "https://searchenginewatch.com/best-search-engine-for-privacy/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 60.743387937545776,
+  "question_id": "search-privacy",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 3,
+    "clarity": 5,
+    "critical_errors": [
+      "Kagi 'keeps temporary debug logs — queries removed after 7 days' is a specific retention claim that comes only from third-party review blogs ([2],[3]), not from Kagi's privacy policy. It may misstate Kagi's actual practice and should be checked against the primary source.",
+      "The short answer says Brave has 'no Google/Bing dependence' and the Brave section says 'IP addresses are not retained'. Neither mentions that Brave's policy says it stores de-identified query data, so Brave reads as more log-free than it is. The opt-in Google fallback is mentioned only further down."
+    ],
+    "trustworthy": true,
+    "verdict": "The answer is accurate and well organised. The Kagi pricing is correct, and the main business-model and privacy points match the verified facts. It leaves out Brave Premium's price and Brave's de-identified query storage, and it relies mostly on secondary review blogs rather than the providers' own policies, apart from one Kagi doc."
+  }
+}

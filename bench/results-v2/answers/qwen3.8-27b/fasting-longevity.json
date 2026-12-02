@@ -1,0 +1,179 @@
+{
+  "answer": "## Intermittent Fasting and Human Longevity: What Current Research Says\n\nThe short answer is: **the evidence for intermittent fasting (IF) extending *lifespan* in humans remains unproven.** Animal-model data are strong, but human studies have not yet demonstrated a mortality benefit, and some recent evidence suggests potential harm. Here is a breakdown of the current landscape:\n\n---\n\n### 1. Strong Animal Evidence, Uncertain Human Translation\n\nCaloric restriction (CR) is one of the most robust interventions for extending lifespan across species — yeast, invertebrates, rodents, and non-human primates. [1] However, as a May 2026 review in *2 Minute Medicine* noted, \"translating these findings to humans has proven more complex. Long-term adherence is difficult, and the physiologic response varies significantly between individuals.\" [6] A 2024 review in *Ageing Research Reviews* (ScienceDirect) similarly concluded that \"plenty of human studies suggest that intermittent fasting could delay aging at the cellular level,\" but \"human trials have mainly involved relatively short-term interventions and so have not provided evidence of long-term health effects.\" [2]\n\n---\n\n### 2. Short-Term Metabolic Benefits Are Consistent\n\nMultiple meta-analyses confirm that IF and time-restricted eating (TRE) improve short-term metabolic markers:\n\n- A **2026 network meta-analysis in *BMJ Medicine*** (41 RCTs, 2,287 participants) found TRE significantly improved body weight, BMI, fat mass, waist circumference, systolic blood pressure, fasting glucose, fasting insulin, and triglycerides compared with usual diets. [7]\n- **Short-term studies** consistently show improvements in insulin sensitivity and metabolic markers. [6]\n\nThese are encouraging but say nothing about whether these improvements translate into *living longer*.\n\n---\n\n### 3. The CALERIE Trial: Modest Effects on Biological Aging\n\nThe **CALERIE (Comprehensive Assessment of Long-term Effects of Reducing Intake of Energy)** randomized controlled trial (N = 220 non-obese adults, 2 years) is one of the most important human studies. Key findings:\n\n- 25% caloric restriction (on average, ~11.7% was actually achieved) **slowed the pace of aging** as measured by the DunedinPACE DNA methylation algorithm, but **did not significantly change** other biological age estimates (PhenoAge, GrimAge). [14][15]\n- Treatment effect sizes were described as **small**. [18]\n- A follow-up on **telomere length** (2024) was still being analyzed. [16]\n- Crucially, the authors stressed that \"a conclusive test of the geroscience hypothesis will require trials with long-term follow-up to establish effects of intervention on primary healthy-aging endpoints, including incidence of chronic disease and mortality.\" [14]\n\n---\n\n### 4. A Concerning 2024 Finding: Higher Cardiovascular Mortality\n\nOne of the most notable recent findings came from a large observational analysis presented at the **American Heart Association (AHA) in March 2024**:\n\n- Analyzing ~20,000 U.S. adults from NHANES 2003–2018 with a median 8-year follow-up, researchers found that people who ate within **less than 8 hours per day** had a **91% higher risk of death from cardiovascular disease** compared to those who ate across 12–16 hours. [13]\n- This increased risk was also seen among people with existing heart disease or cancer. [13]\n- **Time-restricted eating did not reduce overall all-cause mortality.** [13]\n- The authors emphasized: \"a shorter eating duration was not associated with living longer.\" [13]\n\n**Important caveats**: This was an observational study based on self-reported dietary data (two 24-hour recalls), so it cannot establish causation. Critics, including AHA dietary expert Christopher Gardner, noted that nutrient quality and baseline demographics were not fully accounted for, and the short eating-window group may have differed in other ways. [13]\n\n---\n\n### 5. Does IF Add Anything Beyond Calorie Reduction?\n\nA key question is whether the *timing* of eating matters independent of total calories. A **New England Journal of Medicine trial** (cited in the 2026 review) found **no significant additional benefit** from time-restricted eating on top of calorie restriction alone for weight loss. [6] The broader picture from reviews suggests \"metabolic benefits are often driven more by overall caloric reduction than by timing alone.\" [6]\n\n---\n\n### 6. Adherence and Safety Concerns\n\n- **Long-term adherence** is a major barrier: many people struggle to maintain structured fasting patterns over extended periods. [6]\n- Potential adverse effects include **nutrient deficiencies** and **loss of lean muscle mass** if not carefully managed. [6]\n- Protein restriction, sometimes part of IF protocols, can lead to frailty in older adults (over 65). [1]\n- A **2025 review in *Frontiers in Medicine*** noted that the core mechanism of TRE's metabolic benefits \"is still controversial.\" [10]\n\n---\n\n### Summary\n\n| Question | Current Evidence |\n|---|---|\n| Does IF extend lifespan in animals? | **Yes**, consistently across many species [1] |\n| Does IF improve human metabolic markers short-term? | **Yes**, consistently [7][6] |\n| Does IF slow biological aging in humans? | **Modestly** (CALERIE: small effect on one clock) [14] |\n| Does IF reduce all-cause or cardiovascular mortality in humans? | **No evidence of benefit**; one large study suggests *increased* CV death risk [13] |\n| Is IF's benefit independent of calorie reduction? | **Unclear**; most evidence points to calorie reduction driving the effects [6] |\n| Is long-term adherence realistic? | **Poor** for most people [6] |\n\n**Bottom line**: As of late 2026, intermittent fasting shows promising short-term metabolic benefits and modest effects on some aging biomarkers, but there is **no confirmed evidence that it extends human lifespan or reduces all-cause mortality**. One large study even signals a potential cardiovascular risk with very short eating windows. The field is still in the early stages of answering the central question, and experts agree that long-term, well-controlled trials with mortality endpoints are needed. [14]",
+  "effort": "high",
+  "first_text_s": 98.03590297698975,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "intermittent fasting longevity effects humans research 2024 2025",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "time-restricted eating lifespan mortality human trials evidence",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "2minutemedicine.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "sciencedirect.com",
+      "state": "failed(\"Couldn\\'t read sciencedirect.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "bionewscentral.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "CALERIE study biological aging caloric restriction 2024 results",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "EAT study eating as treatment cancer mortality 2024 2025 results",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Intermittent and periodic fasting, longevity and disease - PMC - NIH",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8932957/"
+    },
+    {
+      "n": 2,
+      "title": "Intermittent fasting and longevity: From animal models to ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1568163724000928"
+    },
+    {
+      "n": 3,
+      "title": "Intermittent fasting and longevity: From animal models to implication ...",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1568163724000928"
+    },
+    {
+      "n": 4,
+      "title": "Intermittent fasting and longevity: From animal models to implication ...",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38499159/"
+    },
+    {
+      "n": 5,
+      "title": "A Comprehensive Perspective on the Biological Effects of ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12250775/"
+    },
+    {
+      "n": 6,
+      "title": "Caloric restriction and intermittent fasting show mixed human ...",
+      "url": "https://www.2minutemedicine.com/caloric-restriction-and-intermittent-fasting-show-mixed-human-longevity-data/"
+    },
+    {
+      "n": 7,
+      "title": "Effects of timing and eating duration of time restricted ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829361/"
+    },
+    {
+      "n": 8,
+      "title": "Five-Year Mortality Outcomes for Eating As Treatment (EAT), a",
+      "url": "https://www.redjournal.org/article/S0360-3016(24)00248-7/abstract"
+    },
+    {
+      "n": 9,
+      "title": "Time-restricted eating as a potential strategy for healthy lifespan",
+      "url": "https://oadoi.org/10.3389/fmed.2025.1701888"
+    },
+    {
+      "n": 10,
+      "title": "Frontiers | Time-restricted eating as a potential strategy ...",
+      "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1701888/full"
+    },
+    {
+      "n": 11,
+      "title": "Time-restricted eating linked to higher risk of cardiovascular",
+      "url": "https://bionewscentral.com/time-restricted-eating-linked-to-higher-risk-of-cardiovascular-death/"
+    },
+    {
+      "n": 12,
+      "title": "2minutemedicine.com",
+      "url": "https://www.2minutemedicine.com/caloric-restriction-and-intermittent-fasting-show-mixed-human-longevity-data/"
+    },
+    {
+      "n": 13,
+      "title": "bionewscentral.com",
+      "url": "https://bionewscentral.com/time-restricted-eating-linked-to-higher-risk-of-cardiovascular-death/"
+    },
+    {
+      "n": 14,
+      "title": "Effect of long-term caloric restriction on DNA methylation measures ...",
+      "url": "https://www.nature.com/articles/s43587-022-00357-y"
+    },
+    {
+      "n": 15,
+      "title": "Effect of long-term caloric restriction on DNA methylation measures ...",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37118425/"
+    },
+    {
+      "n": 16,
+      "title": "Effect of long‐term caloric restriction on telomere length in ...",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/acel.14149"
+    },
+    {
+      "n": 17,
+      "title": "Genomic Analysis of the CALERIE Trial - BELSKY LAB",
+      "url": "https://www.belskylab.com/calerie"
+    },
+    {
+      "n": 18,
+      "title": "Effect of long-term caloric restriction on DNA methylation ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10148951/"
+    },
+    {
+      "n": 19,
+      "title": "Change in the Rate of Biological Aging in Response to Caloric ...",
+      "url": "https://academic.oup.com/biomedgerontology/article/73/1/4/3834057"
+    },
+    {
+      "n": 20,
+      "title": "Five-Year Mortality Outcomes for Eating As Treatment ... - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38320712/"
+    },
+    {
+      "n": 21,
+      "title": "Brief Report Five-Year Mortality Outcomes for Eating As Treatment ...",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0360301624002487"
+    },
+    {
+      "n": 22,
+      "title": "'Eating As Treatment' Linked to Improved Survival in HNC",
+      "url": "https://www.medscape.com/viewarticle/eating-treatment-linked-improved-survival-hnc-2024a10003pi"
+    },
+    {
+      "n": 23,
+      "title": "ASCO 2025: Pro-inflammatory diets associated with worse ...",
+      "url": "https://ecancer.org/en/news/26547-asco-2025-pro-inflammatory-diets-associated-with-worse-outcomes-for-stage-iii-colon-cancer"
+    },
+    {
+      "n": 24,
+      "title": "Association between EAT-Lancet diet adherence and cancer ...",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1823812/full"
+    },
+    {
+      "n": 25,
+      "title": "Association between EAT-Lancet diet adherence and cancer ...",
+      "url": "https://oadoi.org/10.3389/fonc.2026.1823812"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1423,
+  "total_s": 140.49857199192047,
+  "question_id": "fasting-longevity",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

@@ -1,0 +1,108 @@
+{
+  "answer": "**Liquid Glass is Apple's new dynamic material for system UI** — announced June 9, 2025 at WWDC and introduced in macOS 26 (Tahoe), alongside iOS/iPadOS/tvOS/visionOS/watchOS 26. It combines the optical properties of glass with a sense of fluidity: translucent, reflective/refractive layers that adapt to their environment and content behind them, creating depth and hierarchy between controls and content. On Apple platforms it's applied to controls, navigation elements, and app icons; standard SwiftUI/UIKit/AppKit components pick it up automatically. It's not a single effect you apply manually — it's a system-wide design layer. [2][3]\n\n**What developers need to change (macOS focus):**\n\n1. **Don't reinvent the app.** Build with the latest Xcode / latest SDKs and run on macOS 26 — apps using standard components (SwiftUI, UIKit, AppKit) pick up the new look automatically. [3]\n2. **Reduce custom backgrounds** in controls and navigation elements (split views, tab bars, toolbars), since custom effects can overlay or interfere with Liquid Glass and the scroll-edge effect. Prefer letting the system determine the background. [3]\n3. **Test with display/accessibility settings** — people can choose a preferred Liquid Glass look or reduce transparency/motion; standard components adapt automatically, but custom elements, colors, and animations must be tested. [3]\n4. **Don't overuse Liquid Glass on custom views** — reserve it for the most important functional elements so it doesn't distract from content. [3]\n5. **Reimagine app icons** — redesign as layered, semi-transparent shapes (foreground/middle/background), compose/preview in Icon Composer, and preview against the updated rounded-rectangle grid (centered to avoid clipping). Icons now get system-applied effects (reflection, refraction, blur, shadow) and support light/dark/clear/tinted appearances. [3]\n6. **Review controls** — refreshed shapes/sizes (rounder forms, extra-large size option) come automatically if you don't hard-code layout metrics; check that controls stay legible, avoid crowding/layering Liquid Glass elements, use system colors (with light/dark/high-contrast variants) rather than heavy color, and consider the scroll-edge effect for custom bars with content scrolling underneath. [3]\n7. **Navigation/windowing** — keep the most important content in focus, use standard iconography and predictable action placement, and use concentric rounded shapes matching the window's corner radius. [1][3]\n\nNote: this reflects macOS 26 (Tahoe). Apple announced a revamp of Liquid Glass for macOS 27 (\"Golden Gate\") in June 2026 — reducing default transparency and tweaking details — but that's a separate release, not macOS 26. [4][6]",
+  "effort": "off",
+  "first_text_s": 80.22390007972717,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 design developer changes",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "macOS Tahoe Liquid Glass developer changes AppKit",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "Liquid Glass - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liquid_glass"
+    },
+    {
+      "n": 3,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 4,
+      "title": "All the Liquid Glass Changes in macOS Golden Gate",
+      "url": "https://www.macrumors.com/2026/06/09/macos-golden-gate-liquid-glass/"
+    },
+    {
+      "n": 5,
+      "title": "Liquid Glass Gets a More Polished WWDC26 Update",
+      "url": "https://applemagazine.com/liquid-glass-design/"
+    },
+    {
+      "n": 6,
+      "title": "All the Liquid Glass design fixes are in Apple's new Design ...",
+      "url": "https://appleinsider.com/articles/26/06/12/all-the-liquid-glass-design-fixes-are-in-apples-new-design-resources-documents"
+    },
+    {
+      "n": 7,
+      "title": "Apple Developer",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass.md"
+    },
+    {
+      "n": 8,
+      "title": "GitHub - YordiLorenzo/liquid-glass-skills: Liquid Glass agent ...",
+      "url": "https://github.com/YordiLorenzo/liquid-glass-skills"
+    },
+    {
+      "n": 9,
+      "title": "macOS Tahoe Now Available With Liquid Glass Design, Phone App,",
+      "url": "https://www.macrumors.com/2025/09/15/apple-releases-macos-tahoe/"
+    },
+    {
+      "n": 10,
+      "title": "mjtsai.com/blog/2025/12/29/liquid-glass-disbelief",
+      "url": "https://mjtsai.com/blog/2025/12/29/liquid-glass-disbelief/"
+    },
+    {
+      "n": 11,
+      "title": "developer.apple.com",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 94.55443406105042,
+  "question_id": "liquid-glass",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 4,
+    "critical_errors": [
+      "Says Liquid Glass is 'not a single effect you apply manually', which is misleading: SwiftUI's glassEffect(_:in:), GlassEffectContainer, .buttonStyle(.glass/.glassProminent) and AppKit's NSGlassEffectView/NSGlassEffectContainerView let developers apply it directly to custom views, and the answer names none of these APIs."
+    ],
+    "trustworthy": true,
+    "verdict": "The answer is accurate, cites Apple's adoption guidance and invents no APIs, but it leaves out the SwiftUI and AppKit glass APIs (glassEffect, GlassEffectContainer, glass button styles, NSGlassEffectView), which are the core of what developers need for custom adoption."
+  }
+}

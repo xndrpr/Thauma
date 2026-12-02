@@ -1,0 +1,71 @@
+{
+  "answer": "Lando Norris won the 2025 Formula 1 drivers’ championship, driving for McLaren (McLaren-Mercedes). He beat Max Verstappen by 2 points — 423 to 421; Piastri finished third on 410 [1][2].",
+  "effort": "off",
+  "first_text_s": 42.44601094722748,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "2025 Formula 1 drivers' championship winner points over second place",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "2025 Formula One World Championship - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship"
+    },
+    {
+      "n": 2,
+      "title": "2025 Drivers' Standings - Formula 1",
+      "url": "https://www.formula1.com/en/results/2025/drivers"
+    },
+    {
+      "n": 3,
+      "title": "Final F1 points standings after Abu Dhabi Grand Prix - PlanetF1",
+      "url": "https://www.planetf1.com/news/final-f1-points-standings-after-abu-dhabi-grand-prix"
+    },
+    {
+      "n": 4,
+      "title": "Who won F1 driver's championship? Final 2025 standings as ...",
+      "url": "https://www.sportingnews.com/us/formula-1/news/who-won-f1-drivers-championship-2025-final-standings/f68807f853bdd7a4fa30bfa4"
+    },
+    {
+      "n": 5,
+      "title": "F1 Standings 2025: Championship drivers & teams results list",
+      "url": "https://www.f1-fansite.com/f1-results/f1-standings-2025-championship/"
+    },
+    {
+      "n": 6,
+      "title": "Final F1 Standings As Lando Norris Becomes World Champion In ...",
+      "url": "https://www.si.com/onsi/f1/news/final-f1-standings-as-lando-norris-becomes-world-champion-in-abu-dhabi"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 43.650079011917114,
+  "question_id": "f1-2025",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 5,
+    "completeness": 5,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer correctly says Lando Norris won the 2025 title with McLaren by 2 points over Max Verstappen (423 to 421), with Piastri third on 410, and cites authoritative sources; it loses a point on sourcing only because it lists f1-fansite.com, whose totals are wrong, among its sources (it isn't cited inline)."
+  }
+}

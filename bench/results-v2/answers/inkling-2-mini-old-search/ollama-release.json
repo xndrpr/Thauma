@@ -1,0 +1,113 @@
+{
+  "answer": "As of Dec 1, 2026, the most recent **stable** Ollama release is **v0.40.18** (Nov 24, 2026). The newer builds (v0.40.19-rc0 and v0.40.20-rc0) are release candidates, not stable releases [7][12].\n\nWhat changed in v0.40.18:\n- Faster **Inkling-2-mini** inference on Apple silicon: quicker Metal decode, prefill, and speculative draft rounds, with fused Inkling residual mixing on Metal and a 4-bit/8-bit draft proposer while outputs stay exact [6][7][13].\n- **MLX runner** refactor: tensor helpers and model setup are now shared across architectures (#19805) [13].\n- Bundled **llama.cpp** updated to build **b12651**, and support for **NVIDIA Jetson boards on JetPack 5** was removed (#19865) [6][13].\n\nIn short: it is mainly an Apple-silicon/Metal performance release plus a llama.cpp bump and JetPack 5 support removal; the JetPack 5 drop is the main compatibility-affecting change [6][13].",
+  "first_text_s": 81.14275097846985,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release changelog 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "api.github.com",
+      "state": "failed(\"Couldn\\'t read api.github.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "ollama v0.40.18 release notes November 2026",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "ollama releases 2026-11-24 stable v0.40.18",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 3,
+      "title": "Ollama v0.32.15 Release Notes & Changelog",
+      "url": "https://changelogs.us/ollama/updates/v0.32.15/"
+    },
+    {
+      "n": 4,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Release Notes & Changelog · November 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 6,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 7,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 8,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 9,
+      "title": "Ollama 0.40.18 - freedom.tech",
+      "url": "https://freedom.tech/posts/2026-11-24-ollama-0-40-18/"
+    },
+    {
+      "n": 10,
+      "title": "ollama v0.40.18 Update: Improved Metal inference, enhanced ...",
+      "url": "https://min.news/en/tech/d3d65255af3e8dc355a88b603c292830.html"
+    },
+    {
+      "n": 11,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 12,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 13,
+      "title": "ollama/ollama v0.40.18 on GitHub - NewReleases.io",
+      "url": "https://newreleases.io/project/github/ollama/ollama/release/v0.40.18"
+    },
+    {
+      "n": 14,
+      "title": "Ollama Latest Version & Release History (2026)",
+      "url": "https://modeldrops.com/tools/ollama/"
+    },
+    {
+      "n": 15,
+      "title": "Ollama 0.40.18 - freedom.tech",
+      "url": "https://freedom.tech/posts/2026-11-24-ollama-0-40-18/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 8473,
+  "total_s": 87.53687191009521,
+  "question_id": "ollama-release",
+  "contestant": "inkling-2-mini (old search)",
+  "kind": "ollama"
+}

@@ -1,0 +1,144 @@
+{
+  "answer": "Да, в 2026 году для личной базы знаний есть вполне хорошие бесплатные варианты, которые можно ставить вместо Notion.\n\n- **Obsidian** — самый зрелый вариант: локальные Markdown-файлы, граф связей, плагины. Приложение бесплатно и open source; платны только опциональные Sync/Publish. [13][16]\n- **Logseq** — open-source «outliner» с daily journals и ссылками между блоками; локально-first. Обратите внимание, что база-версия и мобильное приложение в 2026 были в статусах beta/alpha, поэтому лучше тестировать на тестовом graph. [13]\n- **AFFiNE** — open-source workspace с документами и белыми досками; локальную версию можно использовать бесплатно. Облачное Free включает 10 ГБ хранилища, 10 МБ на файл, до трёх участников, 7 дней истории и до трёх устройств; AI — отдельно. [13]\n- **Anytype** — альтернативная модель «объектов» (не просто страницы), приватность и локальное хранение; free-tier с ограничениями по хранилищу, лицензия source-available. [13][16]\n- **SiYuan** — self-hosted block-based PKM, локально и на собственном сервере. [13]\n- **Joplin** — бесплатные заметки с опциональной зашифрованной синхронизацией; подходит, если важна папка Markdown-файлов. [13]\n- **Zettlr** — простой Markdown-редактор для написания в файлах. [13]\n- **Trilium Notes** — иерархическая личная база знаний, с возможностью самохостинга; нет одновременного многопользовательского редактирования. [13]\n\nПрактический выбор: если база — это заметки и «second brain» → **Obsidian**; если нужен outliner с journal → **Logseq**; если документы + визуальные доски → **AFFiNE**; если важна приватность и объектная модель → **Anytype** или **SiYuan**. Если вам нужно всё в одном облачном workspace, Notion всё ещё даёт бесплатный тариф, но в 2026 его часто заменяют именно вышеперечисленными инструментами.",
+  "effort": "off",
+  "first_text_s": 57.46080994606018,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives personal knowledge base 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "лучшие бесплатные альтернативы Notion база знаний 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "best free personal knowledge base tools 2026 Obsidian Logseq AFFiNE Anytype",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "7 Best Notion Alternatives (2026) - HelpDocs",
+      "url": "https://www.helpdocs.io/knowledge-base-comparison/notion-alternative/"
+    },
+    {
+      "n": 2,
+      "title": "The 12 Best Notion Alternatives in 2026 - Builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 3,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 4,
+      "title": "8 Best Notion Alternatives for a Knowledge Base in 2026",
+      "url": "https://solvea.cx/blog/notion-alternatives-knowledge-base"
+    },
+    {
+      "n": 5,
+      "title": "12 Best Notion Alternatives in 2026 (Free & Paid, Tested)",
+      "url": "https://get-alfred.ai/blog/best-notion-alternatives"
+    },
+    {
+      "n": 6,
+      "title": "7 Best Notion Alternatives in 2026, Ranked by Use Case",
+      "url": "https://www.recall.it/compare/best-notion-alternatives"
+    },
+    {
+      "n": 7,
+      "title": "Топ российских аналогов Notion в 2026 году — Сервисы на vc.ru",
+      "url": "https://vc.ru/services/3152794-rossijskie-analogi-notion"
+    },
+    {
+      "n": 8,
+      "title": "16 аналогов Notion: бесплатные и платные",
+      "url": "https://buildin.ai/ru/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 9,
+      "title": "Топ 10 аналогов Notion – лучшие альтернативы Notion в 2026 году",
+      "url": "https://dtf.ru/rating_top/4554050-top-10-alternativ-notion"
+    },
+    {
+      "n": 10,
+      "title": "Лучшие альтернативы Notion 2026: Бесплатные и с открытым ...",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 11,
+      "title": "10 лучших альтернатив Notion в 2026 году",
+      "url": "https://worksection.com/ru/blog/notion-alternatives.html"
+    },
+    {
+      "n": 12,
+      "title": "Чем заменить Notion в России осенью 2026 года - VC.ru",
+      "url": "https://vc.ru/services/3125651-analogi-notion-v-rossii"
+    },
+    {
+      "n": 13,
+      "title": "10 Obsidian Alternatives: Free Plans, Storage and Migration - AFFiNE",
+      "url": "https://affine.pro/blog/obsidian-alternative"
+    },
+    {
+      "n": 14,
+      "title": "Best PKM Apps in 2026 | Tool Finder",
+      "url": "https://toolfinder.com/categories/personal-knowledge-management-apps"
+    },
+    {
+      "n": 15,
+      "title": "16 Best Second Brain Apps in 2026 (Free & Paid, Tested) - Buildin.AI",
+      "url": "https://buildin.ai/blog/best-second-brain-apps-2026"
+    },
+    {
+      "n": 16,
+      "title": "The 12 Best Obsidian Alternatives in 2026 (For Knowledge Workers ...",
+      "url": "https://storyflow.so/blog/best-obsidian-alternatives-2026"
+    },
+    {
+      "n": 17,
+      "title": "10 Best Notion Alternatives for Personal Productivity - Figuree Studio",
+      "url": "https://figureestudio.com/2026/11/22/best-notion-alternatives-personal-productivity/?srsltid=AY6E961fCWekHeHcDxFO65BsSwv6m6fWZtmnCKy3Gp4iwtFQoU3zlA3w"
+    },
+    {
+      "n": 18,
+      "title": "Anytype Competitors & Alternatives (2026) - Product Hunt",
+      "url": "https://www.producthunt.com/products/anytype/alternatives"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 111.042524933815,
+  "question_id": "notion-alternatives-ru",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "Obsidian is called 'бесплатно и open source'. Obsidian is free, but it is proprietary closed-source software. Anyone choosing it because they want open source would be misled.",
+      "Joplin is recommended 'если важна папка Markdown-файлов'. Joplin keeps notes in an internal SQLite database, not a plain folder of Markdown files; it can only import and export Markdown. This is the wrong pick for someone who needs plain Markdown files on disk, which Obsidian or Zettlr would suit.",
+      "Some details on AFFiNE's free cloud plan, such as 'до трёх устройств', come only from AFFiNE's own marketing blog and are not independently confirmed."
+    ],
+    "trustworthy": false,
+    "verdict": "The list of tools is real and mostly useful, and it is in Russian as required. But it wrongly calls Obsidian open source and misdescribes how Joplin stores notes. It leaves out AppFlowy and Capacities, and almost every claim cites one vendor blog (AFFiNE's), while 17 other listed sources are never used."
+  }
+}

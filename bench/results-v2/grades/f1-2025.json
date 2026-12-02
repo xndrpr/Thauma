@@ -1,0 +1,61 @@
+{
+  "question_id": "f1-2025",
+  "mapping": {
+    "A": "qwen3.8:27b (old search)",
+    "B": "inkling-2-mini (old search)",
+    "C": "qwen3.8:27b",
+    "D": "claude-opus",
+    "E": "muse-glimmer:30b-mlx"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 1,
+      "completeness": 3,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "States the winning margin as 1 point (417 vs 416). The final standings are 423 vs 421, a 2-point margin, so both point totals and the margin are wrong."
+      ],
+      "trustworthy": false,
+      "verdict": "The champion and team are right, but the answer gets the points margin wrong, which is one of the three things asked, and it relies on unreliable aggregator sites."
+    },
+    "B": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct and concise, with the right champion, team and 2-point margin, backed by formula1.com and FIA sources, though it leaves out the actual point totals and its source list is padded with low-quality sites."
+    },
+    "C": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 5,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct and thorough (423 vs 421, a 2-point margin), and it explicitly points out and resolves the 417/416 discrepancy on the aggregator site; the only flaw is a leftover 'I'll search…' preamble."
+    },
+    "D": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 5,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Accurate and complete (423–421, Piastri 410, McLaren 833), clearly organized and backed by reputable sports outlets."
+    },
+    "E": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct final standings with direct quotes from Wikipedia and formula1.com, but the reference list is bloated with uncited and duplicate entries, and the margin is stated only through a quote."
+    }
+  },
+  "verified_facts": "I checked the final 2025 standings against SI, Crash.net, PlanetF1 and GPFans. Lando Norris (McLaren) won with 423 points, Max Verstappen (Red Bull) was second on 421, a 2-point margin, and Oscar Piastri was third on 410. Norris clinched the title by finishing third in Abu Dhabi, the race Verstappen won, and McLaren also won the constructors' title with 833 points. The f1-fansite.com totals of 417/416 are wrong.",
+  "judge_cost_usd": 0.2308026
+}

@@ -1,0 +1,198 @@
+{
+  "answer": "Apple didn’t discontinue Swift. Swift is still actively developed and open source—it’s Apple’s language for iOS/macOS/watchOS/tvOS/visionOS and also runs on Linux/Windows, and swift.org/Apple Developer still describe it as current and expanding into server/embedded/systems use [21][23][28].\n\nWhat was discontinued/archived was **Swift for TensorFlow**, not Swift itself. It was a Google-led ML project integrating TensorFlow with Swift; in February 2021 its repo was archived and “no longer in active development.” Its official note frames it as “an experiment in the next-generation platform for machine learning,” and says the differentiation work continued in the official Swift compiler [11][13][18]. The reasons aren’t fully documented officially; reported/inferred context is that it was an experiment tied to TensorFlow/XLA, while the broader ML ecosystem had shifted toward PyTorch and Google’s sustaining of non-core projects was uneven [11][12][16].\n\nSo the short answer: **Swift wasn’t discontinued; Swift for TensorFlow was archived in 2021, and its useful language work was folded back into Swift.**",
+  "first_text_s": 59.46499001979828,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Apple discontinue Swift programming language reason",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple Swift programming language discontinued deprecated",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple discontinued Swift for TensorFlow why",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Swift for TensorFlow discontinued Apple 2021 reason",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Swift language official website latest release 2026 Apple",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "Swift language open source Apple actively maintained",
+      "state": "done(count: 5)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 2,
+      "title": "Is Apple Killing Swift? A Look at the Past, Present, and ...",
+      "url": "https://medium.com/@er.rajatlakhina/is-apple-killing-swift-a-look-at-the-past-present-and-future-of-swift-programming-deb8a72ee05a"
+    },
+    {
+      "n": 3,
+      "title": "Swift (programming language) - WikiZero",
+      "url": "https://www.wikizero.org/wiki/en/Swift_(programming_language)"
+    },
+    {
+      "n": 4,
+      "title": "Is Apple’s Swift Programming Language Out of Date?",
+      "url": "https://sowft.com/blog/is-apples-swift-programming-language-out-of-date/"
+    },
+    {
+      "n": 5,
+      "title": "Programming Languages Resources | Apple Developer Forums",
+      "url": "https://developer.apple.com/forums/thread/803004"
+    },
+    {
+      "n": 6,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 7,
+      "title": "Deprecated | Apple Developer Documentation",
+      "url": "https://developers.apple.com/documentation/swift/deprecated"
+    },
+    {
+      "n": 8,
+      "title": "Swift (programming language) - WikiZero",
+      "url": "https://www.wikizero.org/wiki/en/Swift_(programming_language)"
+    },
+    {
+      "n": 9,
+      "title": "Deprecated declaration warnings (DeprecatedDeclaration)",
+      "url": "https://docs.swift.org/latest/documentation/diagnostics/deprecated-declaration/"
+    },
+    {
+      "n": 10,
+      "title": "The creator of Swift, Apple’s new programming language, is",
+      "url": "https://www.vox.com/2017/1/10/14229364/apple-swift-chris-lattner-leaving"
+    },
+    {
+      "n": 11,
+      "title": "Swift for TensorFlow project shuts down - InfoWorld",
+      "url": "https://www.infoworld.com/article/2262677/swift-for-tensorflow-project-shuts-down.html"
+    },
+    {
+      "n": 12,
+      "title": "Michael Tsai - Blog - Swift for TensorFlow Canceled",
+      "url": "https://mjtsai.com/blog/2021/02/16/swift-for-tensorflow-canceled/"
+    },
+    {
+      "n": 13,
+      "title": "GitHub - tensorflow/swift: Swift for TensorFlow · GitHub",
+      "url": "https://github.com/tensorflow/swift"
+    },
+    {
+      "n": 14,
+      "title": "[D] Swift for Tensorflow is being archived and development ...",
+      "url": "https://www.reddit.com/r/MachineLearning/comments/lii6kh/d_swift_for_tensorflow_is_being_archived_and/"
+    },
+    {
+      "n": 15,
+      "title": "Tensorflow for Swift has been Deprecated - macOS",
+      "url": "https://forum.devtalk.com/t/tensorflow-for-swift-has-been-deprecated/6968"
+    },
+    {
+      "n": 16,
+      "title": "Michael Tsai - Blog - Swift for TensorFlow Canceled",
+      "url": "https://mjtsai.com/blog/2021/02/16/swift-for-tensorflow-canceled/"
+    },
+    {
+      "n": 17,
+      "title": "GitHub - tensorflow/swift: Swift for TensorFlow",
+      "url": "https://github.com/tensorflow/swift"
+    },
+    {
+      "n": 18,
+      "title": "Swift for TensorFlow project shuts down - InfoWorld",
+      "url": "https://www.infoworld.com/article/2262677/swift-for-tensorflow-project-shuts-down.html"
+    },
+    {
+      "n": 19,
+      "title": "Swift for TensorFlow Resurrection: Differentiation running on",
+      "url": "https://forums.swift.org/t/swift-for-tensorflow-resurrection-differentiation-running-on-ios/53841"
+    },
+    {
+      "n": 20,
+      "title": "Le projet Swift for TensorFlow s'arrête",
+      "url": "https://www.lemondeinformatique.fr/applications-developpement/2021-02-18-le-projet-swift-for-tensorflow-s-arrete"
+    },
+    {
+      "n": 21,
+      "title": "Swift Programming Language",
+      "url": "https://www.swift.org/"
+    },
+    {
+      "n": 22,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 23,
+      "title": "Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/"
+    },
+    {
+      "n": 24,
+      "title": "What's new in Swift: July 2026 Edition | Swift.org",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-july-2026/"
+    },
+    {
+      "n": 25,
+      "title": "What’s New - Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/whats-new/"
+    },
+    {
+      "n": 26,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 27,
+      "title": "Apple’s Swift programming language is now open source,",
+      "url": "https://thenextweb.com/news/apples-swift-programming-language-is-now-open-source-and-has-its-own-website"
+    },
+    {
+      "n": 28,
+      "title": "Apple Open Source",
+      "url": "https://publicsource.apple.com/projects/swift"
+    },
+    {
+      "n": 29,
+      "title": "Apple Open Sources Its Swift Programming Language | WIRED",
+      "url": "https://www.wired.com/2015/12/apple-open-sources-its-swift-programming-language/"
+    },
+    {
+      "n": 30,
+      "title": "Swift | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/swift"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 4423,
+  "total_s": 65.2069571018219,
+  "question_id": "swift-discontinued",
+  "contestant": "inkling-2-mini (old search)",
+  "kind": "ollama"
+}

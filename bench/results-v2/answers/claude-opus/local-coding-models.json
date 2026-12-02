@@ -1,0 +1,17 @@
+{
+  "model": "opus",
+  "state": "done",
+  "answer": "The strongest open-weight coding models under 30B right now are **Qwen3.8-27B** and **Meta's Muse Glimmer-30B** (29.6B, so just under the cutoff). **Devstral Small 2 (24B)** is the best smaller option. None of the scores below come from one shared leaderboard. They mix vendor model cards, aggregator blogs and different test setups, so the ranking is rough.\n\n**Top picks**\n\n1. **Qwen3.8-27B** (Alibaba, dense, Apache 2.0, released August 2026). This is the most common top pick for this size [1][2]. Its model card reports **61.7 on SWE-bench Pro**, up from 53.5 for Qwen3.6-27B and slightly ahead of Opus 4.6 Max's 53.4. Alibaba ran it in the Claude Code harness [3][4]. It also reports 90.3% on LiveCodeBench v6 [5]. I couldn't find a published SWE-bench Verified score for it.\n2. **Muse Glimmer-30B** (Meta, 29.6B dense, Apache 2.0, released about August 10, 2026). It's built for local agents on a single GPU. One list gives it **76.0% on SWE-bench Verified** [2], and OpenRouter shows an Artificial Analysis Coding Index of 49.0 at high reasoning [6]. Most coding claims come from Meta, and Vercel notes it trails on computer-use and terminal tasks [7][8]. Third-party index numbers for it disagree with each other, so treat them with caution.\n3. **Devstral Small 2** (Mistral, 24B, Apache 2.0). About **68% on SWE-bench Verified** [2][5]. It's a good choice if you need something smaller than about 27B.\n\n**Others worth knowing**\n- **Ornith-1.0-9B** claims **69.4% on SWE-bench Verified** using the OpenHands agent harness. That would be very strong for 9B, but the score partly reflects the harness, and I couldn't verify it independently [5].\n- **Qwen3-Coder-30B-A3B** (30.5B total, about 3.3B active per token) is technically just over 30B, but it's very fast locally [1].\n- **North-Mini-Code-1.0** (Cohere, 30B-A3B) is an agentic coder whose benchmarks are only published as an image, so I couldn't compare it [2].\n\n**Caveats**\n- SWE-bench Verified is now saturated. OpenAI has said it no longer measures frontier coding ability, and Vals AI has archived it. SWE-bench Pro and Terminal-Bench are better at separating models now [5].\n- The agent harness (OpenHands, Claude Code, etc.) can move scores by many points, so compare models within the same harness where you can.\n\n**Practical take:** for local coding on about 24GB or more of VRAM (quantized), start with Qwen3.8-27B and compare it against Muse Glimmer-30B. Use Devstral Small 2 if memory is tighter.\n\nSources:\n1. https://www.datacamp.com/blog/best-llm-for-coding\n2. https://deepinfra.com/blog/best-open-source-models-for-coding\n3. https://huggingface.co/qwen/Qwen3.8-27B\n4. https://rits.shanghai.nyu.edu/ai/qwen3-8-27b-one-gpu/\n5. https://modal.com/resources/best-small-open-source-code-llms-ai-agents\n6. https://openrouter.ai/models/meta/muse-glimmer-30b\n7. https://developer.meta.com/ai/models/muse-glimmer/\n8. https://vercel.com/ai-gateway/models/meta/muse-glimmer-30b.md\n9. https://www.theregister.com/a/5285666\n10. https://huggingface.co/blog/muse-glimmer",
+  "total_s": 34.72531604766846,
+  "cost_usd": 0.2811162,
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "num_turns": 6,
+  "sources": [],
+  "searches": [],
+  "question_id": "local-coding-models",
+  "contestant": "claude-opus",
+  "kind": "claude"
+}

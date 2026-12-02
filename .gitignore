@@ -10,3 +10,22 @@ bench/results-*.log
 bench/questions-mine.json
 bench/results-mine/
 bench/results-mine-*.log
+bench/results-dev/*/app/
+bench/results-dev/claude-workdir/
+
+# Local secrets (API keys for benchmarks)
+.env
+.env.*
+bench/.venv-*/
+bench/honesty/adapters/
+bench/honesty/data/
+
+# Local logs and caches
+bench/*.log
+__pycache__/
+*.pyc
+bench/results-dev/_invalid-outage/
+bench/results-fast/claude-workdir/
+# Honesty training: labelled samples and per-question test answers stay local (summaries are committed)
+bench/honesty/inkling-tinker/
+bench/honesty/runs/*/test_answers.jsonl

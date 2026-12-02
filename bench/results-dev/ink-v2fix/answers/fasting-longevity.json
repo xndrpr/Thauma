@@ -1,0 +1,169 @@
+{
+  "answer": "Short answer: current research does **not** show that intermittent fasting (IF) extends human lifespan. Human evidence supports short-to-medium-term benefits in weight and cardiometabolic risk factors, but no study has demonstrated increased longevity. Some observational data actually link very restrictive eating windows to worse cardiovascular outcomes.\n\n**What the evidence shows**\n\n- **Randomized trials:** A 2025 BMJ network meta-analysis of 99 randomized trials (6,582 adults) found that all intermittent fasting strategies and continuous energy restriction reduced body weight vs. ad-libitum eating, and showed similar benefits to continuous energy restriction for weight loss and cardiometabolic risk factors — but it did not demonstrate extended lifespan [2][6][12][14]. Another 2025 systematic review/meta-analysis (15 RCTs, n=758) found IF reduced weight, BMI, LDL and diastolic blood pressure in overweight/obese adults, but the trials were short (≤12 weeks) and long-term efficacy/safety remain unproven [1][4].\n- **Longevity specifically:** No randomized human trial measures lifespan. Mechanistic claims (autophagy, cellular repair, stress resistance) come from animal and cellular research, not proof of added years of life in humans [2][9]. A 2022 review of fasting and longevity across yeast to humans notes that CR extends lifespan in model organisms, while in humans 15% CR improves disease risk factors — but even that is a risk-factor effect, not demonstrated lifespan extension [7].\n- **Observational/mortality data:** Preliminary 2024 NHANES data (>20,000 adults, median 8-year follow-up) found time-restricted eating to <8 hours/day linked to a 91% higher risk of cardiovascular death vs. 12–16 hours/day, and no reduction in overall mortality — though this is unpublished/abstract-stage, self-reported, and associative, not causal [10][17][18][21]. A 2023 study also found IF raised a mortality risk score while lowering 10-year chronic-disease risk scores, an apparently paradoxical finding [8]. An umbrella review in The Lancet (2023) assessed causal evidence quality for IF and health outcomes, with limited high-certainty evidence [3][11].\n\n**Bottom line:** IF is associated with modest weight and metabolic improvements in humans, but it is not established as a longevity intervention. Long-term safety and lifespan effects are unknown; restrictive eating windows may even carry adverse cardiovascular associations in observational data. Any longevity claims beyond this should be treated as unproven.",
+  "effort": "off",
+  "first_text_s": 65.64339697360992,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "intermittent fasting longevity humans current research systematic review 2025",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "intermittent fasting human lifespan observational cohort mortality randomized trial evidence",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "pubmed.ncbi.nlm.nih.gov",
+      "state": "failed(\"Couldn\\'t read pubmed.ncbi.nlm.nih.gov\")"
+    },
+    {
+      "fetch": true,
+      "query": "thelancet.com",
+      "state": "failed(\"Couldn\\'t read thelancet.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "BMJ 2025 network meta-analysis intermittent fasting 99 randomized trials 6582 adults mortality",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "JAMA 2024 intermittent fasting time restricted eating cardiovascular disease death 91% observational",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "The impact of intermittent fasting on body composition and ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12309044/"
+    },
+    {
+      "n": 2,
+      "title": "Does Intermittent Fasting Help You Live Longer? What Human ...",
+      "url": "https://www.gethealthspan.com/research/article/intermittent-fasting-longevity-evidence"
+    },
+    {
+      "n": 3,
+      "title": "Intermittent fasting and health outcomes: an umbrella review ...",
+      "url": "https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370%2824%2900098-1/fulltext"
+    },
+    {
+      "n": 4,
+      "title": "The impact of intermittent fasting on body composition and ...",
+      "url": "https://link.springer.com/article/10.1186/s12937-025-01178-6"
+    },
+    {
+      "n": 5,
+      "title": "Frontiers | Intermittent fasting improves metabolic outcomes ...",
+      "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1664811/full"
+    },
+    {
+      "n": 6,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40533200/"
+    },
+    {
+      "n": 7,
+      "title": "Intermittent and periodic fasting, longevity and disease - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8932957/"
+    },
+    {
+      "n": 8,
+      "title": "Intermittent fasting and changes in clinical risk scores ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2772487523000429"
+    },
+    {
+      "n": 9,
+      "title": "Effects of Intermittent Fasting on Health, Aging, and Disease",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMra1905136"
+    },
+    {
+      "n": 10,
+      "title": "Study Examines Intermittent Fasting and Cardiovascular ...",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2817556"
+    },
+    {
+      "n": 11,
+      "title": "(PDF) Intermittent fasting and health outcomes: an umbrella ...",
+      "url": "https://www.researchgate.net/publication/379077659_Intermittent_fasting_and_health_outcomes_an_umbrella_review_of_systematic_reviews_and_meta-analyses_of_randomised_controlled_trials"
+    },
+    {
+      "n": 12,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://www.bmj.com/content/389/bmj-2024-082007"
+    },
+    {
+      "n": 13,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://www.bmj.com/content/390/bmj.r1737"
+    },
+    {
+      "n": 14,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175170/"
+    },
+    {
+      "n": 15,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://eprints.gla.ac.uk/364754/1/364754.pdf"
+    },
+    {
+      "n": 16,
+      "title": "99 trials of intermittent fasting: the differences between ...",
+      "url": "https://www.healthnewspapers.com/living-well/intermittent-fasting-network-meta-analysis"
+    },
+    {
+      "n": 17,
+      "title": "8-hour time-restricted eating linked to a 91% higher risk of ...",
+      "url": "https://newsroom.heart.org/news/8-hour-time-restricted-eating-linked-to-a-91-higher-risk-of-cardiovascular-death"
+    },
+    {
+      "n": 18,
+      "title": "8-hour time-restricted eating linked to a 91% higher risk of ...",
+      "url": "https://www.sciencedaily.com/releases/2024/03/240320115727.htm"
+    },
+    {
+      "n": 19,
+      "title": "AHA 2024: Intermittent fasting linked to a 91% higher risk of ...",
+      "url": "https://www.epocrates.com/online/article/aha-2024-intermittent-fasting-linked-to-a-91-higher-risk-of-cardiovascular"
+    },
+    {
+      "n": 20,
+      "title": "Time-restricted eating linked to 91 per cent higher risk of ...",
+      "url": "https://www.sciencefocus.com/news/intermittent-fasting-cardiovascular-risk-2"
+    },
+    {
+      "n": 21,
+      "title": "Intermittent Fasting Linked to Higher CVD Death Risk - Medscape",
+      "url": "https://www.medscape.com/viewarticle/intermittent-fasting-linked-higher-cvd-death-risk-2024a1000559"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 99.68460988998413,
+  "question_id": "fasting-longevity",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer's conclusion is correct and appropriately cautious: there is no human evidence that IF extends lifespan, the benefits are short-term weight and cardiometabolic effects similar to calorie restriction, and the 91% cardiovascular-death finding is weak observational data. Its errors are minor. It calls the umbrella review 'The Lancet (2023)' when it is eClinicalMedicine, a Lancet-family journal, from 2024. It dates the Longo/Di Francesco fasting review to 2022 when it is from 2021. It cites a commercial blog (gethealthspan) for the mechanistic claims. It leaves out the most relevant human aging evidence, CALERIE (only a ~2–3% slower DunedinPACE, with calorie restriction rather than IF), and the animal-versus-human contrast is brief. The 2023 secondary analysis of the WONDERFUL trial (IF raised the IMRS mortality score while lowering 10-year chronic-disease scores) and the 2025 BMJ network meta-analysis are reported accurately."
+  }
+}

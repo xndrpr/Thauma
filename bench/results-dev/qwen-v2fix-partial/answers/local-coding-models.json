@@ -1,0 +1,164 @@
+{
+  "answer": "Here's what the current (late 2026) benchmark picture shows for open-weight coding models at or under 30B. The short answer: **Alibaba's Qwen3.8-27B is the clear leader**, and **Meta's Muse Glimmer 30B is the main runner-up** — both dense, Apache-2.0 models that fit on a single 24GB GPU.\n\n## The top two (the realistic \"best\" under 30B)\n\n| Model | Params | License | Notable coding scores |\n|---|---|---|---|\n| **Qwen3.8-27B** (Aug 2026) | 27.78B dense, multimodal | Apache 2.0 | SWE-Bench Pro 61.7; LiveCodeBench v6 90.3; OSWorld-Verified 84.3; SWE-bench Verified ~77.2; Terminal-Bench 2.1 73.0 [16][17] |\n| **Muse Glimmer 30B** (Aug 2026) | 29.6B dense, multimodal | Apache 2.0 | SWE-Bench Pro 53.4; LiveCodeBench v6 88.8; 100+ languages; 131K context [16] |\n\nQwen3.8-27B leads on every benchmark both report, but with an important caveat: **Alibaba ran all of those benchmarks** (some, like QwenSWEBench, are in-house), and Meta didn't publish Muse Glimmer results on several of the harder sets, so the comparison is one-sided [16].\n\n## Why Qwen3.8-27B is the current pick\n- Best all-around agentic coding score in the weight class; the largest generation-over-generation jump in the line vs. Qwen3.6-27B (e.g., DeepSWE 1.1 went 13.3 → 42.2, SWE-Bench Pro 53.5 → 61.7) [16].\n- 262K native context (extendable toward 1M with YaRN), adjustable \"thinking effort,\" and it runs on a single 24GB card at aggressive quantization [16].\n- The \"best overall local coding model\" pick in an independent Nov 2026 self-hosted leaderboard, which also flagged **Qwen3-Coder-30B-A3B** (a 30.5B-total / 3.3B-active MoE, Apache 2.0, single 24GB GPU) as the best all-around *agentic* option — though its model card publishes coding strength qualitatively rather than hard SWE-bench numbers [11].\n\n## Honest caveats\n- **These small models still trail the frontier.** The top open-weight coder overall is DeepSeek V4.1 Flash (763B, MIT), and the top coding pick across *all* models is a proprietary one (Claude \"Fable 5.2\" on BenchLM) [2][12]. Under 30B means you're trading a few points to a tier of models that can't run on a laptop and are meant to handle the high-volume local loop, not the hardest architecture decisions.\n- **Provenance matters.** Many scores are vendor-reported from official model cards, and LiveCodeBench/SWE-bench scores shift a lot with the agent harness and quantization level — a model benchmarked at 61.7 in FP8 won't necessarily hold that at 4-bit [12][16].\n- **Context ≠ weights.** Both \"fits on 24GB\" claims can break on the KV cache at long context/concurrency [16].\n\n**Bottom line:** For sub-30B coding right now, start with **Qwen3.8-27B** (raw benchmark leader + agentic + 262K context), use **Muse Glimmer 30B** if you prioritize multilingual coverage / simpler 131K config, and consider **Qwen3-Coder-30B-A3B** if you specifically want the MoE efficiency for self-hosted agentic loops [11][16].\n\nNote: my benchmark sources are secondary (leaderboard/comparison sites and vendor model cards); a few figures (QwenSWEBench, some LiveBench entries) are vendor-run and not independently re-checked, so verify on your own codebase before committing.",
+  "effort": "off",
+  "first_text_s": 0.833069920539856,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best open-weight coding models under 30B parameters 2026 benchmarks LiveCodeBench",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "open-weight models <30B coding benchmark SWE-bench 2025 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "aiintelreport.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "deepinfra.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "kilo.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Muse Glimmer 30B Qwen3.8-27B LiveCodeBench SWE-bench Verified score 2026",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "LLM Leaderboard & AI Model Benchmarks — Nov 2026 | BenchLM",
+      "url": "https://benchlm.ai/"
+    },
+    {
+      "n": 2,
+      "title": "Kilo - Best Open-Weight AI Models for Coding (2026)",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 3,
+      "title": "Best LLM for Coding (November 2026): SWE-bench ...",
+      "url": "https://benchlm.ai/coding"
+    },
+    {
+      "n": 4,
+      "title": "Open Source LLM Comparison Table (2026) - ComputingForGeeks",
+      "url": "https://computingforgeeks.com/open-source-llm-comparison/"
+    },
+    {
+      "n": 5,
+      "title": "LiveCodeBench Leaderboard",
+      "url": "https://llm-stats.com/benchmarks/livecodebench"
+    },
+    {
+      "n": 6,
+      "title": "9 Best Open-Source Models for Coding (November 2026)",
+      "url": "https://deepinfra.com/blog/best-open-source-models-for-coding"
+    },
+    {
+      "n": 7,
+      "title": "SWE-bench Leaderboards",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "n": 8,
+      "title": "Best Open Source Models for SWE-Bench-Style Coding Agents in 2026",
+      "url": "https://modal.com/resources/best-open-source-models-swe-bench-coding-agents"
+    },
+    {
+      "n": 9,
+      "title": "Best Self-Hosted LLM Leaderboard 2026 | Open-Weight Model ...",
+      "url": "https://onyx.app/self-hosted-llm-leaderboard"
+    },
+    {
+      "n": 10,
+      "title": "Best Local LLMs for Coding in 2026 (Ranked) - aiintelreport.com",
+      "url": "https://www.aiintelreport.com/enterprise-ai/best-local-llms-for-coding-2026"
+    },
+    {
+      "n": 11,
+      "title": "aiintelreport.com",
+      "url": "https://www.aiintelreport.com/enterprise-ai/best-local-llms-for-coding-2026"
+    },
+    {
+      "n": 12,
+      "title": "deepinfra.com",
+      "url": "https://deepinfra.com/blog/best-open-source-models-for-coding"
+    },
+    {
+      "n": 13,
+      "title": "kilo.ai",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 14,
+      "title": "Muse Glimmer-30B vs Qwen3.8-27B: Benchmarks, Pricing & Which ...",
+      "url": "https://llm-stats.com/models/compare/muse-glimmer-30b-vs-qwen3.8-27b"
+    },
+    {
+      "n": 15,
+      "title": "Muse Glimmer 30B vs Qwen3.8-27B: Benchmarks & Cost",
+      "url": "https://benchlm.ai/compare/muse-glimmer-30b-vs-qwen3-8-27b"
+    },
+    {
+      "n": 16,
+      "title": "Qwen 3.8-27B vs Meta Muse Glimmer 30B: Which Free Local Model ...",
+      "url": "https://aitoolsrecap.com/Blog/qwen38-27b-vs-muse-glimmer-30b-2026"
+    },
+    {
+      "n": 17,
+      "title": "Muse Glimmer vs Qwen 3.6 27B: Coding Benchmarks Compared",
+      "url": "https://aireiter.com/blog/muse-glimmer-vs-qwen-3-6-27b-coding-benchmark"
+    },
+    {
+      "n": 18,
+      "title": "Qwen 3.8 27B vs Muse Glimmer 30B: VRAM, Benchmarks & GPU ...",
+      "url": "https://canitrun.dev/models/compare/qwen3.8-27b-vs-muse-glimmer-30b/"
+    },
+    {
+      "n": 19,
+      "title": "Muse Glimmer vs Qwen3.8-27B — Benchmarks Compared",
+      "url": "https://aireleasetracker.com/compare/meta/muse-glimmer/qwen/qwen3.8-27b"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 480.71984100341797,
+  "question_id": "local-coding-models",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "The answer gives Qwen3.8-27B a SWE-bench Verified score of about 77.2. That 77.2 is Meta's figure for the older Qwen3.6-27B, and the cited source [17] compares Muse Glimmer with Qwen 3.6 27B, not 3.8.",
+      "It says Meta didn't publish Muse Glimmer results on several of the harder benchmarks and that Qwen3.8-27B leads on every benchmark both report. Meta did publish a SWE-bench Verified score of 76.0 for Muse Glimmer-30B, which the answer leaves out, so the head-to-head comparison it draws is misleading.",
+      "It leaves out Devstral Small 2 (24B, 68.0 on SWE-bench Verified), one of the current leaders in this size class. It also skips gpt-oss-20b (60.7), Gemma 4 26B-A4B and Ornith-9B as alternatives.",
+      "It recommends Qwen3-Coder-30B-A3B, which has 30.5B parameters in total and is over the 30B limit in the question. It is also an older model, and the answer admits it has no hard SWE-bench numbers."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer picks the right top two (Qwen3.8-27B and Muse Glimmer-30B) and gets the 61.7 SWE-bench Pro score right, but it gives Qwen3.6's 77.2 to Qwen3.8, wrongly says Meta withheld scores, leaves out Devstral Small 2, and recommends a model over 30B while leaning mostly on one blog source."
+  }
+}

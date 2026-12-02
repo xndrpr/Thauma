@@ -1,0 +1,79 @@
+{
+  "answer": "Confirmed directly from the GitHub releases page (the authoritative source). A note on sources: one blog (Ollama Herd) claims the latest is v0.40.18, but the GitHub repository itself — the primary source — lists v0.40.19 as the latest stable, published November 26, 2026.\n\n## Most recent stable release: **Ollama v0.40.19** (published 2026-11-26)\n\nThis was a mostly maintenance/performance update with no major new features. What changed:\n\n- **inkling2 performance:** faster short histories, draft proposals, and conversation snapshots (PR #19881).\n- **mlxrunner memory:** compacts Engram history buffers to reduce memory usage (PR #19913).\n- **llama.cpp:** version bump to the bundled llama.cpp / llama-server (PR #19917).\n\nThe full changelog compares v0.40.18…v0.40.19: https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0\n\n### Context\n- The next release, **v0.40.20-rc0** (2026-11-28), is a **pre-release** (release candidate), not stable — it just bumps llama-server.\n- The previous stable was **v0.40.18** (2026-11-24), which focused on faster Inkling Metal performance and a llama.cpp bump.\n\nSources: GitHub releases page [1]/[7] (primary); Ollama Herd blog [2] (secondary, and it is behind by one release).",
+  "effort": "off",
+  "first_text_s": 16.600639939308167,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release version changelog",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 3,
+      "title": "Releases · ollama/ollama-js · GitHub",
+      "url": "https://github.com/ollama/ollama-js/releases"
+    },
+    {
+      "n": 4,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Release Notes & Changelog · December 2026 — Release ...",
+      "url": "https://releases.sh/ollama"
+    },
+    {
+      "n": 6,
+      "title": "Ollama Latest Version & Release History (2026)",
+      "url": "https://modeldrops.com/tools/ollama/"
+    },
+    {
+      "n": 7,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 416.9927009344101,
+  "question_id": "ollama-release",
+  "grade": {
+    "accuracy": 5,
+    "completeness": 4,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer correctly names v0.40.19 (published 2026-11-26) as the latest stable release, lists its three changes with the right PR numbers, and labels v0.40.20-rc0 as a pre-release. Its only weaknesses are small: it adds unchecked detail about v0.40.18 ('faster Inkling Metal performance'), describes the mlxrunner change as reducing memory usage, which the release notes don't say, and leaves its citations [3]–[6] unused."
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "answer": "In AppKit a non-activating floating panel is an `NSPanel` – not an `NSWindow` – with the non-activating style mask set. The mask tells WindowServer to steal key focus for the window but not to make the owning app active.\n\nThe mask\n\n* `NSWindow.StyleMask.nonactivatingPanel` / `NSWindowStyleMaskNonactivatingPanel`\n* `NSNonactivatingPanelMask`\n\n> The panel can receive keyboard input without activating the owning app. [2]\n\n> The nonactivating panel behavior, which is canonically only valid for subclasses of NSPanel, not NSWindow, allows the window that declares itself as a nonactivating panel to be sent and handle key events without activating the owning application. In other words ... you will be able to type into a nonactivating panel and do everything you’d be able to do with a key window in an active application, but the application itself will not become “active.” [1]\n\nIt can be achieved by either overriding `_isNonactivatingPanel` to return `YES`, or setting the `NSWindowStyleMaskNonactivatingPanel` style mask flag. [1]\n\n> Although you can combine this constant with other window style masks, it is respected only for windows with a title bar. Note that using this mask opts in to layer-backing. [19]\n\nA typical setup is:\n\n```swift\nlet panel = NSPanel(\n    contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),\n    styleMask: [.titled, .closable, .nonactivatingPanel],\n    backing: .buffered,\n    defer: false\n)\n\npanel.isFloatingPanel = true               // classic floating panel behaviour\npanel.level = .floating                    // or .popUpMenu / .statusWindow\npanel.collectionBehavior = [.canFloat, .fullScreenAuxiliary]\npanel.hidesOnDeactivate = false\npanel.excludedFromWindowsMenu = true\npanel.becomesKeyOnlyIfNeeded = true\n```\n\nIn Obj-C:\n\n```objc\nNSPanel *panel = [[NSPanel alloc] initWithContentRect:frame\n    styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskNonactivatingPanel\n    backing:NSBackingStoreBuffered\n    defer:NO];\n\n[panel setFloatingPanel:YES];\n[panel setLevel:NSFloatingWindowLevel];\n[panel setCollectionBehavior:NSWindowCollectionBehaviorCanFloat | NSWindowCollectionBehaviorFullScreenAuxiliary];\n[panel setHidesOnDeactivate:NO];\n```\n\nThen bring it to the front without activating the app:\n\n```swift\npanel.makeKeyAndOrderFront(nil)\n```\n\nWith the mask in place the window is drawn as key by AppKit and can receive key events, but the application does not acquire the menu bar and the previously active application stays active. The window server tag `kCGSPreventsActivationTagBit` is set for a non-activating panel, so a normal click does not activate the owning app, while AppKit steals key focus for the panel via `-_stealKeyFocusWithOptions:` / `CPSStealKeyFocusReturningID`. [1]\n\nPractical notes\n\n* The behaviour is only honoured for `NSPanel` or subclasses. `NSWindowStyleMaskNonactivatingPanel` is valid only for an instance of `NSPanel` or its subclasses; not valid for a window. [2]\n* The panel is usually also made floating. `isFloatingPanel`/`becomesKeyOnlyIfNeeded` makes it float above document windows and receive keyboard/mouse events even when another window is being run modally.\n* Changing the style mask after the panel has been initialized does not reliably update the WindowServer tag `kCGSPreventsActivationTagBit`. `NSPanel` sets the tag in `-_setPreventsActivation:` during init and `-setStyleMask:` does not call it again, which can leave the panel visually key but not receiving key events. [1]\n\nThis is the pattern used for Spotlight/Raycast-like command palettes:\n\n> ... NSPanel instead of NSWindow in our MultiAppWindow class. Additionally, we should add the `.nonactivatingPanel` style mask to it. [23]\n\nMost importantly, they can be the key window without becoming the main window, which means they receive keyboard input without otherwise stealing focus. Panels can also float over full screen apps. [7]",
+  "effort": "high",
+  "first_text_s": 101.95723092556,
+  "model": "muse-glimmer:30b-mlx",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "AppKit NSPanel receive keyboard input without activating app",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel floating receive keyboard events without activating application",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSWindow make key without activating app macOS",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel floating panel keyboard input not activate app NSWindow.Level",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSWindowStyleMaskNonactivatingPanel receive keyboard without activating app",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel nonactivatingPanel style mask example code",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel floating panel keyboard input without activating app Swift example",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "The Curious Case of NSPanel's Nonactivating Style Mask Flag",
+      "url": "https://philz.blog/nspanel-nonactivating-style-mask-flag/"
+    },
+    {
+      "n": 2,
+      "title": "NSNonactivatingPanelMask | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask"
+    },
+    {
+      "n": 3,
+      "title": "Show Window without activating (keep application below it active)",
+      "url": "https://stackoverflow.com/questions/15077471/show-window-without-activating-keep-application-below-it-active"
+    },
+    {
+      "n": 4,
+      "title": "swift - MacOS: how to get NSPanel to resist key focus (with",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 5,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 6,
+      "title": "objective c - How can I receive keyboard input in Cocoa? -",
+      "url": "https://stackoverflow.com/questions/72919447/how-can-i-receive-keyboard-input-in-cocoa"
+    },
+    {
+      "n": 7,
+      "title": "electron - Create panel windows (NSPanel) on macOS - GitHub",
+      "url": "https://github.com/electron/electron/issues/31538"
+    },
+    {
+      "n": 8,
+      "title": "Allow an NSWindow (NSPanel) to float above full screen apps",
+      "url": "https://stackoverflow.com/questions/36205834/allow-an-nswindow-nspanel-to-float-above-full-screen-apps"
+    },
+    {
+      "n": 9,
+      "title": "isFloatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/isfloatingpanel"
+    },
+    {
+      "n": 10,
+      "title": "macos - Inject keyboard event into NSRunningApplication",
+      "url": "https://stackoverflow.com/questions/57006309/inject-keyboard-event-into-nsrunningapplication-immediately-after-foregrounding"
+    },
+    {
+      "n": 11,
+      "title": "NSWindow makeKeyAndOrderFront makes window appear, but not ...",
+      "url": "https://stackoverflow.com/questions/7460092/nswindow-makekeyandorderfront-makes-window-appear-but-not-key-or-front"
+    },
+    {
+      "n": 12,
+      "title": "NSWindow | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow"
+    },
+    {
+      "n": 13,
+      "title": "NSWindow does not become active/key when activating the app",
+      "url": "https://stackoverflow.com/questions/12160717/nswindow-does-not-become-active-key-when-activating-the-app"
+    },
+    {
+      "n": 14,
+      "title": "Make macOS window capture hover events even if set ...",
+      "url": "https://stackoverflow.com/questions/73797320/make-macos-window-capture-hover-events-even-if-set-setpreventsactivationtrue-a"
+    },
+    {
+      "n": 15,
+      "title": "macos - How to make NSWindow appear from button action (Swift",
+      "url": "https://stackoverflow.com/questions/44865729/how-to-make-nswindow-appear-from-button-action-swift-3-mac-osx"
+    },
+    {
+      "n": 16,
+      "title": "Fine-Tuning macOS App Activation Behavior - Art Lasovsky",
+      "url": "https://artlasovsky.com/writing/fine-tuning-macos-app-activation-behavior/"
+    },
+    {
+      "n": 17,
+      "title": "Make a floating panel in SwiftUI for macOS - Cindori",
+      "url": "https://cindori.com/developer/floating-panel"
+    },
+    {
+      "n": 18,
+      "title": "swift - How to keep NSWindow always below a selected app window",
+      "url": "https://stackoverflow.com/questions/79529153/how-to-keep-nswindow-always-below-a-selected-app-window-without-flickering"
+    },
+    {
+      "n": 19,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 20,
+      "title": "macos - NSWindow doesn't receive keyboard events - Stack",
+      "url": "https://stackoverflow.com/questions/8904147/nswindow-doesnt-receive-keyboard-events"
+    },
+    {
+      "n": 21,
+      "title": "Clicking panel windows activates the app on macOS 27 #53889",
+      "url": "https://github.com/electron/electron/issues/53889"
+    },
+    {
+      "n": 22,
+      "title": "Is there a way to get NSPanel “Non activating” style ...",
+      "url": "https://stackoverflow.com/questions/37774513/is-there-a-way-to-get-nspanel-non-activating-style-functionality-on-an-nswindo"
+    },
+    {
+      "n": 23,
+      "title": "Nailing the Activation Behavior of a Spotlight / Raycast-Like ...",
+      "url": "https://multi.app/blog/nailing-the-activation-behavior-of-a-spotlight-raycast-like-command-palette"
+    },
+    {
+      "n": 24,
+      "title": "Mastering NSPanel: Best Practices for macOS Utility Windows | Swiftyn",
+      "url": "https://www.swiftyn.com/learn/macos/mastering-nspanel-macos-utility-windows"
+    },
+    {
+      "n": 25,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 6118,
+  "total_s": 134.5828319787979,
+  "question_id": "nspanel-keyboard",
+  "contestant": "muse-glimmer:30b-mlx",
+  "kind": "ollama"
+}

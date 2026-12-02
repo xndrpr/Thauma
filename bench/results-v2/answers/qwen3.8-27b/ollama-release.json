@@ -1,0 +1,64 @@
+{
+  "answer": "The most recent **stable** release of Ollama is **v0.40.19**, published **26 November 2026**. (There's a newer entry, v0.40.20-rc0 from 28 Nov, but that's a release candidate/pre-release, not a stable one, so v0.40.19 is the current stable.)[1][7]\n\n## What changed in v0.40.19\n\nThe release notes are mostly performance/backend work, continuing the Inkling 2 model support:\n\n- **inkling2: faster short histories, draft proposals and conversation snapshots** — by @dhiltgen (PR #19881). This is a speedup for the Inkling 2 model's short-history handling and speculative decoding.\n- **mlxrunner: compact Engram history buffers** — by @pdevine (PR #19913). This reduces memory usage of saved history buffers on the Apple-silicon (Metal) runner.\n- **bump llama-server** — by @pdevine (PR #19917). An update to the bundled llama.cpp/llama-server backend.\n\nFull changelog: https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0 [7]\n\n## Context\n\nv0.40.19 is a performance/polish release that builds on the prior two:\n- **v0.40.18** (24 Nov): faster Inkling decode/prefill/draft rounds on Metal, fused residual mixing, llama.cpp bump to b12651, and removal of NVIDIA JetPack 5 support.[1]\n- **v0.40.17** (10 Nov): introduced **Inkling 2 Mini** from Thinking Machines (26B params, 5.4B active, ~20 GB, text + images, tool calls and thinking), plus Apple-silicon multi-request serving and several `ollama launch` tool fixes.[3]\n\nSources: GitHub releases page (authoritative, via the GitHub API) [1][7]; release summaries are from a secondary/unofficial source (Ollama Herd / Releasebot) [2][3].",
+  "effort": "high",
+  "first_text_s": 33.60008895397186,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release version",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "github.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 3,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 4,
+      "title": "Download Ollama on Windows",
+      "url": "https://ollama.com/download/windows"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Latest Version & Release History (2026)",
+      "url": "https://modeldrops.com/tools/ollama/"
+    },
+    {
+      "n": 6,
+      "title": "Ollama · Run AI models locally and in the cloud",
+      "url": "https://ollama.com/"
+    },
+    {
+      "n": 7,
+      "title": "github.com",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 1262,
+  "total_s": 45.59340989589691,
+  "question_id": "ollama-release",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

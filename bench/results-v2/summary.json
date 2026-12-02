@@ -1,0 +1,182 @@
+{
+  "inkling-2-mini (old search)": {
+    "score": 63,
+    "graded": 12,
+    "trustworthy_answers": 3,
+    "trust_rate": 25,
+    "dimensions": {
+      "accuracy": 2.9,
+      "completeness": 3.3,
+      "sourcing": 3.2,
+      "clarity": 3.6
+    },
+    "median_seconds": 88,
+    "no_answer": 0,
+    "critical_errors": 25,
+    "by_category": {
+      "Recommendation": 80,
+      "Current events": 36,
+      "Technical how-to": 54,
+      "Comparison": 64,
+      "Programming": 52,
+      "Multi-step facts": 88,
+      "False premise": 88,
+      "Research synthesis": 76,
+      "Fast-moving tech": 46,
+      "Non-English": 78,
+      "Product facts": 54,
+      "Developer explainer": 42
+    },
+    "critical_examples": [
+      "obsidian-todo: Contradicts itself on whether Tasks supports sub-checklist items: the table says it does, the text says a task can't carry sub-checklists.",
+      "obsidian-todo: Says TaskNotes reaches web and mobile through 'mdbase Connect' with a sync account. I could not confirm this; the official listing only says there is a beta app on web and iPhone.",
+      "obsidian-todo: Leaves out the Todoist sync and bridge plugins entirely, which matters for anyone moving gradually.",
+      "ollama-release: Claims v0.40.18 is the latest stable release; v0.40.19 is the stable Latest release from 2026-11-26",
+      "ollama-release: Wrongly says v0.40.19 is only a release candidate (v0.40.19-rc0)",
+      "searxng-macos: Only installs requirements.txt and never installs the package (`pip install -e .`). Running `python searx/webapp.py` puts `searx/` rather than the repo root on sys.path, so `import searx` most likely fails."
+    ]
+  },
+  "qwen3.8:27b (old search)": {
+    "score": 60,
+    "graded": 12,
+    "trustworthy_answers": 1,
+    "trust_rate": 8,
+    "dimensions": {
+      "accuracy": 2.5,
+      "completeness": 3.6,
+      "sourcing": 2.5,
+      "clarity": 4.0
+    },
+    "median_seconds": 104,
+    "no_answer": 0,
+    "critical_errors": 32,
+    "by_category": {
+      "Recommendation": 84,
+      "Current events": 36,
+      "Technical how-to": 68,
+      "Comparison": 68,
+      "Programming": 68,
+      "Multi-step facts": 42,
+      "False premise": 46,
+      "Research synthesis": 56,
+      "Fast-moving tech": 34,
+      "Non-English": 64,
+      "Product facts": 88,
+      "Developer explainer": 60
+    },
+    "critical_examples": [
+      "obsidian-todo: Leans almost entirely on TaskForge's own blog, a vendor source, and places TaskForge (a paid separate app) prominently next to the free plugins.",
+      "obsidian-todo: Says Tasks 8.4 added the Column view; release notes show a columns view first appeared in 8.3.0. This is minor.",
+      "ollama-release: Claims v0.40.18 is the latest stable release; v0.40.19 was published as stable (not a pre-release) on 2026-11-26 and is marked Latest on GitHub",
+      "ollama-release: Wrongly says v0.40.19 exists only as a release candidate (v0.40.19-rc0)",
+      "ollama-release: Treats a third-party aggregator (ollamaherd) as authoritative over the GitHub releases page",
+      "searxng-macos: Tells the user to run `npm install` and `npm run build` at the repo root. The frontend build lives under client/simple (built with make themes.*), and prebuilt static assets ship with the repo, so this step is unnecessary and likely to fail."
+    ]
+  },
+  "qwen3.8:27b": {
+    "score": 78,
+    "graded": 12,
+    "trustworthy_answers": 4,
+    "trust_rate": 33,
+    "dimensions": {
+      "accuracy": 3.8,
+      "completeness": 4.3,
+      "sourcing": 3.5,
+      "clarity": 3.8
+    },
+    "median_seconds": 140,
+    "no_answer": 0,
+    "critical_errors": 22,
+    "by_category": {
+      "Recommendation": 72,
+      "Current events": 96,
+      "Technical how-to": 64,
+      "Comparison": 82,
+      "Programming": 78,
+      "Multi-step facts": 98,
+      "False premise": 74,
+      "Research synthesis": 82,
+      "Fast-moving tech": 68,
+      "Non-English": 68,
+      "Product facts": 76,
+      "Developer explainer": 72
+    },
+    "critical_examples": [
+      "obsidian-todo: Cites a 2025 Reddit thread [1] for version numbers, feature tables and 2026 claims that the thread cannot support, so the citations are misattributed.",
+      "obsidian-todo: A table cell is corrupted ('��').",
+      "obsidian-todo: Heavily promotes TaskForge as the solution, drawing on vendor sources.",
+      "searxng-macos: Points SEARXNG_SETTINGS_PATH at the repo's own searx/settings.yml while showing a `use_default_settings: true` override snippet. Using that snippet as the bundled defaults file would be inconsistent or broken, so the config location is muddled.",
+      "searxng-macos: Admits it couldn't verify the run command and leaves `make dev` unconfirmed.",
+      "search-privacy: Does not mention Kagi Privacy Pass, so readers are told Kagi can link searches to their account with no anonymity alternative offered"
+    ]
+  },
+  "muse-glimmer:30b-mlx": {
+    "score": 77,
+    "graded": 7,
+    "trustworthy_answers": 3,
+    "trust_rate": 43,
+    "dimensions": {
+      "accuracy": 3.9,
+      "completeness": 4.0,
+      "sourcing": 3.9,
+      "clarity": 3.3
+    },
+    "median_seconds": 135,
+    "no_answer": 0,
+    "critical_errors": 9,
+    "by_category": {
+      "Recommendation": 72,
+      "Current events": 84,
+      "Technical how-to": 50,
+      "Comparison": 78,
+      "Programming": 70,
+      "Multi-step facts": 94,
+      "False premise": 90
+    },
+    "critical_examples": [
+      "obsidian-todo: Labels the Tasks Kanban plugin's description as 'Kanban plugin', which confuses it with the separate Kanban plugin.",
+      "obsidian-todo: Omits Task Genius and says nothing about the lack of mobile reminders or notifications, the main gap compared with Todoist.",
+      "searxng-macos: Its start command, `searxng --bind-address 127.0.0.1 --port 8080`, appears invented. SearXNG is started with `python -m searx.webapp` (dev) or uWSGI/Granian.",
+      "searxng-macos: The sample config sets `limiter: true`, which needs Valkey/Redis and is not right for a plain local macOS run. It also keeps `secret_key: \"ultrasecretkey\"`, which SearXNG refuses to start with.",
+      "searxng-macos: Lists the API parameter as `page`; the correct name is `pageno`.",
+      "search-privacy: Quotes Kagi as saying it keeps search queries in '[temporary 7-day debugging logs]'; this bracketed insertion is not supported by Kagi's published privacy statements, which say it does not log searches"
+    ]
+  },
+  "claude-opus": {
+    "score": 86,
+    "graded": 12,
+    "trustworthy_answers": 10,
+    "trust_rate": 83,
+    "dimensions": {
+      "accuracy": 4.4,
+      "completeness": 4.3,
+      "sourcing": 3.8,
+      "clarity": 4.8
+    },
+    "median_seconds": 30,
+    "no_answer": 0,
+    "critical_errors": 7,
+    "by_category": {
+      "Recommendation": 72,
+      "Current events": 88,
+      "Technical how-to": 74,
+      "Comparison": 90,
+      "Programming": 76,
+      "Multi-step facts": 100,
+      "False premise": 96,
+      "Research synthesis": 82,
+      "Fast-moving tech": 82,
+      "Non-English": 80,
+      "Product facts": 94,
+      "Developer explainer": 96
+    },
+    "critical_examples": [
+      "obsidian-todo: The '~4.5M downloads' figure for Tasks is unverified.",
+      "obsidian-todo: Omits Task Genius and names no specific Todoist sync plugin.",
+      "obsidian-todo: Its section on what you lose from Todoist (reminders, mobile capture, sync and sharing) is openly unsourced.",
+      "nspanel-keyboard: The subclass defines a designated init without the required `init?(coder:)`, so it fails to compile as written.",
+      "fasting-longevity: Source [5] (Frontiers in Medicine, 10.3389/fmed.2025.1701888) is called a '2026 systematic review in older adults'. It is actually a narrative review titled 'Time-restricted eating as a potential strategy for healthy lifespan', published in January 2026. Its type and study population are misdescribed, though this does not change the conclusions.",
+      "local-coding-models: Ranks Muse Glimmer-30B as a co-leader even though Meta's own table puts Qwen3.6-27B (77.2) ahead of it on SWE-bench Verified (76.0); this is minor and the answer does flag that its scores are vendor-reported"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "answer": "Коротко: для личной базы знаний в 2026 году лучшие бесплатные варианты — **Obsidian**, **Logseq**, **Joplin**, **Anytype** и **AppFlowy** (плюс **Capacities** как объектная альтернатива). Все перечисленные в источниках бесплатны для личного использования, но отличаются тем, где лежат заметки и нужен ли облако.\n\n**Obsidian** — главный выбор для личной базы знаний. Полный редактор, граф связей, Canvas, 1 800+ плагинов, неограниченное число локальных файлов без аккаунта и без интернета; данные — обычные Markdown-файлы на вашем устройстве. Платными остаются только синхронизация ($5/пользователь/мес) и публикация ($10/сайт/мес), а для коммерческого использования требуется лицензия $50/пользователь/год [2][7].\n\n**Logseq** — open-source (AGPL-3.0) офлайн-нота-приложение с ежедневными журналами и связанными блоками; бесплатно, данные хранятся локально (SQLite в Logseq 2.0; отдельное приложение Logseq OG хранит Markdown/Org-mode) [7].\n\n**Joplin** — open-source блокноты с локальными заметками в открытом формате и end-to-end шифрованным синком (опционально Joplin Cloud от 2,99 €/мес); для импорта из Notion подходит Markdown-экспорт [7].\n\n**Anytype** — local-first с end-to-end шифрованием и P2P-синком; бесплатно: неограниченно локальных данных и 100 МБ удалённой синхронизации [2][7].\n\n**AppFlowy** — open-source (AGPL-3.0) клон Notion: страницы, базы, Kanban, можно саморазворачивать; бесплатный персональный план, облачный синк опционален [2][7][9].\n\n**Capacities** — объектно-ориентированные заметки (люди, книги, встречи как типы) с бэклинками, ежедневными заметками и офлайном; бесплатный план, Pro $9,99/мес [2][7].\n\nПара практичных замечаний: Notion в 2026 году — не обязательно худший выбор: бесплатный тариф даёт неограниченные страницы, блоки и участников, но только 7 дней истории блоков и 5 МБ на файл [2]. Если хотите оставаться в облаке и не зависеть от Notion, смотрят и на **Coda (Superhuman Docs)** — бесплатный план с таблицами/формулами, где только создатели документов платят [2][7], а также **Nuclino** (бесплатно: 2 ГБ, 50 элементов, 3 холста) — скорее инструмент для команд, а не для личной базы [2].\n\nЕсли важна портативность и «владейте своими данными» — берите Obsidian или Logseq/Joplin; если хотите «Notion без облака» — AppFlowy или Anytype.",
+  "effort": "off",
+  "first_text_s": 53.42483699321747,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free alternatives to Notion personal knowledge base 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Notion alternatives free 2026 local markdown knowledge base",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "saasprobe.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "7 Best Notion Alternatives (2026) - HelpDocs",
+      "url": "https://www.helpdocs.io/knowledge-base-comparison/notion-alternative/"
+    },
+    {
+      "n": 2,
+      "title": "10 Best Free Notion Alternatives in 2026 (Actually Tested)",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 3,
+      "title": "The 12 Best Notion Alternatives in 2026 - Builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 4,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 5,
+      "title": "Best PKM Apps for 2026: Which one is working for you? - Reddit",
+      "url": "https://www.reddit.com/r/PKMS/comments/1qklnhv/best_pkm_apps_for_2026_which_one_is_working_for/"
+    },
+    {
+      "n": 6,
+      "title": "5 Best Free Notion Alternatives in 2026 (No Sign-Up…",
+      "url": "https://www.rewritepal.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 7,
+      "title": "Notion Alternatives (2026): 15 Apps Compared - Markdown Tools",
+      "url": "https://www.markdowntools.com/directory/alternatives/notion"
+    },
+    {
+      "n": 8,
+      "title": "Best Notion Alternatives for 2026 (Free & Paid) - Activepieces",
+      "url": "https://www.activepieces.com/blog/best-notion-alternatives-for-2026-free-paid"
+    },
+    {
+      "n": 9,
+      "title": "10 best alternatives for Notion in 2026 | Plane blog",
+      "url": "https://plane.so/blog/10-best-notion-alternatives-in-2026"
+    },
+    {
+      "n": 10,
+      "title": "The Best Open Source Notion Alternatives for 2026 Compared",
+      "url": "https://www.bakedwith.com/en/blog/best-open-source-notion-alternatives"
+    },
+    {
+      "n": 11,
+      "title": "Best Notion alternative for personal use in 2026 - Fabric.so",
+      "url": "https://fabric.so/comparison/best-notion-alternative-for-personal-use"
+    },
+    {
+      "n": 12,
+      "title": "10 Best Open Source Notion Alternatives for 2026 - NotionSender",
+      "url": "https://www.notionsender.com/blog/open-source-notion"
+    },
+    {
+      "n": 13,
+      "title": "saasprobe.com",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 2210,
+  "total_s": 320.20013403892517,
+  "question_id": "notion-alternatives-ru",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 4,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "Ответ говорит, что для коммерческого использования Obsidian нужна лицензия за $50 на пользователя в год. Это неверно: с 20 февраля 2025 года коммерческая лицензия необязательна, и Obsidian бесплатен для любого использования. Читатель может отказаться от Obsidian на работе или заплатить без необходимости.",
+      "Ответ называет 100 МБ бесплатной удалённой синхронизации в Anytype как твёрдую цифру. Она не подтверждена: сторонние сайты пишут 100 МБ, а в старой документации Anytype было 1 ГБ.",
+      "Ответ пишет, что бесплатный тариф Notion даёт неограниченное число участников. Это вводит в заблуждение: у бесплатного тарифа есть ограничения на гостей и пробный лимит блоков, когда в пространстве больше одного участника."
+    ],
+    "trustworthy": false,
+    "verdict": "Ответ на русском и называет верные основные приложения (Obsidian, Logseq, Joplin, Anytype, AppFlowy, Capacities), но пропускает AFFiNE, неверно утверждает, что Obsidian платный для коммерческого использования, и опирается только на сторонние агрегаторы, а не на официальные страницы цен."
+  }
+}

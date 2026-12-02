@@ -1,0 +1,190 @@
+{
+  "answer": "Короткий ответ: для личной базы знаний в 2026 году самые сильные бесплатные альтернативы Notion — **Obsidian**, **Logseq**, **Anytype** и **Capacities**, а также **AppFlowy** (если нужен максимально «нотионовский» интерфейс) и **Joplin** (простое заметковое решение).\n\n## Основные варианты\n\n**Obsidian** — лучший прямой замен для личной вики. Хранит заметки как Markdown-файлы локально, бесплатен без лимитов (и для личного, и для коммерческого использования), с офлайн-работой, бэклинками, graph view, Canvas и большим плагин-экосистемой [14][15][16]. Платные опции — только Sync ($4–8/мес за шифрование и синхронизацию между устройствами) и Publish ($8/сайт/мес) [14]. Минус — коллаборация «из коробки» слабее, чем у Notion, а для полноценной «базы данных» могут понадобиться плагины [12][16].\n\n**Logseq** — полностью бесплатный open-source outliner (AGPL-3.0) с ежедневными журналами и блочными ссылками; данные хранятся локально как Markdown/Org [20][22][24]. В 2026 году разработка раскололась на две ветки: новая Logseq в бете (с предупреждениями о возможной потере данных) и Logseq OG в режиме поддержки; Sync — платный через Open Collective ($5/мес) или самохостинг [21][22]. Лучше подходит для daily journaling, чем для «документов».\n\n**Anytype** — local-first, приватная база с типизированными объектами (человек, книга, рецепта), шифрованием и общей моделью вместо страниц [12][9]. Бесплатный персональный тариф покрывает обычное использование; платные — для хранилища и коллаборации. Интерфейс молодой и требует недели привыкания [9].\n\n**Capacities** — типизированные объекты с свойствами и представлениями (list, gallery, table), бесплатный Basic-план с синхронизацией между устройствами и офлайн-доступом; Pro — $9.99/мес [21][12]. Не open source и не file-based (экспорт в Markdown возможен) [21].\n\n**AppFlowy** — самый близкий по структуре к Notion (блоки + базы данных + календарь). Хостед-бесплатный план: 1 рабочая область до 2 участников, безлимитные страницы/блоки, 5 ГБ хранилища, мобильные приложения [12]. Открытый код и возможность самохостинга, но это технический проект [12].\n\n**Joplin** — open-source блокнот для заметок; бесплатен, есть опциональная платная облачная синхронизация [12][10].\n\n**AFFiNE** — документы + визуальные канвасы; бесплатный локальный и облачный Basic, но лицензия бэкенда требует внимания [12].\n\n## Что учесть при выборе\n\n- **Личная вики/исследовательская база** → Obsidian (файлы, контроль, долговечность) или Logseq (если нравится outliner-стиль).\n- **«Нотионовский» интерфейс с базами** → AppFlowy (бесплатный хостед-план, но с потолком участников и хранилища).\n- **Типизированные объекты** → Anytype или Capacities.\n- **Очень простой блокнот** → Joplin.\n\nВажные нюансы: бесплатные планы сильно отличаются по «бесплатности» — у одних приложение бесплатно, но синхронизация платная (Obsidian), у других платны хранилище/синк (AppFlowy), а у open-source вариантов самохостинг означает свои сервер, резервное копирование и обновления [12][7]. Полноценная миграция сложных баз данных Notion (связи, формулы, кнопки, rollups) почти никогда не переносится автоматически — стоит протестировать экспорт на репрезентативной выборке [12][17]. Notion's собственный Free-план остаётся  generous для одного пользователя (безлимитные страницы и блоки), поэтому замена оправдана, когда конкретная особенность (офлайн, локальные файлы, приватность) важнее удобства единой облачной оболочки [9][16].",
+  "effort": "off",
+  "first_text_s": 87.4810539484024,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v4",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives 2026 personal knowledge base",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Notion alternatives 2026 free personal wiki notes",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "lynote.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "doitify.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian free Sync pricing 2026 local markdown knowledge base",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Logseq free open source 2026 features daily notes",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best PKM Apps for 2026: Which one is working for you? - Reddit",
+      "url": "https://www.reddit.com/r/PKMS/comments/1qklnhv/best_pkm_apps_for_2026_which_one_is_working_for/"
+    },
+    {
+      "n": 2,
+      "title": "Best Notion alternatives in 2026 - Setapp",
+      "url": "https://setapp.com/lifestyle/notion-alternatives"
+    },
+    {
+      "n": 3,
+      "title": "The 12 Best Notion Alternatives in 2026 - builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 4,
+      "title": "The 8 Best Notion Alternatives in 2027 - Zapier",
+      "url": "https://zapier.com/blog/best-notion-alternatives/"
+    },
+    {
+      "n": 5,
+      "title": "The 10 Best Free Notion Alternatives in 2026 (Actually Free ...",
+      "url": "https://storyflow.so/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 6,
+      "title": "10 best alternatives for Notion in 2026 | Plane blog",
+      "url": "https://plane.so/blog/10-best-notion-alternatives-in-2026"
+    },
+    {
+      "n": 7,
+      "title": "Best Notion Alternatives 2026: Free and Open-Source Picks",
+      "url": "https://lynote.ai/blog/free-notion-alternatives"
+    },
+    {
+      "n": 8,
+      "title": "7 Best Notion Alternatives (2026) - HelpDocs",
+      "url": "https://www.helpdocs.io/knowledge-base-comparison/notion-alternative/"
+    },
+    {
+      "n": 9,
+      "title": "Notion Alternatives for Personal Use in 2026 - doitify.com",
+      "url": "https://doitify.com/planning/best-notion-alternatives-for-personal-use/"
+    },
+    {
+      "n": 10,
+      "title": "10 Best Open Source Notion Alternatives for 2026 - NotionSender",
+      "url": "https://www.notionsender.com/blog/open-source-notion"
+    },
+    {
+      "n": 11,
+      "title": "\"Best Free Notion Alternatives in 2026 (Actually Free, No ...",
+      "url": "https://www.hintword.com/blog/free-notion-alternative"
+    },
+    {
+      "n": 12,
+      "title": "lynote.ai",
+      "url": "https://lynote.ai/blog/free-notion-alternatives"
+    },
+    {
+      "n": 13,
+      "title": "doitify.com",
+      "url": "https://doitify.com/planning/best-notion-alternatives-for-personal-use/"
+    },
+    {
+      "n": 14,
+      "title": "Pricing - Obsidian",
+      "url": "https://obsidian.md/pricing"
+    },
+    {
+      "n": 15,
+      "title": "Obsidian - Sharpen your thinking",
+      "url": "https://obsidian.md/"
+    },
+    {
+      "n": 16,
+      "title": "Obsidian Pricing in 2026: What the Free App Actually Costs - Carly AI",
+      "url": "https://www.usecarly.com/blog/obsidian-pricing/"
+    },
+    {
+      "n": 17,
+      "title": "Obsidian Pricing (2026): Is Obsidian Free? Plans and Cost",
+      "url": "https://www.markdowntools.com/directory/pricing/obsidian"
+    },
+    {
+      "n": 18,
+      "title": "Obsidian Pricing 2026: Total Cost & Competitors Compared",
+      "url": "https://checkthat.ai/brands/obsidian/pricing"
+    },
+    {
+      "n": 19,
+      "title": "Best Obsidian Alternatives 2026: 10 Tested (No Sync Fee) - alfred_ AI",
+      "url": "https://get-alfred.ai/blog/best-obsidian-alternatives"
+    },
+    {
+      "n": 20,
+      "title": "Logseq: A privacy-first, open-source knowledge base",
+      "url": "https://logseq.com/"
+    },
+    {
+      "n": 21,
+      "title": "Capacities vs Logseq: Typed Notes or an Open-Source Outliner ...",
+      "url": "https://capacities.io/compare/logseq"
+    },
+    {
+      "n": 22,
+      "title": "Logseq Review 2026 - Pricing, Features & Alternatives ...",
+      "url": "https://saascompared.com/product/logseq"
+    },
+    {
+      "n": 23,
+      "title": "Is logseq the best opensource notetaking app? - Reddit",
+      "url": "https://www.reddit.com/r/logseq/comments/175tc5y/is_logseq_the_best_opensource_notetaking_app/"
+    },
+    {
+      "n": 24,
+      "title": "Logseq Review 2026: Pricing, Features & Alternatives | ToolChase",
+      "url": "https://toolchase.com/tool/logseq/"
+    },
+    {
+      "n": 25,
+      "title": "Obsidian vs Logseq in 2026: Which Note-Taking App Should You ...",
+      "url": "https://www.obsibrain.com/blog/obsidian-vs-logseq/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 196.3356649875641,
+  "question_id": "notion-alternatives-ru",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer recommends the right tools (Obsidian, Logseq, Anytype, Capacities, AppFlowy, Joplin, AFFiNE), describes local-first versus cloud correctly, and its prices for Obsidian (free, including commercial use; Sync $4–8/month; Publish $8/month) and for AppFlowy's free plan (5 GB, 2 members) match the earlier fact-check. Its weak points are minor: the Logseq Sync details ($5/month via Open Collective, and the self-hosting option) are only partly supported. Most claims cite a single blog (lynote.ai, listed twice as [7] and [12]), and the Notion free-plan claim cites an Obsidian pricing page. The Russian also has some English phrases and grammar slips mixed in."
+  }
+}

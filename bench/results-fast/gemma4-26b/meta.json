@@ -1,0 +1,16 @@
+{
+  "model": "gemma4:26b",
+  "name": "gemma4-26b",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 2.3,
+  "run_seconds": 289.9,
+  "calls": 298,
+  "output_tokens": 21603,
+  "tokens_per_second": 85.2,
+  "median_call_seconds": 0.45,
+  "errors": 0,
+  "finished": "2026-12-01 23:00"
+}

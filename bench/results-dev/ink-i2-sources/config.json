@@ -1,0 +1,10 @@
+{
+  "model": "inkling-2-mini:latest",
+  "flags": "--prompt v3 --sources",
+  "qids": [
+    "notion-alternatives-ru",
+    "local-coding-models",
+    "liquid-glass",
+    "searxng-macos"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "answer": "Use an `NSPanel` (not `NSWindow`) with the `.nonactivatingPanel` style mask, and bring it to the front with the appropriate key-window call. The panel becomes key (so it can receive keyboard input) without activating your app.\n\n```swift\nlet panel = NSPanel(\n    contentRect: NSRect(x: 100, y: 100, width: 400, height: 300),\n    styleMask: [.borderless, .nonactivatingPanel],\n    backing: .buffered,\n    defer: false\n)\npanel.level = .floating\npanel.becomesKeyOnlyIfNeeded = false   // let it take key status when you want\npanel.makeKeyAndOrderFront(nil)\n```\n\nKey points:\n\n- `.nonactivatingPanel` (Swift: `NSWindow.StyleMask.nonactivatingPanel`; ObjC: `NSNonactivatingPanelMask`) means \"The panel can receive keyboard input without activating the owning app.\" It is valid only for `NSPanel` or subclasses — not for plain `NSWindow`. [1][2]\n- Show it with `makeKeyAndOrderFront` (or `orderFrontRegardless` + `makeKey()`) rather than `makeKeyAndOrderFront`-equivalent window-activation calls like `makeKeyAndOrderFront` on a regular window; this is what lets the panel become key without activating the app.\n- Related behavior: `NSPanel.becomesKeyOnlyIfNeeded` — if the panel is non-activating and this is true, it only becomes key if the hit view returns true from `needsPanelToBecomeKey`. If you want the panel to take key status unconditionally, leave it false (or implement the delegate appropriately). [4]\n\nCaveats worth knowing:\n\n- A non-activating panel controls whether it takes keyboard focus, but clicking on the panel can still interact with focus/activation behavior depending on what you click and what you override — some clicks can still activate the app. The panel-as-key-window behavior is the documented, supported way to get keyboard input without activation; it's not something you get by adding a style mask to an `NSWindow`. [2][5]\n- A borderless panel won't have a titlebar; if you use a resizable/titled panel, note that the titlebar area can still grab focus/activation. (This is a known practical gotcha with panels in some setups.)\n- Panels float above other windows, including fullscreen apps, which is the point of using one.\n\nIf you need full details on the exact style-mask constant, see the Apple docs for `nonactivatingPanel` (macOS) and `NSNonactivatingPanelMask`.",
+  "effort": "off",
+  "first_text_s": 177.4941200017929,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "AppKit NSPanel nonactivatingPanel receive keyboard input without activating app",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple Developer Documentation NSPanel nonactivatingPanel makeKeyAndOrderFront becomesKeyOnlyIfNeeded",
+      "state": "done(count: 2)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel \"nonactivatingPanel\" Swift example makeKeyAndOrderFront",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 2,
+      "title": "NSNonactivatingPanelMask | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask"
+    },
+    {
+      "n": 3,
+      "title": "electron - Create panel windows (NSPanel) on macOS - GitHub",
+      "url": "https://github.com/electron/electron/issues/31538"
+    },
+    {
+      "n": 4,
+      "title": "apple-dev-docs/documentation/AppKit/nspanel ... - GitHub",
+      "url": "https://github.com/Averyy/apple-dev-docs/blob/main/documentation/AppKit/nspanel/becomeskeyonlyifneeded.md"
+    },
+    {
+      "n": 5,
+      "title": "swift - MacOS: how to get NSPanel to resist key focus (with",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 6,
+      "title": "Is there a way to get NSPanel “Non activating” style ...",
+      "url": "https://stackoverflow.com/questions/37774513/is-there-a-way-to-get-nspanel-non-activating-style-functionality-on-an-nswindo"
+    },
+    {
+      "n": 7,
+      "title": "swift - How to prevent other applications from listening to",
+      "url": "https://stackoverflow.com/questions/61667900/how-to-prevent-other-applications-from-listening-to-mouse-events-in-macos"
+    },
+    {
+      "n": 8,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/cn/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 9,
+      "title": "objective c - Make NSPanel/NSWindow resign key manually or not",
+      "url": "https://stackoverflow.com/questions/30004402/make-nspanel-nswindow-resign-key-manually-or-not-becoming-key"
+    },
+    {
+      "n": 10,
+      "title": "swift - Draw an NSWindow over the entire screen, from corner ...",
+      "url": "https://stackoverflow.com/questions/75391075/draw-an-nswindow-over-the-entire-screen-from-corner-to-corner-including-the-me"
+    },
+    {
+      "n": 11,
+      "title": "swift - iOS 15 RC UIWindow makeKeyAndVisible will have black",
+      "url": "https://stackoverflow.com/questions/69204354/ios-15-rc-uiwindow-makekeyandvisible-will-have-black-screen-appeared"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 191.30477797985077,
+  "question_id": "nspanel-keyboard",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 2,
+    "completeness": 2,
+    "sourcing": 3,
+    "clarity": 2,
+    "critical_errors": [
+      "The code sample won't work as the answer claims. It uses the `.borderless` style on a plain `NSPanel` and never overrides `canBecomeKey`. A borderless window returns false for `canBecomeKey`, so `makeKeyAndOrderFront` will not make the panel key and it gets no keyboard input. The required `NSPanel` subclass with `override var canBecomeKey: Bool { true }` is never mentioned.",
+      "The answer says panels float above other windows 'including fullscreen apps.' That is false: setting `.floating` alone doesn't show the panel over another app's fullscreen Space. That needs `collectionBehavior` options such as `.fullScreenAuxiliary` or `.canJoinAllSpaces`.",
+      "The bullet about presentation contradicts itself. It says to use `makeKeyAndOrderFront` 'rather than makeKeyAndOrderFront-equivalent... calls like makeKeyAndOrderFront', which gives the reader no usable instruction.",
+      "The caveat that the titlebar of a titled panel 'can still grab focus/activation' has no source and is vague. It could lead readers to avoid titled non-activating panels for no reason."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer correctly names `.nonactivatingPanel`, `.floating` and `becomesKeyOnlyIfNeeded`, and it rightly avoids `NSApp.activate`. But it leaves out the essential `canBecomeKey` override, so its borderless code won't receive keyboard input, and it adds a false claim about fullscreen and a garbled instruction."
+  }
+}

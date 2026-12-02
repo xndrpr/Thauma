@@ -1,0 +1,101 @@
+{
+  "answer": "Current research does **not** show that intermittent fasting (IF) extends human lifespan. No human study has demonstrated that IF increases years of life; evidence is limited to short-term intermediate outcomes (weight, blood pressure, lipids, blood sugar, oxidative stress, biomarkers of aging).\n\nKey points from current evidence:\n\n- **Human evidence is limited to short-term metabolic outcomes.** A 2025 BMJ systematic review and network meta-analysis of 99 randomized trials (6,582 adults) found that both intermittent fasting and continuous calorie restriction reduced body weight versus unrestricted eating, with little additional benefit of IF over continuous calorie restriction for cardiometabolic risk. It did not demonstrate lifespan extension [3][8].\n- **Umbrella review of RCTs (2024, EClinicalMedicine):** 23 meta-analyses / 34 health outcomes; significant improvements mainly for anthropometric measures, lipids, glycemic profiles, and circulatory indices in overweight/obese or diabetic adults, but only 10% of associations had high certainty of evidence, and none addressed longevity [7][10].\n- **Mechanistic/animal data are stronger but don't prove human lifespan effects.** Fasting and calorie restriction extend lifespan and healthspan in yeast, invertebrates, rodents, and non-human primates, via nutrient-sensing pathways (IGF-1/insulin, mTOR, AMPK, sirtuins, FOXO). In humans, ~15% calorie restriction improves disease risk markers but has side effects; IF is proposed as a gentler strategy, but human lifespan claims remain unproven [1][4][5].\n- **Researchers themselves caution** that changes in weight or metabolic markers cannot establish how many additional years someone will live, and that claims that a particular eating window \"activates enough autophagy to extend your life\" go beyond the data [3][6].\n\n**Bottom line:** IF may help with weight, blood pressure, blood sugar, and oxidative stress in humans, but whether it increases longevity — or even healthspan in older adults — remains an open question. It should not be presented as a proven anti-aging intervention; it's reasonable to pursue for cardiometabolic reasons, not as a proven lifespan booster, and individual decisions (especially with diabetes, pregnancy, children, or disordered-eating history) should be made with a clinician [2][3][7].",
+  "effort": "off",
+  "first_text_s": 47.738062024116516,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "intermittent fasting longevity humans research 2025 review",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "intermittent fasting human lifespan evidence systematic review",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Intermittent and periodic fasting, longevity and disease - PMC - NIH",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8932957/"
+    },
+    {
+      "n": 2,
+      "title": "The health benefits of intermittent fasting",
+      "url": "https://hsph.harvard.edu/news/the-health-benefits-of-intermittent-fasting/"
+    },
+    {
+      "n": 3,
+      "title": "Does Intermittent Fasting Help You Live Longer? What Human ...",
+      "url": "https://www.gethealthspan.com/research/article/intermittent-fasting-longevity-evidence"
+    },
+    {
+      "n": 4,
+      "title": "Intermittent Fasting for Longevity: The Science Behind the Hype",
+      "url": "https://www.longevityadvice.com/intermittent-fasting-longevity/"
+    },
+    {
+      "n": 5,
+      "title": "Intermittent fasting and longevity: From animal models to implication ...",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1568163724000928"
+    },
+    {
+      "n": 6,
+      "title": "Fasting for Longevity: What the Science Actually Supports",
+      "url": "https://longevitypulse.com/articles/fasting-for-longevity-what-the-science-actually-supports"
+    },
+    {
+      "n": 7,
+      "title": "Intermittent fasting and health outcomes: an umbrella review ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10945168/"
+    },
+    {
+      "n": 8,
+      "title": "Intermittent fasting strategies and their effects on body ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175170/"
+    },
+    {
+      "n": 9,
+      "title": "Study explores why fasting can lead to a longer lifespan",
+      "url": "https://www.utsouthwestern.edu/newsroom/articles/year-2026/april-fasting-and-refeeding-longer-lifespan.html"
+    },
+    {
+      "n": 10,
+      "title": "Intermittent fasting and health outcomes: an umbrella review of ...",
+      "url": "https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370(24)00098-1/fulltext"
+    },
+    {
+      "n": 11,
+      "title": "Will intermittent fasting affect human lifespan? | Dr. Mark",
+      "url": "https://www.foundmyfitness.com/episodes/intermittent-fasting-affect-human-lifespan"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 62.57659900188446,
+  "question_id": "fasting-longevity",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 5,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer is accurate and properly cautious: it separates the animal lifespan evidence from human trials that only measure short-term metabolic markers, and it reports the BMJ 2025 meta-analysis and the 2024 EClinicalMedicine umbrella review correctly; however, it leaves out CALERIE's biological-aging (DunedinPACE) results, says nothing about observational findings such as the confounded 2024 AHA result on eating windows under 8 hours, and leans partly on commercial longevity blogs ([3], [4], [6]) for its key cautionary points."
+  }
+}

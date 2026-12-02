@@ -1,0 +1,143 @@
+{
+  "answer": "Create a `NSPanel` with the `.nonactivatingPanel` style, and make the views inside it opt into keyboard focus by overriding `needsPanelToBecomeKey` (and `acceptsFirstResponder`). The panel itself never activates your app; it only becomes key when a view inside it asks to.\n\n```swift\nfinal class KeyboardPanel: NSPanel {\n    init(contentView: NSView) {\n        super.init(\n            contentRect: NSRect(x: 0, y: 0, width: 320, height: 240),\n            styleMask: [.nonactivatingPanel, .titled, .closable],\n            backing: .buffered,\n            defer: false\n        )\n        self.contentView = contentView\n        self.isFloatingPanel = true   // floats over other windows\n        self.becomesKeyOnlyIfNeeded = true\n    }\n    required init?(coder: NSCoder) { fatalError() }\n}\n```\n\nThen, in the view (e.g. a text field-like control) that should take keyboard input:\n\n```swift\nfinal class KeyableView: NSView {\n    override var acceptsFirstResponder: Bool { true }\n    override var needsPanelToBecomeKey: Bool { true }  // asks the panel to become key\n}\n```\n\nHow it works:\n\n- `.nonactivatingPanel` style: \"The window is a panel or a subclass of NSPanel that does not activate the owning app\" [7]. `NSNonactivatingPanelMask` is documented as \"The panel can receive keyboard input without activating the owning app\" [9].\n- `becomesKeyOnlyIfNeeded = true`: the panel becomes key only when keyboard input is required, not merely when clicked [1]. For a non-activating panel, it becomes key only when the hit view returns `true` from `needsPanelToBecomeKey` [1].\n- `needsPanelToBecomeKey` is a view property: \"Subclasses can override this property and use their implementation to determine if the view requires its panel to become the key window so that it can handle keyboard input and navigation\"; a subclass overriding it should also override `acceptsFirstResponder` to return `true` [12].\n- Set `isFloatingPanel = true` to make it a floating panel [2].\n\nPractical notes:\n\n- Don't set `becomesKeyOnlyIfNeeded` if most controls in the panel aren't text fields and can't be used another way (e.g. by clicking); Apple's docs warn this is for panels where text entry is not the primary interaction [1].\n- If you want the panel to take key focus on click (not just on keyboard-needing views), leave `becomesKeyOnlyIfNeeded` as `false` — but it still won't activate the app thanks to the style mask.\n- `worksWhenModal = true` additionally lets the panel receive keyboard and mouse events even while another window is run modally [2].",
+  "effort": "off",
+  "first_text_s": 132.32448399066925,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "AppKit NSPanel nonactivating panel receive keyboard input without activating app becomesKeyOnlyIfNeeded",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel nonactivatingPanel floating panel keyboard focus needsPanelToBecomeKey Swift example",
+      "state": "done(count: 2)"
+    },
+    {
+      "fetch": false,
+      "query": "Apple Developer How Panels Work nonactivatingPanel keyboard focus",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "needsPanelToBecomeKey NSView AppKit documentation override",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 2,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 3,
+      "title": "apple-dev-docs/documentation/AppKit/nspanel ... - GitHub",
+      "url": "https://github.com/Averyy/apple-dev-docs/blob/main/documentation/AppKit/nspanel/becomeskeyonlyifneeded.md"
+    },
+    {
+      "n": 4,
+      "title": "MacOS: how to get NSPanel to resist key focus ... - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 5,
+      "title": "SwiftUI Floating Panel: NSPanel Patterns for macOS Apps - Fazm Blog",
+      "url": "https://fazm.ai/blog/swiftui-floating-panel"
+    },
+    {
+      "n": 6,
+      "title": "Panel (Floating Window / HUD) - 面板（浮动窗口 / HUD） - macos",
+      "url": "https://learnui.qiaomu.ai/macos/panel/"
+    },
+    {
+      "n": 7,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 8,
+      "title": "Focus on iPad keyboard navigation - WWDC21 - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2021/10260/"
+    },
+    {
+      "n": 9,
+      "title": "NSNonactivatingPanelMask | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask"
+    },
+    {
+      "n": 10,
+      "title": "Electron: a non-activating, keyboard-focusable panel on macOS",
+      "url": "https://gist.github.com/NathanWalker/d94c3fa8c282766fc9a6bcb0bb51e7ab"
+    },
+    {
+      "n": 11,
+      "title": "Focus-based navigation | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/uikit/focus-based-navigation"
+    },
+    {
+      "n": 12,
+      "title": "needsPanelToBecomeKey | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsview/needspaneltobecomekey"
+    },
+    {
+      "n": 13,
+      "title": "NSView.NeedsPanelToBecomeKey Property (AppKit) | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/appkit.nsview.needspaneltobecomekey?view=net-macos-27.0-10.0"
+    },
+    {
+      "n": 14,
+      "title": "NSViewController | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsviewcontroller"
+    },
+    {
+      "n": 15,
+      "title": "Modernize your AppKit app - WWDC26 - Videos - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/289/"
+    },
+    {
+      "n": 16,
+      "title": "Apple Developer",
+      "url": "https://developer.apple.com/documentation/appkit/nsview/needspaneltobecomekey.md"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 147.50973999500275,
+  "question_id": "nspanel-keyboard",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 4,
+    "critical_errors": [
+      "Presentation is never shown. There is no makeKeyAndOrderFront / orderFrontRegardless call, so a reader doesn't know how to show the panel without activating the app.",
+      "It never says that a borderless or non-titled non-activating panel must override `canBecomeKey` to return true. The recipe works only because `.titled` is in the style mask. A reader who drops `.titled` for a typical floating HUD will get a panel that cannot become key and so cannot take keyboard input.",
+      "The note about `becomesKeyOnlyIfNeeded` is garbled. 'Don't set it if most controls aren't text fields and can't be used another way' misstates Apple's guidance and could lead readers to apply the setting the wrong way round.",
+      "The opening claim that the panel 'only becomes key when a view inside it asks to' is presented as general behavior. In fact it holds only when `becomesKeyOnlyIfNeeded = true`, and the answer later contradicts it.",
+      "`KeyableView` is a bare NSView with `acceptsFirstResponder` and `needsPanelToBecomeKey` but no `keyDown`. That suggests this alone handles keyboard input. Standard NSTextField already returns true for `needsPanelToBecomeKey`, so the custom view is unnecessary for text fields.",
+      "It omits `hidesOnDeactivate`, which defaults to true for NSPanel. Without changing it, a floating utility panel can vanish when the app deactivates."
+    ],
+    "trustworthy": false,
+    "verdict": "The core mechanism is correct and well cited: `.nonactivatingPanel` set at init, a floating panel, optional `becomesKeyOnlyIfNeeded`/`needsPanelToBecomeKey`, and no NSApp.activate. But it leaves out the `canBecomeKey` override needed for borderless panels and the non-activating show call, and one practical note is muddled, so a reader would still need to check it elsewhere."
+  }
+}

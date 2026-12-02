@@ -1,0 +1,80 @@
+{
+  "answer": "Liquid Glass is the new dynamic material at the heart of macOS 26 (Tahoe) and the rest of Apple's 2025 platforms: it combines the optical properties of glass with a sense of fluidity, dynamically bending and shaping light in real time, and it forms a distinct functional layer for controls and navigation elements. It doesn't just change how interfaces look — it changes how they feel and move, responding to interaction (elements flex, lift, and morph) and to context like overlap and focus state, while staying visually quiet so content shines through underneath.\n\nWhat developers need to change:\n\n- **Build with the latest Xcode and SDKs** and run on macOS 26. If your app uses standard components from SwiftUI, UIKit, or AppKit, the interface picks up the new look and feel automatically — no redesign needed.\n- **Remove/reduce custom backgrounds** in controls and navigation elements (split views, tab bars, toolbars, etc.), since they can overlay or interfere with Liquid Glass or the system scroll-edge effect; let the system determine the background.\n- **Test with display and accessibility settings** — users can choose a preferred Liquid Glass look or reduce transparency/motion, which removes or modifies effects. Standard components adapt automatically; custom elements, colors, and animations need testing.\n- **Don't overuse Liquid Glass** on custom controls — limit it to the most important functional elements.\n- **Refresh the app icon**: redesign as layered, simplified, semi-transparent shapes composed in Icon Composer, letting the system handle masking, blurring, and effects; preview against the updated grids (rounded rectangle for macOS).\n- **Review control appearance/dimensions** — controls adopt rounder, hardware-informed shapes and an extra-large size option. Keep using standard spacing metrics, don't hard-code layout metrics, avoid overcrowding/layering Liquid Glass elements, and use `scrollEdgeEffectStyle(_:for:)` (or register custom bars) so content scrolling beneath stays legible. Prefer system button styles (e.g., the new button style APIs) over custom Liquid Glass effects.\n- **Use color judiciously** in controls and navigation — leverage system colors or define custom colors with light/dark variants and increased-contrast options.\n- **Review navigation**: Liquid Glass applies to the topmost layer of the interface, so navigation structure, layout, and content focus should be reconsidered (the docs point to the HIG and the Landmarks sample app for details).\n\nIn short: you don't rebuild the app — rebuild with the latest toolchain, strip conflicting custom backgrounds, test across settings, and refresh icons and custom elements. [1][2][3][4][5]",
+  "effort": "off",
+  "first_text_s": 36.55350196361542,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 what is it developers changes adopt",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 3,
+      "title": "Meet Liquid Glass - WWDC25 - Videos - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/219/"
+    },
+    {
+      "n": 4,
+      "title": "Apple's macOS 26 Tahoe has new Liquid Glass look, customizable ...",
+      "url": "https://arstechnica.com/gadgets/2025/06/apples-macos-26-tahoe-has-new-liquid-glass-look-customizable-folders-and-more/"
+    },
+    {
+      "n": 5,
+      "title": "Apple introduces a delightful and elegant new software design",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+    },
+    {
+      "n": 6,
+      "title": "iOS 26 Liquid Glass: Comprehensive Reference | Medium",
+      "url": "https://medium.com/@madebyluddy/overview-37b3685227aa"
+    },
+    {
+      "n": 7,
+      "title": "developer.apple.com",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 75.58201694488525,
+  "question_id": "liquid-glass",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer is accurate and closely follows Apple's 'Adopting Liquid Glass' guidance, with no invented APIs. It loses points for never naming the core custom-adoption APIs (glassEffect(_:in:), GlassEffectContainer, .buttonStyle(.glass/.glassProminent), NSGlassEffectView), for not saying that the UIDesignRequiresCompatibility opt-out stops working with the 27 SDK, and for listing all citations at the end, including a duplicate link and a Medium post, instead of next to the claims they support."
+  }
+}

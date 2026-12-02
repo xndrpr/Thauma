@@ -1,0 +1,16 @@
+{
+  "model": "xing4:29b",
+  "name": "xing4-29b",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 3.4,
+  "run_seconds": 388.5,
+  "calls": 300,
+  "output_tokens": 20872,
+  "tokens_per_second": 60.1,
+  "median_call_seconds": 0.71,
+  "errors": 52,
+  "finished": "2026-12-02 01:10"
+}

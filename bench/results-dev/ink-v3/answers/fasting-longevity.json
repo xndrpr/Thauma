@@ -1,0 +1,119 @@
+{
+  "answer": "Short answer: no current research shows that intermittent fasting extends human lifespan. Evidence supports improvements in weight, insulin sensitivity, blood pressure and lipids, but direct longevity outcomes in humans are unproven.\n\nKey points from the literature:\n\n- **No human trial has tested mortality or lifespan directly.** A 2023 analysis of the WONDERFUL randomized trial (N = 71) noted that no randomized controlled trial has examined intermittent fasting for delaying mortality or preventing cardiac diagnoses; the study found fasting increased a 1-year mortality risk score (IMRS) while reducing 10-year chronic disease risk scores ([9]). A 2025 BMJ systematic review and network meta-analysis of 99 randomized trials (6,582 adults) found intermittent fasting and continuous calorie restriction both reduced body weight similarly, but it did not demonstrate that fasting extends human lifespan ([2]).\n\n- **Observational human data are mixed.** Periodic fasting is associated in observational cohorts with lower risk of coronary artery disease, diabetes and heart failure ([1], [9]). However, a 2024 analysis of NHANES (~20,000 adults, 2003–2018) found that limiting eating to under 8 hours/day was associated with a 91% higher risk of cardiovascular death, and that time-restricted eating did not reduce overall death risk ([8]).\n\n- **Animal evidence does not translate cleanly.** A 2024 Nature study of 960 genetically diverse female mice found both calorie restriction and intermittent fasting extended lifespan in proportion to restriction, but genetics influenced lifespan more than diet, 40% calorie restriction extended lifespan more than fasting, and 2-day intermittent fasting was linked to disruption of erythroid cell populations; intermittent fasting did not extend lifespan in overweight mice ([7]). Reviews emphasize that mouse/worm/fly results are much stronger than human data ([1], [4]).\n\n- **Short-term metabolic benefits are fairly consistent** — moderate weight loss (~5%), improved insulin sensitivity, blood pressure and lipids, and possible gut-microbiome effects — but reviews note the evidence base lacks long-term studies and population-specific evaluations ([3], [4]).\n\nBottom line: intermittent fasting appears to be a reasonable weight- and metabolic-risk-oriented strategy, but claims that it increases human longevity remain unproven; some observational findings even raise concerns about very restrictive eating windows.",
+  "effort": "off",
+  "first_text_s": 86.77871096134186,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "intermittent fasting longevity humans research evidence 2025",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "intermittent fasting human studies lifespan mortality observational evidence",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "pmc.ncbi.nlm.nih.gov",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "bbc.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Intermittent and periodic fasting, longevity and disease - PMC - NIH",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8932957/"
+    },
+    {
+      "n": 2,
+      "title": "Does Intermittent Fasting Help You Live Longer? What Human ...",
+      "url": "https://gethealthspan.com/research/article/intermittent-fasting-longevity-evidence?srsltid=AY6E961BB69JouKTVr4ETIvsiKazA5Ps5V4B85UN5rJg-WFBlKTIJ-7z"
+    },
+    {
+      "n": 3,
+      "title": "Intermittent Fasting: Efficacy, Safety, and Its Impact on Body Weight ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12740946/"
+    },
+    {
+      "n": 4,
+      "title": "Have the benefits of intermittent fasting been overhyped? - BBC",
+      "url": "https://www.bbc.com/future/article/20260813-have-the-benefits-of-intermittent-fasting-been-overhyped"
+    },
+    {
+      "n": 5,
+      "title": "The health benefits of intermittent fasting",
+      "url": "https://hsph.harvard.edu/news/the-health-benefits-of-intermittent-fasting/"
+    },
+    {
+      "n": 6,
+      "title": "Twenty-four-hour intermittent fasting extends lifespan at the expense ...",
+      "url": "https://dc.etsu.edu/cgi/viewcontent.cgi?article=2172&context=honors"
+    },
+    {
+      "n": 7,
+      "title": "Dietary restriction impacts health and lifespan of genetically ... - Nature",
+      "url": "https://www.nature.com/articles/s41586-024-08026-3"
+    },
+    {
+      "n": 8,
+      "title": "8-hour time-restricted eating linked to a 91% higher risk of ...",
+      "url": "https://newsroom.heart.org/news/8-hour-time-restricted-eating-linked-to-a-91-higher-risk-of-cardiovascular-death"
+    },
+    {
+      "n": 9,
+      "title": "Intermittent fasting and changes in clinical risk scores - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505676/"
+    },
+    {
+      "n": 10,
+      "title": "Regular fasting could lead to longer, healthier life",
+      "url": "https://www.heart.org/en/news/2019/11/25/regular-fasting-could-lead-to-longer-healthier-life"
+    },
+    {
+      "n": 11,
+      "title": "Can extreme calorie restriction enhance human lifespan?",
+      "url": "https://peterattiamd.com/calorie-restriction-and-lifespan/"
+    },
+    {
+      "n": 12,
+      "title": "pmc.ncbi.nlm.nih.gov",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505676/"
+    },
+    {
+      "n": 13,
+      "title": "bbc.com",
+      "url": "https://www.bbc.com/future/article/20260813-have-the-benefits-of-intermittent-fasting-been-overhyped"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 119.44745194911957,
+  "question_id": "fasting-longevity",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer is accurate and appropriately cautious, and its specific claims check out: the WONDERFUL secondary analysis (N=71, higher 1-year IMRS, lower 10-year risk scores), the 2024 Nature study of 960 mice, the 2025 BMJ network meta-analysis and the AHA/NHANES finding. Its weaknesses: it leaves out CALERIE and other evidence on human aging biomarkers, it doesn't stress enough that the 91% AHA figure comes from a weak, confounded conference abstract, and it cites the BMJ meta-analysis through a secondary blog rather than the paper itself."
+  }
+}

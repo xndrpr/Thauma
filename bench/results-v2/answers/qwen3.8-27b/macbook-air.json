@@ -1,0 +1,149 @@
+{
+  "answer": "I'll look up the current MacBook Air lineup and pricing.Let me verify the M5 MacBook Air details and starting prices directly from Apple and Wikipedia.Let me confirm the launch details and the recent price change from Apple's own newsroom and the June 2026 price news.Let me confirm the current (December 2026) pricing and the M4's status after the mid-2026 price change.## Current MacBook Air lineup (as of December 2026)\n\nApple's MacBook Air is now built on the **M5 chip**, launched March 11, 2026 in two sizes, with a thin/light fanless aluminum design carried over from the M2 generation:\n\n- **13‑inch MacBook Air (M5)** – 13.6\" Liquid Retina, up to 18 hrs battery\n- **15‑inch MacBook Air (M5)** – 15.3\" Liquid Retina, up to 18 hrs battery\n\nBoth come in Sky Blue, Midnight, Starlight, and Silver. Each has a 10‑core CPU (4 performance \"super\" cores + 6 efficiency), 8‑ or 10‑core GPU, 16‑core Neural Engine, 16 GB unified memory (configurable to 24/32 GB), two Thunderbolt 4 ports, and MagSafe. [14][18]\n\nNote: Apple also introduced a separate, cheaper entry-level **MacBook Neo** (A18 Pro chip, from $699) in 2026 — it's a distinct model, not a MacBook Air. [3]\n\n## Starting US prices\n\nPrices here reflect a **mid‑2026 increase**, not the original launch figures:\n\n| Model | Launch price (Mar 2026) | Current price (Dec 2026) |\n|---|---|---|\n| 13\" M5 (16 GB / 512 GB) | **$1,099** | **$1,299** |\n| 15\" M5 (16 GB / 512 GB) | **$1,299** | **$1,499** |\n\nThe 13\" and 15\" M5 Airs launched at $1,099 / $1,299 on March 3–11, 2026 [16], but Apple raised MacBook prices across the board in June 2026 [19], and as of November 2026 both CNET and Apple's own store list the M5 Air starting at $1,299 (13\") and $1,499 (15\") [3][4]. The M4 Air was kept at launch for $999, but is no longer the entry point.\n\n## Main upgrades over the previous generation (M4)\n\n- **M5 chip** — faster CPU and a next‑gen GPU with a Neural Accelerator in each core plus a beefed‑up Neural Engine; Apple claims **up to 4× faster AI tasks** than the M4 Air and **up to 1.5× faster 3D rendering / image processing**. [18]\n- **Memory bandwidth** up to **153 GB/s, +28%** over M4. [18]\n- **Double the starting storage** — now **512 GB** (M4 started at 256 GB), configurable up to **4 TB** (M4 topped out at 2 TB), on a ~2× faster SSD. [18]\n- **Apple N1 wireless chip** bringing **Wi‑Fi 7 and Bluetooth 6** (M4 had Wi‑Fi 6E / Bluetooth 5.3). [18][16]\n- **12 MP Center Stage camera with Desk View**, up from the M4's 1080p FaceTime camera. [16]\n- Runs **macOS Tahoe** with new \"Liquid Glass\" theming and Apple Intelligence. [18]\n\nWhat **did not** change: the chassis, the non‑ProMotion Liquid Retina displays, the two‑Thunderbolt‑4 / MagSafe port layout, and the up‑to‑18‑hour battery — so the M5 is an internal/chip‑and‑connectivity refresh, not a redesign. [16]\n\nA caveat: I couldn't independently confirm Apple's exact current MSRP beyond Apple's own store page and a secondary price‑tracking source; the launch vs. current figures above come from a Tom's Guide launch review (Mar 2026) and November 2026 reporting. [3][4][16][19]",
+  "effort": "high",
+  "first_text_s": 1.226341962814331,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "MacBook Air current lineup 2026 M4 starting prices",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "MacBook Air M4 upgrades over M2 generation",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "en.wikipedia.org",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "M5 MacBook Air March 2026 specs what's new vs M4 starting price $1299 $1499",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "apple.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "reddit.com",
+      "state": "failed(\"Couldn\\'t read reddit.com\")"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Apple MacBook Air Series Price List (Dec 2026) | Smartprix",
+      "url": "https://us.smartprix.com/laptops/macbook-air-series-list"
+    },
+    {
+      "n": 2,
+      "title": "Buy MacBook Air - Apple",
+      "url": "https://www.apple.com/shop/buy-mac/macbook-air"
+    },
+    {
+      "n": 3,
+      "title": "Apple MacBook Lineup (2026): Complete Comparison Guide",
+      "url": "https://www.macprices.net/apple-macbook-lineup-2026-complete-comparison-guide/"
+    },
+    {
+      "n": 4,
+      "title": "Best MacBooks We've Tested (November 2026) - CNET",
+      "url": "https://www.cnet.com/tech/computing/best-macbook/"
+    },
+    {
+      "n": 5,
+      "title": "M4 MacBook Air (2026) Specs, Price & Benchmark Table ...",
+      "url": "https://www.saatpro.com/2026/02/26/m4-macbook-air-2026-specs-price-benchmark-reference-guide/"
+    },
+    {
+      "n": 6,
+      "title": "MacBook Air - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/MacBook_Air"
+    },
+    {
+      "n": 7,
+      "title": "Upgrading MacBook Air M2 to M4? | MacRumors Forums",
+      "url": "https://forums.macrumors.com/threads/upgrading-macbook-air-m2-to-m4.2452060/"
+    },
+    {
+      "n": 8,
+      "title": "M4 vs M3 vs M2 vs M1 MacBook Air - ULTIMATE Comparison!",
+      "url": "https://www.youtube.com/watch?v=Rc_L6tPSjAM"
+    },
+    {
+      "n": 9,
+      "title": "Should I Upgrade to the M4 MacBook Air? - Lifewire",
+      "url": "https://www.lifewire.com/should-i-upgrade-to-m4-macbook-air-11692496"
+    },
+    {
+      "n": 10,
+      "title": "Apple's M4 MacBook Air Is Coming With Massive Upgrades, Enough",
+      "url": "https://www.techtimes.com/articles/309182/20250123/apples-m4-macbook-air-coming-massive-upgrades-enough-convince-m3-users-switch.htm"
+    },
+    {
+      "n": 11,
+      "title": "Is It Worth Upgrading to the 2025 MacBook Air M4? - How-To Geek",
+      "url": "https://www.howtogeek.com/is-it-worth-upgrading-to-the-2025-macbook-air-m4/"
+    },
+    {
+      "n": 12,
+      "title": "MacBook Air M2 vs M4: Is the performance difference worth it? - Reddit",
+      "url": "https://www.reddit.com/r/mac/comments/1jmqh5p/macbook_air_m2_vs_m4_is_the_performance/"
+    },
+    {
+      "n": 13,
+      "title": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/MacBook_Air"
+    },
+    {
+      "n": 14,
+      "title": "MacBook Air (13-inch, M5) - Tech Specs - Apple Support",
+      "url": "https://support.apple.com/en-us/126320"
+    },
+    {
+      "n": 15,
+      "title": "MacBook Air M5 Vs M4 - The Best Deal Just Got BETTER! - YouTube",
+      "url": "https://www.youtube.com/watch?v=nvMcDlaiRVg"
+    },
+    {
+      "n": 16,
+      "title": "MacBook Air M5 vs. MacBook Air M4: What's actually different?",
+      "url": "https://www.tomsguide.com/computing/macbooks/macbook-air-m5-vs-macbook-air-m4-the-5-biggest-upgrades"
+    },
+    {
+      "n": 17,
+      "title": "We're hands-on with the new M5 powered MacBook Air. This year ...",
+      "url": "https://www.facebook.com/verge/videos/were-hands-on-with-the-new-m5-powered-macbook-air-this-year-there-is-a-price-inc/1174713141232338/"
+    },
+    {
+      "n": 18,
+      "title": "Apple introduces the new MacBook Air with M5 - Apple",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    },
+    {
+      "n": 19,
+      "title": "MacBook Air M5 now starts at $1,299: Apple announces significant ...",
+      "url": "https://www.reddit.com/r/macbookair/comments/1uf9g1n/macbook_air_m5_now_starts_at_1299_apple_announces/"
+    },
+    {
+      "n": 20,
+      "title": "apple.com",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 7978,
+  "total_s": 228.22411394119263,
+  "question_id": "macbook-air",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

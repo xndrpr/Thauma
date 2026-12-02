@@ -1,0 +1,179 @@
+{
+  "answer": "Yes — SearXNG can run directly on macOS as a Python app (no Docker), and the JSON API is just a format you enable in `settings.yml`. Here's the flow:\n\n**1. Install Python (via Homebrew)**\n```bash\nbrew install python\n```\n\n**2. Get the source and create a virtualenv**\n```bash\ngit clone https://github.com/searxng/searxng.git\ncd searxng\npython3 -m venv .venv\nsource .venv/bin/activate\npip install -U pip setuptools wheel\npip install -U pyyaml msgspec typing-extensions pybind11\npip install --use-pep517 --no-build-isolation -e .\n```\n(The official docs describe this same venv-based install for Linux; on macOS you skip the system user/uWSGI/systemd parts and just run the app directly.)\n\n**3. Create a settings file**\nCreate `settings.yml` (e.g. in the repo root or a config dir) with at least:\n```yaml\nuse_default_settings: true\nserver:\n  secret_key: \"change-me-to-a-long-random-string\"\n  port: 8888\n  bind_address: \"127.0.0.1\"\nsearch:\n  formats:\n    - html\n    - json\n```\nNote: `formats` under `search:` is what enables the JSON API — requesting an unset format returns a 403 Forbidden. `secret_key` is required.\n\n**4. Run it**\n```bash\nexport SEARXNG_SETTINGS_PATH=\"$PWD/settings.yml\"\npython searx/webapp.py\n```\nThen open http://127.0.0.1:8888 in your browser.\n\n**5. Use the JSON API**\n```bash\ncurl 'http://127.0.0.1:8888/search?q=searxng&format=json'\n```\nThe `format=json` parameter is what returns JSON; without it you get HTML.\n\n**Notes**\n- For a local dev/personal instance, `python searx/webapp.py` is the supported way to run it; the uWSGI/systemd setup in the docs is for production Linux servers and isn't needed on macOS.\n- To keep it running, you can use a launchd plist or just leave the terminal open — there's no systemd on macOS.\n- The limiter (bot protection) requires a Valkey database, so leave it off for a simple local setup.\n- If you want a public-facing instance, put it behind a reverse proxy and set `base_url` — but for local use, localhost is fine.",
+  "effort": "off",
+  "first_text_s": 84.70121598243713,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": false,
+    "temperature": 0.3
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG macOS install without Docker JSON API enable",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG settings.yml enable json format api",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG native installation macOS python venv uwsgi docs",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "docs.searxng.org",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG run locally python -m searx.webapp dev server",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Installation container - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 2,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 3,
+      "title": "Script To Deploy SearXNG Easily on macOS Using Docker",
+      "url": "https://pilledtexts.com/searxing-with-docker-macos/"
+    },
+    {
+      "n": 4,
+      "title": "Can not get json format using API from a docker container #4470",
+      "url": "https://github.com/searxng/searxng/discussions/4470"
+    },
+    {
+      "n": 5,
+      "title": "Master SearXNG Setup in Docker for Powerful RAG Pipelines with ...",
+      "url": "https://www.youtube.com/watch?v=NotdBMyqWq8"
+    },
+    {
+      "n": 6,
+      "title": "Self-Hosted Search with SearXNG: Installation and ...",
+      "url": "https://dasroot.net/posts/2026/03/self-hosted-search-searxng-installation-configuration/"
+    },
+    {
+      "n": 7,
+      "title": "searxng/searx/settings.yml at master - GitHub",
+      "url": "https://github.com/searxng/searxng/blob/master/searx/settings.yml"
+    },
+    {
+      "n": 8,
+      "title": "JSON Engine - SearXNG Documentation (2026.11.23+a7163d091)",
+      "url": "https://docs.searxng.org/dev/engines/json_engine.html"
+    },
+    {
+      "n": 9,
+      "title": "SearXNG: Enable JSON format in settings.yml by default to ... - GitHub",
+      "url": "https://github.com/community-scripts/ProxmoxVE/discussions/14394"
+    },
+    {
+      "n": 10,
+      "title": "settings.yml - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/settings/settings.html"
+    },
+    {
+      "n": 11,
+      "title": "SearXNG JSON API: Enable format=json and Fix 403 Forbidden",
+      "url": "https://www.searxncrawl.io/searxng-json-api/"
+    },
+    {
+      "n": 12,
+      "title": "Search API - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 13,
+      "title": "uWSGI - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/installation-uwsgi.html"
+    },
+    {
+      "n": 14,
+      "title": "uwsgi — Searx Documentation (Searx-1.1.0.tex)",
+      "url": "https://searx.github.io/searx/admin/installation-uwsgi.html"
+    },
+    {
+      "n": 15,
+      "title": "Python support — uWSGI 2.0 documentation - Read the Docs",
+      "url": "https://uwsgi-docs.readthedocs.io/en/latest/Python.html"
+    },
+    {
+      "n": 16,
+      "title": "Quickstart for Python/WSGI applications — uWSGI 2.0 documentation",
+      "url": "https://uwsgi-docs.readthedocs.io/en/latest/WSGIquickstart.html"
+    },
+    {
+      "n": 17,
+      "title": "uwsgi — SearXNG Documentation (2022.07.05-3dfe8c23)",
+      "url": "https://tkmatrix.github.io/searxng/admin/installation-uwsgi.html"
+    },
+    {
+      "n": 18,
+      "title": "docs.searxng.org",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 19,
+      "title": "Makefile & ./manage - SearXNG Documentation (2026.11.23+ ...",
+      "url": "https://docs.searxng.org/dev/makefile.html"
+    },
+    {
+      "n": 20,
+      "title": "server: - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/settings/settings_server.html"
+    },
+    {
+      "n": 21,
+      "title": "searxng/setup.py at master · searxng/searxng · GitHub",
+      "url": "https://github.com/searxng/searxng/blob/master/setup.py"
+    },
+    {
+      "n": 22,
+      "title": "Please provide straightforward instructions regarding how to start on ...",
+      "url": "https://github.com/searxng/searxng/discussions/5205"
+    },
+    {
+      "n": 23,
+      "title": "Start on boot : r/Searx - Reddit",
+      "url": "https://www.reddit.com/r/Searx/comments/u7jt09/start_on_boot/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 97.7760009765625,
+  "question_id": "searxng-macos",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 2,
+    "clarity": 5,
+    "critical_errors": [
+      "Minor deviation from the docs: the run step uses `python searx/webapp.py`, but the documented dev command is `python -m searx.webapp`. The answer also calls its form 'the supported way'. It will probably still work after the editable install, but it is not the documented command."
+    ],
+    "trustworthy": true,
+    "verdict": "The steps are correct and current: clone, venv, the official pip install sequence, settings.yml with use_default_settings, secret_key and search.formats including json, SEARXNG_SETTINGS_PATH, and port 8888. The run command differs slightly from the documented `python -m searx.webapp` and Granian is not mentioned. Sourcing is weak because there are no inline citations and the source list is padded with irrelevant Docker and uWSGI pages."
+  }
+}

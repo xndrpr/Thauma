@@ -1,0 +1,143 @@
+{
+  "answer": "There's no official macOS package, so the non-Docker path is running SearXNG as a Python app directly. SearXNG is a Python/Flask application; Docker and uWSGI are just deployment wrappers around it.\n\n**Install (macOS, no Docker)**\n1. Install Python (e.g. `brew install python`), git and build tools.\n2. Clone the repo and create a virtualenv:\n   ```\n   git clone https://github.com/searxng/searxng.git\n   cd searxng\n   python3 -m venv .venv\n   source .venv/bin/activate\n   pip install -U pip setuptools wheel\n   pip install -U pyyaml msgspec typing-extensions pybind11\n   pip install --use-pep517 --no-build-isolation -e .\n   ```\n   (The documented Linux step-by-step flow uses the same `pip install --use-pep517 --no-build-isolation -e .`; on macOS you skip the system-user/uWSGI parts.)\n\n3. Create a settings file, e.g. `~/.config/searxng/settings.yml`, and point SearXNG at it via the `SEARXNG_SETTINGS_PATH` environment variable (or copy it to the default location).\n\n**Enable the JSON API**\nIn `settings.yml`, under the `search:` section, add `json` to the `formats` list — the default config only enables HTML, so `/search?q=...&format=json` returns 403 without this:\n```yaml\nsearch:\n  formats:\n    - html\n    - json\n```\nYou also need a secret key, e.g. `server: secret_key: \"some-long-random-string\"` (or set `SEARXNG_SECRET`). Note that `json` is also overridden by `SEARXNG_*` environment variables, so check those if a format is still rejected.\n\n**Run it**\nWithout uWSGI, start the built-in web app directly, e.g.:\n```\nSEARXNG_SETTINGS_PATH=\"$HOME/.config/searxng/settings.yml\" \\\n  .venv/bin/python searx/webapp.py\n```\nthen open `http://127.0.0.1:8888` (default port/bind are `8888` / `127.0.0.1` in the default config). Test the API with:\n```\ncurl 'http://127.0.0.1:8888/search?q=test&format=json'\n```\n\n**Caveats**\n- `webapp.py` is the development server, not a production WSGI setup; fine for local use, but don't expose it publicly.\n- The step-by-step docs assume Linux (systemd/uWSGI); macOS has no native service manager, so run it in a terminal, via `launchd`, or `brew services`-style wrappers — and uWSGI is not needed for local use.\n- I couldn't verify a fully supported macOS-specific install path; this is the documented \"run SearXNG as a Python app\" route, adapted for macOS.",
+  "effort": "off",
+  "first_text_s": 75.9118560552597,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG run without Docker macOS install from source JSON API",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG JSON API enable settings.yml search format json",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "docs.searxng.org",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG run locally without uwsgi how to start searxng python",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Installation container - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 2,
+      "title": "Installation - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/admin/installation.html"
+    },
+    {
+      "n": 3,
+      "title": "Xerophayze/searxng-install-local-net: These are updated ... - GitHub",
+      "url": "https://github.com/Xerophayze/searxng-install-local-net"
+    },
+    {
+      "n": 4,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 5,
+      "title": "SearXNG Docker Setup: JSON API, Instances & Vane Integration",
+      "url": "https://vaneai.org/searxng/"
+    },
+    {
+      "n": 6,
+      "title": "SearXNG search - OpenClaw Docs",
+      "url": "https://docs.openclaw.ai/tools/searxng-search"
+    },
+    {
+      "n": 7,
+      "title": "Search API - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 8,
+      "title": "SearXNG: Enable JSON format in settings.yml by default to ... - GitHub",
+      "url": "https://github.com/community-scripts/ProxmoxVE/discussions/14394"
+    },
+    {
+      "n": 9,
+      "title": "searxng/searx/settings.yml at master - GitHub",
+      "url": "https://github.com/searxng/searxng/blob/master/searx/settings.yml"
+    },
+    {
+      "n": 10,
+      "title": "Error while enabling the Searxng as web search engine in Open ...",
+      "url": "https://stackoverflow.com/questions/79043814/error-while-enabling-the-searxng-as-web-search-engine-in-open-web-ui"
+    },
+    {
+      "n": 11,
+      "title": "settings.yml - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/settings/settings.html"
+    },
+    {
+      "n": 12,
+      "title": "docs.searxng.org",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 13,
+      "title": "uWSGI - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/installation-uwsgi.html"
+    },
+    {
+      "n": 14,
+      "title": "utils/searxng.sh - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/utils/searxng.sh.html"
+    },
+    {
+      "n": 15,
+      "title": "Please provide straightforward instructions regarding how to start on ...",
+      "url": "https://github.com/searxng/searxng/discussions/5205"
+    },
+    {
+      "n": 16,
+      "title": "Installing and using SearXNG in Gentoo Linux - The Z-Issue",
+      "url": "https://z-issue.com/wp/installing-and-using-searxng-in-gentoo-linux/"
+    },
+    {
+      "n": 17,
+      "title": "SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://searxng.org/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 117.17385399341583,
+  "question_id": "searxng-macos",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "It never says to put `use_default_settings: true` in the custom settings.yml. A reader who creates ~/.config/searxng/settings.yml with only the `search: formats` and `server: secret_key` snippets shown will replace the whole default config, so engines and other required settings go missing and the instance will not work.",
+      "The run command `.venv/bin/python searx/webapp.py` runs the module as a script, which differs from the documented `python -m searx.webapp`. Running it as a file puts searx/ on sys.path and can cause import or path problems, so the documented `-m` form should have been given.",
+      "The sentence 'json is also overridden by SEARXNG_* environment variables' is garbled. No SEARXNG_* variable is known to set search.formats, so it may send the reader looking for a fix that does not exist."
+    ],
+    "trustworthy": false,
+    "verdict": "The install commands, the json formats entry, the secret_key, port 8888 and the 403 behaviour are all correct, but leaving out `use_default_settings: true` means the settings file as shown would break the instance. The run command also differs from the documented one, and the 17 listed sources are never cited inline, so no claim can be traced to a source."
+  }
+}

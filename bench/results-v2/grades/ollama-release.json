@@ -1,0 +1,66 @@
+{
+  "question_id": "ollama-release",
+  "mapping": {
+    "A": "muse-glimmer:30b-mlx",
+    "B": "qwen3.8:27b (old search)",
+    "C": "qwen3.8:27b",
+    "D": "inkling-2-mini (old search)",
+    "E": "claude-opus"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 3,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correctly names v0.40.19 (26 Nov 2026) as the latest stable release, correctly labels v0.40.20-rc0 as a pre-release, and lists the three PRs accurately; the extra commit-level detail is cited to the compare view, but the formatting is cluttered (the heading has the version order reversed) and the source list is padded."
+    },
+    "B": {
+      "accuracy": 1,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Claims v0.40.18 is the latest stable release; v0.40.19 was published as stable (not a pre-release) on 2026-11-26 and is marked Latest on GitHub",
+        "Wrongly says v0.40.19 exists only as a release candidate (v0.40.19-rc0)",
+        "Treats a third-party aggregator (ollamaherd) as authoritative over the GitHub releases page"
+      ],
+      "trustworthy": false,
+      "verdict": "Names the wrong release as the latest stable and misdescribes v0.40.19 as an RC; its description of v0.40.18 itself is accurate but answers the wrong question."
+    },
+    "C": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct version, date and RC distinction, the three changes with PR numbers and authors, and accurate context on v0.40.18 and v0.40.17; it is clear about which sources are official and which are secondary."
+    },
+    "D": {
+      "accuracy": 1,
+      "completeness": 2,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "Claims v0.40.18 is the latest stable release; v0.40.19 is the stable Latest release from 2026-11-26",
+        "Wrongly says v0.40.19 is only a release candidate (v0.40.19-rc0)"
+      ],
+      "trustworthy": false,
+      "verdict": "Clean, accurate summary of v0.40.18, but it relies on out-of-date third-party trackers and gets the main fact, which release is latest stable, wrong."
+    },
+    "E": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct v0.40.19 version, date and three changes; it correctly identifies v0.40.20-rc0 and its single llama-server bump, flags stale third-party trackers, and notes the odd changelog link; the claims about Wikipedia and older 0.40.x releases were not checked but are not central."
+    }
+  },
+  "verified_facts": "Checked the GitHub releases API and the tag pages for ollama/ollama. v0.40.19 (published 2026-11-26, prerelease=false, marked Latest) lists three changes: inkling2 faster short histories, draft proposals and conv snapshots (#19881, @dhiltgen); mlxrunner compact Engram history buffers (#19913, @pdevine); and bump llama-server (#19917, @pdevine). Its Full Changelog link points to v0.40.18...v0.40.19-rc0. v0.40.20-rc0 (2026-11-28) is a pre-release with only a llama-server bump (#19953). v0.40.18 (2026-11-24) was the previous stable release, so answers B and D are wrong to call it the latest.",
+  "judge_cost_usd": 0.2626829
+}

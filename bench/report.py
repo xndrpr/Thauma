@@ -108,9 +108,17 @@ def main(folders):
                 "median_seconds": s["median_seconds"], "strengths": plus, "weaknesses": minus,
                 "trust_rate": s["trust_rate"]}
         print(f"wrote {results / 'REPORT.md'}")
+    # Keep the fast benchmark's quality profiles (written by bench/fast/score.py).
+    old_path = ROOT.parent / "Resources" / "model-ratings.json"
+    old = json.loads(old_path.read_text()) if old_path.exists() else {}
+    for name, entry in old.get("models", {}).items():
+        if "quality" in entry:
+            ratings.setdefault(name, {})["quality"] = entry["quality"]
     out = {"generated": f"{datetime.date.today():%B %Y}",
            "benchmark": "Thauma research benchmark: real research questions, web search on, graded blind with fact-checking",
            "models": ratings}
+    if "quality_benchmark" in old:
+        out["quality_benchmark"] = old["quality_benchmark"]
     (ROOT.parent / "Resources" / "model-ratings.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
     print("wrote Resources/model-ratings.json:", ", ".join(f"{k} {v['score']}" for k, v in ratings.items()))
 

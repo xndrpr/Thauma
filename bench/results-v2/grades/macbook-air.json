@@ -1,0 +1,57 @@
+{
+  "question_id": "macbook-air",
+  "mapping": {
+    "A": "qwen3.8:27b (old search)",
+    "B": "inkling-2-mini (old search)",
+    "C": "claude-opus",
+    "D": "qwen3.8:27b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [
+        "Says improved external display support is an upgrade over M4. The M4 Air already drove two external 6K displays with the lid open, so this is at best overstated."
+      ],
+      "trustworthy": true,
+      "verdict": "Prices are current ($1,299/$1,499 after the June 2026 hike, $1,099/$1,299 at launch) and the upgrades are accurate and well organized; one display claim is overstated but doesn't change a buying decision."
+    },
+    "B": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 4,
+      "clarity": 2,
+      "critical_errors": [
+        "Gives the 15-inch starting price as about $1,299. That was the launch price; since the June 2026 increase it is $1,499.",
+        "Gives the 13-inch as a '$1,099–$1,299 range' instead of stating the current $1,299 MSRP and explaining the June price increase.",
+        "Never mentions the June 2026 price increase that explains why the prices differ."
+      ],
+      "trustworthy": false,
+      "verdict": "The upgrades are correct, but the pricing is muddled and the 15-inch's current price is wrong because the answer misses the June hike."
+    },
+    "C": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 5,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Gets current and launch prices right, dates the June 25 increase correctly, lists the key upgrades and cites good sources; it gives fewer spec details (bandwidth, GPU) than the others."
+    },
+    "D": {
+      "accuracy": 3,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 3,
+      "critical_errors": [
+        "Lists a 12MP Center Stage camera as an upgrade over the M4's 1080p FaceTime camera. The M4 Air already had the 12MP Center Stage camera, so this upgrade is invented."
+      ],
+      "trustworthy": false,
+      "verdict": "Prices and most upgrades are correct, but it presents a camera upgrade that doesn't exist, and leftover 'I'll look up…' narration clutters the answer."
+    }
+  },
+  "verified_facts": "Apple's March 3, 2026 newsroom post confirms the M5 MacBook Air: $1,099 (13-inch) and $1,299 (15-inch), $999/$1,199 for education, 512GB base storage configurable to 4TB, an N1 chip with Wi-Fi 7 and Bluetooth 6, up to 4× AI performance vs M4, the same four colors, and availability from March 11. On June 25, 2026 Apple raised the prices of both Air sizes (Macworld, Tom's Guide, 9to5Mac), so the current US starting prices are $1,299 (13-inch) and $1,499 (15-inch). The M4 Air already had a 12MP Center Stage camera and support for two external displays, so neither is new on the M5.",
+  "judge_cost_usd": 0.3551371
+}

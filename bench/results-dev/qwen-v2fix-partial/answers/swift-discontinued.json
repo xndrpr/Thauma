@@ -1,0 +1,99 @@
+{
+  "answer": "**This premise is incorrect: Apple has not discontinued Swift.** Swift remains one of the most widely used programming languages and is actively maintained and developed.\n\nHere are the verified facts as of today (December 1, 2026):\n\n- **Swift is the current stable release: 6.4.3, released November 20, 2026** — just 10 days ago. [1]\n- The Swift 6.4 release was announced on September 15, 2026, with Apple continuing to extend Swift to the server, embedded devices, and even the browser (via WebAssembly). [7]\n- Swift is fully open-source under the Apache 2.0 license and is developed both by Apple and a large open-source community. [1]\n- It has risen in the TIOBE Index to position #19 as of April 2026, up from #26 the year prior. [10]\n- Apple continues to write internal security-critical code in Swift (e.g., migrating their TrueType font hinting interpreter from C to Swift in the Fall 2025 releases). [7]\n\n## What might have caused the confusion?\n\n1. **Swift replaced Objective-C as the primary language** — Apple has steadily shifted its own new code away from Objective-C, which may have led to the belief that *some* Apple language was \"discontinued.\" It's Objective-C that is being phased out in new development, not Swift.\n\n2. **Swift has been open-sourced and cross-platform** — Since 2015, Swift runs on Linux, Windows, Android, and even targets the web via WebAssembly, far beyond its original Apple-only scope. [1]\n\n3. **\"Out of date\" claims** — Some developer commentary (e.g., from 2024) discussed whether Swift is lagging in certain areas, but this is very different from discontinuation. [4][6]\n\nIn short, Swift is thriving and growing, not being discontinued. Is there perhaps another language or tool you were thinking of?",
+  "effort": "off",
+  "first_text_s": 2.8682589530944824,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Apple Swift programming language discontinued?",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Swift language current status 2026 Apple",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 2,
+      "title": "Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/"
+    },
+    {
+      "n": 3,
+      "title": "Swift: Apple's next-generation programming language 4 years in",
+      "url": "https://www.imore.com/swift-apples-next-generation-programming-language-4-years-making"
+    },
+    {
+      "n": 4,
+      "title": "Is Apple’s Swift Programming Language Out of Date?",
+      "url": "https://sowft.com/blog/is-apples-swift-programming-language-out-of-date/"
+    },
+    {
+      "n": 5,
+      "title": "Swift (programming language) - WikiZero",
+      "url": "https://www.wikizero.org/wiki/en/Swift_(programming_language)"
+    },
+    {
+      "n": 6,
+      "title": "Is Apple’s Swift Programming Language Out of Date? - LinkedIn",
+      "url": "https://www.linkedin.com/pulse/apples-swift-programming-language-out-date-towfik-alrazihi-v3sre"
+    },
+    {
+      "n": 7,
+      "title": "Blog | Swift.org",
+      "url": "https://www.swift.org/blog/"
+    },
+    {
+      "n": 8,
+      "title": "What's new in Swift: May 2026 Edition",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-may-2026/"
+    },
+    {
+      "n": 9,
+      "title": "What’s new in Swift - WWDC26 - Videos - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/262/"
+    },
+    {
+      "n": 10,
+      "title": "Swift Programming Language 2026: Apple Ecosystem Dominance ...",
+      "url": "https://www.programming-helper.com/tech/swift-programming-language-2026-apple-ecosystem-cross-platform-expansion"
+    },
+    {
+      "n": 11,
+      "title": "What's New in Swift (2026): The WWDC26 Update",
+      "url": "https://blakecrosley.com/blog/whats-new-swift-2026"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 211.01566100120544,
+  "question_id": "swift-discontinued",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 5,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer rejects the false premise right away and correctly describes Swift's current status (Swift 6.4 released on 15 September 2026, Apple's TrueType hinting interpreter moved to Swift for the Fall 2025 releases); a few specifics are unconfirmed or weakly sourced: swift.org lists 6.4.3 as the install version, but the 20 November date was not found, and the April 2026 TIOBE rank of #19 (cited to a low-quality aggregator) could not be confirmed, though another source puts Swift at #20 in March 2026, up from #26 a year earlier. None of these changes the main conclusion."
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "answer": "Коротко: для личной базы знаний в 2026 году лучшие бесплатные варианты — **Obsidian** (локальные заметки в Markdown), **Logseq** (аутлайнер/граф), **AppFlowy** и **AFFiNE** (блоки и базы данных в стиле Notion, open-source), **Capacities** и **Anytype** (объектный подход), а также **Joplin** и **SiYuan** для локальной работы. Дальше по смыслу и ограничениям.\n\n**Obsidian** — лучший выбор для долгосрочной личной базы знаний. Заметки хранятся локально как обычные Markdown-файлы (вы владеете данными), есть обратные ссылки, граф связей, Canvas и плагины. Основное приложение бесплатно для личного и коммерческого использования, работает офлайн без аккаунта; платны только официальная синхронизация и публикация (~$10/мес). Не заменяет полностью базы данных и командную работу Notion [13][15][16][18].\n\n**AppFlowy** — наиболее близкая к Notion бесплатная альтернатива по структуре: страницы, блоки, базы данных в стиле коллекций, доски, совместная работа, настольные/мобильные приложения. Открытый код. Бесплатный хостинг-план: одно рабочее пространство до 2 участников, неограниченные страницы и блоки, 5 ГБ хранилища, мобильный доступ; самостоятельное размещение — отдельный технический проект. Экосистема интеграций и шаблонов заметно меньше, чем у Notion [13][15].\n\n**AFFiNE** — open-source, local-first: документы + визуальные доски в одном продукте. Локальное редактирование документов и Edgeless бесплатно; облачный Free — 10 ГБ хранилища, лимит 10 МБ на файл, до 3 участников в пространстве, 7 дней истории версий, до 3 устройств. Отдельно лицензирование бэкенда/продукта требует внимания; Markdown-импорт/экспорт — обмен, но раскладка холста и плагины не гарантированно переносятся [13][14][16].\n\n**Logseq** — бесплатное open-source приложение для вложенных аутлайнеров и daily notes, с блок-ссылками и графовыми запросами. Локально бесплатно; синхронизация и командные процессы менее зрелые, версию базы данных стоит проверять (beta) [13][14][18].\n\n**Capacities** — объектно-ориентированная система знаний: объекты с типами и свойствами вместо вложенных папок. Basic бесплатен навсегда: неограниченные пространства, объекты и блоки, кастомные типы, полный поиск, offline, синхронизация, view-only sharing; лимиты — до 5 ГБ медиа (затем 100 МБ/месяц) и без AI/умных запросов (они в Pro от $9.99/мес) [13][20].\n\n**Anytype** — приватное local-first рабочее пространство с шифрованием, офлайн и peer-to-peer синхронизацией; данные остаются на вашем устройстве. Есть бесплатный персональный уровень, но хранилище для объектов (PDF, изображения) ограничено (~100 МБ на бесплатном уровне — Reddit подтверждает, что этого мало для файлов) [13][20][21].\n\n**Joplin** — open-source блокноты с Markdown, бесплатное приложение; облако синхронизации опциональное и платное, можно использовать самому настроенные цели синхронизации. Хорош для личных заметок и исследований [13][16][18].\n\n**SiYuan** и **Trilium Notes** — локальные/self-hosted варианты: SiYuan — структурированные блок-заметки, Trilium — личная иерархическая база знаний с самостоятельным размещением и синхронизацией на своём сервере [14][16][17].\n\n**Что стоит учесть:** «бесплатно» означает разное — один продукт бесплатен по хостингу, другой бесплатен как приложение, но берёт за синхронизацию, а open-source вариант требует сервера и администрирования [13]. Для личной базы знаний (без командной работы) приоритет дают Obsidian, Logseq, Joplin, SiYuan/Trilium; если нужно близкое к Notion редактирование и базы данных — AppFlowy и AFFiNE; если хотите переосмыслить структуру через объекты — Capacities или Anytype. При миграции тестируйте импорт репрезентативной выборки (страницы, базы данных, отношения), а не всю базу сразу [13].\n\nЕсли вы в России, где Notion заблокирован с сентября 2024 года, есть и российские варианты (например, Kaiten — бесплатно до 5 пользователей, и Yonote — до 5 пользователей, 50 МБ на пользователя), но для личной базы знаний они обычно слабже локальных open-source-инструментов [7][10][12].",
+  "effort": "off",
+  "first_text_s": 102.76782190799713,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v4",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives personal knowledge base 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "лучшие бесплатные альтернативы Notion для базы знаний 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "lynote.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian AppFlowy AFFiNE Logseq free personal knowledge base 2026 review",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Capacities free plan limits 2026 Anytype free personal storage",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "7 Best Notion Alternatives (2026) - HelpDocs",
+      "url": "https://www.helpdocs.io/knowledge-base-comparison/notion-alternative/"
+    },
+    {
+      "n": 2,
+      "title": "The 12 Best Notion Alternatives in 2026 - Builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 3,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 4,
+      "title": "8 Best Notion Alternatives for a Knowledge Base in 2026",
+      "url": "https://solvea.cx/blog/notion-alternatives-knowledge-base"
+    },
+    {
+      "n": 5,
+      "title": "12 Best Notion Alternatives in 2026 (Free & Paid, Tested)",
+      "url": "https://get-alfred.ai/blog/best-notion-alternatives"
+    },
+    {
+      "n": 6,
+      "title": "7 Best Notion Alternatives in 2026, Ranked by Use Case",
+      "url": "https://www.recall.it/compare/best-notion-alternatives"
+    },
+    {
+      "n": 7,
+      "title": "11 лучших аналогов Notion в России в 2026 году: обзор и ...",
+      "url": "https://vc.ru/services/2687079-luchshie-analogi-notion-v-rossii"
+    },
+    {
+      "n": 8,
+      "title": "Лучшие альтернативы Notion 2026: Бесплатные и с открытым ...",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 9,
+      "title": "16 аналогов Notion: бесплатные и платные",
+      "url": "https://buildin.ai/ru/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 10,
+      "title": "Топ 10 аналогов Notion – лучшие альтернативы Notion в 2026 году",
+      "url": "https://dtf.ru/rating_top/4554050-top-10-alternativ-notion"
+    },
+    {
+      "n": 11,
+      "title": "10 лучших альтернатив Notion в 2026 году",
+      "url": "https://worksection.com/ru/blog/notion-alternatives.html"
+    },
+    {
+      "n": 12,
+      "title": "Рейтинг лучших аналогов Notion в 2026 году – ТОП 8 ...",
+      "url": "https://vc.ru/rating_top/2665869-luchshie-analogi-notion-dlya-biznesa"
+    },
+    {
+      "n": 13,
+      "title": "lynote.ai",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 14,
+      "title": "10 Obsidian Alternatives: Free Plans, Storage and Migration - AFFiNE",
+      "url": "https://affine.pro/blog/obsidian-alternative"
+    },
+    {
+      "n": 15,
+      "title": "Obsidian vs Anytype vs Capacities vs Coda vs AppFlowy vs AFFiNE",
+      "url": "https://storyflow.so/blog/obsidian-vs-anytype-vs-capacities-vs-coda-notion-alternatives-2026"
+    },
+    {
+      "n": 16,
+      "title": "10 Best Notion Alternatives for Personal Productivity - Figuree Studio",
+      "url": "https://figureestudio.com/2026/11/22/best-notion-alternatives-personal-productivity/?srsltid=AY6E9609VOklQEeI5kj0IliYElFrR3UBJMHDLDf9utQqxSpyvjIRjot6"
+    },
+    {
+      "n": 17,
+      "title": "Best Open Source Note-Taking Apps in 2026: 9 Compared",
+      "url": "https://www.opensourcealternatives.to/blog/best-open-source-note-taking-apps"
+    },
+    {
+      "n": 18,
+      "title": "6 Best Free Notion Alternatives (2026) - No Crippled Trials",
+      "url": "https://www.techvaultai.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 19,
+      "title": "Best Open Source Notion Alternative Apps in 2026 - NoteLyn AI",
+      "url": "https://www.notelyn.com/blog/open-source-notion-alternative"
+    },
+    {
+      "n": 20,
+      "title": "Anytype — A safe haven for digital collaboration",
+      "url": "https://anytype.io/pricing/"
+    },
+    {
+      "n": 21,
+      "title": "Pricing - Capacities",
+      "url": "https://capacities.io/pricing"
+    },
+    {
+      "n": 22,
+      "title": "New to AnyType, is the free plan's storage capacity enough? - Reddit",
+      "url": "https://www.reddit.com/r/Anytype/comments/1qco682/new_to_anytype_is_the_free_plans_storage_capacity/"
+    },
+    {
+      "n": 23,
+      "title": "Is Capacities Free? Free Plan Limits & Upgrade Triggers (2026)",
+      "url": "https://costbench.com/software/note-taking/capacities/free-plan/"
+    },
+    {
+      "n": 24,
+      "title": "OneDrive Storage Plans And What Counts Toward Storage (2026)",
+      "url": "https://thedroidguy.com/onedrive-storage-plans-what-counts-1291382"
+    },
+    {
+      "n": 25,
+      "title": "Best Free Cloud Storage in 2026: 6 Services Compared ...",
+      "url": "https://www.techrepublic.com/article/news-best-free-cloud-storage-2026/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 195.31429493427277,
+  "question_id": "notion-alternatives-ru",
+  "grade": {
+    "accuracy": 3,
+    "completeness": 5,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "Obsidian: the answer lumps official sync and publishing together at '~$10/мес'. Sync alone costs about $4/month billed annually or $5/month billed monthly. A reader would think syncing Obsidian costs about twice what it does.",
+      "Citations are shifted by one in the Capacities and Anytype sections. Capacities is cited to [20], which is Anytype's pricing page; its own pricing page is [21]. Anytype is cited to [21], which is Capacities' pricing page, and the claim 'Reddit подтверждает' points to [21] when the Reddit thread is [22]. The pricing figures for these two apps are therefore not backed by the sources attached to them.",
+      "Anytype's free storage is given as '~100 МБ' without saying the figure is uncertain. Older official docs said 1 GB, and the current limit is unconfirmed.",
+      "'Notion заблокирован с сентября 2024 года' is misleading. Notion itself stopped serving users in Russia in September 2024; it was not blocked by the state."
+    ],
+    "trustworthy": false,
+    "verdict": "The tool list is right and complete, and the local-first vs cloud explanations are good. But the price for Obsidian's official sync is wrong, Anytype's storage limit is stated without noting it's unconfirmed, and the Capacities and Anytype pricing citations point to the wrong sources. The specific figures need checking before anyone relies on them."
+  }
+}

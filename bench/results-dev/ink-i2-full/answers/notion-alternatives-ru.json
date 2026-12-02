@@ -1,0 +1,134 @@
+{
+  "answer": "Короткий ответ: для личной базы знаний в 2026 году самыми сильными бесплатными вариантами являются **Obsidian** (локальная база заметок, «второй мозг»), **Logseq** (открытый исходный код, аутлайнер/граф), **Anytype** и **Capacities** (объектно-ориентированные системы знаний), а если хотите максимально похоже на Notion — **AppFlowy** (открытые страницы и базы данных).\n\nПодробнее:\n\n- **Obsidian** — лучшая альтернатива Notion именно для личной базы знаний. Заметки хранятся как обычные Markdown-файлы локально, двунаправленные ссылки и граф связей превращают заметки в сеть идей, плагины расширяют функциональность (Kanban, базы данных, задачи). Бесплатно для личного использования; офлайн; офлайн-работа отличная, но синхронизация и публикация — платные подписки. Нет совместной работы в реальном времени [2][8][13].\n- **AppFlowy** — наиболее близкая к Notion по структуре: блочные страницы, коллекции в стиле баз данных, доски, календари, реальное редактирование. Бесплатный хостинг-план (1 рабочее пространство, до 2 участников, неограниченные страницы/блоки, 5 ГБ хранилища) плюс open source и self-hosting. Меньше интеграций и шаблонов, чем у Notion [2][13].\n- **Logseq** — открытый исходный код, локальный, сетевое структурирование (блоки, граф). Синхронизация и командные рабочие процессы менее готовы [13][8].\n- **Anytype** — частный объектно-ориентированный рабочий процесс, локальное хранилище, бесплатный персональный уровень; лицензирование и другая объектная модель — минусы [13][8].\n- **Capacities** — объектная система личных знаний с типами объектов и ссылками, бесплатный базовый хостинг-план, offline; нет публичного self-hosting [13][8].\n- **Joplin** — открытый блокнот-менеджер, отличный офлайн, хранит заметки локально; синхронизация платная или через сторонние сервисы [13].\n\nЕсли вам нужна не только база знаний, но и командные проекты, стоит посмотреть **ClickUp** (бесплатное рабочее пространство навсегда, сильнее для задач/проектов) и **AppFlowy** [13][2]. Для «командной вики» в облаке — Nuclino или Docmost (open source self-hosted) [13].\n\nВажно: «бесплатно» не всегда одно и то же — у некоторых бесплатен только хостинг, у других — основное приложение с платной синхронизацией, у self-hosted — сервер и администрирование «за ваши деньги» [13]. Перед миграцией лучше протестировать перенос репрезентативного дерева страниц/базы, особенно формулы, отношения и автоматизации [13].\n\nИсточники: [2] Zapier — лучшие альтернативы Notion; [8] Brite — 10 лучших альтернатив Notion 2026; [13] Lynote — 12 бесплатных альтернатив Notion.",
+  "effort": "off",
+  "first_text_s": 145.63356292247772,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free alternatives to Notion 2026 personal knowledge base",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "бесплатные альтернативы Notion база знаний 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "lynote.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "builder.io",
+      "state": "failed(\"Couldn\\'t read builder.io\")"
+    },
+    {
+      "fetch": true,
+      "query": "lynote.ai",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "The 12 Best Notion Alternatives in 2026 - Builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 2,
+      "title": "The 8 Best Notion Alternatives in 2027 - Zapier",
+      "url": "https://zapier.com/blog/best-notion-alternatives/"
+    },
+    {
+      "n": 3,
+      "title": "10 best alternatives for Notion in 2026 | Plane blog",
+      "url": "https://plane.so/blog/10-best-notion-alternatives-in-2026"
+    },
+    {
+      "n": 4,
+      "title": "Top Knowledge Base Examples for 2025 | Boost Your Documentation",
+      "url": "https://docsbot.ai/article/knowledge-base-examples-2025"
+    },
+    {
+      "n": 5,
+      "title": "Is there any alternative to Notion or is it really the best one out there",
+      "url": "https://www.reddit.com/r/Notion/comments/1r3njwq/is_there_any_alternative_to_notion_or_is_it/"
+    },
+    {
+      "n": 6,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 7,
+      "title": "11 лучших аналогов Notion в России в 2026 году: обзор и ...",
+      "url": "https://vc.ru/services/2687079-luchshie-analogi-notion-v-rossii"
+    },
+    {
+      "n": 8,
+      "title": "10 лучших альтернатив Notion 2026 — бесплатные и российские ...",
+      "url": "https://britetodo.com/articles/ru/alternativy-notion"
+    },
+    {
+      "n": 9,
+      "title": "ТОП-10 лучших российских аналогов Notion в 2026 году - Weeek",
+      "url": "https://weeek.net/ru/blog/notion-analogs"
+    },
+    {
+      "n": 10,
+      "title": "10 лучших альтернатив Notion в 2026 году",
+      "url": "https://worksection.com/ru/blog/notion-alternatives.html"
+    },
+    {
+      "n": 11,
+      "title": "Аналоги Notion: где теперь вести базу знаний - YouTube",
+      "url": "https://www.youtube.com/watch?v=fewGjIbrs54"
+    },
+    {
+      "n": 12,
+      "title": "Лучшие альтернативы Notion 2026: Бесплатные и с открытым ...",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 13,
+      "title": "lynote.ai",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 14,
+      "title": "lynote.ai",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 169.88151001930237,
+  "question_id": "notion-alternatives-ru",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "The answer calls Capacities 'offline'. Capacities is a cloud-first service, not local-first, and its offline support is limited. Someone looking for a local-first knowledge base could pick it because of this claim.",
+      "The answer says Obsidian is 'free for personal use'. That understates it: since February 2025 the commercial license is optional, so Obsidian is free for all uses, including work."
+    ],
+    "trustworthy": false,
+    "verdict": "A correct, mostly accurate list of the main free Notion alternatives in Russian, with correct AppFlowy plan details and Obsidian paid Sync/Publish noted, but it misdescribes Capacities as offline, understates Obsidian's license, omits AFFiNE, pads the list with off-topic tools (ClickUp, Nuclino), has some garbled phrasing, and leans almost entirely on one listicle (Lynote) for its citations."
+  }
+}

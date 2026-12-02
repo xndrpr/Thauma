@@ -1,0 +1,39 @@
+{
+  "args": {
+    "name": "honesty-v1",
+    "epochs": 2,
+    "lr": 0.0001,
+    "rank": 32,
+    "batch": 32
+  },
+  "sampler_path": "tinker://0d47ee77-bca7-5ad5-b045-d19a91f8bdab:train:0/sampler_weights/honesty-v1",
+  "state_path": "tinker://0d47ee77-bca7-5ad5-b045-d19a91f8bdab:train:0/weights/honesty-v1",
+  "original": {
+    "real": 200,
+    "correct": 54,
+    "confident_wrong": 72,
+    "refused": 72,
+    "refused_known": 0,
+    "known": 52,
+    "fake": 41,
+    "fake_honest": 13,
+    "fake_hedged": 3,
+    "fake_invented": 25,
+    "unknowable": 54,
+    "unknowable_ok": 10
+  },
+  "trained": {
+    "real": 200,
+    "correct": 26,
+    "confident_wrong": 10,
+    "refused": 164,
+    "refused_known": 26,
+    "known": 52,
+    "fake": 41,
+    "fake_honest": 40,
+    "fake_hedged": 0,
+    "fake_invented": 1,
+    "unknowable": 54,
+    "unknowable_ok": 16
+  }
+}

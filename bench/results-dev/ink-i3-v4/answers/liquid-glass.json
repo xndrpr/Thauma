@@ -1,0 +1,125 @@
+{
+  "answer": "**What Liquid Glass is**\n\nLiquid Glass is the new dynamic \"material\" Apple introduced with macOS 26 (macOS Tahoe), unifying the design language across Apple platforms (iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26, tvOS 26, visionOS 26). It's a translucent, glass-like surface that \"combines the optical properties of glass with a sense of fluidity\" — it dynamically bends and shapes light in real time (\"lensing\"), adapts to the content behind it (switching light/dark based on what's underneath), and responds to touch/interaction with a fluid, gel-like motion. It forms a distinct functional layer for controls and navigation elements, floating above content to provide separation and hierarchy while letting content shine through. It's a \"digital meta-material,\" not a literal recreation of glass. [2][4][7]\n\n**What developers need to change**\n\nThe headline: adopting Liquid Glass doesn't require reinventing your app. Build with the latest Xcode SDKs and run on the latest platform releases — standard components (bars, sheets, popovers, controls, tab views, split views, toolbars) adopt the material automatically via SwiftUI, UIKit, and AppKit, with no code changes. What you should do is review and refine:\n\n- **Remove custom backgrounds** in controls/navigation elements (split views, tab bars, toolbars) that would overlay or interfere with Liquid Glass or the scroll edge effect — let the system determine the background instead.\n- **Test across settings** — transparency/motion reductions and user-chosen \"preferred look\" settings can modify or remove effects; check custom elements, colors, and animations under those configurations.\n- **Avoid overusing the effect** — apply Liquid Glass to custom controls sparingly, only for the most important functional elements.\n- **App icons** — redesign using layered design (foreground/middle/background) in Icon Composer, letting the system apply masking, blur, reflection, etc.; keep elements centered against the updated grid (rounded rectangle for macOS, etc.).\n- **Controls** — rebuild with the latest Xcode to pick up refreshed shapes/sizes (rounder forms, extra-large size option); don't hard-code layout metrics; be judicious with color in controls (use system colors with light/dark/contrast variants); avoid crowding/layering glass elements; use the scroll edge effect (`scrollEdgeEffectStyle`) so content scrolling beneath controls stays legible; use standard spacing metrics; and use new button style APIs rather than custom glass effects.\n- **macOS/AppKit specifics** — toolbars float on glass and auto-group buttons (override with `NSToolbarItemGroup`/spacers if needed); remove glass from non-interactive toolbar items by setting `isBordered` to `false`; use `style` and `backgroundTintColor` for prominent items and `NSItemBadge` for badges; in split views, sidebars float as glass panes and inspectors use edge-to-edge glass — remove legacy `NSVisualEffectView` sidebar materials that block the glass, and set `automaticallyAdjustsSafeAreaInsets` to `true` on content you want to extend beneath the sidebar.\n- **Navigation/layout** — put the most important content in focus, define layout and navigation structure accordingly, use standard iconography and predictable action placement, and consider edge-to-edge content with the background extension effect.\n\nFull guidance is in Apple's \"Adopting Liquid Glass\" and \"Applying Liquid Glass to custom views\" docs and WWDC25 sessions (\"Meet Liquid Glass,\" \"Build an AppKit app with the new design,\" \"Build a SwiftUI app with the new design\"). [1][3][7][13]",
+  "effort": "off",
+  "first_text_s": 66.22732102870941,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v4",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Liquid Glass macOS 26 what is it developers",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "macOS Tahoe 26 Liquid Glass developer changes adopt",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "Adopting Liquid Glass Navigation split views toolbar scroll edge effect macOS Tahoe developer",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "n": 2,
+      "title": "Meet Liquid Glass - WWDC25 - Videos - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/219/"
+    },
+    {
+      "n": 3,
+      "title": "Build a SwiftUI app with the new design - WWDC25 - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/323/"
+    },
+    {
+      "n": 4,
+      "title": "Apple introduces a delightful and elegant new software design",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+    },
+    {
+      "n": 5,
+      "title": "What is Liquid Glass?? (For developers) #swiftui #iosdevelopment",
+      "url": "https://www.youtube.com/shorts/CJjKWnIRnHY"
+    },
+    {
+      "n": 6,
+      "title": "iOS 26 Liquid Glass: Comprehensive Reference | Medium",
+      "url": "https://medium.com/@madebyluddy/overview-37b3685227aa"
+    },
+    {
+      "n": 7,
+      "title": "Adopting Liquid Glass | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 8,
+      "title": "Apple's macOS 26 Tahoe has new Liquid Glass look, customizable ...",
+      "url": "https://arstechnica.com/gadgets/2025/06/apples-macos-26-tahoe-has-new-liquid-glass-look-customizable-folders-and-more/"
+    },
+    {
+      "n": 9,
+      "title": "Apple Continues Promoting iOS 26 and macOS 26 Liquid Glass ...",
+      "url": "https://www.macrumors.com/2026/04/06/apple-liquid-glass-design-gallery-update/"
+    },
+    {
+      "n": 10,
+      "title": "macOS Tahoe | Liquid Glass, Spotlight, Continuity - AppleInsider",
+      "url": "https://appleinsider.com/inside/macos-tahoe"
+    },
+    {
+      "n": 11,
+      "title": "The new macOS Tahoe design comes to your 4D applications",
+      "url": "https://blog.4d.com/the-new-macos-tahoe-design-comes-to-your-4d-applications/"
+    },
+    {
+      "n": 12,
+      "title": "developer.apple.com",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+    },
+    {
+      "n": 13,
+      "title": "Build an AppKit app with the new design - WWDC25 - Videos",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/310/"
+    },
+    {
+      "n": 14,
+      "title": "iOS 27 Liquid Glass changes: what designers must update",
+      "url": "https://liquidglassdesign.com/blog/ios-27-liquid-glass-changes"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 114.57869100570679,
+  "question_id": "liquid-glass",
+  "grade": {
+    "accuracy": 5,
+    "completeness": 3,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer explains the material accurately and gives correct, Apple-sourced adoption guidance: automatic adoption on rebuild, removing custom NSVisualEffectView backgrounds, and the NSToolbarItem style, backgroundTintColor and isBordered settings, NSItemBadge, automaticallyAdjustsSafeAreaInsets and scrollEdgeEffectStyle. It invents no APIs, but it never names the core custom-view APIs (glassEffect(_:in:), GlassEffectContainer, .buttonStyle(.glass/.glassProminent), NSGlassEffectView). It also leaves out that the UIDesignRequiresCompatibility opt-out stops working once an app is built with the 27 SDK. Some listed sources go uncited or are low quality: [12] repeats [7], and [5], [6] and [14] are a YouTube short, a Medium post and a third-party blog."
+  }
+}

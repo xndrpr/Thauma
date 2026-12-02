@@ -1,0 +1,154 @@
+{
+  "answer": "Short answer: among open‑weight models that fit under ~30B parameters, the strongest coding picks as of late 2026 are **Mistral Devstral Small 2 (24B dense)**, **Qwen3‑Coder‑30B‑A3B (MoE)**, and OpenAI's **gpt‑oss‑20b (MoE)**, with **Google Gemma 4** (and Qwen's dense **Qwen3.8‑27B**) as strong all‑rounders just around the 30B line. Caveat: most of the coding scores below are lab‑reported and harness‑dependent, so treat them as relative screens, not ground truth.\n\n## Best open‑weight coding models ≤ ~30B (late 2026)\n\n| Model (vendor) | Total / active | Type | License | Context | Reported coding score |\n|---|---|---|---|---|---|\n| **Devstral Small 2** (Mistral) | 24B | Dense | Apache 2.0 | 256K | **68.0% SWE‑bench Verified** |\n| **Qwen3‑Coder‑30B‑A3B‑Instruct** (Qwen) | 30.5B / 3.3B | MoE | Apache 2.0 | 256K (1M w/ YaRN) | Strong; agent‑tuned |\n| **gpt‑oss‑20b** (OpenAI) | 21B / 3.6B | MoE | Apache 2.0 + usage policy | 128K | ≈ o3‑mini class |\n| **Mistral Small 3.1** | 24B | Dense | — | 256K | ~66.8% SWE‑bench Verified |\n| **Qwen3.8‑27B** (Qwen) | 27B | Dense | Apache 2.0 | 262K→1M | 61.7 on SWE‑bench Pro (Claude Code harness) |\n| **Gemma 4** (Google) | 30.7B (also 26B‑A4B MoE) | Dense/MoE | Apache 2.0 | 256K | 80.0% LiveCodeBench v6 |\n\n(For reference, the top open‑weight coding models overall in late 2026 are far larger — DeepSeek V4.1 Flash ~70/76.6 SWE‑bench, GLM‑5.x, Qwen3‑Coder‑Next at 80B/3B MoE reporting >70% SWE‑bench Verified — so the \"under 30B\" tier is the practical local single‑GPU tier.) [12][4][2]\n\n## How to choose\n\n- **Best dedicated coder under 30B on the standard SWE‑bench signal:** **Devstral Small 2** — 24B dense, Apache 2.0, ~13 GB at 4‑bit (fits an RTX 4090 / 32 GB Mac), 256K context, agent formats for Vibe/Cline/Kilo/Claude Code/OpenHands. Mistral reports 68.0% SWE‑bench Verified. [12]\n- **Best MoE for fast, cheap single‑GPU inference:** **gpt‑oss‑20b** (≈16 GB native MXFP4, comparable to o3‑mini) or **Qwen3‑Coder‑30B‑A3B** (3.3B active params, agent‑tuned, Qwen Code/Cline). Trade‑off: gpt‑oss needs the \"harmony\" chat template; the Qwen model needs a recent vLLM/SGLang + qwen3_coder parser. [12][18][20]\n- **Best all‑round generalist near the ceiling:** **Qwen3.8‑27B** (dense, thinking‑on‑by‑default, image input) or **Gemma 4** — note Gemma 4's 31B dense variant is *just over* your 30B cap; its **26B‑A4B MoE** sibling stays under and trades some quality for speed. [12]\n\n## Important caveats\n\n- **License:** Codestral 22B stays under Mistral's Non‑Production license (no production use), and Mistral Medium 3.5 (128B) carries a revenue cap — neither belongs in production self‑hosting. Devstral Small 2 and the Qwen/Gemma models are clean Apache 2.0. [12]\n- **Benchmark comparability:** The SWE‑bench numbers come from different labs and different agent harnesses (SWE‑agent vs. Claude Code vs. mini‑SWE‑agent), so a \"68%\" isn't strictly comparable across rows. BenchLM notes that essentially all SWE‑bench Verified figures in late 2026 are lab‑self‑reported, not independently verified. [12][20]\n- **Freshness:** Open‑weight coding releases land monthly; VDF.AI re‑checked the list on 14 Oct 2026 and found nothing under 30B displacing Devstral Small 2 / Qwen3.8‑27B. Re‑verify the model card before standardizing, and ideally test on your own repo's recent bugs rather than relying solely on benchmark numbers. [12][9]\n\nSources: VDF.AI local‑coding comparison (checked 27 Sep 2026) [12], Kilo Code open‑weight rankings [1], Onyx self‑hosted leaderboard (Oct 2026) [2], BenchLM coding leaderboard (Nov 2026) [8][20], SWE‑bench [7].\n\nWant me to dig into a specific one — e.g., pull Devstral Small 2's exact model‑card scores or compare it head‑to‑head with gpt‑oss‑20b on the same harness?",
+  "effort": "high",
+  "first_text_s": 138.03539896011353,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best open-weight coding models under 30B parameters 2026 benchmarks",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SWE-bench best small open models 2026 14B 32B coding leaderboard",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "best open-weight small coding model 2026 Qwen3.5-Coder GLM Devstral Phi-4-coder under 30B",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "kilo.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "vdf.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "gpt-oss-20b Devstral Small 2 Qwen3-Coder-30B SWE-bench Verified score comparison 2026",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Open-Weight AI Models for Coding (2026) - Kilo Code",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 2,
+      "title": "Best Self-Hosted LLM Leaderboard 2026 | Open-Weight Model ...",
+      "url": "https://onyx.app/self-hosted-llm-leaderboard"
+    },
+    {
+      "n": 3,
+      "title": "Open-Source LLM Leaderboard 2026: 90 Models Ranked - BenchLM",
+      "url": "https://benchlm.ai/best/open-source"
+    },
+    {
+      "n": 4,
+      "title": "Best Local LLM for Coding in 2026: A Comprehensive Guide",
+      "url": "https://atomic.chat/blog/guides/best-local-llms-for-coding"
+    },
+    {
+      "n": 5,
+      "title": "LLM Leaderboard & AI Model Benchmarks — Nov 2026 | BenchLM",
+      "url": "https://benchlm.ai/"
+    },
+    {
+      "n": 6,
+      "title": "Curated list of open-weight AI models with commercially ... - GitHub",
+      "url": "https://github.com/xigh/open-weight-models"
+    },
+    {
+      "n": 7,
+      "title": "SWE-bench Leaderboards",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "n": 8,
+      "title": "Best LLM for Coding (November 2026): SWE-bench ... - BenchLM",
+      "url": "https://benchlm.ai/coding"
+    },
+    {
+      "n": 9,
+      "title": "AI Coding Models Leaderboard 2026 — SWE-bench Ranked — benchr",
+      "url": "https://benchr.org/leaderboard/coding"
+    },
+    {
+      "n": 10,
+      "title": "SWE-bench Verified Leaderboard and Methodology - Vals AI",
+      "url": "https://www.vals.ai/benchmarks/swebench"
+    },
+    {
+      "n": 11,
+      "title": "SWE-bench Leaderboard: AI Coding Models Ranked (November 2026)",
+      "url": "https://claw.mobile/leaderboard"
+    },
+    {
+      "n": 12,
+      "title": "Best Local LLM for Coding in 2026: 10 Models Compared - VDF.AI",
+      "url": "https://vdf.ai/blog/best-local-llm-for-coding/"
+    },
+    {
+      "n": 13,
+      "title": "Best Local LLM for Coding in 2026 (Ranked by VRAM)",
+      "url": "https://www.layer3labs.io/guides/best-local-llm-for-coding"
+    },
+    {
+      "n": 14,
+      "title": "Best Open-Weight Coding Models to Self-Host in 2026",
+      "url": "https://www.digitalapplied.com/blog/best-open-weight-coding-models-self-host-hardware-match-2026"
+    },
+    {
+      "n": 15,
+      "title": "Start of 2026 what's the best open coding model? : r/LocalLLaMA",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1q82ae8/start_of_2026_whats_the_best_open_coding_model/"
+    },
+    {
+      "n": 16,
+      "title": "kilo.ai",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 17,
+      "title": "vdf.ai",
+      "url": "https://vdf.ai/blog/best-local-llm-for-coding/"
+    },
+    {
+      "n": 18,
+      "title": "Comparison: Qwen3:30b vs GPT-OSS:20b - Rost Glukhov | AI ...",
+      "url": "https://www.glukhov.org/llm-performance/benchmarks/qwen3-30b-vs-gpt-oss-20b/"
+    },
+    {
+      "n": 19,
+      "title": "GPT OSS 20B vs Qwen3 30B A3B: Benchmarks, Pricing & Which Is ...",
+      "url": "https://llm-stats.com/models/compare/gpt-oss-20b-vs-qwen3-30b-a3b"
+    },
+    {
+      "n": 20,
+      "title": "SWE-bench Verified Leaderboard (November 2026) - BenchLM",
+      "url": "https://benchlm.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "n": 21,
+      "title": "Qwen3-30B-A3B vs GPT-OSS 20B: Technical Comparison - LinkedIn",
+      "url": "https://www.linkedin.com/pulse/qwen3-30b-a3b-vs-gpt-oss-20b-technical-comparison-vitaly-kleban-tfrzf"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 3677,
+  "total_s": 176.01469695568085,
+  "question_id": "local-coding-models",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

@@ -1,0 +1,60 @@
+{
+  "answer": "The most recent **stable** release of Ollama is **v0.40.19** (published November 26, 2026). A newer version, v0.40.20-rc0, exists but is a pre-release, so it doesn't count as stable.\n\nHere's what changed in **v0.40.19** compared to v0.40.18:\n- **inkling2:** faster short histories, draft proposals, and conversation snapshots [1]\n- **mlxrunner:** more compact Engram history buffers [1]\n- A bump to the bundled **llama-server** [1]\n\nFor full details, the official changelog is at https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0 [1].\n\nIf you'd instead like what changed in the last *major* batch (v0.40.17, Nov 10, 2026), the highlights were:\n- Added **inkling-2-mini** from Thinking Machines (26B params, 5.4B active, text + images, tool calls and thinking, ~20 GB; Apple silicon only at first) [2]\n- Apple silicon now serves **multiple requests at once** [2]\n- Vulkan fixes for integrated GPUs, Windows iGPU KV-cache fixes, and context-shift no longer reloads the model [2]\n- `ollama launch claude` loads MCP tools on demand and handles the \"thinking off\" reasoning level [2]\n\nWould you like a deeper dive into any of these?",
+  "effort": "off",
+  "first_text_s": 32.9137499332428,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Ollama latest stable release changelog",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Releases · ollama/ollama · GitHub",
+      "url": "https://github.com/ollama/ollama/releases"
+    },
+    {
+      "n": 2,
+      "title": "Ollama 0.40.18 Release Notes: Latest Version (Nov 2026)",
+      "url": "https://ollamaherd.com/guides/ollama-release-notes"
+    },
+    {
+      "n": 3,
+      "title": "Ollama v0.32.15 Release Notes & Changelog",
+      "url": "https://changelogs.us/ollama/updates/v0.32.15/"
+    },
+    {
+      "n": 4,
+      "title": "Ollama Release Notes - November 2026 Latest Updates - Releasebot",
+      "url": "https://releasebot.io/updates/ollama"
+    },
+    {
+      "n": 5,
+      "title": "Ollama Latest Version & Release History (2026)",
+      "url": "https://modeldrops.com/tools/ollama/"
+    },
+    {
+      "n": 6,
+      "title": "Releases · ollama/ollama-js · GitHub",
+      "url": "https://github.com/ollama/ollama-js/releases"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 158.1228699684143,
+  "question_id": "ollama-release"
+}

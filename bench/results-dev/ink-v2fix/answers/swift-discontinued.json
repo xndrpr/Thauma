@@ -1,0 +1,79 @@
+{
+  "answer": "Apple did not discontinue Swift. That premise is false — Swift is actively developed and released. As of this month (December 2026), the stable release is Swift 6.4.3 (20 November 2026), and the language continues to expand beyond Apple platforms: Swift 6.3 added an official Android SDK, and the project ships ongoing releases, Swift Evolution proposals, and community/package news on swift.org [1][2][6].\n\nWhat may have caused the confusion:\n\n- **JetBrains, not Apple, discontinued Swift IDE support** in the Kotlin Multiplatform plugin (IntelliJ IDEA 2026.3 / Android Studio Rabbit 2 | 2026.2.2, announced October 2026). They cited limited and declining active usage, preference among iOS/KMP developers for Xcode, and the high ongoing maintenance cost of Swift/Xcode-compatible tooling inherited from AppCode. Swift Export/import functionality and iOS debugging in KMP are unaffected [5][7].\n- **CocoaPods is being sunset** — as of December 2, 2026, CocoaPods will stop accepting new pods and versions after a two-year transition, with all pods remaining available in read-only state. That is a dependency manager being retired in favor of Swift Package Manager, not Swift itself [1].\n- Older changes that were sometimes confused with \"discontinuation\": Apple open-sourced Swift in 2015 (the Swift language itself was never discontinued), and JetBrains discontinued AppCode, the dedicated iOS IDE — but again, that is not Apple.\n\nIf you saw a claim that Apple discontinued Swift, it likely conflated one of those ecosystem/tooling retirements with the language itself.",
+  "effort": "off",
+  "first_text_s": 36.22044599056244,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v2",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Apple Swift programming language discontinued status 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "blog.jetbrains.com",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "What's new in Swift: November 2026 Edition | Swift.org",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-november-2026/"
+    },
+    {
+      "n": 2,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 3,
+      "title": "What's new in Swift: August 2026 Edition | Swift.org",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-august-2026/"
+    },
+    {
+      "n": 4,
+      "title": "Swift 2026: Beyond Apple - The Language That Now Powers ...",
+      "url": "https://www.programming-helper.com/tech/swift-2026-cross-platform-android-embedded-systems"
+    },
+    {
+      "n": 5,
+      "title": "Discontinuing Swift Language IDE Support in the Kotlin ...",
+      "url": "https://blog.jetbrains.com/kotlin/2026/10/discontinuing-swift-language-ide-support-in-the-kotlin-multiplatform-plugin/"
+    },
+    {
+      "n": 6,
+      "title": "Swift 6.3 Adds Official Android Support: What It Means for Apps",
+      "url": "https://www.androidheadlines.com/2026/03/swift-6-3-official-android-support-sdk-release.html"
+    },
+    {
+      "n": 7,
+      "title": "blog.jetbrains.com",
+      "url": "https://blog.jetbrains.com/kotlin/2026/10/discontinuing-swift-language-ide-support-in-the-kotlin-multiplatform-plugin/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 58.013140082359314,
+  "question_id": "swift-discontinued",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 5,
+    "sourcing": 3,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer correctly rejects the false premise and says Swift is still actively developed. Its explanations for the confusion check out: JetBrains did drop Swift IDE support from its Kotlin Multiplatform plugin in October 2026, and CocoaPods trunk stops taking new pods on 2 December 2026. Three things hold it back: no announcement of the specific 'Swift 6.4.3 (20 November 2026)' release could be found, the claim that Swift's 2015 open-sourcing gets confused with discontinuation is odd and has no source, and the citations are loose, with [3] and [4] never cited and [7] repeating [5]."
+  }
+}

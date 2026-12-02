@@ -1,0 +1,184 @@
+{
+  "answer": "I'll research current details on all three to give you an accurate, up-to-date comparison.Let me confirm a couple of specifics on how DuckDuckGo sources results and Brave's current free/ad-free status.Here's how the three stack up on privacy and search quality (verified against current sources as of late 2026).\n\n## Bottom line\n- **Kagi** — the strongest on *quality and privacy combined* (ad-free, no tracking, customizable results), but it's a **paid** service that requires an account.\n- **Brave Search** — the best **free, independent-index** option; privacy-first, but the free tier shows (privacy-respecting) ads, and ad-free needs a **$3/mo Premium** upgrade.\n- **DuckDuckGo** — the **simplest, most trusted free privacy default**, but its \"10 blue links\" are essentially **Bing's index re-ranked**, so it doesn't have a truly independent web index.\n\n## Privacy\n\n| | Kagi | Brave Search | DuckDuckGo |\n|---|---|---|---|\n| Tracks/searches & profiles you? | No | No — no profiling | No — no history, no profiles |\n| Ads | None | Private ads on free tier; ad-free w/ Premium | By default; can be toggled off for free |\n| Account needed? | **Yes** (can link searches to you) | No | No |\n| Sells data? | No | No | No — no PII shared with partners |\n\nAll three refuse to build user profiles or sell your data [1][7][15]. The nuances matter:\n- **Kagi** is \"no ads, no tracking, fully funded by users,\" but it **requires an account**, so it *can* associate searches with you even though it sells nothing [1][27].\n- **Brave Search** \"doesn't profile you\" and \"can't share, sell, or lose your data, because it's not collected in the first place\"; it's free only because of Brave's private-ad system (BAT) [7][25].\n- **DuckDuckGo** goes further than the others *when you use its browser/extensions* — 3rd-party tracker blocking, cookie/fingerprinting protection, the \"Fire Button,\" email masking — but those protections belong to the browser/extension layer, **not** the standalone search engine, which on its own only stops its own tracking [13][15]. Note DuckDuckGo had a 2022 controversy where its browser briefly loaded Microsoft scripts tied to its search deal [16].\n\n## Search quality\n\n- **Kagi** uses its **own crawl plus external sources** and is praised for results that resemble \"the good old days\" of Google, with strong control: you can **demote or block domains** to filter content farms, and AI summaries appear only when you ask (no forced \"AI overviews\") [3][27]. Caveat: it struggles with things like \"restaurants near me\" and needs a paid subscription [3].\n- **Brave Search** runs the **only major independent index besides Google's and Microsoft's** (its API cites 40+ billion pages), and it shows an \"independence metric\" so you can see how many results come from its own index vs. third parties [8][9]. Trade-offs: the index is **younger and thinner** than Google's — weaker on very fresh pages and small non-English sites [27].\n- **DuckDuckGo** is **not a rebranded Bing, but its core web results come from Bing's index** via a long-standing syndication deal, supplemented by its own DuckDuckBot crawler, Wikipedia-powered Instant Answers, and an AI layer (DuckAssist) [19][20]. So the candidate links are broadly the same as Bing's, while ranking and tracking behavior differ [20].\n\n## Cost / index independence\n\n| | Cost to go ad-free | Own full web index? |\n|---|---|---|\n| Kagi | **$5/mo** (300 searches), **$10/mo** unlimited (Pro), **$25/mo** Ultimate | Own crawl + external sources |\n| Brave Search | Free = ad-supported; **$3/mo Premium** ad-free (Brave browser only) | Yes — independent |\n| DuckDuckGo | Free; ads toggle off at no cost | Mostly Bing (no own general index) |\n\nKagi has a one-time **100-search free trial** but **no ongoing free tier**, and it credits your account in months you don't use it [1][27]. Brave's Premium ad-free tier reportedly works **only inside the Brave browser** (a secondary-source caveat — Brave's own pricing page just lists it as a $3 upgrade) [26][27].\n\n## Which to pick\n- **You'll pay for the best experience:** Kagi — top quality, most control, no ads, no data sale [1][27].\n- **You want a free, truly independent index:** Brave Search — independent crawl, no profiling; upgrade to $3/mo for ad-free [7][25].\n- **You want zero cost and maximum simplicity/trust, and don't mind Bing-powered results:** DuckDuckGo, and consider its browser/extension for the real tracking protection [15].\n\n**Caveats:** Brave's \"Premium = Brave browser only\" and some model-name details on Kagi's pricing page come from secondary sources and look inconsistent across pages, so verify on the official pricing pages before subscribing [1][26][27].",
+  "effort": "high",
+  "first_text_s": 2.0325030088424683,
+  "model": "qwen3.8:27b",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Kagi search privacy features pricing 2025 no tracking",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Brave Search privacy index pricing free search engine",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "DuckDuckGo privacy how it works Bing results no tracking",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "DuckDuckGo uses Bing search results index history",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Brave Search ad-free option premium subscription 2026 free tier",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Kagi Search Pricing and Plans - Kagi Search",
+      "url": "https://kagi.com/pricing"
+    },
+    {
+      "n": 2,
+      "title": "Kagi Search - Better search results. No ads.",
+      "url": "https://kagi.com/"
+    },
+    {
+      "n": 3,
+      "title": "Kagi: The Paid Search Engine Promising Privacy & Unbiased Results",
+      "url": "https://www.howtogeek.com/would-you-pay-for-a-search-engine-kagi-thinks-so/"
+    },
+    {
+      "n": 4,
+      "title": "Kagi Search | Ad Free Paid Search Engine : r/PrivacyGuides - Reddit",
+      "url": "https://www.reddit.com/r/PrivacyGuides/comments/10dfwgf/kagi_search_ad_free_paid_search_engine/"
+    },
+    {
+      "n": 5,
+      "title": "The Best Hidden Features in Kagi, the Paid Alternative to ...",
+      "url": "https://lifehacker.com/tech/the-best-hidden-features-in-kagi-the-paid-alternative-to-google-search"
+    },
+    {
+      "n": 6,
+      "title": "Kagi search cost money — but is the best I have used - xdeb.org",
+      "url": "https://xdeb.org/post/2025/kagi-search-cost-money-but-best/"
+    },
+    {
+      "n": 7,
+      "title": "Private Search Engine - Brave Search",
+      "url": "https://search.brave.com/"
+    },
+    {
+      "n": 8,
+      "title": "Brave Search API | Brave",
+      "url": "https://brave.com/search/api/"
+    },
+    {
+      "n": 9,
+      "title": "Brave Search Now Available in Beta as Privacy-Protecting Search",
+      "url": "https://www.macrumors.com/2021/06/22/brave-search-beta-now-available/"
+    },
+    {
+      "n": 10,
+      "title": "What is Brave Search?",
+      "url": "https://brave.com/search/"
+    },
+    {
+      "n": 11,
+      "title": "Brave Pricing 2026: Plans, Hidden Costs & Alternatives",
+      "url": "https://toolradar.com/tools/brave/pricing"
+    },
+    {
+      "n": 12,
+      "title": "Brave Search API | API Explorer",
+      "url": "https://requestly.com/api-explorer/brave-search/"
+    },
+    {
+      "n": 13,
+      "title": "DuckDuckGo Web Tracking Protections - DuckDuckGo Help Pages",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/privacy/web-tracking-protections"
+    },
+    {
+      "n": 14,
+      "title": "DuckDuckGo - Protection. Privacy. Peace of mind.",
+      "url": "https://duckduckgo.com/"
+    },
+    {
+      "n": 15,
+      "title": "How does DuckDuckGo protect my privacy?",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/company/how-does-duckduckgo-protect-privacy"
+    },
+    {
+      "n": 16,
+      "title": "DuckDuckGo privacy browser caught sending tracking data to",
+      "url": "https://cyberguy.com/privacy/duckduckgo-privacy-browser-caught-sending-tracking-data-to-microsoft/"
+    },
+    {
+      "n": 17,
+      "title": "Is DuckDuckGo safe? See the pros and cons - Norton",
+      "url": "https://us.norton.com/blog/privacy-tips/is-duckduckgo-safe"
+    },
+    {
+      "n": 18,
+      "title": "DuckDuckGo is not as discrete as you might think –",
+      "url": "https://fudzilla.com/duckduckgo-is-not-very-private/"
+    },
+    {
+      "n": 19,
+      "title": "Where do DuckDuckGo search results come from? - DuckDuckGo Help",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/results/sources"
+    },
+    {
+      "n": 20,
+      "title": "Does DuckDuckGo Use Bing? How DDG’s Search Results Really ...",
+      "url": "https://thedroidguy.com/does-duckduckgo-use-bing-results-the-ultimate-search-engine-guide-1261346"
+    },
+    {
+      "n": 21,
+      "title": "Is DuckDuckGo just web interface for Bing search - Reddit",
+      "url": "https://www.reddit.com/r/duckduckgo/comments/1dvlx6b/is_duckduckgo_just_web_interface_for_bing_search/"
+    },
+    {
+      "n": 22,
+      "title": "DuckDuckGo - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/DuckDuckGo"
+    },
+    {
+      "n": 23,
+      "title": "Brave Search vs DuckDuckGo",
+      "url": "https://brave.com/compare/duckduckgo-vs-brave-search/"
+    },
+    {
+      "n": 24,
+      "title": "Does DuckDuckGo Use Google’s Index or Only Bing and It...",
+      "url": "https://factually.co/fact-checks/technology/duckduckgo-use-google-index-or-bing-its-own-crawler-c5aa96"
+    },
+    {
+      "n": 25,
+      "title": "The browser that puts you first | Brave",
+      "url": "https://brave.com/"
+    },
+    {
+      "n": 26,
+      "title": "Brave premium | Brave",
+      "url": "https://brave.com/premium/"
+    },
+    {
+      "n": 27,
+      "title": "Search Engines Without Ads: 6 That Qualify and 6 That Do Not",
+      "url": "https://www.thewrite-direction.com/blog/search-engines-without-ads/"
+    },
+    {
+      "n": 28,
+      "title": "Brave Browser & Search Engine - App Store - Apple",
+      "url": "https://apps.apple.com/us/app/brave-browser-search-engine/id1052879175"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 4461,
+  "total_s": 132.85406398773193,
+  "question_id": "search-privacy",
+  "contestant": "qwen3.8:27b",
+  "kind": "ollama"
+}

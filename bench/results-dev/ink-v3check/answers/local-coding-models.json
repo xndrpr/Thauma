@@ -1,0 +1,194 @@
+{
+  "answer": "Based on the sources, the strongest open-weight coding models at or under ~30B parameters are:\n\n**Qwen3.8-27B (Alibaba, Apache 2.0, released Aug 2026, 27B dense)** — the clear top pick at this size. On its model card (vendor-reported; SWE-bench Pro, NL2Repo-Bench, DeepSWE 1.1 and QwenSWEBench run under the Claude Code harness) it leads Qwen3.6-27B (27B) and Muse Glimmer-30B (30B) on every coding row: SWE-bench Pro 61.7 (vs Qwen3.6-27B 53.5, Muse Glimmer-30B 51.2), LiveCodeBench v6 90.3 (vs 83.9), Terminal-Bench 2.1 73.0 (vs 63.4 and 51.7), DeepSWE 1.1 42.2 (vs 13.3), QwenSWEBench 79.0 (vs 49.3). It's a dense model with a 262,144-token native context (1M with RoPE scaling) and is small enough for a 64 GB desktop [13][2].\n\n**Qwen3.6-27B (Alibaba, 27B dense)** — the previous-generation fallback: SWE-bench Pro 53.5, LiveCodeBench v6 83.9, Terminal-Bench 2.1 63.4, DeepSWE 1.1 13.3, NL2Repo-Bench 36.2, QwenSWEBench 49.3 [13]. (Its Apache 2.0 license is not stated in the sources; only Qwen3.8-27B's Apache 2.0 is.)\n\n**Qwen3-Coder 30B-A3B (Alibaba, Apache 2.0)** — a coder-specialist MoE, but note it is 30.5B total (3.3B active), so it is just over the 30B line. The official swebench.com board lists it at 51.6% SWE-bench Verified (OpenHands agent, read Oct 15, 2026); it runs on one 24GB GPU and is ~19GB in Ollama (Q4_K_M) [21].\n\n**Muse Glimmer 30B (Meta, distilled from Muse Spark, 30B dense)** — runs ~15GB; Terminal-Bench 2.1 51.7, SWE-bench Pro 51.2, behind Qwen3.8-27B for coding [13][3][2].\n\nOther sub-30B open-weight names: Qwen3.5-9B (~5GB), Gemma 3 27B (~14GB), Nemotron Nano 30B (NVIDIA), gpt-oss-20B (OpenAI, ~11GB) — listed only as available; the sources do not publish a coding-score comparison among these, so no ranking among them is claimed.\n\nOver the line and excluded: Gemma 4 31B (Google, 31B) and Qwen3-Coder-Next (Alibaba, 80B, 3B active) [3][7].\n\nCaveats: most published numbers are vendor-reported and only comparable within the same harness; Plotly's Nov 2026 testing found that coding rank isn't the same as other-task rank (Ripple-65B leads Ricursive's coding comparison but ranks fifth on a data-analysis exam) [2]. If you can stretch to ~30B+, Qwen3.8-27B remains the best dense sub-30B pick, while Qwen3-Coder 30B-A3B is the coder-tuned option near the boundary.",
+  "effort": "off",
+  "first_text_s": 115.77004599571228,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "open-weight models under 30B parameters best coding benchmarks 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "best open source coding LLM 30B 2026 benchmark",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "under 30B open-weight coding model benchmark LiveCodeBench SWE-bench 2026 Qwen3.8 27B",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Qwen3.8 27B coding benchmark LiveCodeBench SWE-bench",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Qwen3-Coder 30B benchmark SWE-bench LiveCodeBench scores",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Open-Weight AI Models for Coding (2026) - Kilo Code",
+      "url": "https://kilo.ai/open-source-models"
+    },
+    {
+      "n": 2,
+      "title": "Best U.S. Open-Weight Models in 2026: Benchmark Results - Plotly",
+      "url": "https://plotly.com/blog/best-us-open-weight-models-2026/"
+    },
+    {
+      "n": 3,
+      "title": "Best Self-Hosted LLM Leaderboard 2026 | Open-Weight Model ...",
+      "url": "https://onyx.app/self-hosted-llm-leaderboard"
+    },
+    {
+      "n": 4,
+      "title": "The Best Open Weight Models of Summer 2026 - Fastino.ai",
+      "url": "https://fastino.ai/blog/best-open-weight-models-2026"
+    },
+    {
+      "n": 5,
+      "title": "Best Open-Weight AI Models 2026: Gemma 4 & Muse Glimmer",
+      "url": "https://stob.ai/blog/best-open-weight-ai-models-2026"
+    },
+    {
+      "n": 6,
+      "title": "Best Local LLM for Coding in 2026: 10 Models Compared - VDF.AI",
+      "url": "https://vdf.ai/blog/best-local-llm-for-coding/"
+    },
+    {
+      "n": 7,
+      "title": "Best Open Source LLM Leaderboard 2026 | Open Source Model ...",
+      "url": "https://onyx.app/open-llm-leaderboard"
+    },
+    {
+      "n": 8,
+      "title": "9 Open-Source Coding LLMs Actually Worth Running in 2026 (Not ...",
+      "url": "https://medium.com/@trends24/9-open-source-coding-llms-actually-worth-running-in-2026-not-just-worth-reading-about-60bac2a7d403"
+    },
+    {
+      "n": 9,
+      "title": "Best LLM for Coding 2026 Ranking + Benchmarks - WhatLLM",
+      "url": "https://whatllm.org/best-llm-for-coding"
+    },
+    {
+      "n": 10,
+      "title": "8 Best Open Source LLMs in 2026 (Tested) | Flozic",
+      "url": "https://www.flozic.ai/blog/best-open-source-llms"
+    },
+    {
+      "n": 11,
+      "title": "10 Best Open Source LLMs in 2026, by Benchmark and License",
+      "url": "https://www.respan.ai/blog/best-open-source-llms"
+    },
+    {
+      "n": 12,
+      "title": "SWE-bench Leaderboards",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "n": 13,
+      "title": "Qwen3.8 27B Coding Benchmarks, Model Settings, and Guide",
+      "url": "https://www.layer3labs.io/guides/qwen-3-8-27b-for-coding"
+    },
+    {
+      "n": 14,
+      "title": "Qwen/Qwen3.8-27B - Hugging Face",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "n": 15,
+      "title": "Qwen3.8-27B Benchmarks: #1 Open Model on Image-to-WebDev",
+      "url": "https://www.orcarouter.ai/blog/qwen-3-8-27b-benchmarks"
+    },
+    {
+      "n": 16,
+      "title": "Qwen 3.8 27B overthinks a lot so I fixed it (TB 2.1, LiveCodeBench ...",
+      "url": "https://www.reddit.com/r/Qwen_AI/comments/1wdm7gt/qwen_38_27b_overthinks_a_lot_so_i_fixed_it_tb_21/"
+    },
+    {
+      "n": 17,
+      "title": "Qwen3.8-27B: Deployment Guide & Benchmarks vs Qwen3.6 (2026)",
+      "url": "https://sanj.dev/post/qwen3-8-27b-deployment-benchmarks/"
+    },
+    {
+      "n": 18,
+      "title": "Qwen3.8-27B Benchmarks: Official and Independent Results",
+      "url": "https://www.qubrid.com/blog/qwen38-27b-benchmarks-official-and-independent-results?srsltid=AY6E960ssaBzQbbHSQju8OlJbvfHA9vniiRWDuK1GvimiShlxxWLKtVh"
+    },
+    {
+      "n": 19,
+      "title": "Qwen3.8-27B Benchmarks: every test where Alibaba's 27B",
+      "url": "https://regolo.ai/qwen3-8-27b-benchmarks-every-test-where-alibabas-27b-model-beats-claude-opus-4-6-max/"
+    },
+    {
+      "n": 20,
+      "title": "Qwen 3.8 27B Benchmarks combined from model cards on HF",
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1voam4p/qwen_38_27b_benchmarks_combined_from_model_cards/"
+    },
+    {
+      "n": 21,
+      "title": "Qwen3-Coder 30B & 480B: VRAM, Benchmarks, Ollama Setup",
+      "url": "https://localaimaster.com/models/qwen-3-coder"
+    },
+    {
+      "n": 22,
+      "title": "Qwen3 30B A3B Benchmarks, Pricing & Context Window - LLM Stats",
+      "url": "https://llm-stats.com/models/qwen3-30b-a3b"
+    },
+    {
+      "n": 23,
+      "title": "Qwen3 32B Pricing | AnotherWrapper",
+      "url": "https://anotherwrapper.com/tools/llm-pricing/qwen3-32b"
+    },
+    {
+      "n": 24,
+      "title": "Qwen3-Coder: A Deep Dive Review With Benchmarks & Real-World ...",
+      "url": "https://binaryverseai.com/qwen3-coder-review/"
+    },
+    {
+      "n": 25,
+      "title": "qwen3-coder:30b Benchmarks: Speed, VRAM & Quality | llm-bench.io",
+      "url": "https://llm-bench.io/models/qwen3-coder-30b"
+    },
+    {
+      "n": 26,
+      "title": "Qwen3-Coder 480B A35B Instruct Pricing | AnotherWrapper",
+      "url": "https://anotherwrapper.com/tools/llm-pricing/qwen3-coder-480b-a35b-instruct"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 2025,
+  "total_s": 497.7981379032135,
+  "question_id": "local-coding-models",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 3,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [
+      "Leaves out Devstral Small 2 (24B, 68.0 on SWE-bench Verified), one of the three current leaders under 30B.",
+      "Says Gemma 4 is over the 30B line but names only the 31B model. The 26B-A4B variant is under 30B and scores 77.1 on LiveCodeBench v6, so a reader would wrongly drop it.",
+      "Groups gpt-oss-20b with models whose sources give no coding-score comparison, when it has a published 60.7 on SWE-bench Verified (independently reproduced at 60.4). The answer also lists the outdated Gemma 3 27B and Qwen3.5-9B as current options, and leaves out Ornith-9B (69.4 with OpenHands).",
+      "Compares Muse Glimmer-30B only on harnesses where it trails. It does not mention its 76.0 on SWE-bench Verified, close to Qwen3.6-27B's 77.2, so Muse Glimmer comes across as weaker than the benchmarks show."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer correctly names Qwen3.8-27B as the top pick and its key score (61.7 on SWE-bench Pro) is right, but it leaves out Devstral Small 2 and Gemma 4 26B-A4B, wrongly treats Gemma 4 as entirely over 30B, skips gpt-oss-20b's published score, and pads the list with older models, so its shortlist can't be acted on without re-checking."
+  }
+}

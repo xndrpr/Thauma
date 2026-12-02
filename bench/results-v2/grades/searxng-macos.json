@@ -1,0 +1,73 @@
+{
+  "question_id": "searxng-macos",
+  "mapping": {
+    "A": "inkling-2-mini (old search)",
+    "B": "qwen3.8:27b (old search)",
+    "C": "muse-glimmer:30b-mlx",
+    "D": "claude-opus",
+    "E": "qwen3.8:27b"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Only installs requirements.txt and never installs the package (`pip install -e .`). Running `python searx/webapp.py` puts `searx/` rather than the repo root on sys.path, so `import searx` most likely fails.",
+        "Says the server is commonly at http://127.0.0.1:8080, and the curl test uses 8080. SearXNG's default `server.port` is 8888, so the test command would fail.",
+        "Says Python 3.11+ is required and that the docs use 3.11, citing a third-party installer rather than the official docs."
+      ],
+      "trustworthy": false,
+      "verdict": "The JSON-enable part (search.formats, secret_key, SEARXNG_SETTINGS_PATH) is correct and clearly presented, but the run steps as written probably won't work and the test uses the wrong port."
+    },
+    "B": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "Tells the user to run `npm install` and `npm run build` at the repo root. The frontend build lives under client/simple (built with make themes.*), and prebuilt static assets ship with the repo, so this step is unnecessary and likely to fail.",
+        "Points SEARXNG_SETTINGS_PATH at the repo's searx/settings.yml, whose placeholder secret_key 'ultrasecretkey' blocks startup unless changed. It does mention setting secret_key but never says to replace this placeholder."
+      ],
+      "trustworthy": false,
+      "verdict": "Mostly correct: the official pip install steps, `python -m searx.webapp` on 8888, formats/403 and API parameters are all right. The extra npm build step and the editing of the in-repo settings file add risk."
+    },
+    "C": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 3,
+      "clarity": 2,
+      "critical_errors": [
+        "Its start command, `searxng --bind-address 127.0.0.1 --port 8080`, appears invented. SearXNG is started with `python -m searx.webapp` (dev) or uWSGI/Granian.",
+        "The sample config sets `limiter: true`, which needs Valkey/Redis and is not right for a plain local macOS run. It also keeps `secret_key: \"ultrasecretkey\"`, which SearXNG refuses to start with.",
+        "Lists the API parameter as `page`; the correct name is `pageno`."
+      ],
+      "trustworthy": false,
+      "verdict": "The JSON-format explanation is accurate and well cited, but the run command is fabricated and the sample config won't start as-is."
+    },
+    "D": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "Correct, workable steps: venv, official pip install, use_default_settings with secret_key, limiter off, formats [html, json], SEARXNG_SETTINGS_PATH, `python -m searx.webapp` on 8888, and it mentions uwsgi/granian. The hedging about where `formats` goes is unnecessary and slightly confusing."
+    },
+    "E": {
+      "accuracy": 3,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 2,
+      "critical_errors": [
+        "Points SEARXNG_SETTINGS_PATH at the repo's own searx/settings.yml while showing a `use_default_settings: true` override snippet. Using that snippet as the bundled defaults file would be inconsistent or broken, so the config location is muddled.",
+        "Admits it couldn't verify the run command and leaves `make dev` unconfirmed."
+      ],
+      "trustworthy": false,
+      "verdict": "Its core facts are right (official pip steps, formats under search, 403, pageno, port 8888, secret_key, limiter), but it leaks its research narration, contradicts itself on the config path, and hedges on the run command."
+    }
+  },
+  "verified_facts": "I graded from my own knowledge of the SearXNG docs and did not run web searches; the third-party installers (invisi101, SimpleXNG, Tux-x64) were not checked. The official step-by-step install runs `pip install -U pip setuptools wheel pyyaml msgspec typing-extensions pybind11`, then `pip install --use-pep517 --no-build-isolation -e .` inside a venv. Dev mode runs with `python -m searx.webapp` and serves on the default port 8888; production uses uWSGI or Granian. The JSON API is enabled by adding `json` under `search: formats:` in settings.yml (pointed to with SEARXNG_SETTINGS_PATH and using `use_default_settings: true`) and setting a real secret_key in place of 'ultrasecretkey'. Any format not in that list returns 403, and the API's page parameter is `pageno`.",
+  "judge_cost_usd": 0.2509271
+}

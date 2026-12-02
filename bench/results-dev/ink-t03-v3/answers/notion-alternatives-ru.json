@@ -1,0 +1,131 @@
+{
+  "answer": "Короткий ответ: для личной базы знаний в 2026 году лучшие бесплатные альтернативы Notion — **Obsidian** (локальные Markdown-файлы, граф связей), **Logseq** (аутлайнер с графом), **Anytype** (приватность, P2P-синхронизация), **Capacities** (объектная модель знаний) и **AppFlowy** (open-source клон Notion). [1][9]\n\nПодробнее по вариантам:\n\n**Obsidian** — лучший выбор для личной базы знаний. Основное приложение полностью бесплатно для личного использования: неограниченные заметки, полноценный редактор, плагины (1 800+), граф связей, Canvas, работа офлайн. Заметки — обычные Markdown-файлы на вашем устройстве, без облака и аккаунта. Платны только официальная синхронизация ($5/мес) и публикация ($10/сайт/мес); синхронизацию можно заменить iCloud, Dropbox, Syncthing или любым файловым сервисом. Минус — нет совместной работы и выше порог входа. [1][7][9]\n\n**Logseq** — open-source блочный аутлайнер с графом знаний и запросами. Бесплатное локальное приложение, отличная работа офлайн; синхронизация и командные сценарии менее готовы. [9][7]\n\n**Anytype** — приватное объектно-ориентированное рабочее пространство. Бесплатный персональный уровень: неограниченные локальные данные, 100 МБ удалённой синхронизации, сквозное шифрование, P2P-синхронизация. Другая объектная модель, чем у Notion. [1][9]\n\n**Capacities** — объектно-ориентированная система личных знаний: типы объектов, обратные ссылки, ежедневные заметки, офлайн. Бесплатный базовый хостинг-план; AI-ассистент и интеграция с календарём платные. [1][9]\n\n**AppFlowy** — самый близкий к Notion open-source клон: страницы, блоки, базы данных, доски, мобильные приложения. Бесплатный хостинг-план (одно рабочее пространство, до 2 участников, неограниченные страницы и блоки, 5 ГБ хранилища) или самостоятельное размещение. Меньше экосистема интеграций и шаблонов. [9][1]\n\n**Другие варианты:**\n- **AFFiNE** — документы + визуальные доски, локальные и облачные опции, бесплатно; лицензирование требует внимания. [9]\n- **Joplin** — open-source блокнот, отличная работа офлайн, опциональное платное облако. [9]\n- **Craft** — красивые документы для Apple, бесплатно (но не работает в РФ). [7]\n- **Microsoft OneNote / Evernote** — бесплатны, но это уже не «база знаний» в смысле связанных заметок. [7]\n\nЕсли вам важна именно личная база знаний с графом связей и контролем над данными — начните с Obsidian; если нужен клон Notion с базами данных — с AppFlowy; если приоритет — приватность и шифрование — с Anytype. [1][9]\n\nСтоит учесть: бесплатный план Notion сам по себе щедрый (неограниченные страницы и блоки), но с ограничениями — 7 дней истории блоков, 5 МБ на загрузку файла и платный AI ($10/пользователь/мес). [1]",
+  "effort": "off",
+  "first_text_s": 115.16029596328735,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": false,
+    "temperature": 0.3
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives personal knowledge base 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "бесплатные альтернативы Notion база знаний 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "saasprobe.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "lynote.ai",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "10 Best Free Notion Alternatives in 2026 (Actually Tested)",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 2,
+      "title": "16 Best Notion Alternatives in 2026 — Free & Paid",
+      "url": "https://buildin.ai/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 3,
+      "title": "The 12 Best Notion Alternatives in 2026 - builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 4,
+      "title": "5 Best Free Notion Alternatives in 2026 (No Sign-Up…",
+      "url": "https://www.rewritepal.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 5,
+      "title": "8 Best Notion Alternatives for a Knowledge Base in 2026",
+      "url": "https://solvea.cx/blog/notion-alternatives-knowledge-base"
+    },
+    {
+      "n": 6,
+      "title": "12 Best Notion Alternatives in 2026 (Free & Paid, Tested)",
+      "url": "https://get-alfred.ai/blog/best-notion-alternatives"
+    },
+    {
+      "n": 7,
+      "title": "10 лучших альтернатив Notion 2026 — бесплатные и российские ...",
+      "url": "https://britetodo.com/articles/ru/alternativy-notion"
+    },
+    {
+      "n": 8,
+      "title": "10 лучших альтернатив Notion в 2026 году",
+      "url": "https://worksection.com/ru/blog/notion-alternatives.html"
+    },
+    {
+      "n": 9,
+      "title": "Лучшие альтернативы Notion 2026: Бесплатные и с открытым ...",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 10,
+      "title": "16 аналогов Notion: бесплатные и платные",
+      "url": "https://buildin.ai/ru/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 11,
+      "title": "11 лучших аналогов Notion в России в 2026 году: обзор и ...",
+      "url": "https://vc.ru/services/2687079-luchshie-analogi-notion-v-rossii"
+    },
+    {
+      "n": 12,
+      "title": "Лучшие альтернативы Notion в 2026 году: 7 платформ, которые ...",
+      "url": "https://www.zoye.io/ru/blog/best-notion-alternatives-2026"
+    },
+    {
+      "n": 13,
+      "title": "saasprobe.com",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 14,
+      "title": "lynote.ai",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 140.7551839351654,
+  "question_id": "notion-alternatives-ru",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 2,
+    "clarity": 5,
+    "critical_errors": [
+      "Notion AI is described as a paid add-on at $10 per user per month. Notion dropped the separate AI add-on in 2025; AI now comes with the Business plan, so this pricing is out of date.",
+      "Evernote is listed as a free option without saying how limited its free plan is now: roughly 50 notes and 1 notebook. A reader could choose it expecting a usable free knowledge base.",
+      "Obsidian is called free 'для личного использования'. Since February 2025 it is free for all uses, including commercial, so the wording understates the licence. The plugin count of 1,800+ is also out of date; the real figure is well over 2,000."
+    ],
+    "trustworthy": true,
+    "verdict": "The core list is accurate: Obsidian, Logseq, Anytype, Capacities and AppFlowy are recommended, and AFFiNE and Joplin are covered under 'Другие варианты', with pricing for Obsidian Sync and AppFlowy's free plan that is about right. Minor errors are the outdated Notion AI pricing, the understated Obsidian licence and the misleading Evernote claim. Sourcing is weak: it relies on third-party listicles, most listed sources are never cited, and two of them are duplicates."
+  }
+}

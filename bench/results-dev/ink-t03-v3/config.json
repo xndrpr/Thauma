@@ -1,0 +1,12 @@
+{
+  "model": "inkling-2-mini:latest",
+  "flags": "--prompt v3 --temperature 0.3",
+  "qids": [
+    "swift-discontinued",
+    "fasting-longevity",
+    "local-coding-models",
+    "notion-alternatives-ru",
+    "macbook-air",
+    "liquid-glass"
+  ]
+}

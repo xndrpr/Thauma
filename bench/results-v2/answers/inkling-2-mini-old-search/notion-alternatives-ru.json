@@ -1,0 +1,108 @@
+{
+  "answer": "Вот хорошие бесплатные альтернативы Notion для личной базы знаний в 2026 году, с упором на локальность, приватность и владение данными (важно и потому, что Notion с сентября 2024 года недоступен в России [3]).\n\n## Лучшие варианты\n\n**1. Obsidian** — лучший выбор для личной базы знаний\n- Локальные файлы Markdown на вашем устройстве, без аккаунта, полностью офлайн, бесплатен для личного использования без ограничений по объёму [6][2]\n- Обратная ссылки ([[wikilinks]]), граф связей, Canvas для визуальных карт, плагины сообщества (>1800), шаблоны, свойства\n- Коммерческое использование требует лицензии ~$50/пользователь/год; официальная синхронизация — ~$5/мес (замена — iCloud, Dropbox, Syncthing) [6]\n\n**2. AppFlowy** — самое близкое к Notion по структуре\n- Блочная вёрстка, страницы, базы данных, доски, канбан — интерфейс, похожий на Notion [2][6]\n- Open source, локальные настольные приложения; бесплатный хостинг-план: неограниченные страницы и блоки, ~5 ГБ хранилища, но облачная синхронизация частично платная [2][6]\n\n**3. Anytype** — приватная объектно-ориентированная база\n- Локальное хранение, end-to-end шифрование, P2P-синхронизация [6]\n- Бесплатно локально (без лимитов), удалённая синхронизация ограничена ~100 МБ [6]; другая объектная модель — привычный «блочный» опыт не воспроизводится [2]\n\n**4. Logseq** — открытый аутлайнер для сетевых заметок\n- Бесплатное локальное приложение, блок-структура, граф связей [2]\n- Синхронизация и командная работа менее готовы [2]\n\n**5. Joplin** — простой open-source блокнот\n- Бесплатное приложение, Markdown, самодельная синхронизация (Nextcloud, WebDAV и др.), хорош для быстрых заметок [8][2]\n\n**6. AFFiNE** — документы + белые доски\n- Open source, local-first, документы и холсты в одном [1][2]; лицензирование бэкенда для self-host требует внимания [2]\n\n**7. Capacities** — объектно-ориентированная личная база знаний\n- Типы объектов, обратные ссылки, ежедневные заметки, офлайн, бесплатный базовый план [6][2]\n\n## Краткое сравнение\n\n| Инструмент | Лучше всего | Бесплатность | Компромисс |\n|---|---|---|---|\n| Obsidian | Личные знания, владение данными | Полностью бесплатен (лично) | Синхронизация платная/через сторонние сервисы |\n| AppFlowy | Близко к Notion | Хостинг бесплатно, но лимиты | Меньше интеграций, self-host — технический проект |\n| Anytype | Приватность, шифрование | Локально — бесплатно | Объектная модель, 100 МБ удалённо |\n| Logseq | Сетевые заметки | Бесплатно локально | Синхронизация слабая |\n| Joplin | Простые заметки | Бесплатно | Меньше структурирования |\n| AFFiNE | Документы + доски | Бесплатно локально | Лицензирование self-host |\n| Capacities | Личная PKM | Бесплатный базовый план | Меньше экосистема |\n\n## Что учесть\n\n- Если вам нужен не только личной архив, но и проектный трекинг, посмотрите **ClickUp** (бесплатно навсегда: неограниченные задачи, ~100 МБ хранилища, но без полноценной документации) или **Trello** [6] — хотя для чистой личной базы знаний они проигрывают Obsidian [2].\n- Небольшие командные вики вроде **Nuclino** или **Slite** тоже бесплатны, но они ориентированы на командную работу, а не на личное знание [6][2].\n- Для личной базы главный плюс local-first инструментов (Obsidian, Logseq, Anytype, Joplin) — вы владеете данными: файлы Markdown можно открыть в любом редакторе и версионировать через Git, независимо от будущего сервиса [6][8].\n\nЕсли хотите, могу подробнее разобрать миграцию с конкретным объёмом заметок из Notion (что переносится чище, а что — хуже: отношения, формулы, автоматизации).",
+  "first_text_s": 48.614798069000244,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "лучшие бесплатные альтернативы Notion 2026 личная база знаний",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": false,
+      "query": "best free Notion alternatives 2026 personal knowledge base",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "lynote.ai",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "saasprobe.com",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": true,
+      "query": "buildin.ai",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "16 аналогов Notion: бесплатные и платные",
+      "url": "https://buildin.ai/ru/blog/notion-alternatives-2026"
+    },
+    {
+      "n": 2,
+      "title": "Лучшие альтернативы Notion 2026: Бесплатные и с открытым ...",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 3,
+      "title": "11 лучших аналогов Notion в России в 2026 году: обзор и ...",
+      "url": "https://vc.ru/services/2687079-luchshie-analogi-notion-v-rossii"
+    },
+    {
+      "n": 4,
+      "title": "10 лучших альтернатив Notion в 2026 году",
+      "url": "https://worksection.com/ru/blog/notion-alternatives.html"
+    },
+    {
+      "n": 5,
+      "title": "11 лучших аналогов Notion в России 2026: замена сервиса",
+      "url": "https://lovox.ru/blog/instrumenty/top-11-analogov-notion-v-rossii-v-2026"
+    },
+    {
+      "n": 6,
+      "title": "10 Best Free Notion Alternatives in 2026 (Actually Tested)",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 7,
+      "title": "The 12 Best Notion Alternatives in 2026 - builder.io",
+      "url": "https://www.builder.io/blog/notion-alternatives"
+    },
+    {
+      "n": 8,
+      "title": "The 10 Best Free Notion Alternatives in 2026 (Actually Free ...",
+      "url": "https://storyflow.so/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 9,
+      "title": "5 Best Free Notion Alternatives in 2026 (No Sign-Up…",
+      "url": "https://www.rewritepal.com/blog/best-free-notion-alternatives-2026"
+    },
+    {
+      "n": 10,
+      "title": "Best Notion Alternatives 2026: Free and Open-Source Picks",
+      "url": "https://lynote.ai/blog/free-notion-alternatives"
+    },
+    {
+      "n": 11,
+      "title": "lynote.ai",
+      "url": "https://lynote.ai/ru/blog/free-notion-alternatives"
+    },
+    {
+      "n": 12,
+      "title": "saasprobe.com",
+      "url": "https://saasprobe.com/alternatives/free-notion-alternatives-2026/"
+    },
+    {
+      "n": 13,
+      "title": "buildin.ai",
+      "url": "https://buildin.ai/ru/blog/notion-alternatives-2026"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 4483,
+  "total_s": 83.35290503501892,
+  "question_id": "notion-alternatives-ru",
+  "contestant": "inkling-2-mini (old search)",
+  "kind": "ollama"
+}

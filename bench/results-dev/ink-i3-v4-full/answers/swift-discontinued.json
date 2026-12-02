@@ -1,0 +1,70 @@
+{
+  "answer": "Apple has not discontinued Swift — the premise isn't accurate. Swift is actively developed and released: the latest stable version is Swift 6.4.3 (20 November 2026), and Apple still promotes it as \"a powerful and intuitive programming language for all Apple platforms\" [1][2]. Swift.org continues publishing updates, including a November 2026 digest and WWDC26 sessions on new Swift features [3][6].\n\nWhat *has* been discontinued around Swift is CocoaPods, a dependency manager for Swift/Objective-C projects, which is entering a sunset period: after a two-year sunset beginning in 2024, it will stop accepting new pods and versions on December 2, 2026, with existing pods remaining read-only while SwiftPM is the standard going forward [3]. That may be the source of the confusion, but it doesn't affect the Swift language itself.\n\nSo the answer to \"why did Apple discontinue Swift\" is: it didn't. Swift remains a first-party, open-source language (Apache 2.0 since Swift 2.2) developed by Apple and the community, with active releases and cross-platform support (Apple platforms, Linux, Windows, FreeBSD, Android, z/OS) [1].",
+  "effort": "off",
+  "first_text_s": 33.48827397823334,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v4",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "Swift programming language Apple discontinued current status 2026",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Swift (programming language) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    },
+    {
+      "n": 2,
+      "title": "Swift - Apple Developer",
+      "url": "https://developer.apple.com/swift/"
+    },
+    {
+      "n": 3,
+      "title": "What's new in Swift: November 2026 Edition | Swift.org",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-november-2026/"
+    },
+    {
+      "n": 4,
+      "title": "Blog | Swift.org",
+      "url": "https://www.swift.org/blog/"
+    },
+    {
+      "n": 5,
+      "title": "What's new in Swift: June 2026 Edition",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-june-2026/"
+    },
+    {
+      "n": 6,
+      "title": "What's new in Swift - WWDC26 - Videos - Apple Developer",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/262/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 49.1843079328537,
+  "question_id": "swift-discontinued",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 5,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer rejects the false premise clearly and correctly, and its account of Swift's current status is right; three things are unconfirmed or loose but none would mislead a reader. (1) I found evidence of Swift 6.4.2 on swift.org but could not confirm the 'Swift 6.4.3 (20 November 2026)' version and date. (2) It calls CocoaPods 'discontinued', which overstates it: the trunk goes read-only on 2 December 2026, and that date is correct. (3) Attaching the CocoaPods claim to the swift.org November digest [3] is unverified, although the claim itself is accurate."
+  }
+}

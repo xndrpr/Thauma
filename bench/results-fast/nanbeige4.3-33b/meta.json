@@ -1,0 +1,16 @@
+{
+  "model": "nanbeige4.3:33b",
+  "name": "nanbeige4.3-33b",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 3.8,
+  "run_seconds": 2275.1,
+  "calls": 300,
+  "output_tokens": 25341,
+  "tokens_per_second": 12.1,
+  "median_call_seconds": 2.35,
+  "errors": 0,
+  "finished": "2026-12-02 01:56"
+}

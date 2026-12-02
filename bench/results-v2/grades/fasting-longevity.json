@@ -1,0 +1,60 @@
+{
+  "question_id": "fasting-longevity",
+  "mapping": {
+    "A": "claude-opus",
+    "B": "qwen3.8:27b",
+    "C": "inkling-2-mini (old search)",
+    "D": "qwen3.8:27b (old search)"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [
+        "Source [5] (Frontiers in Medicine, 10.3389/fmed.2025.1701888) is called a '2026 systematic review in older adults'. It is actually a narrative review titled 'Time-restricted eating as a potential strategy for healthy lifespan', published in January 2026. Its type and study population are misdescribed, though this does not change the conclusions."
+      ],
+      "trustworthy": true,
+      "verdict": "A concise, accurate answer that keeps animal and human evidence clearly apart, describes CALERIE and the AHA abstract correctly, and is honest about its weaker sources; the only flaw is that one review is misdescribed."
+    },
+    "B": {
+      "accuracy": 4,
+      "completeness": 5,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [
+        "It says the 2024 CALERIE telomere follow-up 'was still being analyzed'. Results were published in Aging Cell in 2024 (Hastings et al.): there was no net difference in telomere change over 2 years, but the trajectory differed.",
+        "It presents 2 Minute Medicine, a news-summary site, as a 'May 2026 review' and uses it as a main source for several substantive claims.",
+        "The source list is padded with irrelevant references (the head-and-neck cancer EAT trial, EAT-Lancet diet and cancer, pro-inflammatory diets at ASCO), so it looks better sourced than it is."
+      ],
+      "trustworthy": false,
+      "verdict": "A thorough answer with correct conclusions and accurate CALERIE, BMJ Medicine 2026 and AHA details, let down by a few mischaracterizations and a padded, partly irrelevant source list."
+    },
+    "C": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "An accurate, appropriately cautious summary built on real core sources: the 2024 eClinicalMedicine umbrella review, BMJ Medicine 2026, the AHA abstract and its 2025 publication, and the 1956 Madrid study. It covers animal evidence only briefly, and many of its sources are low-quality blogs."
+    },
+    "D": {
+      "accuracy": 2,
+      "completeness": 4,
+      "sourcing": 2,
+      "clarity": 4,
+      "critical_errors": [
+        "It attributes a quote ('We know the roads it takes. We don't yet know the destination') to a '2025 review in Endocrine Reviews', but the cited source is a blog (healthdigest.blog). I could not trace the quote to any journal, so the attribution appears fabricated.",
+        "It calls the 2019 Cell Metabolism metabolic-syndrome trial '16:8 time-restricted eating'. It was 10-hour TRE (Wilkinson et al., n=19, uncontrolled pilot).",
+        "Most claims rest on commercial or lifestyle blogs (gethealthspan, healthdigest, thelongevitydose, acibademinternational) rather than the primary studies those blogs mention.",
+        "It states that eating windows over 16 hours lowered cancer mortality without saying that, in the AHA release, this finding applied to people who already had cancer."
+      ],
+      "trustworthy": false,
+      "verdict": "Its bottom line is reasonable and the 2025 BMJ figures (99 RCTs, 6,582 adults) are correct, but it contains a misattributed journal quote, a wrong trial protocol, and blog-based sourcing."
+    }
+  },
+  "verified_facts": "I checked the following and found them correct: BMJ Medicine 2026 network meta-analysis (41 RCTs, 2,287 participants); BMJ 2025 network meta-analysis (99 RCTs, 6,582 adults); CALERIE DunedinPACE result (about 2–3% slower, roughly 12% calorie restriction actually achieved, no change in GrimAge or PhenoAge); CALERIE telomere paper (Aging Cell 2024, already published); the Frontiers review (a January 2026 narrative review of TRE and healthy lifespan); and the 2019 Cell Metabolism trial (10-hour TRE, n=19). The correct answer: fasting regimens extend lifespan in animals, but no human study shows IF extends lifespan or lowers mortality. Human trials show short-term weight and cardiometabolic benefits that are mostly similar to plain calorie restriction. The 2024 AHA finding of 91% higher cardiovascular death with eating windows under 8 hours is observational, weak and confounded.",
+  "judge_cost_usd": 0.486987
+}

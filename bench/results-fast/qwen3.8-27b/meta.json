@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.8:27b",
+  "name": "qwen3.8-27b",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 2.2,
+  "run_seconds": 527.8,
+  "calls": 298,
+  "output_tokens": 18387,
+  "tokens_per_second": 39.8,
+  "median_call_seconds": 0.95,
+  "errors": 0,
+  "finished": "2026-12-01 22:55"
+}

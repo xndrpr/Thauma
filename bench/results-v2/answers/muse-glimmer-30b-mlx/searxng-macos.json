@@ -1,0 +1,139 @@
+{
+  "answer": "On macOS you can run SearXNG from source in a user Python virtual-env – no Docker required – and the HTTP search API is enabled by listing `json` in the `search:` section of the config.\n\n### Install from source, macOS style\n\nThe official docs describe the reference install that the Installation Script automates. The script is the recommended way to get a reference setup including a uWSGI setup as described in the Step by step installation [16]. The step-by-step install creates a system user / home, clones the repo and builds a venv:\n\n* clone\n```\ngit clone https://github.com/searxng/searxng.git\ncd searxng\n```\n* create a venv and install the runtime dependencies\n```\npython3 -m venv searx-pyenv\n# activate it, e.g. . searx-pyenv/bin/activate\npip install -U pip setuptools wheel pyyaml msgspec typing-extensions pybind11\npip install --use-pep517 --no-build-isolation -e .\n```\nThe Step by step installation shows the same pip steps used for the reference install [15].\n\n* initial configuration\nThe docs recommend starting from a copy of the template settings and then modifying `/etc/searxng/settings.yml` to your needs [15]. For a local macOS run you can create a local config directory, e.g. `mkdir -p ./searxng/core-config/` and copy the template `settings.yml`.\n\nA minimal local config used in the docs enables the limiter and image proxy and sets the search defaults:\n\n```\ngeneral:\n  debug: false\n  instance_name: \"SearXNG\"\nsearch:\n  safe_search: 2\n  autocomplete: 'duckduckgo'\n  formats:\n  - html\nserver:\n  secret_key: \"ultrasecretkey\"\n  limiter: true\n  image_proxy: true\n```\n[15]\n\n* start\nWith the venv active you can start SearXNG directly, e.g.\n```\nsearxng --bind-address 127.0.0.1 --port 8080\n```\nor via the uWSGI setup described in the Step by step installation. The Installation page notes that if you do not have special preferences it’s recommended to use the Installation container or the Installation Script [6].\n\nThere are community macOS helpers that wrap the same venv approach without Docker, e.g. a “no docker .sh installer for mac” [5] and an installer that deploys a local instance on macOS isolated in a virtual environment under your user folder, no root permissions or global changes [17].\n\n### Enable the JSON API\n\nSearXNG supports querying via a simple HTTP API. Two endpoints, `/` and `/search`, are supported for both GET and POST methods [8].\n\nIf you want to consume the results as JSON, CSV, or RSS, you need to set the format parameter accordingly. Supported formats are defined in settings.yml , under the search: section [8]. Requesting an unset format will return a 403 Forbidden error. Be aware that many public instances have these formats disabled [8].\n\nSo add `json` – and optionally `csv`/`rss` – to the formats list:\n\n```\nsearch:\n  formats:\n  - html\n  - json\n  # - csv\n  # - rss\n```\n\nThe template shown in the Step by step installation initially lists only\n```\nformats:\n- html\n```\n[15]\nso `json` has to be added explicitly.\n\nAfter restarting SearXNG you can test the API, e.g.\n\n```\ncurl 'http://localhost:8080/search?q=searxng&format=json'\n```\n\nExample cURL calls from the docs:\n\n```\ncurl 'https://searx.example.org/search?q=searxng&format=json'\ncurl -X POST 'https://searx.example.org/search' -d 'q=searxng&format=csv'\n```\n[8]\n\nParameters are `q` required, `categories`, `language`, `page`, `time_range`, `format` optional `[ json, csv, rss ]`, `safesearch`, `theme` etc. [8]\n\nOnce `json` is listed under `search.formats` the instance will return JSON for `?format=json` and you can use the instance as a private search API.",
+  "effort": "high",
+  "first_text_s": 101.30064404010773,
+  "model": "muse-glimmer:30b-mlx",
+  "provider": "Ollama",
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "SearXNG install macOS without Docker",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG enable JSON API configuration",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG macOS pip install searxng",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "docs.searxng.org",
+      "state": "done(count: 1)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG install macOS pip brew",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "SearXNG macOS installation without Docker guide",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Script to Deploy SearXNG Easily on MacOS Using Docker |",
+      "url": "https://pilledtexts.com/searxing-with-docker-macos/"
+    },
+    {
+      "n": 2,
+      "title": "Installation container - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-docker.html"
+    },
+    {
+      "n": 3,
+      "title": "HELP ON INSTALLING SEARXNG. : r/Searx - Reddit",
+      "url": "https://www.reddit.com/r/Searx/comments/1lo0gpo/help_on_installing_searxng/"
+    },
+    {
+      "n": 4,
+      "title": "Step by step installation - SearXNG Documentation (2026.11.29+ ...",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 5,
+      "title": "GitHub - Tux-x64/SearXNG-MacOs-Installer: no docker .sh ...",
+      "url": "https://github.com/Tux-x64/SearXNG-MacOs-Installer"
+    },
+    {
+      "n": 6,
+      "title": "Installation - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/admin/installation.html"
+    },
+    {
+      "n": 7,
+      "title": "JSON Engine - SearXNG Documentation (2026.11.23+a7163d091)",
+      "url": "https://docs.searxng.org/dev/engines/json_engine.html"
+    },
+    {
+      "n": 8,
+      "title": "Search API - SearXNG Documentation (2026.11.30+ac80ddb03)",
+      "url": "https://docs.searxng.org/dev/search_api.html"
+    },
+    {
+      "n": 9,
+      "title": "How to use SearXNG as a Private Search API - Step-by-Step Guide",
+      "url": "https://nolowiz.com/how-to-use-searxng-as-a-private-search-api-step-by-step-guide/"
+    },
+    {
+      "n": 10,
+      "title": "OpenWebUI has an option for a SearXNG API key - Cloudron Forum",
+      "url": "https://forum.cloudron.io/topic/12201/openwebui-has-an-option-for-a-searxng-api-key"
+    },
+    {
+      "n": 11,
+      "title": "SearXNG JSON API: Enable format=json and Fix 403 Forbidden",
+      "url": "https://www.searxncrawl.io/searxng-json-api/"
+    },
+    {
+      "n": 12,
+      "title": "SearXNG is a free internet metasearch engine which ... - GitHub",
+      "url": "https://github.com/searxng/searxng"
+    },
+    {
+      "n": 13,
+      "title": "SearXNG/Installation - Wikibooks, open books for an open world",
+      "url": "https://en.wikibooks.org/wiki/SearXNG/Installation"
+    },
+    {
+      "n": 14,
+      "title": "How to install searxng on macOS (searxng/searxng) · gitmanual",
+      "url": "https://gitmanual.com/searxng/searxng/macos"
+    },
+    {
+      "n": 15,
+      "title": "docs.searxng.org",
+      "url": "https://docs.searxng.org/admin/installation-searxng.html"
+    },
+    {
+      "n": 16,
+      "title": "Installation Script - SearXNG Documentation (2026.11.29+254cb8159)",
+      "url": "https://docs.searxng.org/admin/installation-scripts.html"
+    },
+    {
+      "n": 17,
+      "title": "GitHub - invisi101/searx-mac-local: Install and deploy local ...",
+      "url": "https://github.com/invisi101/searx-mac-local"
+    },
+    {
+      "n": 18,
+      "title": "searXNG - PyPI",
+      "url": "https://pypi.org/project/searXNG/"
+    }
+  ],
+  "state": "done",
+  "think": true,
+  "thinking_chars": 4273,
+  "total_s": 137.66645407676697,
+  "question_id": "searxng-macos",
+  "contestant": "muse-glimmer:30b-mlx",
+  "kind": "ollama"
+}

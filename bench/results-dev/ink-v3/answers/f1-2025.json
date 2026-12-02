@@ -1,0 +1,69 @@
+{
+  "answer": "Lando Norris won the 2025 Formula 1 drivers' championship with McLaren. According to the official Formula 1 standings, he finished on 423 points, ahead of Max Verstappen (Red Bull Racing) on 421 points — a margin of 2 points. [1][4][5]\n\nNote: one third-party source lists 417 vs 416 (1 point), but the official F1/Motorsport results give 423 vs 421, so the gap is 2 points.",
+  "effort": "off",
+  "first_text_s": 23.158868074417114,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "2025 Formula 1 drivers' championship results final standings points",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "2025 Drivers' Standings - Formula 1",
+      "url": "https://www.formula1.com/en/results/2025/drivers"
+    },
+    {
+      "n": 2,
+      "title": "F1 Standings 2025: Championship drivers & teams results list",
+      "url": "https://www.f1-fansite.com/f1-results/f1-standings-2025-championship/"
+    },
+    {
+      "n": 3,
+      "title": "2025 F1 Drivers Championship Standings - F1 History",
+      "url": "https://www.formulaonehistory.com/results/2025-f1-drivers-championship-standings/"
+    },
+    {
+      "n": 4,
+      "title": "Formula 1 2025 results and standings for top drivers and teams",
+      "url": "https://www.motorsport.com/f1/standings/2025/"
+    },
+    {
+      "n": 5,
+      "title": "F1 Standings 2025: Final Points Table & Standings Graph",
+      "url": "https://www.racingstatisticsf1.com/f1-standings-2025"
+    },
+    {
+      "n": 6,
+      "title": "F1 driver standings 2025 - RacingNews365",
+      "url": "https://racingnews365.com/f1/standings/2025/drivers"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 31.48767101764679,
+  "question_id": "f1-2025",
+  "grade": {
+    "accuracy": 5,
+    "completeness": 5,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer is correct: Lando Norris won the 2025 title with McLaren on 423 points, 2 ahead of Max Verstappen (Red Bull) on 421, and it rightly sets aside the wrong 417/416 totals from f1-fansite.com; it cites the official F1 and Motorsport.com standings, but three of its six sources are listed without being attached to any claim."
+  }
+}

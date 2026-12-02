@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "name": "claude-haiku-5-5",
+  "think": true,
+  "provider": "anthropic",
+  "temperature": null,
+  "seed": null,
+  "load_seconds": 0.0,
+  "run_seconds": 95.5,
+  "calls": 294,
+  "output_tokens": 53705,
+  "tokens_per_second": null,
+  "median_call_seconds": 1.79,
+  "errors": 0,
+  "finished": "2026-12-01 22:30"
+}

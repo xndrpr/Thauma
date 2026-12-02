@@ -1,0 +1,139 @@
+{
+  "answer": "Use an `NSPanel` with the `nonactivatingPanel` style mask — that's the AppKit mechanism for exactly this. A nonactivating panel can become the key window (and receive key events) without bringing your app to the foreground or acquiring the menu bar [7][10][2].\n\nKey points:\n\n- Subclass `NSPanel` and create it with `styleMask: [.nonactivatingPanel, .titled, .closable, .resizable, ...]` (the nonactivating flag is only valid for `NSPanel`/subclasses, not `NSWindow`) [10][7].\n- Set `level = .floating` and `isFloatingPanel = true` so it floats above other windows [3].\n- `becomesKeyOnlyIfNeeded` defaults to `false` — with `false` the panel becomes key when clicked, which is usually what you want for a panel that should receive keyboard input; set it to `true` only if you want it to take focus just-in-time when a control needs keyboard input [8][1].\n- Show it, then make it key explicitly with `makeKey()` (or ensure the user clicks a focusable control) so it receives key events; also ensure a view in it becomes the first responder.\n- Don't call `NSApp.activate(ignoringOtherApps: true)` when showing it — that activates your app and defeats the purpose [3].\n- Set the style mask at initialization time; changing it later doesn't reliably update the panel's activation behavior (the WindowServer tag stays set) [2].\n\n```swift\nfinal class FloatingPanel: NSPanel {\n    init(contentRect: NSRect) {\n        super.init(contentRect: contentRect,\n                   styleMask: [.nonactivatingPanel, .titled, .closable, .resizable, .fullSizeContentView],\n                   backing: .buffered,\n                   defer: false)\n        level = .floating\n        isFloatingPanel = true\n        hidesOnDeactivate = false\n        becomesKeyOnlyIfNeeded = false   // panel becomes key on click\n        isMovableByWindowBackground = true\n    }\n}\n\nlet panel = FloatingPanel(contentRect: NSRect(x: 0, y: 0, width: 400, height: 300))\npanel.center()\npanel.makeKeyAndOrderFront(nil)   // shows it and makes it key, without activating the app\n```\n\nBehavior notes: with `becomesKeyOnlyIfNeeded = false`, clicking the panel makes it key and keyboard input flows to it (via key-focus theft by the WindowServer) while your app stays inactive and the previously active app keeps the menu bar [2]. If you instead want it to only steal focus when the user actually needs input, keep `becomesKeyOnlyIfNeeded = true` and call `makeKey()` when keyboard input is required [1][3]. For a panel that must immediately accept typed input, also set a first responder (e.g. a text field) — otherwise the panel being key isn't enough to deliver keystrokes to a control [3].",
+  "effort": "off",
+  "first_text_s": 100.77035295963287,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "AppKit NSPanel NonactivatingPanel receive keyboard input without activating app",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": true,
+      "query": "developer.apple.com",
+      "state": "failed(\"Couldn\\'t read developer.apple.com\")"
+    },
+    {
+      "fetch": false,
+      "query": "site:developer.apple.com AppKit NSPanel nonactivatingPanel key window activation",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "NSPanel \"becomesKeyOnlyIfNeeded\" default false key window documentation",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "becomesKeyOnlyIfNeeded | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded"
+    },
+    {
+      "n": 2,
+      "title": "The Curious Case of NSPanel's Nonactivating Style Mask Flag",
+      "url": "https://philz.blog/nspanel-nonactivating-style-mask-flag/"
+    },
+    {
+      "n": 3,
+      "title": "SwiftUI Floating Panel: NSPanel Patterns for macOS Apps - Fazm Blog",
+      "url": "https://fazm.ai/blog/swiftui-floating-panel"
+    },
+    {
+      "n": 4,
+      "title": "Nailing the Activation Behavior of a Spotlight / Raycast-Like ...",
+      "url": "https://multi.app/blog/nailing-the-activation-behavior-of-a-spotlight-raycast-like-command-palette"
+    },
+    {
+      "n": 5,
+      "title": "Launchie 1.5.6 - Customizable and beautiful Launchpad alternative",
+      "url": "https://www.reddit.com/r/macapps/comments/1vgvwg6/launchie_156_customizable_and_beautiful_launchpad/"
+    },
+    {
+      "n": 6,
+      "title": "Create a Spotlight/Alfred like window on macOS with SwiftUI",
+      "url": "https://www.markusbodner.com/til/2021/02/08/create-a-spotlight/alfred-like-window-on-macos-with-swiftui/"
+    },
+    {
+      "n": 7,
+      "title": "nonactivatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel"
+    },
+    {
+      "n": 8,
+      "title": "NSPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel"
+    },
+    {
+      "n": 9,
+      "title": "withoutActivation | Apple Developer Documentation",
+      "url": "https://docs.developer.apple.com/documentation/appkit/nsworkspace/launchoptions/withoutactivation"
+    },
+    {
+      "n": 10,
+      "title": "NSNonactivatingPanelMask | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask"
+    },
+    {
+      "n": 11,
+      "title": "Windows, Panels, and Screens - Apple Developer",
+      "url": "https://developer.apple.com/documentation/appkit/windows-panels-and-screens"
+    },
+    {
+      "n": 12,
+      "title": "Apple Developer",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel.md"
+    },
+    {
+      "n": 13,
+      "title": "MacOS: how to get NSPanel to resist key focus ... - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/54990155/macos-how-to-get-nspanel-to-resist-key-focus-with-becomeskeyonlyifneeded"
+    },
+    {
+      "n": 14,
+      "title": "isFloatingPanel | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/isfloatingpanel"
+    },
+    {
+      "n": 15,
+      "title": "Window Options - Wails",
+      "url": "https://wails.io/features/windows/options/"
+    },
+    {
+      "n": 16,
+      "title": "QLPreviewPanel Class (QuickLookUI) | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/quicklookui.qlpreviewpanel?view=net-macos-26.4-10.0"
+    },
+    {
+      "n": 17,
+      "title": "AI agent skill for Claude Code, Copilot, Cursor, Codex & Gemini ...",
+      "url": "https://github.com/mhaviv/Swift-FocusEngine-Agent-Skill"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 153.17409300804138,
+  "question_id": "nspanel-keyboard",
+  "grade": {
+    "accuracy": 4,
+    "completeness": 4,
+    "sourcing": 3,
+    "clarity": 4,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer is correct and usable: it creates an NSPanel subclass with .nonactivatingPanel set at init, gives it a floating level, sets hidesOnDeactivate = false, shows it with makeKeyAndOrderFront, and warns against NSApp.activate. It does not mention overriding canBecomeKey, which works here only because the panel is titled and would fail for a borderless panel. It also says to 'keep' becomesKeyOnlyIfNeeded = true right after the code sets it to false, and some citations are weak (the Fazm blog, and several listed sources that are never cited)."
+  }
+}

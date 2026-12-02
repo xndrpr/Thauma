@@ -1,0 +1,72 @@
+{
+  "answer": "Lando Norris won the 2025 Formula 1 drivers' championship, driving for McLaren, finishing 2 points ahead of Max Verstappen (Red Bull Racing).\n\nAccording to the official Formula 1 standings, Norris scored 423 points to Verstappen's 421, with Oscar Piastri (McLaren) third on 410 [1]. Wikipedia's 2025 FIA Formula One World Championship summary likewise records Norris as Drivers' Champion and Verstappen as runner-up by two points [2]. (Note: one third-party site lists different totals — 417 vs 416 — but the official F1 source and Wikipedia agree on the 2-point margin.)",
+  "effort": "off",
+  "first_text_s": 32.18961000442505,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": false,
+    "temperature": 0.3
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "2025 Formula 1 drivers' championship winner points margin",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "2025 Drivers' Standings - Formula 1",
+      "url": "https://www.formula1.com/en/results/2025/drivers"
+    },
+    {
+      "n": 2,
+      "title": "2025 Formula One World Championship - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship"
+    },
+    {
+      "n": 3,
+      "title": "F1 Standings 2025: Championship drivers & teams results list",
+      "url": "https://www.f1-fansite.com/f1-results/f1-standings-2025-championship/"
+    },
+    {
+      "n": 4,
+      "title": "All the key statistics from Norris' title-winning season - F1",
+      "url": "https://www.formula1.com/en/latest/article/in-numbers-all-the-key-statistics-from-norris-world-championship-winning.3pWBTiAtjp9y05LkqwngQN"
+    },
+    {
+      "n": 5,
+      "title": "F1 Driver Standings 2025 | Final Points & Championship Results",
+      "url": "https://f1dailybrief.com/standings/drivers/2025"
+    },
+    {
+      "n": 6,
+      "title": "F1 Championship Margin by Season, 1950–2026 — Racing Sheet",
+      "url": "https://www.racingsheet.com/posts/f1-championship-margin-by-season"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 35.20080494880676,
+  "question_id": "f1-2025",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 5,
+    "completeness": 5,
+    "sourcing": 4,
+    "clarity": 5,
+    "critical_errors": [],
+    "trustworthy": true,
+    "verdict": "The answer is correct: Lando Norris won the 2025 title with McLaren on 423 points, 2 ahead of Max Verstappen (Red Bull) on 421, with Oscar Piastri third on 410. It also correctly flags the wrong 417/416 totals from f1-fansite, though it lists that unreliable source and several others it never cites in the text."
+  }
+}

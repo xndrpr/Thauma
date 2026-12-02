@@ -1,0 +1,112 @@
+{
+  "answer": "Short answer: there isn't one plugin that fully replaces Todoist — Obsidian's task system is a stack of complementary tools rather than a single app. The closest direct replacement is the **Tasks** plugin (the usual Todoist substitute), with **TaskNotes**, **Task Genius**, **Kanban/Bases** views and **Dataview** filling different gaps.\n\n## The main options\n\n**Tasks (Obsidian plugin, free, open source)**\n- Tasks are plain `- [ ]` lines inside whatever note you're writing, with metadata (due dates, scheduled/start dates, priorities, recurrence, tags/contexts) carried on the line.\n- A custom query language pulls tasks from anywhere in the vault (\"due before next week\", \"not done\", sorted by due).\n- Version 8.x is actively maintained (v8.4 added a drag-and-drop Column view; v8.6 shipped October 2026).\n- Limitations: runs inside Obsidian only (no standalone mobile app, no home-screen widgets, no OS reminders), requires learning its query syntax, and reads one task format at a time (emoji or Dataview bracket format). It is the recommended Todoist replacement for desktop-centric users [11][8].\n\n**TaskNotes (Obsidian plugin, free)**\n- One Markdown note per task, with status, priority, dates and projects in YAML frontmatter — so a task can hold notes, checklists and attachments, not just a checkbox line.\n- Task list, kanban, calendar and agenda views built on Obsidian's Bases core plugin (needs Bases enabled), plus time tracking, a Pomodoro timer and RRULE recurrence with completion history.\n- Downsides: every task is a separate file (a large backlog means many files), no home-screen widgets or OS reminders, and views require Bases [11][9].\n\n**Task Genius (Obsidian plugin, free, FSL license)**\n- List, kanban, calendar and Gantt views, progress bars for projects, extended task statuses and a sidebar task panel.\n- Works alongside the Obsidian Tasks plugin and reads the same format (partially), but still runs only inside Obsidian — no standalone app or widgets — and its views/workflows need configuration [11].\n\n**Kanban plugin / Tasks Kanban / native Bases kanban**\n- The classic Kanban plugin stores a board as a single Markdown document (headings = lanes, items = cards); it has 2.6M+ downloads but its latest release is old and the repo looks for new maintainers, so it's a weak foundation for new work [9].\n- **Tasks Kanban** is different: cards are your real Tasks checkboxes (not separate board notes), it reuses the Tasks parser/query engine, supports multiple saved boards, swimlanes, sorting and drag-and-drop status changes [7].\n- Since Obsidian 1.14, **Bases** (a core plugin) ships a native kanban view over notes you already have — drag a card to update a property in the source note. Built in, maintained by Obsidian, but without manual column ordering, coloured columns or compact cards yet [9].\n\n**Dataview (Obsidian plugin, free)**\n- Not a task manager at all — a query engine that renders tables/lists from frontmatter and inline fields. Useful for dashboards and questions about your metadata (\"what's due this week?\"), but it only reads: nothing in a Dataview table edits the task [9][10].\n- Obsidian's core **Bases** is now the better default for property-based views (table/card/list/map/kanban); keep Dataview for inline fields scattered mid-note or arbitrary JavaScript [9].\n\n**TaskForge (native app, not an Obsidian plugin)**\n- Separate iPhone/iPad/Mac/Windows/Android app that connects to your vault and fully supports the Obsidian Tasks format — kanban, calendar, widgets, smart notifications, saved filters.\n- Free tier plus Premium (monthly/annual/lifetime); widgets, reminders and custom Spaces need Premium. Useful when you need mobile access and OS-level reminders, which no in-app plugin provides [11].\n\n## How they differ — the short version\n\n| Tool | Model | Views | Key gap vs Todoist |\n|---|---|---|---|\n| Tasks | Checkbox lines in notes | Custom queries, Column view | No standalone mobile app, no reminders/widgets |\n| TaskNotes | One note per task | List, kanban, calendar, agenda (Bases) | Many files; no mobile app |\n| Task Genius | Tasks in notes | List, kanban, calendar, Gantt | No mobile app or reminders |\n| Kanban / Tasks Kanban | Board over tasks | Board | Classic Kanban is stale; Tasks Kanban needs Tasks |\n| Bases (core) | Views over notes | Table, kanban, list, card | Read-mostly; no manual card ordering yet |\n| Dataview | Queries over metadata | Tables/lists | Read-only; no task logic |\n| TaskForge | Native app over vault | Kanban, calendar, widgets | Not an Obsidian plugin; Premium for reminders |\n\n## Practical recommendation\n\nThe common 2026 stack is **Tasks for capture + a board view (Tasks Kanban, Bases kanban, or TaskNotes) + Bases/Dataview for dashboards**, all free [8][9]. If you need Todoist's mobile push-notification experience, add TaskForge alongside the Tasks plugin — both read/write the same Markdown [11]. One caution: mixing tools means the same task can exist as a checkbox line, a card and a row, so syncing between views is on you — that's the real cost versus Todoist's single model [9].\n\nOne caveat: this ecosystem moves fast, so verify current versions and maintenance status on the plugin pages before committing; the Kanban plugin in particular has a stale release history [9].",
+  "effort": "off",
+  "first_text_s": 42.587725043296814,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v5",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best Obsidian plugins replace Todoist task management 2026",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian task manager plugins comparison Tasks Kanban Dataview",
+      "state": "done(count: 5)"
+    },
+    {
+      "fetch": true,
+      "query": "taskforge.md",
+      "state": "done(count: 1)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Best Obsidian Plugins for 2026: Picks by Workflow",
+      "url": "https://www.obsibrain.com/blog/top-obsidian-plugins-in-2026-the-essential-list-for-power-users"
+    },
+    {
+      "n": 2,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 3,
+      "title": "Best Obsidian Plugins in 2026: 36 Plugins I Actually Use ...",
+      "url": "https://softhints.com/best-obsidian-plugins/"
+    },
+    {
+      "n": 4,
+      "title": "Best Obsidian Plugins (2026) - Must-Have Community & AI Plugins",
+      "url": "https://obsidianmate.com/plugins"
+    },
+    {
+      "n": 5,
+      "title": "14 Best Obsidian Plugins in 2026: Must-Haves, Nice-to-Haves ...",
+      "url": "https://desktopcommander.app/blog/best-obsidian-plugins/"
+    },
+    {
+      "n": 6,
+      "title": "The Best Obsidian Plugins for 2026 - dsebastien.net",
+      "url": "https://www.dsebastien.net/the-must-have-obsidian-plugins-for-2026/"
+    },
+    {
+      "n": 7,
+      "title": "Tasks Kanban - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/tasks-kanban"
+    },
+    {
+      "n": 8,
+      "title": "Obsidian Productivity Plugins: Tasks, Dataview, Templater",
+      "url": "https://aiproductivity.ai/blog/obsidian-plugins-productivity/"
+    },
+    {
+      "n": 9,
+      "title": "Obsidian Tasks vs Kanban vs Dataview — which one you actually ...",
+      "url": "https://inventtasks.solidinvent.pl/vs/tasks-kanban-dataview"
+    },
+    {
+      "n": 10,
+      "title": "Obsidian Tasks vs Dataview: which for task management? - ZPXE",
+      "url": "https://zpxe.com/journal/obsidian-tasks-vs-dataview"
+    },
+    {
+      "n": 11,
+      "title": "taskforge.md",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 73.79780602455139,
+  "question_id": "obsidian-todo",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 3,
+    "completeness": 3,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "The answer says TaskNotes has 'no mobile app', but TaskNotes has a beta app on web and iPhone. A mobile-first reader could rule TaskNotes out because of this.",
+      "It says Tasks 'v8.4 added a drag-and-drop Column view', but the release notes show the columns view first appeared in 8.3.0.",
+      "The 'v8.6 shipped October 2026' release date for Tasks could not be confirmed and is presented as fact without a source.",
+      "The summary table calls Bases 'Read-mostly', which contradicts the answer's own statement that dragging a card in the Bases kanban updates the property in the source note.",
+      "It never mentions the Todoist Sync or integration plugins, so readers who want to keep Todoist while working in Obsidian get no option for that."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer names real, relevant tools (Tasks, TaskNotes, Task Genius, Tasks Kanban, the native Bases kanban, TaskForge) and explains how they differ, but it wrongly says TaskNotes has no mobile app, gets a Tasks version wrong, includes an unconfirmed release date, leaves out the Todoist integration plugins, and leans on vendor and SEO blogs, with sources [1]–[6] listed but never cited and [11] a duplicate of [2]."
+  }
+}

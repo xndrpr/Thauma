@@ -1,0 +1,183 @@
+{
+  "answer": "Short answer: there is no single plugin that fully replicates the standalone Todoist app, but the strongest replacements are the **Tasks** plugin (with companion Kanban/calendar views) and **TaskNotes** — plus **Task Genius**, **Integrated Task Manager**, and **Planner** for more visual/project-style setups. One native app worth knowing about is **TaskForge**, which is not an Obsidian plugin but connects to the same vault.\n\n### Obsidian Tasks plugin (+ Tasks Kanban / Tasks Calendar Wrapper)\n- Inline `- [ ]` checklist lines in your notes, with due dates, recurrence, priorities, subtasks; queried via its own query language in `tasks` code blocks.\n- Version 8.6 shipped in October 2026; version 8.4 added a drag-and-drop Column view; actively maintained, free, open source.\n- No calendar view natively (use the Tasks Calendar Wrapper or a calendar plugin for that), no standalone app/widgets, no OS reminders while Obsidian is closed, and it requires learning the query syntax.\n- Companion plugins: **Tasks Kanban** (5k downloads) gives a board view built on Tasks with drag & drop, saved boards, swimlanes; **Tasks Calendar Wrapper** wraps Tasks calendar/timeline views.\n\n### TaskNotes\n- One Markdown note per task, with YAML frontmatter; task list, Kanban, calendar and agenda views are built on Obsidian's Bases core plugin. Also available in beta on the web, iPhone and Android.\n- Time tracking and a Pomodoro timer, RRULE recurrence with completion history, natural-language input.\n- Free; latest stable 5.1.0 published 2026-11-29. Trade-off: every task is a separate file (large backlog = many files), views require the Bases core plugin, and no OS reminders with Obsidian closed.\n\n### Task Genius\n- Runs inside Obsidian on desktop and mobile; list, kanban, calendar and gantt views, progress bars, recurring tasks, filtering, sidebar panel.\n- Free; FSL license. No standalone mobile app or widgets; check format compatibility with your existing task setup.\n\n### Integrated Task Manager\n- Gathers all `- [ ]` checklist lines into Inbox/Today/Upcoming/All Tasks/Projects/Tags views, plus filters, calendar, Kanban and Gantt charts; works on desktop and mobile (Obsidian 1.7.2+); notes stay the source of truth.\n\n### Planner\n- Unified calendar (6 layouts), kanban, timeline (via Markwhen) and task list powered by Bases; iCal RRULE recurrence, natural-language input, dependencies, parent/child hierarchy, WIP limits, mobile-optimized.\n- Data model is item-per-note with YAML frontmatter (like TaskNotes, not inline checkboxes).\n\n### TaskForge (native app, not a plugin)\n- Separate iPhone/iPad/Mac/Windows/Android app reading/writing the same Markdown tasks; interactive home-screen widgets, smart notifications, kanban and calendar, saved filter \"Spaces\", lifetime/monthly/annual plans. Spaces and calendar widgets, reminders and custom Spaces need Premium. It's the closest to a true Todoist replacement for mobile, but it is not an Obsidian plugin and costs money.\n\n### How they differ, in brief\n- **Inline checkboxes (Tasks, Integrated Task Manager) vs. one-note-per-task (TaskNotes, Planner, Task Genius):** the former keeps tasks in the notes they belong to and needs no extra file per task; the latter gives each task room for body notes, checklists and properties.\n- **Views:** Tasks is query-driven (you build views in code blocks); TaskNotes/Planner/Task Genius/Integrated Task Manager ship list/kanban/calendar/agenda views out of the box (some via Bases).\n- **Mobile:** all plugins run inside Obsidian's mobile app but lack home-screen widgets and OS reminders; only TaskForge (or TaskNotes' beta app) offers a standalone mobile experience.\n- **Learning curve:** Tasks needs its custom query syntax; the others are more point-and-click.\n- **Data model:** all keep everything local in plain Markdown — none of them syncs with Todoist; if you want both, the Todoist Sync / Todoist Text plugins sync tasks to/from Todoist instead of replacing it.\n\n**Practical pick:** if you live in your notes and want minimal friction, start with **Tasks** (+ Tasks Kanban/Calendar); if you want a full GTD-style system with calendar/kanban and one note per task, **TaskNotes** is the most complete free option; if you need Todoist-like mobile app, widgets and reminders, **TaskForge** is the closest fit.\n\n[1], [3], [13], [14], [18], [19], [23], [7], [8], [9], [15], [20], [4]",
+  "effort": "off",
+  "first_text_s": 51.46915900707245,
+  "model": "inkling-2-mini:latest",
+  "provider": "Ollama",
+  "research": {
+    "chars": 6000,
+    "pages": 3,
+    "prompt": "v3",
+    "results": 6,
+    "rounds": 3,
+    "selfcheck": false,
+    "sources": true
+  },
+  "search": true,
+  "searches": [
+    {
+      "fetch": false,
+      "query": "best Obsidian plugins replace Todoist task management 2025",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian task manager plugins comparison Kanban Tasks Calendar 2025",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "TaskNotes Obsidian plugin features GitHub",
+      "state": "done(count: 6)"
+    },
+    {
+      "fetch": false,
+      "query": "Obsidian Tasks plugin query language features official",
+      "state": "done(count: 6)"
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Task management plugins - Obsidian Hub - Obsidian Publish",
+      "url": "https://publish.obsidian.md/hub/02+-+Community+Expansions/02.01+Plugins+by+Category/Task+management+plugins"
+    },
+    {
+      "n": 2,
+      "title": "Challenge me! Todoist integration is currently best Task ... - Reddit",
+      "url": "https://www.reddit.com/r/ObsidianMD/comments/1ln3q1s/challenge_me_todoist_integration_is_currently/"
+    },
+    {
+      "n": 3,
+      "title": "Best Obsidian Task Plugins (2026): Tasks vs TaskNotes",
+      "url": "https://taskforge.md/blog/obsidian-task-plugins-guide/"
+    },
+    {
+      "n": 4,
+      "title": "Obsidian plugins with #task-sync - 4 plugins",
+      "url": "https://www.obsidianstats.com/tags/task-sync"
+    },
+    {
+      "n": 5,
+      "title": "Best Obsidian & Markdown App Alternatives (2026) - TaskForge",
+      "url": "https://taskforge.md/alternatives/"
+    },
+    {
+      "n": 6,
+      "title": "6 Plugins to 10x Your Productivity in 2025 Using Obsidian",
+      "url": "https://medium.com/@sarthakchandajkar/6-plugins-to-10x-your-productivity-in-2025-using-obsidian-bd0bdcc16814"
+    },
+    {
+      "n": 7,
+      "title": "Integrated Task Manager - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/integrated-task-manager"
+    },
+    {
+      "n": 8,
+      "title": "Tasks Kanban - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/tasks-kanban"
+    },
+    {
+      "n": 9,
+      "title": "Planner - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/planner"
+    },
+    {
+      "n": 10,
+      "title": "Tasks Calendar Wrapper - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/tasks-calendar-wrapper"
+    },
+    {
+      "n": 11,
+      "title": "CalDAV Calendar and Tasks - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/caldav-calendar-tasks"
+    },
+    {
+      "n": 12,
+      "title": "Master the Obsidian Tasks Plugin in 2026 — Recapio Blog |",
+      "url": "https://recapio.com/blog/obsidian-tasks-plugin"
+    },
+    {
+      "n": 13,
+      "title": "GitHub - callumalpass/tasknotes: Task and time-tracking ...",
+      "url": "https://github.com/callumalpass/tasknotes"
+    },
+    {
+      "n": 14,
+      "title": "Tasknotes-PM - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/tasknotes-pm"
+    },
+    {
+      "n": 15,
+      "title": "tasknotes-spec/00-overview.md at main - GitHub",
+      "url": "https://github.com/callumalpass/tasknotes-spec/blob/main/00-overview.md"
+    },
+    {
+      "n": 16,
+      "title": "GitHub - dsynkd/obsidian-tasknotes: Comprehensive task and ...",
+      "url": "https://github.com/dsynkd/obsidian-tasknotes"
+    },
+    {
+      "n": 17,
+      "title": "Tasknotes-Development-Guidelines.md - GitHub",
+      "url": "https://github.com/callumalpass/tasknotes/blob/main/Tasknotes-Development-Guidelines.md"
+    },
+    {
+      "n": 18,
+      "title": "TaskNotes - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/tasknotes"
+    },
+    {
+      "n": 19,
+      "title": "About Queries - Tasks User Guide - Obsidian Publish",
+      "url": "https://publish.obsidian.md/tasks/Queries/About+Queries"
+    },
+    {
+      "n": 20,
+      "title": "Add query/search feature to API to allow other plugins - and Tasks ...",
+      "url": "https://github.com/obsidian-tasks-group/obsidian-tasks/issues/2459"
+    },
+    {
+      "n": 21,
+      "title": "Examples - Tasks User Guide - Obsidian Publish",
+      "url": "https://publish.obsidian.md/tasks/Queries/Examples"
+    },
+    {
+      "n": 22,
+      "title": "Task query - Help - Obsidian Forum",
+      "url": "https://forum.obsidian.md/t/task-query/77100"
+    },
+    {
+      "n": 23,
+      "title": "Tasks - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/obsidian-tasks-plugin"
+    },
+    {
+      "n": 24,
+      "title": "Obsidian Query Language - Obsidian Plugin",
+      "url": "https://community.obsidian.md/plugins/obsidian-query-language"
+    }
+  ],
+  "state": "done",
+  "think": false,
+  "thinking_chars": 0,
+  "total_s": 76.71280097961426,
+  "question_id": "obsidian-todo",
+  "infra_failed": false,
+  "grade": {
+    "accuracy": 3,
+    "completeness": 4,
+    "sourcing": 2,
+    "clarity": 4,
+    "critical_errors": [
+      "Says TaskNotes' latest stable release is 5.1.0, published 2026-11-29. The verified facts say 4.12.x is current and v5 is still in beta, so this overstates the plugin's release state.",
+      "Says TaskNotes' beta app runs on web, iPhone and Android. Only web and iPhone are confirmed; the Android claim is unsupported.",
+      "Credits the Tasks Column view to version 8.4. The release notes show it first appeared in 8.3.0.",
+      "Says Tasks 8.6 shipped in October 2026. No one has confirmed this; it is a specific claim with no support.",
+      "The comparison section puts Task Genius in the 'one-note-per-task' group with TaskNotes and Planner. Task Genius is mainly built on inline checkbox tasks, so this misleads readers choosing a data model.",
+      "Says 'none of them syncs with Todoist', then points readers to Todoist Sync / Todoist Text plugins. This is confusing, and the Todoist-sync route gets almost no treatment even though the question is about replacing Todoist."
+    ],
+    "trustworthy": false,
+    "verdict": "The answer names the right core plugins (Tasks, TaskNotes, Task Genius) and makes sensible trade-offs, but it gets several version and platform details wrong, misclassifies Task Genius's data model, and lists its citations in a block at the end instead of attaching them to the claims they support."
+  }
+}

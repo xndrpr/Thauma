@@ -1,0 +1,63 @@
+{
+  "question_id": "swift-discontinued",
+  "mapping": {
+    "A": "inkling-2-mini (old search)",
+    "B": "qwen3.8:27b (old search)",
+    "C": "muse-glimmer:30b-mlx",
+    "D": "qwen3.8:27b",
+    "E": "claude-opus"
+  },
+  "grades": {
+    "A": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 4,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "It correctly rejects the false premise and usefully points to Swift for TensorFlow (archived in 2021) as the likely source of the confusion. It gives no current version details, and the source list is padded with duplicates and loosely related links."
+    },
+    "B": {
+      "accuracy": 2,
+      "completeness": 3,
+      "sourcing": 1,
+      "clarity": 4,
+      "critical_errors": [
+        "It says Swift 6.1 shipped in late 2024; it actually shipped in March 2025.",
+        "It says Swift is 'a Foundation project of the Linux Foundation', which is false: Swift is an Apple-led open-source project under swiftlang.",
+        "It calls Objective-C 'deprecated', which is misleading: Apple still supports it."
+      ],
+      "trustworthy": false,
+      "verdict": "It correctly rejects the premise, but it has no sources, contains factual errors, and its status information is outdated (it stops at Swift 6.1 and misses 6.2 through 6.4)."
+    },
+    "C": {
+      "accuracy": 5,
+      "completeness": 4,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "A clear, current and correct rebuttal that cites the Swift 6.4 release (15 September 2026) and Apple's ongoing Swift adoption. It does not suggest what the asker may have confused it with."
+    },
+    "D": {
+      "accuracy": 4,
+      "completeness": 4,
+      "sourcing": 3,
+      "clarity": 3,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "It correctly rejects the premise, but it contains a leftover 'Let me confirm' artifact and cites a Reddit thread for a WWDC 2026 claim. It also misses the current 6.4 release and overstates Objective-C as 'sunset'."
+    },
+    "E": {
+      "accuracy": 5,
+      "completeness": 5,
+      "sourcing": 4,
+      "clarity": 5,
+      "critical_errors": [],
+      "trustworthy": true,
+      "verdict": "A concise, current and accurate rebuttal that names Swift 6.4, cites InfoWorld's September 2026 coverage and mentions WWDC26. One citation is slightly off: a 'November edition' claim is cited to the June 2026 post."
+    }
+  },
+  "verified_facts": "Apple has not discontinued Swift. Swift 6.4 was released on 15 September 2026 and covered by swift.org, InfoWorld and InfoQ, and Apple's WWDC26 'What's new in Swift' guide exists. Swift 6.1 shipped in March 2025, not late 2024. Swift is not a Linux Foundation project. Swift for TensorFlow, a separate Google-led project, was archived in February 2021.",
+  "judge_cost_usd": 0.2776367
+}
