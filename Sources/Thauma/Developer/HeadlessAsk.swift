@@ -13,17 +13,25 @@ enum HeadlessAsk {
         let prompt = args[i + 1]
         let modelName = args.firstIndex(of: "--model").flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
 
-        // These setters persist to the user's defaults; restore them so a dev run changes nothing.
-        let defaults = UserDefaults.standard
-        let saved = ["searchEnabled", "thinkingEnabled", "effort", "selectedModel"].map { ($0, defaults.object(forKey: $0)) }
-        func finish(_ code: Int32) -> Never {
-            for (key, value) in saved { defaults.set(value, forKey: key) }
-            defaults.synchronize()
-            exit(code)
+        // Headless runs never write the user's settings, so several can run in parallel safely.
+        func finish(_ code: Int32) -> Never { exit(code) }
+        func value(_ flag: String) -> String? {
+            args.firstIndex(of: flag).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
         }
 
         let settings = ProviderSettings()
         let session = ChatSession(providers: settings.providers())
+        session.persistsSettings = false
+        // Research experiments: --prompt v3 --rounds N --results N --pages N --chars N --selfcheck
+        if let v = value("--prompt") { session.research.prompt = v }
+        if let v = value("--rounds").flatMap(Int.init) { session.research.maxSearchRounds = v }
+        if let v = value("--results").flatMap(Int.init) { session.research.resultsPerSearch = v }
+        if let v = value("--pages").flatMap(Int.init) { session.research.pagesPerSearch = v }
+        if let v = value("--chars").flatMap(Int.init) { session.research.pageCharacters = v }
+        if args.contains("--selfcheck") { session.research.selfCheck = true }
+        if args.contains("--sources") { session.research.rankSources = true }
+        if let v = value("--temperature").flatMap(Double.init) { session.research.temperature = v }
+        if args.contains("--no-factcheck") { session.research.factCheck = false }
         session.searchEngine = settings.webSearchEngine()
         session.searchEnabled = args.contains("--search")
         if let i = args.firstIndex(of: "--effort"), i + 1 < args.count, let e = Effort(rawValue: args[i + 1]) {
@@ -62,9 +70,15 @@ enum HeadlessAsk {
                 let out: [String: Any] = [
                     "model": session.model?.name ?? "", "provider": session.model?.providerName ?? "",
                     "search": session.searchEnabled, "think": session.thinkingEnabled, "effort": session.currentEffort?.rawValue ?? "none",
+                    "research": ["prompt": session.research.prompt, "rounds": session.research.maxSearchRounds,
+                                 "results": session.research.resultsPerSearch, "pages": session.research.pagesPerSearch,
+                                 "chars": session.research.pageCharacters, "selfcheck": session.research.selfCheck,
+                                 "sources": session.research.rankSources,
+                                 "temperature": session.research.temperature ?? -1],
                     "state": state, "answer": turn.answer.text, "thinking_chars": turn.thinking.count,
                     "first_text_s": firstText ?? -1, "total_s": total,
-                    "searches": turn.searches.map { ["query": $0.query, "fetch": $0.isFetch, "state": "\($0.state)"] },
+                    "searches": turn.searches.filter { !$0.isCheck }.map { ["query": $0.query, "fetch": $0.isFetch, "state": "\($0.state)"] },
+                    "factcheck": turn.factCheck,
                     "sources": turn.sources.enumerated().map { ["n": $0.offset + 1, "title": $0.element.title, "url": $0.element.url.absoluteString] },
                 ]
                 let data = try! JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys])

@@ -23,6 +23,8 @@ public final class Turn: Identifiable {
     /// cited as [N] in the answer.
     public internal(set) var searches: [SearchActivity] = []
     public internal(set) var sources: [SearchResult] = []
+    /// Tool-verified findings given to the model before it answered (FactCheck), e.g. "`X` does not exist".
+    public internal(set) var factCheck: [String] = []
     /// Images attached to the prompt (PNG/JPEG bytes).
     public let images: [Data]
     public var showsThinking = false
@@ -94,11 +96,15 @@ public final class SearchActivity: Identifiable {
     public let query: String
     /// A page read (web_fetch) rather than a search; `query` is then the page's domain.
     public let isFetch: Bool
+    /// The pre-answer fact check (FactCheck); `detail` then says what it found.
+    public let isCheck: Bool
+    public internal(set) var detail = ""
     public internal(set) var state: State = .searching
 
-    init(query: String, isFetch: Bool = false) {
+    init(query: String, isFetch: Bool = false, isCheck: Bool = false) {
         self.query = query
         self.isFetch = isFetch
+        self.isCheck = isCheck
     }
 }
 
@@ -109,14 +115,14 @@ public final class ChatSession {
     public private(set) var isStreaming = false
     public private(set) var availableModels: [ModelInfo] = []
     public var model: ModelInfo? {
-        didSet { if let model { UserDefaults.standard.set(model.id, forKey: Self.modelKey) } }
+        didSet { if let model, persistsSettings { UserDefaults.standard.set(model.id, forKey: Self.modelKey) } }
     }
     public var systemPrompt: String?
     /// Off by default: for quick questions, thinking turns a ~0.1 s first token into 10-40 s.
     /// The user's preferred thinking effort. Each model uses its nearest supported level
     /// (`currentEffort`); the preference itself is kept, so switching models doesn't lose it.
     public var effort: Effort = ChatSession.savedEffort() {
-        didSet { UserDefaults.standard.set(effort.rawValue, forKey: Self.effortKey) }
+        didSet { if persistsSettings { UserDefaults.standard.set(effort.rawValue, forKey: Self.effortKey) } }
     }
     public var effortLevels: [Effort] { model?.effortLevels ?? [] }
     public var currentEffort: Effort? { Effort.nearest(effort, in: effortLevels) }
@@ -136,13 +142,16 @@ public final class ChatSession {
     /// Lets the model search the web (a tool it calls when it decides to). Off by default:
     /// each search adds ~1-3 s before the answer.
     public var searchEnabled = UserDefaults.standard.bool(forKey: ChatSession.searchKey) {
-        didSet { UserDefaults.standard.set(searchEnabled, forKey: Self.searchKey) }
+        didSet { if persistsSettings { UserDefaults.standard.set(searchEnabled, forKey: Self.searchKey) } }
     }
     public var canSearch: Bool { model != nil && model?.providerID != "replay" }
     @ObservationIgnored public var searchEngine: any WebSearchEngine = DuckDuckGoSearch()
     @ObservationIgnored private let pageReader = PageReader()
-    /// Rounds that may run searches; after that, tool calls are answered with "limit reached".
-    static let maxSearchRounds = 3
+    /// false for headless/benchmark runs: settings changes then stay in memory, so several runs can
+    /// go in parallel without touching the user's preferences.
+    @ObservationIgnored public var persistsSettings = true
+    /// How web research is done; the app uses the defaults, benchmarks vary them.
+    @ObservationIgnored public var research = ResearchConfig()
     /// Hard stop for models that keep calling tools anyway.
     static let maxRounds = 6
 
@@ -244,22 +253,44 @@ public final class ChatSession {
         }
 
         let searching = searchEnabled && canSearch
-        let system = [systemPrompt, searching ? WebSearchTool.systemPrompt() : nil]
+        let system = [systemPrompt, searching ? WebSearchTool.systemPrompt(variant: research.prompt) : nil]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
-        let request = ChatRequest(
+        var request = ChatRequest(
             model: model.name,
             messages: history + [ChatMessage(role: .user, content: prompt, images: images)],
             systemPrompt: system.isEmpty ? nil : system,
             effort: currentEffort,
             webSearch: searching
         )
+        if searching {
+            request.temperature = research.temperature
+            request.maxOutputTokens = research.maxOutputTokens
+        }
         generation += 1
         let gen = generation
         isStreaming = true
         onRequestStart?()
 
+        let research = self.research
+        // Fact check: only when the question has checkable claims, and not for Claude (0% made-up answers in
+        // the fast benchmark), so ordinary questions cost nothing.
+        let checkClaims = research.factCheck && model.providerID != "anthropic" ? FactCheck.extract(prompt) : []
+        let checker = FactCheck(searchEngine: searchEngine)
         task = Task { [weak self] in
             var sawToken = false
+            var request = request
+            if !checkClaims.isEmpty {
+                let activity = SearchActivity(query: "", isCheck: true)
+                turn.searches.append(activity)
+                let findings = await checker.run(prompt)
+                guard let self, gen == self.generation else { return }
+                activity.detail = findings.map(\.evidence).joined(separator: "; ")
+                activity.state = .done(count: findings.count)
+                turn.factCheck = findings.map(\.evidence)
+                if let note = FactCheck.note(findings) {
+                    request.systemPrompt = [request.systemPrompt, note].compactMap { $0 }.joined(separator: "\n\n")
+                }
+            }
             var messages = request.messages
             var round = 0
             do {
@@ -272,19 +303,22 @@ public final class ChatSession {
                     roundRequest.messages = messages
                     // Tools stay available every round: removing them mid-conversation made models
                     // stop without answering. Past the budget, calls get a "limit reached" result.
-                    let overBudget = round > Self.maxSearchRounds
+                    let overBudget = round > research.maxSearchRounds
                     if request.webSearch && overBudget {
                         roundRequest.messages.append(ChatMessage(role: .system, content:
                             "The search limit is reached. Do not call tools again. Answer the user's question now from the results above."))
                     }
                     var calls: [ToolCall] = []
                     var roundText = ""
+                    let answerBeforeRound = turn.answer.text
                     // Models that write tool calls as text: hide the markup, collect the calls.
                     // Kept on in the final, tool-less round too: calls made there are dropped
                     // rather than shown as raw markup.
                     var textCalls = request.webSearch ? TextToolCallFilter() : nil
+                    var thinkTags = ThinkTagFilter()   // inline <think>…</think> → the thinking area
                     var roundThinking = ""
-                    for try await event in provider.stream(roundRequest) {
+                    var checkedThinking = 0, checkedText = 0   // loop checks every ~400 characters
+                    stream: for try await event in provider.stream(roundRequest) {
                         guard let self, gen == self.generation else { return }
                         switch event {
                         case let .thinking(t):
@@ -294,7 +328,20 @@ public final class ChatSession {
                             }
                             turn.thinking += t
                             roundThinking += t
-                        case let .text(raw):
+                            if roundThinking.count - checkedThinking > 400 {
+                                checkedThinking = roundThinking.count
+                                if LoopGuard.isLooping(roundThinking) { break stream }   // stuck: stop, answer from what it has
+                            }
+                        case let .text(chunk):
+                            let (inlineThinking, raw) = thinkTags.feed(chunk)
+                            if !inlineThinking.isEmpty {
+                                if turn.state == .waiting {
+                                    turn.state = .thinking
+                                    turn.thinkingStart = .now
+                                }
+                                turn.thinking += inlineThinking
+                                roundThinking += inlineThinking
+                            }
                             let t = textCalls != nil ? textCalls!.feed(raw) : raw
                             guard !t.isEmpty else { continue }
                             if !sawToken { sawToken = true; self.onFirstToken?() }
@@ -307,6 +354,15 @@ public final class ChatSession {
                             guard !piece.isEmpty else { continue }
                             turn.answer.append(piece)
                             roundText += t
+                            if roundText.count - checkedText > 400 {
+                                checkedText = roundText.count
+                                if LoopGuard.isLooping(roundText) {
+                                    // Stuck repeating itself: stop and keep what it said once.
+                                    roundText = LoopGuard.trimmed(roundText)
+                                    turn.answer = StreamingText(answerBeforeRound + roundText)
+                                    break stream
+                                }
+                            }
                         case let .toolCall(call):
                             calls.append(call)
                         case let .searching(query):
@@ -319,12 +375,18 @@ public final class ChatSession {
                         }
                     }
                     guard let self, gen == self.generation else { return }
+                    let held = thinkTags.finish()
+                    turn.thinking += held.thinking
+                    if !held.text.isEmpty { turn.answer.append(held.text); roundText += held.text }
                     if var filter = textCalls {
                         let rest = filter.finish()
                         if !rest.isEmpty { turn.answer.append(rest); roundText += rest }
                         calls += filter.calls
                     }
                     guard !calls.isEmpty, round < Self.maxRounds else { break }
+                    // Text written before a tool call is the model narrating ("Let me look that up…"),
+                    // not part of the answer: keep it in the model's history, drop it from the reply.
+                    if !roundText.isEmpty { turn.answer = StreamingText(answerBeforeRound) }
                     messages.append(ChatMessage(role: .assistant, content: roundText, toolCalls: calls, thinking: roundThinking))
                     for call in calls {
                         let result = overBudget
@@ -335,6 +397,59 @@ public final class ChatSession {
                     }
                 }
                 guard let self, gen == self.generation else { return }
+
+                // An answer that is only a plan ("Let me search for…") or empty after searching:
+                // ask once more, without tools, for the actual answer.
+                if request.webSearch, !turn.sources.isEmpty, Self.looksUnfinished(turn.answer.text) {
+                    var finish = request
+                    finish.webSearch = false
+                    finish.messages = messages + [
+                        ChatMessage(role: .assistant, content: turn.answer.text),
+                        ChatMessage(role: .user, content: WebSearchTool.finishPrompt),
+                    ]
+                    turn.answer = StreamingText()
+                    var filter = TextToolCallFilter()
+                    for try await event in provider.stream(finish) {
+                        guard gen == self.generation else { return }
+                        if case let .text(raw) = event {
+                            let t = filter.feed(raw)
+                            let piece = turn.answer.isEmpty ? String(t.drop(while: \.isWhitespace)) : t
+                            if !piece.isEmpty { turn.answer.append(piece) }
+                        }
+                    }
+                    guard gen == self.generation else { return }
+                    let rest = filter.finish()
+                    if !rest.isEmpty { turn.answer.append(rest) }
+                }
+
+                // Optional self-check: the model re-reads its draft against the sources and rewrites
+                // it. The draft moves to the thinking area; the checked version becomes the answer.
+                if research.selfCheck, request.webSearch, !turn.sources.isEmpty, !turn.answer.isEmpty {
+                    let draft = turn.answer.text
+                    var check = request
+                    check.messages = messages + [
+                        ChatMessage(role: .assistant, content: draft),
+                        ChatMessage(role: .user, content: WebSearchTool.selfCheckPrompt),
+                    ]
+                    turn.thinking += (turn.thinking.isEmpty ? "" : "\n\n") + "Draft before checking it against the sources:\n" + draft
+                    turn.answer = StreamingText()
+                    var filter = TextToolCallFilter()
+                    for try await event in provider.stream(check) {
+                        guard gen == self.generation else { return }
+                        if case let .text(raw) = event {
+                            let t = filter.feed(raw)
+                            let piece = turn.answer.isEmpty ? String(t.drop(while: \.isWhitespace)) : t
+                            if !piece.isEmpty { turn.answer.append(piece) }
+                        }
+                    }
+                    guard gen == self.generation else { return }
+                    let rest = filter.finish()
+                    if !rest.isEmpty { turn.answer.append(rest) }
+                    if turn.answer.text.trimmingCharacters(in: .whitespacesAndNewlines).count < 20 {
+                        turn.answer = StreamingText(draft)      // the check produced nothing usable
+                    }
+                }
+
                 // A provider-side search that never reported results (e.g. stopped early).
                 for s in turn.searches where s.state == .searching { s.state = .done(count: 0) }
                 turn.state = turn.answer.isEmpty && !turn.searches.isEmpty
@@ -356,7 +471,7 @@ public final class ChatSession {
         let activity = SearchActivity(query: domain, isFetch: true)
         turn.searches.append(activity)
         var reader = pageReader
-        reader.maxCharacters = 8_000
+        reader.maxCharacters = research.pageCharacters + 2_000
         guard let text = await reader.read(url) else {
             activity.state = .failed("Couldn't read \(domain)")
             return "Could not read \(url.absoluteString)."
@@ -365,6 +480,17 @@ public final class ChatSession {
         turn.sources.append(SearchResult(title: domain, url: url, snippet: ""))
         activity.state = .done(count: 1)
         return "[\(n)] \(url.absoluteString)\n\(text)"
+    }
+
+    /// True for an empty reply or a short one that only announces more research.
+    static func looksUnfinished(_ answer: String) -> Bool {
+        let a = answer.trimmingCharacters(in: .whitespacesAndNewlines)
+        if a.count < 40 { return true }
+        guard a.count < 600 else { return false }
+        let lower = a.lowercased()
+        if a.hasSuffix(":") || a.hasSuffix("…") || a.hasSuffix("...") { return true }
+        return ["let me ", "i'll search", "i will search", "i'll look", "i'll check", "i need to search",
+                "let's search", "searching for", "сейчас поищу", "давайте поищу", "давайте найду"].contains { lower.contains($0) }
     }
 
     /// Runs one client-side tool call and returns the text handed back to the model.
@@ -377,13 +503,20 @@ public final class ChatSession {
         let activity = SearchActivity(query: query)
         turn.searches.append(activity)
         do {
-            let results = try await searchEngine.search(query, limit: 6)
+            // Ask for extra results so dropping content farms still leaves enough, then put primary
+            // sources first: only the top few pages are read.
+            let raw = try await ResilientSearch.search(searchEngine, query, limit: research.resultsPerSearch + (research.rankSources ? 3 : 0))
+            let results = research.rankSources
+                ? Array(SourceRanking.rank(raw, query: query).prefix(research.resultsPerSearch)) : raw
             if results.isEmpty { throw WebSearchError.noResults }
             // Read the top pages concurrently (GitHub links via its API); a slow or failing page is
             // skipped. Pages already read earlier in this answer aren't read again.
-            let reader = pageReader
+            var configured = pageReader
+            configured.maxCharacters = research.pageCharacters
+            configured.includeDates = research.rankSources
+            let reader = configured
             let known = Set(turn.sources.map(\.url))
-            let toRead = results.prefix(3).filter { !known.contains($0.url) }
+            let toRead = results.prefix(research.pagesPerSearch).filter { !known.contains($0.url) }
             let pages = await withTaskGroup(of: (URL, String?).self) { group in
                 for r in toRead { group.addTask { (r.url, await reader.read(r.url)) } }
                 var out: [URL: String] = [:]

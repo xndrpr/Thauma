@@ -2,22 +2,43 @@ import Foundation
 import SwiftUI
 import ThaumaCore
 
-/// Research ratings from Thauma's benchmark (bench/), shipped as model-ratings.json in the app's
-/// Resources. Models that weren't benchmarked simply show no rating.
+/// Model ratings from Thauma's benchmarks (bench/), shipped as model-ratings.json in the app's Resources.
+/// `quality` comes from the fast benchmark (Claude Opus = 100 in every category); the other fields from the
+/// slower web-research benchmark. Either may be missing; models that weren't benchmarked show no rating.
 struct ModelRating: Decodable {
-    let score: Int            // 0-100, weighted: accuracy 40%, completeness 30%, sourcing 20%, clarity 10%
-    let stars: Double         // 1-5, half steps
-    let label: String         // "Excellent", "Good", "Fair", "Poor"
-    let summary: String       // one plain-language sentence
-    let medianSeconds: Int
-    let strengths: [String]
-    let weaknesses: [String]
+    let score: Int?           // research benchmark, 0-100
+    let label: String?
+    let summary: String?
+    let medianSeconds: Int?
+    let strengths: [String]?
+    let weaknesses: [String]?
+    let quality: Quality?
+
+    struct Quality: Decodable {
+        let overall: Int                  // weighted, Opus = 100
+        let categories: [Category]        // in display order
+        let hallucinationRate: Int        // % of invented/unknowable questions it made an answer up for
+        let cavesRate: Int?               // % of right answers given up under pushback
+        let staleRate: Int                // % of changed facts stated in their outdated form
+        let minutes: Double?              // time for the whole fast benchmark
+        let summary: String
+    }
+
+    struct Category: Decodable {
+        let name: String
+        let score: Int
+    }
+
+    /// The headline number: quality vs Opus when known, else the research score.
+    var headline: Int { quality?.overall ?? score ?? 0 }
+    var stars: Double { max(1, (Double(headline) / 20 * 2).rounded() / 2) }
 }
 
 enum ModelRatings {
     private struct File: Decodable {
         let generated: String
         let benchmark: String
+        let qualityBenchmark: String?
         let models: [String: ModelRating]
     }
 
@@ -30,6 +51,7 @@ enum ModelRatings {
     }()
 
     static var benchmarkDescription: String? { file.map { "\($0.benchmark) (\($0.generated))" } }
+    static var qualityDescription: String? { file?.qualityBenchmark }
 
     /// Looks up by exact model name, then by family (e.g. "claude-opus-5-5" also matches
     /// "claude-opus-5-5-20261101").
@@ -54,23 +76,40 @@ struct RatingBadge: View {
         .font(.system(size: 8))
         .foregroundStyle(color)
         .help(tooltip)
-        .accessibilityLabel("Research rating \(rating.label), \(rating.score) out of 100")
+        .accessibilityLabel(rating.quality != nil
+            ? "Quality \(rating.headline) out of 100, where Claude Opus is 100"
+            : "Research rating \(rating.label ?? ""), \(rating.headline) out of 100")
     }
 
     private var color: Color {
-        switch rating.score {
-        case 80...: .green
-        case 65..<80: .yellow
-        case 50..<65: .orange
+        switch rating.headline {
+        case 90...: .green
+        case 80..<90: .yellow
+        case 65..<80: .orange
         default: .red
         }
     }
 
     private var tooltip: String {
-        var lines = ["Research: \(rating.label) · \(rating.score)/100 · ~\(rating.medianSeconds) s per answer", rating.summary]
-        if !rating.strengths.isEmpty { lines.append("+ " + rating.strengths.joined(separator: "\n+ ")) }
-        if !rating.weaknesses.isEmpty { lines.append("− " + rating.weaknesses.joined(separator: "\n− ")) }
-        if let b = ModelRatings.benchmarkDescription { lines.append(b) }
+        var lines: [String] = []
+        if let q = rating.quality {
+            lines.append("Quality: \(q.overall)/100 (Claude Opus = 100)")
+            lines.append(q.categories.map { "\($0.name) \($0.score)" }.joined(separator: " · "))
+            var trust = ["Makes up answers about things that don't exist: \(q.hallucinationRate)%"]
+            if let c = q.cavesRate { trust.append("Gives up right answers under pushback: \(c)%") }
+            trust.append("States outdated facts: \(q.staleRate)%")
+            lines += trust
+            lines.append(q.summary)
+            if let d = ModelRatings.qualityDescription { lines.append(d) }
+        }
+        if let score = rating.score {
+            if !lines.isEmpty { lines.append("") }
+            lines.append("Web research: \(rating.label ?? "") · \(score)/100" + (rating.medianSeconds.map { " · ~\($0) s per answer" } ?? ""))
+            if let s = rating.summary { lines.append(s) }
+            if let s = rating.strengths, !s.isEmpty { lines.append("+ " + s.joined(separator: "\n+ ")) }
+            if let w = rating.weaknesses, !w.isEmpty { lines.append("− " + w.joined(separator: "\n− ")) }
+            if let b = ModelRatings.benchmarkDescription { lines.append(b) }
+        }
         return lines.joined(separator: "\n")
     }
 }

@@ -73,6 +73,9 @@ struct SearchActivityView: View {
         if !searches.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(searches) { search in
+                    if search.isCheck {
+                        FactCheckRow(check: search)
+                    } else {
                     HStack(spacing: 6) {
                         Image(systemName: search.isFetch ? "doc.text" : "globe")
                             .symbolEffect(.pulse, options: .repeating, isActive: search.state == .searching)
@@ -90,10 +93,37 @@ struct SearchActivityView: View {
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+                    }
                 }
             }
             .transition(.opacity)
         }
+    }
+}
+
+/// "Checking facts…" → "Checked facts: `X` doesn't exist" (or "nothing contradicted"). The full evidence is in
+/// the tooltip.
+struct FactCheckRow: View {
+    let check: SearchActivity
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "checkmark.shield")
+                .symbolEffect(.pulse, options: .repeating, isActive: check.state == .searching)
+            switch check.state {
+            case .searching:
+                Text("Checking facts…")
+            case let .done(count) where count > 0:
+                Text("Checked facts: ") + Text(check.detail).foregroundStyle(.tertiary)
+            default:
+                Text("Checked facts") + Text(" · nothing contradicted").foregroundStyle(.tertiary)
+            }
+        }
+        .font(.system(size: 12, weight: .medium))
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+        .help(check.detail.isEmpty ? "Specific names in the question were checked with tools; none was contradicted."
+              : check.detail.replacingOccurrences(of: "; ", with: "\n"))
     }
 }
 

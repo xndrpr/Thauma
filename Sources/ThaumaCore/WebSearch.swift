@@ -104,6 +104,8 @@ public struct DuckDuckGoSearch: WebSearchEngine {
 public struct PageReader: Sendable {
     private let session: URLSession
     public var maxCharacters = 6_000
+    /// Prefix each page with the date it says it was published or updated.
+    public var includeDates = false
 
     public init() {
         let config = URLSessionConfiguration.ephemeral
@@ -114,6 +116,7 @@ public struct PageReader: Sendable {
 
     public func read(_ url: URL) async -> String? {
         if let repo = Self.githubRepo(url), let text = await readGitHub(repo) { return text }
+        if let path = Self.appleDocsPath(url), let text = await readAppleDocs(path) { return text }
         var request = URLRequest(url: url)
         request.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
                          forHTTPHeaderField: "User-Agent")
@@ -121,9 +124,109 @@ public struct PageReader: Sendable {
               let http = response as? HTTPURLResponse, http.statusCode == 200,
               (http.value(forHTTPHeaderField: "Content-Type") ?? "text/html").contains("html"),
               data.count < 3_000_000 else { return nil }
-        let text = Self.readableText(String(decoding: data, as: UTF8.self), limit: maxCharacters)
+        let html = String(decoding: data, as: UTF8.self)
+        let text = Self.readableText(html, limit: maxCharacters)
         guard text.count > 200 else { return nil }
+        if includeDates, let date = Self.pageDate(html) { return "Page date: \(date)\n\(text)" }
         return text
+    }
+
+    /// The newest publish/update date a page declares in its metadata (YYYY-MM-DD), if any.
+    static func pageDate(_ html: String) -> String? {
+        let head = String(html.prefix(400_000))
+        let patterns = [
+            #"(?:article:modified_time|article:published_time|og:updated_time)"\s+content="(\d{4}-\d{2}-\d{2})"#,
+            #"content="(\d{4}-\d{2}-\d{2})[^"]*"\s+(?:property|name)="(?:article:modified_time|article:published_time)""#,
+            #""(?:dateModified|datePublished)"\s*:\s*"(\d{4}-\d{2}-\d{2})"#,
+            #"<time[^>]+datetime="(\d{4}-\d{2}-\d{2})"#,
+        ]
+        var dates: [String] = []
+        for p in patterns {
+            guard let re = try? NSRegularExpression(pattern: p) else { continue }
+            for m in re.matches(in: head, range: NSRange(head.startIndex..., in: head)).prefix(5) {
+                if let r = Range(m.range(at: 1), in: head) { dates.append(String(head[r])) }
+            }
+        }
+        let today = Date.now.formatted(.iso8601.year().month().day())
+        return dates.filter { $0 <= today && $0 >= "1995" }.max()
+    }
+
+    // MARK: Apple developer documentation
+
+    /// developer.apple.com/documentation/… pages render with JavaScript; their content is served as JSON.
+    static func appleDocsPath(_ url: URL) -> String? {
+        guard url.host()?.lowercased() == "developer.apple.com" else { return nil }
+        let path = url.path().lowercased()
+        guard path.hasPrefix("/documentation/") else { return nil }
+        return path.hasSuffix("/") ? String(path.dropLast()) : path
+    }
+
+    private func readAppleDocs(_ path: String) async -> String? {
+        guard let url = URL(string: "https://developer.apple.com/tutorials/data\(path).json"),
+              let (data, resp) = try? await session.data(from: url), (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        return Self.formatAppleDocs(data, limit: maxCharacters)
+    }
+
+    static func formatAppleDocs(_ data: Data, limit: Int) -> String? {
+        guard let doc = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+        let refs = doc["references"] as? [String: Any] ?? [:]
+        func inline(_ items: Any?) -> String {
+            guard let items = items as? [[String: Any]] else { return "" }
+            return items.map { i -> String in
+                switch i["type"] as? String {
+                case "text": return i["text"] as? String ?? ""
+                case "codeVoice": return "`\(i["code"] as? String ?? "")`"
+                case "reference":
+                    let r = refs[i["identifier"] as? String ?? ""] as? [String: Any]
+                    return "`\(r?["title"] as? String ?? "")`"
+                default: return inline(i["inlineContent"])
+                }
+            }.joined()
+        }
+        func blocks(_ items: Any?) -> [String] {
+            guard let items = items as? [[String: Any]] else { return [] }
+            return items.flatMap { b -> [String] in
+                switch b["type"] as? String {
+                case "heading": return ["## " + (b["text"] as? String ?? "")]
+                case "paragraph": return [inline(b["inlineContent"])]
+                case "codeListing": return ["```\n" + ((b["code"] as? [String]) ?? []).joined(separator: "\n") + "\n```"]
+                case "aside": return ["Note: " + blocks(b["content"]).joined(separator: " ")]
+                case "unorderedList", "orderedList":
+                    return ((b["items"] as? [[String: Any]]) ?? []).map { "- " + blocks($0["content"]).joined(separator: " ") }
+                default: return []
+                }
+            }
+        }
+        let meta = doc["metadata"] as? [String: Any] ?? [:]
+        var out = ["Apple developer documentation (official): \(meta["title"] as? String ?? "")"]
+        if let platforms = meta["platforms"] as? [[String: Any]], !platforms.isEmpty {
+            out.append("Availability: " + platforms.map { p in
+                var s = "\(p["name"] as? String ?? "") \(p["introducedAt"] as? String ?? "")+"
+                if p["beta"] as? Bool == true { s += " (beta)" }
+                if p["deprecated"] as? Bool == true { s += " (deprecated)" }
+                return s
+            }.joined(separator: ", "))
+        }
+        out.append(inline(doc["abstract"]))
+        for section in (doc["primaryContentSections"] as? [[String: Any]]) ?? [] {
+            if section["kind"] as? String == "declarations" {
+                for d in (section["declarations"] as? [[String: Any]]) ?? [] {
+                    out.append("Declaration: " + ((d["tokens"] as? [[String: Any]]) ?? []).map { $0["text"] as? String ?? "" }.joined())
+                }
+            } else {
+                out += blocks(section["content"])
+            }
+        }
+        for topic in (doc["topicSections"] as? [[String: Any]]) ?? [] {
+            out.append("## " + (topic["title"] as? String ?? "Topics"))
+            for id in (topic["identifiers"] as? [String]) ?? [] {
+                guard let r = refs[id] as? [String: Any] else { continue }
+                out.append("- `\(r["title"] as? String ?? "")`: \(inline(r["abstract"]))")
+            }
+        }
+        let text = out.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: "\n")
+        guard text.count > 80 else { return nil }
+        return text.count > limit ? String(text.prefix(limit)) + "\n[…page truncated]" : text
     }
 
     static func readableText(_ html: String, limit: Int = 6_000) -> String {
@@ -270,6 +373,29 @@ enum HTML {
     }
 }
 
+/// Knobs for how Thauma researches with web search. The defaults are what the app uses; the
+/// benchmark varies them (see bench/dev.py).
+public struct ResearchConfig: Sendable, Equatable {
+    public var maxSearchRounds = 3
+    public var resultsPerSearch = 6
+    public var pagesPerSearch = 3
+    public var pageCharacters = 6_000
+    /// v3 won the tuning loop (bench/TUNING.md): 8/12 → 11/12 safe answers together with temperature 0.3.
+    public var prompt = "v3"
+    /// After answering, re-check the draft against the sources and rewrite it.
+    public var selfCheck = false
+    /// Rank primary sources first, drop content farms, and show page dates.
+    public var rankSources = false
+    /// Sampling temperature for answers with web search on (nil: the model's default).
+    /// 0.3 instead of Ollama's 0.8: fewer slipped numbers and names in sourced answers.
+    public var temperature: Double? = 0.3
+    /// Cap per model response, thinking included (room for long thinking; LoopGuard stops runaways sooner).
+    public var maxOutputTokens: Int? = 16_384
+    /// Check specific claims in the question with tools before answering (FactCheck). Local models only.
+    public var factCheck = true
+    public init() {}
+}
+
 // MARK: The tool given to models
 
 public enum WebSearchTool {
@@ -301,8 +427,11 @@ public enum WebSearchTool {
     /// Every tool offered to models that use client-side tools.
     public static var functionSpecs: [[String: Any]] { [functionSpec, fetchSpec] }
 
-    public static func systemPrompt(today: Date = .now) -> String {
+    public static func systemPrompt(today: Date = .now, variant: String = "v2") -> String {
         let date = today.formatted(.dateTime.year().month(.wide).day())
+        if variant == "v3" { return promptV3(date) }
+        if variant == "v4" { return promptV4(date) }
+        if variant == "v5" { return promptV5(date) }
         return """
         Today is \(date). You can search the web with web_search and read a page with web_fetch.
 
@@ -319,6 +448,91 @@ public enum WebSearchTool {
         - If the question rests on a false premise, say so first.
         - Lead with the direct answer, then the details. Cite claims inline as [1], [2] using the result \
         numbers. Answer in the language of the question.
+        """
+    }
+
+    /// Sent when the reply after searching was only a plan or empty.
+    public static let finishPrompt = """
+        Searching is finished. Write the complete final answer now from the search results above, citing \
+        sources as [n]. Don't describe what you would search next.
+        """
+
+    /// Second pass when ResearchConfig.selfCheck is on.
+    public static let selfCheckPrompt = """
+        Check your answer above against the search results and pages in this conversation, without searching \
+        again. Fix every claim the sources don't support, every version, date, price, number or name that \
+        doesn't match the source text, and every citation [n] that points to a source not saying that claim. \
+        Remove what you couldn't verify, or mark it as unverified. Reply with only the corrected final answer, \
+        in the same language and format, with no comments about the check.
+        """
+
+    /// v3: targets the failure modes the benchmark found in v2 answers: citations attached to claims
+    /// their source doesn't make, plausible invented details, research narration, too many searches.
+    static func promptV3(_ date: String) -> String {
+        """
+        Today is \(date). You can search the web with web_search and read a page with web_fetch.
+
+        How to research:
+        - Search when the answer depends on current or checkable facts (versions, releases, prices, dates, \
+        availability, rules, statistics, people). For stable general knowledge, answer directly.
+        - One or two well-aimed searches are usually enough. Prefer reading a primary source (official docs, \
+        the project's GitHub or site, the vendor's pricing page, the original study) over searching again.
+
+        How to answer:
+        - Start with the direct answer in one or two sentences. If the question rests on a false premise, \
+        say so first.
+        - Only state a version, date, price, number, name or feature if a source you were given actually says \
+        it. Copy such facts exactly as the source has them. Tell stable releases from pre-releases.
+        - Put the citation [n] right after the claim it supports, and only cite source n if its text really \
+        says that. Never cite a source for something it doesn't contain.
+        - Fewer verified details are better than many unverified ones. If you couldn't confirm something \
+        important, say "I couldn't verify …" instead of filling the gap.
+        - Don't describe your research process; just give the answer. Answer in the language of the question.
+        """
+    }
+
+    /// v5: v3 plus only the v4 rules that helped in testing (exact licence/price/privacy terms,
+    /// covering every part of the question); the rest of v4 made answers slower without gains.
+    static func promptV5(_ date: String) -> String {
+        promptV3(date).replacingOccurrences(of: "- Don't describe your research process;", with: """
+        - Cover every part of the question: each thing asked and each option it names.
+        - Be exact about terms: "open source" only for an OSI licence (otherwise "source-available" or \
+        "proprietary, free"). For prices and plans, say which plan includes which feature. For privacy \
+        claims, say what the provider's own policy says is and isn't kept.
+        - Don't describe your research process;
+        """)
+    }
+
+    /// v4: v3 plus the remaining failure patterns: stale facts, primary docs for API questions,
+    /// parts of the question left out, and imprecise licence/price wording.
+    static func promptV4(_ date: String) -> String {
+        """
+        Today is \(date). You can search the web with web_search and read a page with web_fetch.
+
+        How to research:
+        - Search when the answer depends on current or checkable facts (versions, releases, prices, dates, \
+        availability, rules, statistics, people). For stable general knowledge, answer directly.
+        - First note every part of the question (each thing asked, each option to compare, each constraint) \
+        and make sure your searches cover all of them.
+        - Prefer primary sources: official docs, the project's own site or GitHub, the vendor's pricing page, \
+        the original study. For a question about an API, framework or tool, read its official documentation \
+        page with web_fetch (for Apple APIs, a developer.apple.com/documentation page) instead of relying on blogs.
+        - Things change: when sources disagree, trust the most recent dated primary source, and say when \
+        something changed (e.g. "removed in …", "price raised on …"). Results show "Published" or "Page date".
+
+        How to answer:
+        - Start with the direct answer in one or two sentences. If the question rests on a false premise, \
+        say so first. Then cover every part of the question.
+        - Only state a version, date, price, number, name, API or feature if a source you were given actually \
+        says it. Copy such facts exactly. Tell stable releases from pre-releases.
+        - Be exact about terms: "open source" only for an OSI licence (otherwise "source-available" or \
+        "proprietary, free"); for "paid" or "free", say what exactly costs money and whether free \
+        alternatives exist; for privacy claims, say what is and isn't logged per the provider's own policy.
+        - Put the citation [n] right after the claim it supports, and only cite source n if its text really \
+        says that.
+        - Fewer verified details are better than many unverified ones. If you couldn't confirm something \
+        important, say "I couldn't verify …" instead of filling the gap.
+        - Don't describe your research process; just give the answer. Answer in the language of the question.
         """
     }
 
@@ -425,5 +639,37 @@ public struct BraveSearch: WebSearchEngine {
             // Titles and descriptions carry <strong> highlights and entities.
             return SearchResult(title: HTML.text(item.title ?? s), url: url, snippet: HTML.text(item.description ?? ""))
         }
+    }
+}
+
+/// Search engines (and SearXNG's upstream engines) block for minutes at a time under load. An empty
+/// result then makes the model answer from memory, so retry before giving up: once after a short
+/// pause, once with a shorter query, then DuckDuckGo as a fallback.
+public enum ResilientSearch {
+    public static func search(_ engine: any WebSearchEngine, _ query: String, limit: Int,
+                              fallback: (any WebSearchEngine)? = DuckDuckGoSearch()) async throws -> [SearchResult] {
+        var lastError: Error?
+        for (attempt, q) in [query, query, shorter(query)].enumerated() {
+            if attempt > 0 { try await Task.sleep(for: .seconds(2)) }
+            do {
+                let results = try await engine.search(q, limit: limit)
+                if !results.isEmpty { return results }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                lastError = error
+            }
+        }
+        if let fallback, fallback.name != engine.name,
+           let results = try? await fallback.search(query, limit: limit), !results.isEmpty {
+            return results
+        }
+        if let lastError { throw lastError }
+        return []
+    }
+
+    /// The first five words: long, very specific queries are the likeliest to return nothing.
+    static func shorter(_ query: String) -> String {
+        query.split(separator: " ").prefix(5).joined(separator: " ")
     }
 }

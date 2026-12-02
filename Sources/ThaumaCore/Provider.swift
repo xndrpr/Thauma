@@ -103,6 +103,10 @@ public struct ChatRequest: Sendable {
     /// Offer web search. Ollama/OpenAI-compatible get a client-side `web_search` function the app
     /// executes; Anthropic uses its server-side web search tool.
     public var webSearch: Bool
+    /// Sampling temperature; nil leaves the provider's default.
+    public var temperature: Double?
+    /// Upper bound on generated tokens (thinking included); nil leaves the provider's default.
+    public var maxOutputTokens: Int?
 
     public init(model: String, messages: [ChatMessage], systemPrompt: String? = nil, effort: Effort? = nil,
                 thinking: Bool? = nil, webSearch: Bool = false) {

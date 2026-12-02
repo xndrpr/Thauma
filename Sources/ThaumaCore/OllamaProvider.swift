@@ -154,6 +154,10 @@ extension OllamaProvider {
         if let effort = request.effort { body["think"] = Think(effort: effort, model: request.model).json }
         if let keepAlive { body["keep_alive"] = keepAlive }
         if request.webSearch { body["tools"] = WebSearchTool.functionSpecs }
+        var options: [String: Any] = [:]
+        if let t = request.temperature { options["temperature"] = t }
+        if let n = request.maxOutputTokens { options["num_predict"] = n }
+        if !options.isEmpty { body["options"] = options }
         return body
     }
 
