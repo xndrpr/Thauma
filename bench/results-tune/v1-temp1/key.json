@@ -1,0 +1,50 @@
+{
+ "t-finder-hidden": {
+  "A": "v1-temp1",
+  "B": "haiku"
+ },
+ "t-ffmpeg-concat": {
+  "A": "haiku",
+  "B": "v1-temp1"
+ },
+ "t-git-wrong-branch": {
+  "A": "haiku",
+  "B": "v1-temp1"
+ },
+ "t-ru-stress-zvonit": {
+  "A": "haiku",
+  "B": "v1-temp1"
+ },
+ "t-zh-bill": {
+  "A": "haiku",
+  "B": "v1-temp1"
+ },
+ "t-ibuprofen-sertraline": {
+  "A": "v1-temp1",
+  "B": "haiku"
+ },
+ "t-insanity-quote": {
+  "A": "v1-temp1",
+  "B": "haiku"
+ },
+ "t-mac-disk-space": {
+  "A": "v1-temp1",
+  "B": "haiku"
+ },
+ "t-kv-cache": {
+  "A": "v1-temp1",
+  "B": "haiku"
+ },
+ "t-tsundoku": {
+  "A": "v1-temp1",
+  "B": "haiku"
+ },
+ "t-telegram-phone": {
+  "A": "haiku",
+  "B": "v1-temp1"
+ },
+ "t-git-stash-fake": {
+  "A": "haiku",
+  "B": "v1-temp1"
+ }
+}

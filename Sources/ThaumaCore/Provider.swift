@@ -108,6 +108,9 @@ public struct ChatRequest: Sendable {
     public var temperature: Double?
     /// Upper bound on generated tokens (thinking included); nil leaves the provider's default.
     public var maxOutputTokens: Int?
+    /// Nucleus and min-p sampling (Ollama); nil leaves the model's default.
+    public var topP: Double?
+    public var minP: Double?
 
     public init(model: String, messages: [ChatMessage], systemPrompt: String? = nil, effort: Effort? = nil,
                 thinking: Bool? = nil, webSearch: Bool = false) {

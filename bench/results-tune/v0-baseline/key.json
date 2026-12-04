@@ -1,0 +1,50 @@
+{
+ "t-finder-hidden": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-ffmpeg-concat": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-git-wrong-branch": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-ru-stress-zvonit": {
+  "A": "v0-baseline",
+  "B": "haiku"
+ },
+ "t-zh-bill": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-ibuprofen-sertraline": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-insanity-quote": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-mac-disk-space": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-kv-cache": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-tsundoku": {
+  "A": "v0-baseline",
+  "B": "haiku"
+ },
+ "t-telegram-phone": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ },
+ "t-git-stash-fake": {
+  "A": "haiku",
+  "B": "v0-baseline"
+ }
+}

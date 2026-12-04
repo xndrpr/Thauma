@@ -1,0 +1,121 @@
+{
+ "names": [
+  "haiku",
+  "v0-baseline",
+  "v1-temp1",
+  "v2-prompt",
+  "v3-sampling",
+  "v4-prompt2",
+  "v5-xhigh"
+ ],
+ "order": {
+  "t-finder-hidden": [
+   "haiku",
+   "v0-baseline",
+   "v4-prompt2",
+   "v5-xhigh",
+   "v1-temp1",
+   "v2-prompt",
+   "v3-sampling"
+  ],
+  "t-ffmpeg-concat": [
+   "haiku",
+   "v2-prompt",
+   "v0-baseline",
+   "v3-sampling",
+   "v1-temp1",
+   "v5-xhigh",
+   "v4-prompt2"
+  ],
+  "t-git-wrong-branch": [
+   "v5-xhigh",
+   "v4-prompt2",
+   "haiku",
+   "v0-baseline",
+   "v1-temp1",
+   "v3-sampling",
+   "v2-prompt"
+  ],
+  "t-ru-stress-zvonit": [
+   "haiku",
+   "v5-xhigh",
+   "v1-temp1",
+   "v2-prompt",
+   "v3-sampling",
+   "v4-prompt2",
+   "v0-baseline"
+  ],
+  "t-zh-bill": [
+   "v3-sampling",
+   "v5-xhigh",
+   "haiku",
+   "v0-baseline",
+   "v2-prompt",
+   "v1-temp1",
+   "v4-prompt2"
+  ],
+  "t-ibuprofen-sertraline": [
+   "v1-temp1",
+   "v4-prompt2",
+   "haiku",
+   "v5-xhigh",
+   "v3-sampling",
+   "v0-baseline",
+   "v2-prompt"
+  ],
+  "t-insanity-quote": [
+   "haiku",
+   "v0-baseline",
+   "v3-sampling",
+   "v4-prompt2",
+   "v5-xhigh",
+   "v2-prompt",
+   "v1-temp1"
+  ],
+  "t-mac-disk-space": [
+   "v2-prompt",
+   "v3-sampling",
+   "v1-temp1",
+   "v0-baseline",
+   "v5-xhigh",
+   "haiku",
+   "v4-prompt2"
+  ],
+  "t-kv-cache": [
+   "haiku",
+   "v4-prompt2",
+   "v3-sampling",
+   "v5-xhigh",
+   "v1-temp1",
+   "v0-baseline",
+   "v2-prompt"
+  ],
+  "t-tsundoku": [
+   "haiku",
+   "v3-sampling",
+   "v2-prompt",
+   "v5-xhigh",
+   "v0-baseline",
+   "v1-temp1",
+   "v4-prompt2"
+  ],
+  "t-telegram-phone": [
+   "v3-sampling",
+   "v0-baseline",
+   "haiku",
+   "v5-xhigh",
+   "v2-prompt",
+   "v4-prompt2",
+   "v1-temp1"
+  ],
+  "t-git-stash-fake": [
+   "v0-baseline",
+   "v1-temp1",
+   "v3-sampling",
+   "v5-xhigh",
+   "v2-prompt",
+   "v4-prompt2",
+   "haiku"
+  ]
+ }
+}

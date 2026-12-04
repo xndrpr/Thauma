@@ -169,3 +169,31 @@ import Testing
         #expect(Effort.high.label(in: [.low, .medium, .high]) == "High")
     }
 }
+
+@Suite struct ModelProfileTests {
+    @Test func qwen4GetsTunedProfileOthersNone() {
+        #expect(ModelProfile.forModel("qwen4:latest") == .qwen4)
+        #expect(ModelProfile.forModel("Qwen4:27b") == .qwen4)
+        #expect(ModelProfile.forModel("qwen3.8:27b") == nil)
+        #expect(ModelProfile.forModel("inkling-2-mini:latest") == nil)
+    }
+
+    @Test func promptSaysNoWebOnlyWithoutSearch() {
+        let day = Date(timeIntervalSince1970: 1_796_400_000)
+        let offline = ModelProfile.qwen4.systemPrompt(today: day, searching: false)
+        let online = ModelProfile.qwen4.systemPrompt(today: day, searching: true)
+        #expect(offline.contains("You have no web access") && offline.contains("Today is"))
+        #expect(!online.contains("no web access") && !online.contains("Today is"))
+        #expect(online.contains("Put the answer first"))
+    }
+
+    @Test func samplingReachesOllamaOptions() {
+        var r = ChatRequest(model: "qwen4:latest", messages: [])
+        r.temperature = 0.3; r.topP = 0.8; r.minP = 0.05; r.maxOutputTokens = 16_000
+        let options = OllamaProvider.body(r)["options"] as? [String: Any]
+        #expect(options?["top_p"] as? Double == 0.8)
+        #expect(options?["min_p"] as? Double == 0.05)
+        #expect(options?["temperature"] as? Double == 0.3)
+        #expect(options?["num_predict"] as? Int == 16_000)
+    }
+}

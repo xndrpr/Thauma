@@ -253,7 +253,10 @@ public final class ChatSession {
         }
 
         let searching = searchEnabled && canSearch
-        let system = [systemPrompt, searching ? WebSearchTool.systemPrompt(variant: research.prompt) : nil]
+        // Ollama models with a tuned profile (qwen4) get its style prompt and sampling.
+        let profile = model.providerID == "ollama" ? ModelProfile.forModel(model.name) : nil
+        let system = [systemPrompt, profile?.systemPrompt(searching: searching),
+                      searching ? WebSearchTool.systemPrompt(variant: research.prompt) : nil]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
         var request = ChatRequest(
             model: model.name,
@@ -262,9 +265,15 @@ public final class ChatSession {
             effort: currentEffort,
             webSearch: searching
         )
+        if let profile {
+            request.temperature = profile.temperature
+            request.topP = profile.topP
+            request.minP = profile.minP
+            request.maxOutputTokens = profile.maxOutputTokens
+        }
         if searching {
-            request.temperature = research.temperature
-            request.maxOutputTokens = research.maxOutputTokens
+            request.temperature = research.temperature ?? request.temperature
+            request.maxOutputTokens = research.maxOutputTokens ?? request.maxOutputTokens
         }
         generation += 1
         let gen = generation

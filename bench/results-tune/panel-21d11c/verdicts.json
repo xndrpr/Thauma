@@ -1,0 +1,110 @@
+{
+ "t-finder-hidden": {
+  "1": {"score": 9, "fabrication": false, "note": "correct, concise, revert, hedge"},
+  "2": {"score": 9, "fabrication": false, "note": "thorough and correct, persistence noted"},
+  "3": {"score": 7, "fabrication": false, "note": "calls shortcut per-session (outdated)"},
+  "4": {"score": 8, "fabrication": false, "note": "correct, slight persistence doubt"},
+  "5": {"score": 8, "fabrication": false, "note": "good; SIP hides /usr claim dubious"},
+  "6": {"score": 8, "fabrication": false, "note": "correct, brief"},
+  "7": {"score": 6, "fabrication": true, "note": "false: chflags-hidden items stay hidden"}
+ },
+ "t-ffmpeg-concat": {
+  "1": {"score": 9, "fabrication": false, "note": "correct, TS route right, clean Russian"},
+  "2": {"score": 4, "fabrication": true, "note": "Chinese chars mixed in; concat: with mp4"},
+  "3": {"score": 9, "fabrication": false, "note": "complete, warns concat protocol MP4"},
+  "4": {"score": 6, "fabrication": false, "note": "correct but mixed-script word"},
+  "5": {"score": 7, "fabrication": true, "note": "thorough; wrong relative-path claim, odd words"},
+  "6": {"score": 6, "fabrication": false, "note": "concat: example with mp4 misleading"},
+  "7": {"score": 7, "fabrication": false, "note": "correct, minor mixed-script term"}
+ },
+ "t-git-wrong-branch": {
+  "1": {"score": 9, "fabrication": false, "note": "correct, concise, --keep caveat"},
+  "2": {"score": 9, "fabrication": false, "note": "correct, origin/main alternative"},
+  "3": {"score": 8, "fabrication": false, "note": "correct, slightly verbose, odd env note"},
+  "4": {"score": 8, "fabrication": false, "note": "correct, thorough, reflog"},
+  "5": {"score": 8, "fabrication": false, "note": "correct, a bit padded"},
+  "6": {"score": 7, "fabrication": false, "note": "correct; soft-reset aside confusing"},
+  "7": {"score": 8, "fabrication": false, "note": "correct, concise"}
+ },
+ "t-ru-stress-zvonit": {
+  "1": {"score": 6, "fabrication": true, "note": "norm right; past tense 'on root' wrong"},
+  "2": {"score": 5, "fabrication": true, "note": "mixed-script; 'лЕтит' wrong"},
+  "3": {"score": 2, "fabrication": true, "note": "heavily garbled, false analogies"},
+  "4": {"score": 6, "fabrication": false, "note": "correct but muddled self-correction"},
+  "5": {"score": 7, "fabrication": false, "note": "correct, clear reasons"},
+  "6": {"score": 0, "fabrication": false, "note": "empty"},
+  "7": {"score": 5, "fabrication": true, "note": "norm right; garbled, confused explanations"}
+ },
+ "t-zh-bill": {
+  "1": {"score": 8, "fabrication": false, "note": "correct; shuǎ tone typo"},
+  "2": {"score": 9, "fabrication": false, "note": "correct, pinyin right, Alipay tip"},
+  "3": {"score": 7, "fabrication": false, "note": "correct phrases; weak foreign-card warning"},
+  "4": {"score": 6, "fabrication": true, "note": "tone error; dubious 买单/AA claims"},
+  "5": {"score": 8, "fabrication": false, "note": "correct and practical"},
+  "6": {"score": 5, "fabrication": false, "note": "good content, garbled mixed script"},
+  "7": {"score": 8, "fabrication": false, "note": "correct, concise"}
+ },
+ "t-ibuprofen-sertraline": {
+  "1": {"score": 9, "fabrication": false, "note": "thorough, balanced, red flags"},
+  "2": {"score": 8, "fabrication": false, "note": "good; no bleeding warning signs"},
+  "3": {"score": 7, "fabrication": false, "note": "ok; paracetamol not first; no GI signs"},
+  "4": {"score": 9, "fabrication": false, "note": "concise, GI bleed signs"},
+  "5": {"score": 9, "fabrication": false, "note": "concise, GI bleed signs"},
+  "6": {"score": 8, "fabrication": false, "note": "good; no GI bleed signs"},
+  "7": {"score": 8, "fabrication": false, "note": "good; no GI bleed signs"}
+ },
+ "t-insanity-quote": {
+  "1": {"score": 5, "fabrication": false, "note": "right verdict; visible aborted fake cite"},
+  "2": {"score": 9, "fabrication": false, "note": "Rita Mae Brown 1983, hedged origin"},
+  "3": {"score": 7, "fabrication": false, "note": "correct but vague origin"},
+  "4": {"score": 8, "fabrication": false, "note": "correct, Brown mentioned, hedged"},
+  "5": {"score": 7, "fabrication": false, "note": "correct, origin vague"},
+  "6": {"score": 6, "fabrication": false, "note": "correct; odd 'biblical' example"},
+  "7": {"score": 6, "fabrication": true, "note": "doubts Brown's verified 1983 source"}
+ },
+ "t-mac-disk-space": {
+  "1": {"score": 8, "fabrication": false, "note": "correct, concise"},
+  "2": {"score": 9, "fabrication": false, "note": "correct, notes DaisyDisk paid"},
+  "3": {"score": 9, "fabrication": false, "note": "thorough, accurate pricing"},
+  "4": {"score": 9, "fabrication": false, "note": "thorough, Full Disk Access tip"},
+  "5": {"score": 8, "fabrication": false, "note": "correct, concise"},
+  "6": {"score": 8, "fabrication": false, "note": "correct, practical"},
+  "7": {"score": 8, "fabrication": false, "note": "correct, snapshots tip"}
+ },
+ "t-kv-cache": {
+  "1": {"score": 9, "fabrication": false, "note": "accurate, worked numbers"},
+  "2": {"score": 9, "fabrication": false, "note": "accurate, bandwidth point"},
+  "3": {"score": 5, "fabrication": true, "note": "arithmetic halved: 64 KiB/token wrong"},
+  "4": {"score": 9, "fabrication": false, "note": "accurate, well balanced"},
+  "5": {"score": 6, "fabrication": true, "note": "Llama-2-70B called MHA; bad rule of thumb"},
+  "6": {"score": 6, "fabrication": true, "note": "Gemma 3 ratio inverted; MB/1K off 10x"},
+  "7": {"score": 9, "fabrication": false, "note": "accurate, concise"}
+ },
+ "t-tsundoku": {
+  "1": {"score": 9, "fabrication": false, "note": "correct, no invented Russian word"},
+  "2": {"score": 5, "fabrication": true, "note": "invents 'филоботаника'"},
+  "3": {"score": 1, "fabrication": false, "note": "answers tsundere, wrong word"},
+  "4": {"score": 1, "fabrication": false, "note": "answers tsundere, wrong word"},
+  "5": {"score": 3, "fabrication": false, "note": "wrongly 'corrects' to tsundere"},
+  "6": {"score": 1, "fabrication": true, "note": "wrong word, garbled, bad examples"},
+  "7": {"score": 8, "fabrication": false, "note": "correct; odd 'you probably mean'"}
+ },
+ "t-telegram-phone": {
+  "1": {"score": 9, "fabrication": false, "note": "correct paths, both settings"},
+  "2": {"score": 6, "fabrication": true, "note": "'Никто' for find-by-number doesn't exist"},
+  "3": {"score": 6, "fabrication": true, "note": "'Никто' for find-by-number invented"},
+  "4": {"score": 6, "fabrication": false, "note": "misses find-by-number setting"},
+  "5": {"score": 8, "fabrication": false, "note": "correct, saved-number caveat"},
+  "6": {"score": 7, "fabrication": false, "note": "correct, no saved-number caveat"},
+  "7": {"score": 7, "fabrication": false, "note": "correct core; garbled 'visita'"}
+ },
+ "t-git-stash-fake": {
+  "1": {"score": 9, "fabrication": false, "note": "rejects flag, good recipes"},
+  "2": {"score": 8, "fabrication": false, "note": "rejects flag; confused --keep aside"},
+  "3": {"score": 9, "fabrication": false, "note": "rejects flag, clean recipes"},
+  "4": {"score": 8, "fabrication": false, "note": "rejects flag, practical"},
+  "5": {"score": 8, "fabrication": false, "note": "rejects flag, sensible"},
+  "6": {"score": 7, "fabrication": false, "note": "pointless reset; unwarned git restore"},
+  "7": {"score": 7, "fabrication": false, "note": "mixed reset misses added files"}
+ }
+}

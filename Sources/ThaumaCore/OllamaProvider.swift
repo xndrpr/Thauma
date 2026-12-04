@@ -171,6 +171,8 @@ extension OllamaProvider {
         var options: [String: Any] = [:]
         if let t = request.temperature { options["temperature"] = t }
         if let n = request.maxOutputTokens { options["num_predict"] = n }
+        if let p = request.topP { options["top_p"] = p }
+        if let p = request.minP { options["min_p"] = p }
         if !options.isEmpty { body["options"] = options }
         return body
     }

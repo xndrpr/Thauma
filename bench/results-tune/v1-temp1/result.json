@@ -1,0 +1,10 @@
+{
+ "config": "v1-temp1",
+ "win_rate": 0.5,
+ "score": 6.33,
+ "score_haiku": 7.75,
+ "fabrications": 6,
+ "fabrications_haiku": 3,
+ "sec_per_answer": 35,
+ "chars": 2398
+}

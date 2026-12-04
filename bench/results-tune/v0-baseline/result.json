@@ -1,0 +1,10 @@
+{
+ "config": "v0-baseline",
+ "win_rate": 0.5,
+ "score": 7.17,
+ "score_haiku": 7.42,
+ "fabrications": 6,
+ "fabrications_haiku": 2,
+ "sec_per_answer": 33,
+ "chars": 2263
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blind model test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* VOICE: clinical, a referee's scoring sheet; no hints about who wrote what
+   IDEA: a weekly leader page — one question per spread, two columns of copy side by side
+   PICTURE: the two answers themselves, at full width, with the vote bar under them
+   COLOUR and TYPE: white, ink, red tab for the one action; Source Serif 4 heads, Inter body
+   LAYOUT: red tab top left, question as headline, A | B columns on one baseline, sticky vote bar */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#5b6670,#9aa8b0);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#cfd9de,#2a3a42);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+h1{font:600 clamp(26px,3.6vw,40px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.meta{color:var(--mute);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.prog{flex:1 1 200px;height:6px;background:var(--panel);position:relative}.prog i{position:absolute;inset:0 auto 0 0;background:var(--slate)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink);margin-top:18px}
+.col{padding:16px 20px 24px 0}.col+.col{padding:16px 0 24px 20px;border-left:1px solid var(--rule)}
+.col h2{font:600 22px/1 "Source Serif 4",Georgia,serif;margin:0 0 10px;color:var(--slate)}
+.col .who{font:600 14px Inter;color:var(--red);margin-left:8px}
+.ans{font-size:15.5px;overflow-wrap:anywhere}.ans pre{background:var(--panel);padding:10px 12px;overflow-x:auto;font-size:13px}
+.ans code{font-size:13.5px}.ans table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}.ans td,.ans th{border:1px solid var(--rule);padding:4px 8px}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:12px max(5vw,16px);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+button{font:600 15px Inter;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}button.go{border-color:var(--red);background:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.nav{display:flex;gap:8px;margin-left:auto}
+#result{display:none}.big{font:600 clamp(36px,6vw,56px)/1 "Source Serif 4",Georgia,serif}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}.row .m{height:18px;background:var(--panel)}.row .m i{display:block;height:100%;background:var(--slate)}
+.row b{text-align:right}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.col{padding:16px 0}.col+.col{padding:16px 0;border-left:0;border-top:1px solid var(--rule)}.nav{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .3s}}
+</style></head><body>
+<div class="band" id="sheet">
+  <span class="tab">Blind test</span>
+  <h1 id="q">Loading the answers…</h1>
+  <div class="meta"><span id="pos"></span><div class="prog"><i id="pbar" style="width:0"></i></div><span id="cnt"></span></div>
+  <div class="cols">
+    <div class="col"><h2>A<span class="who" id="wa"></span></h2><div class="ans" id="a"></div></div>
+    <div class="col"><h2>B<span class="who" id="wb"></span></h2><div class="ans" id="b"></div></div>
+  </div>
+</div>
+<div class="band" id="result">
+  <span class="tab">Revealed</span>
+  <div class="big" id="headline"></div>
+  <p class="meta" id="sub"></p>
+  <div id="rows"></div>
+  <p><button id="copy">Copy results to paste into the chat</button> <span id="copied" class="meta"></span></p>
+</div>
+<div class="bar" id="bar">
+  <button data-v="a">A is better</button><button data-v="tie">About the same</button><button data-v="b">B is better</button>
+  <div class="nav"><button id="prev" aria-label="Previous question">←</button><button id="next" aria-label="Next question">→</button><button class="go" id="reveal">Reveal</button></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+let D = null, i = 0, votes = {}, revealed = false;
+let KEY = 'blind-votes-v1';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(votes)) } catch (e) {} };
+const md = t => { try { return DOMPurify.sanitize(marked.parse(t || '')) } catch (e) { const d = document.createElement('pre'); d.textContent = t; return d.outerHTML } };
+const short = m => m.replace(/-effort-/, ' · ');
+
+function show() {
+  const it = D.items[i];
+  $('q').textContent = it.q;
+  $('a').innerHTML = md(it.a); $('b').innerHTML = md(it.b);
+  $('wa').textContent = revealed ? short(it.ma) : ''; $('wb').textContent = revealed ? short(it.mb) : '';
+  const n = Object.keys(votes).length;
+  $('pos').textContent = `Question ${i + 1} of ${D.items.length}`;
+  $('cnt').textContent = `${n} voted`;
+  $('pbar').style.width = (100 * n / D.items.length) + '%';
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', votes[it.id] === b.dataset.v));
+  window.scrollTo({top: 0});
+}
+function tally() {
+  const t = {[D.x]: 0, [D.y]: 0, tie: 0};
+  for (const it of D.items) { const v = votes[it.id]; if (!v) continue; t[v === 'tie' ? 'tie' : v === 'a' ? it.ma : it.mb]++ }
+  return t;
+}
+function reveal() {
+  revealed = true; const t = tally(), n = t[D.x] + t[D.y] + t.tie;
+  $('result').style.display = 'block';
+  const wr = n ? Math.round(100 * (t[D.x] + t.tie / 2) / n) : 0;
+  $('headline').textContent = n ? `${short(D.x)} wins ${wr}% against ${short(D.y)}` : 'No votes yet';
+  $('sub').textContent = `${n} of ${D.items.length} questions voted. Ties count as half. Names now show on every answer.`;
+  $('rows').innerHTML = [[D.x, t[D.x]], ['About the same', t.tie], [D.y, t[D.y]]].map(([k, v]) => {
+    const r = document.createElement('div'); r.className = 'row';
+    const s = document.createElement('span'); s.textContent = short(k);
+    const m = document.createElement('div'); m.className = 'm'; const bar = document.createElement('i'); bar.style.width = (n ? 100 * v / n : 0) + '%'; m.append(bar);
+    const b = document.createElement('b'); b.textContent = v; r.append(s, m, b); return r.outerHTML }).join('');
+  show(); $('result').scrollIntoView();
+}
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+  votes[D.items[i].id] = b.dataset.v; save(); show();
+  if (i < D.items.length - 1) setTimeout(() => { i++; show() }, 180);
+}));
+$('prev').addEventListener('click', () => { if (i > 0) { i--; show() } });
+$('next').addEventListener('click', () => { if (i < D.items.length - 1) { i++; show() } });
+$('reveal').addEventListener('click', reveal);
+document.addEventListener('keydown', e => {
+  if (!D || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === 'ArrowRight') $('next').click();
+  if (e.key === '1') document.querySelector('[data-v=a]').click(); if (e.key === '2') document.querySelector('[data-v=tie]').click(); if (e.key === '3') document.querySelector('[data-v=b]').click();
+});
+$('copy').addEventListener('click', async () => {
+  const lines = D.items.map(it => `${it.id}: ${votes[it.id] ? (votes[it.id] === 'tie' ? 'tie' : votes[it.id] === 'a' ? it.ma : it.mb) : '-'}`);
+  try { await navigator.clipboard.writeText(lines.join('\n')); $('copied').textContent = 'Copied.' } catch (e) { $('copied').textContent = 'Copy was blocked; select the list above instead.' }
+});
+fetch('data.json').then(r => r.json()).then(d => { D = d; KEY = d.key || KEY;
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}') } catch (e) {} const first = D.items.findIndex(it => !votes[it.id]); i = first < 0 ? 0 : first; show() })
+  .catch(() => { $('q').textContent = 'Could not load the answers (data.json).' });
+}
+</script>
+</body></html>

@@ -10,6 +10,7 @@ bench/results-*.log
 bench/questions-mine.json
 bench/results-mine/
 bench/results-mine-*.log
+bench/results-blind/
 bench/results-dev/*/app/
 bench/results-dev/claude-workdir/
 

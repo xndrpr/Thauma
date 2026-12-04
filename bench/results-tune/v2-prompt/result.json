@@ -1,0 +1,10 @@
+{
+ "config": "v2-prompt",
+ "win_rate": 0.417,
+ "score": 7.0,
+ "score_haiku": 7.92,
+ "fabrications": 4,
+ "fabrications_haiku": 2,
+ "sec_per_answer": 30,
+ "chars": 964
+}
