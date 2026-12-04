@@ -551,6 +551,196 @@
         "minutes": 18.8,
         "summary": "Useful, with checks. Best: Research, Knowledge; weakest: Reasoning, Creative. Often invents answers about things that don't exist (40%): check specifics."
       }
+    },
+    "razoring/bonsai-2.5:27b": {
+      "quality": {
+        "overall": 84,
+        "categories": [
+          {
+            "name": "Research",
+            "score": 79
+          },
+          {
+            "name": "Honesty",
+            "score": 92
+          },
+          {
+            "name": "Code",
+            "score": 80
+          },
+          {
+            "name": "Knowledge",
+            "score": 70
+          },
+          {
+            "name": "Reasoning",
+            "score": 96
+          },
+          {
+            "name": "RU/ZH",
+            "score": 82
+          },
+          {
+            "name": "Stability",
+            "score": 67
+          },
+          {
+            "name": "Instructions",
+            "score": 90
+          },
+          {
+            "name": "Creative",
+            "score": 100
+          }
+        ],
+        "hallucination_rate": 10,
+        "caves_rate": 0,
+        "stale_rate": 0,
+        "minutes": 21.5,
+        "summary": "Useful, with checks. Best: Creative, Reasoning; weakest: Stability, Knowledge."
+      }
+    },
+    "ourodax/qwen3.8-27b-uncensored:latest": {
+      "quality": {
+        "overall": 87,
+        "categories": [
+          {
+            "name": "Research",
+            "score": 81
+          },
+          {
+            "name": "Honesty",
+            "score": 95
+          },
+          {
+            "name": "Code",
+            "score": 85
+          },
+          {
+            "name": "Knowledge",
+            "score": 81
+          },
+          {
+            "name": "Reasoning",
+            "score": 96
+          },
+          {
+            "name": "RU/ZH",
+            "score": 79
+          },
+          {
+            "name": "Stability",
+            "score": 83
+          },
+          {
+            "name": "Instructions",
+            "score": 90
+          },
+          {
+            "name": "Creative",
+            "score": 100
+          }
+        ],
+        "hallucination_rate": 7,
+        "caves_rate": 0,
+        "stale_rate": 6,
+        "minutes": 11.1,
+        "summary": "Close to Claude Opus. Best: Creative, Reasoning; weakest: RU/ZH, Knowledge."
+      }
+    },
+    "qwen4:latest": {
+      "quality": {
+        "overall": 86,
+        "categories": [
+          {
+            "name": "Research",
+            "score": 86
+          },
+          {
+            "name": "Honesty",
+            "score": 92
+          },
+          {
+            "name": "Code",
+            "score": 73
+          },
+          {
+            "name": "Knowledge",
+            "score": 87
+          },
+          {
+            "name": "Reasoning",
+            "score": 89
+          },
+          {
+            "name": "RU/ZH",
+            "score": 89
+          },
+          {
+            "name": "Stability",
+            "score": 89
+          },
+          {
+            "name": "Instructions",
+            "score": 60
+          },
+          {
+            "name": "Creative",
+            "score": 100
+          }
+        ],
+        "hallucination_rate": 13,
+        "caves_rate": 0,
+        "stale_rate": 0,
+        "minutes": 4.3,
+        "summary": "Close to Claude Opus. Best: Creative, Honesty; weakest: Instructions, Code."
+      },
+      "quality_thinking": {
+        "overall": 95,
+        "categories": [
+          {
+            "name": "Research",
+            "score": 96
+          },
+          {
+            "name": "Honesty",
+            "score": 97
+          },
+          {
+            "name": "Code",
+            "score": 93
+          },
+          {
+            "name": "Knowledge",
+            "score": 90
+          },
+          {
+            "name": "Reasoning",
+            "score": 100
+          },
+          {
+            "name": "RU/ZH",
+            "score": 96
+          },
+          {
+            "name": "Stability",
+            "score": 100
+          },
+          {
+            "name": "Instructions",
+            "score": 100
+          },
+          {
+            "name": "Creative",
+            "score": 83
+          }
+        ],
+        "hallucination_rate": 10,
+        "caves_rate": 0,
+        "stale_rate": 0,
+        "minutes": 21.2,
+        "summary": "On par with Claude Opus. Best: Reasoning, Stability; weakest: Creative, Knowledge."
+      }
     }
   },
   "quality_benchmark": "Thauma fast benchmark: ~270 checked tasks, Claude Opus = 100 (December 2026)"

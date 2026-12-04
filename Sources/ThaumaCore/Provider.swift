@@ -52,7 +52,7 @@ public struct ChatMessage: Sendable, Hashable, Identifiable {
 /// How hard a model should think, on one scale for every provider. Each model supports a subset
 /// (`ModelInfo.effortLevels`); providers map the level to their own API.
 public enum Effort: String, Codable, Sendable, CaseIterable, Comparable {
-    case off, low, medium, high, max
+    case off, low, medium, high, xhigh, max
 
     var rank: Int { Effort.allCases.firstIndex(of: self)! }
     public static func < (a: Effort, b: Effort) -> Bool { a.rank < b.rank }
@@ -65,6 +65,7 @@ public enum Effort: String, Codable, Sendable, CaseIterable, Comparable {
     /// Display name within a model's level set: a plain on/off model shows "On" instead of "High".
     public func label(in levels: [Effort]) -> String {
         if levels == [.off, .high], self == .high { return "On" }
+        if self == .xhigh { return "XHigh" }
         return rawValue.capitalized
     }
 }

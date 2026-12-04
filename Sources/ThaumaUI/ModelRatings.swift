@@ -12,7 +12,11 @@ struct ModelRating: Decodable {
     let medianSeconds: Int?
     let strengths: [String]?
     let weaknesses: [String]?
-    let quality: Quality?
+    var quality: Quality?
+    /// The same benchmark with thinking on (local models), shown while thinking is on.
+    let qualityThinking: Quality?
+    /// Set when `quality` is the thinking-on result (not in the file).
+    var showsThinking: Bool?
 
     struct Quality: Decodable {
         let overall: Int                  // weighted, Opus = 100
@@ -55,10 +59,15 @@ enum ModelRatings {
 
     /// Looks up by exact model name, then by family (e.g. "claude-opus-5-5" also matches
     /// "claude-opus-5-5-20261101").
-    static func rating(for model: ModelInfo) -> ModelRating? {
+    /// `thinking`: whether the model would think at the current effort; picks the matching result.
+    static func rating(for model: ModelInfo, thinking: Bool = false) -> ModelRating? {
         guard let models = file?.models else { return nil }
-        if let r = models[model.name] { return r }
-        return models.first { model.name.hasPrefix($0.key) }?.value
+        guard var r = models[model.name] ?? models.first(where: { model.name.hasPrefix($0.key) })?.value else { return nil }
+        if thinking, let q = r.qualityThinking {
+            r.quality = q
+            r.showsThinking = true
+        }
+        return r
     }
 }
 
@@ -93,7 +102,7 @@ struct RatingBadge: View {
     private var tooltip: String {
         var lines: [String] = []
         if let q = rating.quality {
-            lines.append("Quality: \(q.overall)/100 (Claude Opus = 100)")
+            lines.append("Quality\(rating.showsThinking == true ? " with thinking on" : ""): \(q.overall)/100 (Claude Opus = 100)")
             lines.append(q.categories.map { "\($0.name) \($0.score)" }.joined(separator: " · "))
             var trust = ["Makes up answers about things that don't exist: \(q.hallucinationRate)%"]
             if let c = q.cavesRate { trust.append("Gives up right answers under pushback: \(c)%") }

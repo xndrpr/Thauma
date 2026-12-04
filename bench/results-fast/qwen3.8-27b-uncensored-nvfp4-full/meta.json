@@ -1,0 +1,16 @@
+{
+  "model": "ourodax/qwen3.8-27b-uncensored:latest",
+  "name": "qwen3.8-27b-uncensored-nvfp4-full",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 1.5,
+  "run_seconds": 663.9,
+  "calls": 298,
+  "output_tokens": 19770,
+  "tokens_per_second": 33.5,
+  "median_call_seconds": 1.2,
+  "errors": 0,
+  "finished": "2026-12-03 20:24"
+}

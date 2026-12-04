@@ -1,0 +1,16 @@
+{
+  "model": "qwen4:latest",
+  "name": "qwen4-latest-effort-high",
+  "think": "high",
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 0.0,
+  "run_seconds": 1272.8,
+  "calls": 294,
+  "output_tokens": 74139,
+  "tokens_per_second": 60.3,
+  "median_call_seconds": 2.03,
+  "errors": 0,
+  "finished": "2026-12-04 22:34"
+}

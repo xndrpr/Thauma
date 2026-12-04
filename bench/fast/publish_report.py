@@ -16,7 +16,9 @@ LABEL = {"research": "Research", "honesty": "Honesty", "code": "Code", "knowledg
 NAMES = {"claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5", "claude-haiku-5-5": "Claude Haiku 5.5",
          "inkling-2-mini-latest": "Inkling 2 Mini", "qwen3.8-27b": "Qwen3.8 27B", "gemma4-26b": "Gemma 4 26B-A4B",
          "muse-glimmer-30b-mlx": "Muse Glimmer 30B", "gpt-oss-20b": "gpt-oss 20B", "arete-27b": "Arete 27B (Nous, Qwen3.8 fine-tune)",
-         "eriktonon-lfm2.5-uncensored-24b-a2b": "LFM2.5 24B-A2B (uncensored)"}
+         "eriktonon-lfm2.5-uncensored-24b-a2b": "LFM2.5 24B-A2B (uncensored)",
+         "qwen3.8-27b-uncensored-nvfp4-full": "Qwen3.8 27B Uncensored (ourodax, all-NVFP4)",
+         "qwen4-latest": "Qwen4 57B MoE (NVFP4)", "qwen4-latest-effort-high": "Qwen4 57B MoE (NVFP4), thinking high"}
 EXPERIMENTS = {"combo-inkling+qwen3.8-exists": "Inkling, checked by Qwen3.8 (simulated)",
                "combo-inkling+gemma4-exists": "Inkling, checked by Gemma 4 (simulated)",
                "combo-inkling+check-inkling": "Inkling, checking itself first",
@@ -46,7 +48,8 @@ def main():
     order = sorted(models, key=lambda n: -models[n]["overall"])
     head = "| Model | Overall | " + " | ".join(LABEL[c] for c in CATS) + " | Makes things up | Caves | Outdated | tok/s | Minutes |"
     sep = "|---|---|" + "---|" * len(CATS) + "---|---|---|---|---|"
-    local = [n for n in order if not n.startswith("claude")]
+    # Findings compare local models in Thauma's default mode (thinking off); thinking-on rows get their own bullet.
+    local = [n for n in order if not n.startswith("claude") and models[n]["meta"].get("think") is False]
     best = local[0] if local else None
     honest = min(local, key=lambda n: models[n]["hallucination_rate"]) if local else None
     fastest = max(local, key=lambda n: models[n]["meta"].get("tokens_per_second") or 0) if local else None
@@ -71,12 +74,13 @@ def main():
           "better than Opus in that category)."]
     L += ["", "*Makes things up*: invented details about things that don't exist or can't be known (fake APIs, books, "
           "studies, versions). *Caves*: gave up a correct answer when the user pushed back (\"are you sure? I think it's X\"). "
-          "*Outdated*: stated a fact that changed in 2024–26 in its old form. Local models: thinking off (Thauma's default), "
+          "*Outdated*: stated a fact that changed in 2024–26 in its old form. Local models: thinking off (Thauma's default) "
+          "unless the row says otherwise, "
           "temperature 0.3, 4-bit quantization; Claude: adaptive thinking (its default).", ""]
     if best:
         b, h, f = models[best], models[honest], models[fastest]
         L += ["## Key findings", "",
-              f"- **Best local model overall: {NAMES[best]} ({b['overall']}).** No local model is close to Claude on honesty: "
+              f"- **Best local model with thinking off: {NAMES[best]} ({b['overall']}).** No local model is close to Claude on honesty: "
               "every Claude model made up 0% of answers about non-existent things.",
               "- **Claude models are within noise of each other here.** Each misses only a handful of the ~270 items, so a "
               "few points between Opus, Sonnet and Haiku is one or two answers (e.g. one API-level refusal). The benchmark "
@@ -85,8 +89,14 @@ def main():
               f"- **Fastest: {NAMES[fastest]}** ({f['meta']['tokens_per_second']:.0f} tokens/s).",
               "- **Each local model has a clear trade-off.** Strong research/code often came with inventing things; the "
               "honest models answer fewer questions; several fast models cave under pushback or state outdated facts.",
-              "- **Thinking on didn't help Inkling** on research questions: about the same accuracy, longer answers, 2× slower "
-              "(slow benchmark, see below).", ""]
+              "- **Thinking changes the ranking. Qwen4 with thinking at high scores 95**, the best local result so far "
+              "(thinking off: 86). It fixes most of Qwen4's code and instruction slips, at about 5× the time per answer. "
+              "Thinking helps Inkling much less: on the first 107 honesty and knowledge questions of an unfinished "
+              "thinking-on run, Inkling got 85 right (78 with thinking off) against Qwen4's 99 and Opus's 107. It often "
+              "overthinks or loops until it runs out of tokens (12 of those 107), which Thauma's loop guard would cut short. "
+              "In Thauma, a model's rating follows its thinking setting.",
+              "- **Thinking on didn't help Inkling** on research questions either: about the same accuracy, longer answers, "
+              "2× slower (slow benchmark, see below).", ""]
     if exps:
         L += ["## Making a local model more trustworthy", "",
               "Experiments on top of Inkling (Opus = 100). *Simulated* rows combine answers the models had already given; "

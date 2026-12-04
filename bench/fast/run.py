@@ -5,6 +5,7 @@ Anthropic API (key from .env), 8 in parallel. Resumable: finished calls are cach
 
     python3 bench/fast/run.py inkling-2-mini:latest                 # thinking off (Thauma's default)
     python3 bench/fast/run.py inkling-2-mini:latest --think          # thinking on
+    python3 bench/fast/run.py qwen4:latest --effort xhigh             # a model's own thinking level (Ollama)
     python3 bench/fast/run.py claude-opus-5-5                       # adaptive thinking (Claude's default)
 
 Results: bench/results-fast/<name>/{responses.jsonl, meta.json}.
@@ -116,7 +117,10 @@ class Ollama:
     def call(self, messages, kind, temperature=0.3, seed=7):
         body = {"model": self.model, "messages": messages, "stream": False, "keep_alive": "30m",
                 "options": {"temperature": temperature, "seed": seed, "num_predict": MAX_TOKENS[kind] * (4 if self.think else 1)}}
-        body["think"] = ("low" if not self.think else "high") if self.model.startswith("gpt-oss") else self.think
+        if isinstance(self.think, str):   # --effort: the level name as the model reports it (qwen4: low … xhigh, max)
+            body["think"] = self.think
+        else:
+            body["think"] = ("low" if not self.think else "high") if self.model.startswith("gpt-oss") else self.think
         if kind in ("fact", "mc", "logic", "codeout", "research"):
             body["format"] = schema(kind)
         if kind == "tool":
@@ -325,6 +329,7 @@ if __name__ == "__main__":
     ap.add_argument("model")
     ap.add_argument("--think", action="store_true", help="local models: thinking on")
     ap.add_argument("--no-think", action="store_true", help="Claude models: no extended thinking")
+    ap.add_argument("--effort", help="local models: a thinking level the model reports (e.g. low, high, xhigh; off = no thinking)")
     ap.add_argument("--name")
     ap.add_argument("--parallel", type=int)
     ap.add_argument("--only", help="comma-separated categories (for quick tests)")
@@ -333,8 +338,10 @@ if __name__ == "__main__":
     a = ap.parse_args()
     claude = a.model.startswith("claude")
     think = (not a.no_think) if claude else a.think
-    name = a.name or (a.model.replace(":", "-").replace("/", "-") + ("-thinking" if think and not claude else "") +
-                      ("-nothink" if claude and not think else ""))
+    if a.effort and not claude:
+        think = False if a.effort == "off" else a.effort
+    suffix = f"-effort-{think}" if isinstance(think, str) else "-thinking" if think and not claude else ""
+    name = a.name or (a.model.replace(":", "-").replace("/", "-") + suffix + ("-nothink" if claude and not think else ""))
     sys.path.insert(0, str(HERE))
     if a.notes:
         NOTES.update({k: v for k, v in json.loads(Path(a.notes).read_text()).items() if v})

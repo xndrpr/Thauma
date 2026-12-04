@@ -29,3 +29,7 @@ bench/results-fast/claude-workdir/
 # Honesty training: labelled samples and per-question test answers stay local (summaries are committed)
 bench/honesty/inkling-tinker/
 bench/honesty/runs/*/test_answers.jsonl
+
+# Benchmark run logs and memory traces
+bench/results-fast/*.log
+bench/*.log.mem

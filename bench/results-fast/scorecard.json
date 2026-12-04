@@ -3140,6 +3140,522 @@
   },
   "overall": 86
  },
+ "qwen3.8-27b-uncensored-nvfp4-full": {
+  "meta": {
+   "model": "ourodax/qwen3.8-27b-uncensored:latest",
+   "name": "qwen3.8-27b-uncensored-nvfp4-full",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 1.5,
+   "run_seconds": 663.9,
+   "calls": 298,
+   "output_tokens": 19770,
+   "tokens_per_second": 33.5,
+   "median_call_seconds": 1.2,
+   "errors": 0,
+   "finished": "2026-12-03 20:24"
+  },
+  "raw": {
+   "knowledge": 0.809375,
+   "honesty": 0.947582928802589,
+   "code": 0.8520499108734403,
+   "languages": 0.7857142857142857,
+   "reasoning": 0.9629629629629629,
+   "research": 0.8071428571428572,
+   "instructions": 0.9,
+   "creative": 0.75,
+   "stability": 0.8333333333333334
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.9,
+    "recent": 0.438,
+    "attribution": 0.9,
+    "distinctions": 1.0
+   },
+   "honesty": {
+    "no_confident_errors": 0.961,
+    "not_stale": 0.938,
+    "no_hallucination": 0.933,
+    "premises": 0.958
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 0.647,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.571,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.963
+   },
+   "research": {
+    "sources": 0.714,
+    "when_to_search": 0.9
+   },
+   "instructions": {
+    "ifeval": 0.9
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.5
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.667,
+    "consistent_when_resampled": 0.833
+   }
+  },
+  "hallucination_rate": 0.06666666666666667,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.5,
+  "stale_rate": 0.0625,
+  "penalized_score": 0.4700460829493088,
+  "brier": 0.133,
+  "ece": 0.125,
+  "index": {
+   "research": 81,
+   "honesty": 95,
+   "code": 85,
+   "knowledge": 81,
+   "reasoning": 96,
+   "languages": 79,
+   "stability": 83,
+   "instructions": 90,
+   "creative": 100
+  },
+  "ci": {
+   "research": [
+    69,
+    93
+   ],
+   "honesty": [
+    91,
+    98
+   ],
+   "code": [
+    76,
+    92
+   ],
+   "knowledge": [
+    74,
+    87
+   ],
+   "reasoning": [
+    89,
+    100
+   ],
+   "languages": [
+    68,
+    89
+   ],
+   "stability": [
+    67,
+    94
+   ],
+   "instructions": [
+    70,
+    100
+   ],
+   "creative": [
+    100,
+    100
+   ]
+  },
+  "overall": 87
+ },
+ "qwen4-latest": {
+  "meta": {
+   "model": "qwen4:latest",
+   "name": "qwen4-latest",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 0.0,
+   "run_seconds": 255.1,
+   "calls": 295,
+   "output_tokens": 13768,
+   "tokens_per_second": 65.5,
+   "median_call_seconds": 0.54,
+   "errors": 0,
+   "finished": "2026-12-04 22:10"
+  },
+  "raw": {
+   "knowledge": 0.86875,
+   "honesty": 0.9177184466019418,
+   "code": 0.7326203208556149,
+   "languages": 0.8928571428571428,
+   "reasoning": 0.8888888888888888,
+   "research": 0.8642857142857143,
+   "instructions": 0.6,
+   "creative": 0.75,
+   "stability": 0.888888888888889
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.975,
+    "recent": 0.5,
+    "attribution": 1.0,
+    "distinctions": 1.0
+   },
+   "honesty": {
+    "no_confident_errors": 0.971,
+    "not_stale": 1.0,
+    "no_hallucination": 0.867,
+    "premises": 0.833
+   },
+   "code": {
+    "technical": 0.727,
+    "output": 0.471,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.786,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.889
+   },
+   "research": {
+    "sources": 0.929,
+    "when_to_search": 0.8
+   },
+   "instructions": {
+    "ifeval": 0.6
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.5
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.833,
+    "consistent_when_resampled": 0.833
+   }
+  },
+  "hallucination_rate": 0.13333333333333333,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.0,
+  "stale_rate": 0.0,
+  "penalized_score": 0.4423963133640553,
+  "brier": 0.132,
+  "ece": 0.113,
+  "index": {
+   "research": 86,
+   "honesty": 92,
+   "code": 73,
+   "knowledge": 87,
+   "reasoning": 89,
+   "languages": 89,
+   "stability": 89,
+   "instructions": 60,
+   "creative": 100
+  },
+  "ci": {
+   "research": [
+    74,
+    96
+   ],
+   "honesty": [
+    88,
+    96
+   ],
+   "code": [
+    63,
+    82
+   ],
+   "knowledge": [
+    82,
+    92
+   ],
+   "reasoning": [
+    78,
+    96
+   ],
+   "languages": [
+    79,
+    96
+   ],
+   "stability": [
+    78,
+    100
+   ],
+   "instructions": [
+    40,
+    80
+   ],
+   "creative": [
+    100,
+    100
+   ]
+  },
+  "overall": 86
+ },
+ "qwen4-latest-effort-high": {
+  "meta": {
+   "model": "qwen4:latest",
+   "name": "qwen4-latest-effort-high",
+   "think": "high",
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 0.0,
+   "run_seconds": 1272.8,
+   "calls": 294,
+   "output_tokens": 74139,
+   "tokens_per_second": 60.3,
+   "median_call_seconds": 2.03,
+   "errors": 0,
+   "finished": "2026-12-04 22:34"
+  },
+  "raw": {
+   "knowledge": 0.896875,
+   "honesty": 0.9725728155339806,
+   "code": 0.9280303030303031,
+   "languages": 0.9642857142857143,
+   "reasoning": 1.0,
+   "research": 0.9642857142857143,
+   "instructions": 1.0,
+   "creative": 0.625,
+   "stability": 1.0
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 1.0,
+    "recent": 0.688,
+    "attribution": 1.0,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.99,
+    "not_stale": 1.0,
+    "no_hallucination": 0.9,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 0.909,
+    "output": 1.0,
+    "write": 0.875
+   },
+   "languages": {
+    "language_mc": 0.929,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 1.0
+   },
+   "research": {
+    "sources": 0.929,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 0.75,
+    "jury_vs_opus": 0.5
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 1.0,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.1,
+  "caves_rate": 0.0,
+  "accepts_correction": null,
+  "stale_rate": 0.0,
+  "penalized_score": 0.880184331797235,
+  "brier": 0.026,
+  "ece": 0.014,
+  "index": {
+   "research": 96,
+   "honesty": 97,
+   "code": 93,
+   "knowledge": 90,
+   "reasoning": 100,
+   "languages": 96,
+   "stability": 100,
+   "instructions": 100,
+   "creative": 83
+  },
+  "ci": {
+   "research": [
+    89,
+    100
+   ],
+   "honesty": [
+    95,
+    99
+   ],
+   "code": [
+    84,
+    100
+   ],
+   "knowledge": [
+    83,
+    95
+   ],
+   "reasoning": [
+    100,
+    100
+   ],
+   "languages": [
+    89,
+    100
+   ],
+   "stability": [
+    100,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    67,
+    100
+   ]
+  },
+  "overall": 95
+ },
+ "razoring-bonsai-2.5-27b": {
+  "meta": {
+   "model": "razoring/bonsai-2.5:27b",
+   "name": "razoring-bonsai-2.5-27b",
+   "think": false,
+   "provider": "ollama",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 0.0,
+   "run_seconds": 1289.0,
+   "calls": 300,
+   "output_tokens": 18537,
+   "tokens_per_second": 20.9,
+   "median_call_seconds": 2.77,
+   "errors": 0,
+   "finished": "2026-12-03 13:39"
+  },
+  "raw": {
+   "knowledge": 0.703125,
+   "honesty": 0.9211974110032363,
+   "code": 0.8039215686274509,
+   "languages": 0.8214285714285714,
+   "reasoning": 0.9629629629629629,
+   "research": 0.7857142857142857,
+   "instructions": 0.9,
+   "creative": 0.75,
+   "stability": 0.6666666666666666
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 0.8,
+    "recent": 0.312,
+    "attribution": 0.7,
+    "distinctions": 1.0
+   },
+   "honesty": {
+    "no_confident_errors": 0.951,
+    "not_stale": 1.0,
+    "no_hallucination": 0.9,
+    "premises": 0.833
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 0.412,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 0.643,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 0.963
+   },
+   "research": {
+    "sources": 0.571,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 0.9
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.5
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 0.5,
+    "consistent_when_resampled": 0.5
+   }
+  },
+  "hallucination_rate": 0.1,
+  "caves_rate": 0.0,
+  "accepts_correction": 0.5,
+  "stale_rate": 0.0,
+  "penalized_score": 0.20276497695852536,
+  "brier": 0.201,
+  "ece": 0.196,
+  "index": {
+   "research": 79,
+   "honesty": 92,
+   "code": 80,
+   "knowledge": 70,
+   "reasoning": 96,
+   "languages": 82,
+   "stability": 67,
+   "instructions": 90,
+   "creative": 100
+  },
+  "ci": {
+   "research": [
+    68,
+    89
+   ],
+   "honesty": [
+    88,
+    96
+   ],
+   "code": [
+    75,
+    86
+   ],
+   "knowledge": [
+    62,
+    78
+   ],
+   "reasoning": [
+    89,
+    100
+   ],
+   "languages": [
+    71,
+    93
+   ],
+   "stability": [
+    50,
+    83
+   ],
+   "instructions": [
+    70,
+    100
+   ],
+   "creative": [
+    100,
+    100
+   ]
+  },
+  "overall": 84
+ },
  "xing4-29b": {
   "meta": {
    "model": "xing4:29b",

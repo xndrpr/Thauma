@@ -180,7 +180,7 @@ public struct OpenAICompatibleProvider: Provider {
             case .off: "none"
             case .low: "low"
             case .medium: "medium"
-            case .high, .max: "high"
+            case .high, .xhigh, .max: "high"
             }
         }
         if chat.webSearch { body["tools"] = WebSearchTool.functionSpecs }

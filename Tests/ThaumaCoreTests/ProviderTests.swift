@@ -135,6 +135,30 @@ import Testing
         #expect(OllamaProvider.effortLevels(model: "qwen3.8:27b", thinking: true) == [.off, .high])
     }
 
+    @Test func reportedLevelsComeFromShow() throws {
+        let json = #"{"capabilities":["thinking"],"thinking":{"values":[false,"low","medium","high","xhigh","max","turbo"],"default":"high"}}"#
+        let show = try JSONDecoder().decode(OllamaProvider.Show.self, from: Data(json.utf8))
+        let levels = try #require(show.thinking?.levels)
+        #expect(levels == [.off, .low, .medium, .high, .xhigh, .max])
+        #expect(OllamaProvider.effortLevels(model: "qwen4", thinking: true, reported: levels) == levels)
+        let plain = try JSONDecoder().decode(OllamaProvider.Show.self, from: Data(#"{"capabilities":["thinking"]}"#.utf8))
+        #expect(plain.thinking == nil)
+    }
+
+    @Test func leveledModelsGetLevelNamesAndFalseForOff() throws {
+        let levels: [Effort] = [.off, .low, .high, .xhigh]
+        func think(_ e: Effort) -> Any? {
+            OllamaProvider.body(ChatRequest(model: "qwen4", messages: [], effort: e), levels: levels)["think"]
+        }
+        #expect(think(.off) as? Bool == false)
+        #expect(think(.low) as? String == "low")
+        #expect(think(.high) as? String == "high")
+        #expect(think(.xhigh) as? String == "xhigh")
+        #expect(think(.max) as? String == "xhigh")    // nearest supported
+        #expect(think(.medium) as? String == "low")   // ties go to the faster level
+        #expect(Effort.xhigh.label(in: levels) == "XHigh")
+    }
+
     @Test func nearestEffortAndLabels() {
         #expect(Effort.nearest(.off, in: [.low, .medium, .high]) == .low)
         #expect(Effort.nearest(.max, in: [.low, .medium, .high]) == .high)

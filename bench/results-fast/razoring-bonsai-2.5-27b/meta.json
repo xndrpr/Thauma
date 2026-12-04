@@ -1,0 +1,16 @@
+{
+  "model": "razoring/bonsai-2.5:27b",
+  "name": "razoring-bonsai-2.5-27b",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 0.0,
+  "run_seconds": 1289.0,
+  "calls": 300,
+  "output_tokens": 18537,
+  "tokens_per_second": 20.9,
+  "median_call_seconds": 2.77,
+  "errors": 0,
+  "finished": "2026-12-03 13:39"
+}

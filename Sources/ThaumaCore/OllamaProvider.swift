@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// Ollama's native API: `/api/chat` streams NDJSON, one JSON object per line.
 public struct OllamaProvider: Provider {
@@ -9,6 +10,8 @@ public struct OllamaProvider: Provider {
     /// minutes, after which the next first token pays a multi-second reload.
     public var keepAlive = "30m"
     private let session: URLSession
+    /// Thinking levels each model reported in /api/show, so requests send the right `think` value.
+    private let levelCache = LevelCache()
 
     public init(baseURL: URL = URL(string: "http://127.0.0.1:11434")!) {
         self.baseURL = baseURL
@@ -30,27 +33,37 @@ public struct OllamaProvider: Provider {
         let data = try await get("api/tags")
         let tags = try JSONDecoder().decode(Tags.self, from: data)
         let sorted = tags.models.sorted { $0.modifiedAt > $1.modifiedAt }
-        return await withTaskGroup(of: (Int, [String]).self) { group in
+        return await withTaskGroup(of: (Int, Show?).self) { group in
             for (i, model) in sorted.enumerated() {
-                group.addTask { (i, await self.capabilities(model.name)) }
+                group.addTask { (i, await self.show(model.name)) }
             }
-            var vision = Array(repeating: [String](), count: sorted.count)
-            for await (i, v) in group { vision[i] = v }
+            var shows = Array(repeating: Show?.none, count: sorted.count)
+            for await (i, s) in group { shows[i] = s }
             return sorted.enumerated().map { i, m in
-                ModelInfo(providerID: id, providerName: displayName, name: m.name,
-                          supportsVision: vision[i].contains("vision"),
-                          effortLevels: Self.effortLevels(model: m.name, thinking: vision[i].contains("thinking")))
+                let caps = shows[i]?.capabilities ?? []
+                return ModelInfo(providerID: id, providerName: displayName, name: m.name,
+                                 supportsVision: caps.contains("vision"),
+                                 effortLevels: Self.effortLevels(model: m.name, thinking: caps.contains("thinking"),
+                                                                 reported: shows[i]?.thinking?.levels))
             }
         }
     }
 
-    private func capabilities(_ model: String) async -> [String] {
+    /// /api/show for one model; remembers the thinking levels it reports.
+    private func show(_ model: String) async -> Show? {
         var request = URLRequest(url: baseURL.appending(path: "api/show"))
         request.httpMethod = "POST"
         request.httpBody = try? JSONEncoder().encode(["model": model])
         guard let (data, _) = try? await session.data(for: request),
-              let show = try? JSONDecoder().decode(Show.self, from: data) else { return [] }
-        return show.capabilities ?? []
+              let show = try? JSONDecoder().decode(Show.self, from: data) else { return nil }
+        levelCache.set(show.thinking?.levels ?? [], for: model)
+        return show
+    }
+
+    /// Reported thinking levels for a model (empty: on/off or none), asking Ollama on a cache miss.
+    private func reportedLevels(_ model: String) async -> [Effort] {
+        if let cached = levelCache.get(model) { return cached }
+        return await show(model)?.thinking?.levels ?? []
     }
 
     /// Loads the model into memory (an empty /api/generate does exactly that) and refreshes its
@@ -88,7 +101,7 @@ public struct OllamaProvider: Provider {
         var request = URLRequest(url: baseURL.appending(path: "api/chat"))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: Self.body(chat, keepAlive: keepAlive))
+        request.httpBody = try JSONSerialization.data(withJSONObject: Self.body(chat, keepAlive: keepAlive, levels: await reportedLevels(chat.model)))
 
         let (bytes, response) = try await session.bytes(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -132,7 +145,8 @@ public struct OllamaProvider: Provider {
 // MARK: Wire format
 
 extension OllamaProvider {
-    static func body(_ request: ChatRequest, keepAlive: String? = nil) -> [String: Any] {
+    /// `levels`: thinking levels the model reported (empty for plain on/off models).
+    static func body(_ request: ChatRequest, keepAlive: String? = nil, levels: [Effort] = []) -> [String: Any] {
         var messages: [[String: Any]] = []
         if let system = request.systemPrompt, !system.isEmpty {
             messages.append(["role": "system", "content": system])
@@ -151,7 +165,7 @@ extension OllamaProvider {
             messages.append(msg)
         }
         var body: [String: Any] = ["model": request.model, "messages": messages, "stream": true]
-        if let effort = request.effort { body["think"] = Think(effort: effort, model: request.model).json }
+        if let effort = request.effort { body["think"] = Think(effort: effort, model: request.model, levels: levels).json }
         if let keepAlive { body["keep_alive"] = keepAlive }
         if request.webSearch { body["tools"] = WebSearchTool.functionSpecs }
         var options: [String: Any] = [:]
@@ -174,23 +188,30 @@ extension OllamaProvider {
         }
     }
 
-    /// gpt-oss takes reasoning levels and can't turn reasoning off; other thinking models are on/off.
-    static func effortLevels(model: String, thinking: Bool) -> [Effort] {
+    /// Models that report their levels in /api/show (e.g. qwen4: false, low … xhigh, max) get
+    /// exactly those. Otherwise gpt-oss takes reasoning levels and can't turn reasoning off, and
+    /// other thinking models are on/off.
+    static func effortLevels(model: String, thinking: Bool, reported: [Effort]? = nil) -> [Effort] {
         guard thinking else { return [] }
+        if let reported, reported.count > 1 { return reported }
         return model.hasPrefix("gpt-oss") ? [.low, .medium, .high] : [.off, .high]
     }
 
-    /// `think` is a bool for most models; gpt-oss takes "low" / "medium" / "high".
+    /// `think` is a bool for most models; gpt-oss and models with reported levels take a level name
+    /// (`false` for off).
     enum Think: Equatable {
         case flag(Bool)
         case level(String)
 
-        init(effort: Effort, model: String) {
-            if model.hasPrefix("gpt-oss") {
+        init(effort: Effort, model: String, levels: [Effort] = []) {
+            if levels.count > 1 {
+                let level = Effort.nearest(effort, in: levels) ?? effort
+                self = level == .off ? .flag(false) : .level(level.rawValue)
+            } else if model.hasPrefix("gpt-oss") {
                 switch effort {
                 case .off, .low: self = .level("low")
                 case .medium: self = .level("medium")
-                case .high, .max: self = .level("high")
+                case .high, .xhigh, .max: self = .level("high")
                 }
             } else {
                 self = .flag(effort != .off)
@@ -249,5 +270,33 @@ extension OllamaProvider {
 
     struct Show: Decodable {
         let capabilities: [String]?
+        let thinking: ThinkingLevels?
+    }
+
+    /// `"thinking": {"values": [false, "low", …], "default": "high"}`. `false` means off; level
+    /// names this app doesn't know are skipped.
+    struct ThinkingLevels: Decodable {
+        let levels: [Effort]
+        enum CodingKeys: String, CodingKey { case values }
+        init(from decoder: Decoder) throws {
+            var values = try decoder.container(keyedBy: CodingKeys.self).nestedUnkeyedContainer(forKey: .values)
+            var levels: [Effort] = []
+            while !values.isAtEnd {
+                if let b = try? values.decode(Bool.self) {
+                    if !b { levels.append(.off) }
+                } else if let s = try? values.decode(String.self), let e = Effort(rawValue: s) {
+                    levels.append(e)
+                } else {
+                    break   // a value of another type: stop rather than loop on it
+                }
+            }
+            self.levels = Array(Set(levels)).sorted()
+        }
+    }
+
+    final class LevelCache: Sendable {
+        private let storage = Mutex<[String: [Effort]]>([:])
+        func get(_ model: String) -> [Effort]? { storage.withLock { $0[model] } }
+        func set(_ levels: [Effort], for model: String) { storage.withLock { $0[model] = levels } }
     }
 }

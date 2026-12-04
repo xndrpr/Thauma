@@ -493,14 +493,21 @@ def main(judge):
 
 
 def export_ratings(table):
-    """Adds each model's quality profile to Resources/model-ratings.json (shown in Thauma's ⌘K). Only the mode
-    Thauma uses by default: thinking off for local models, adaptive thinking for Claude."""
+    """Adds each model's quality profile to Resources/model-ratings.json (shown in Thauma's ⌘K): Thauma's default
+    mode as "quality" (thinking off for local models, adaptive thinking for Claude), and for local models a
+    thinking-on run (--think, or --effort high) as "quality_thinking", shown while thinking is on."""
     path = HERE.parent.parent / "Resources" / "model-ratings.json"
     data = json.loads(path.read_text()) if path.exists() else {"generated": "", "benchmark": "", "models": {}}
     data["quality_benchmark"] = "Thauma fast benchmark: ~270 checked tasks, Claude Opus = 100 (December 2026)"
     for name, t in table.items():
         m = t["meta"]
-        if m.get("model") in ("xing4:29b", "nanbeige4.3:33b") or m.get("provider") == "combo" or m.get("think") != (m.get("provider") == "anthropic") or not t["index"]:
+        if m.get("model") in ("xing4:29b", "nanbeige4.3:33b") or m.get("provider") == "combo" or not t["index"]:
+            continue
+        claude = m.get("provider") == "anthropic"
+        if claude and m.get("think") is not True:
+            continue
+        key = "quality" if claude or m.get("think") is False else "quality_thinking" if m.get("think") in (True, "high") else None
+        if key is None:
             continue
         idx = t["index"]
         cats = [{"name": LABELS[c], "score": idx[c]} for c in WEIGHTS if c in idx]
@@ -518,12 +525,13 @@ def export_ratings(table):
         if halluc >= 20:
             summary += f" Often invents answers about things that don't exist ({halluc}%): check specifics."
         entry = data["models"].setdefault(m["model"], {})
-        entry["quality"] = {"overall": t["overall"], "categories": cats, "hallucination_rate": halluc,
+        entry[key] = {"overall": t["overall"], "categories": cats, "hallucination_rate": halluc,
                             "caves_rate": round(100 * t["caves_rate"]) if t["caves_rate"] is not None else None,
                             "stale_rate": round(100 * t["stale_rate"]),
                             "minutes": round(m.get("run_seconds", 0) / 60, 1), "summary": summary}
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False))
-    print(f"wrote quality ratings for {sum(1 for v in data['models'].values() if 'quality' in v)} models to {path.name}")
+    print(f"wrote quality ratings for {sum(1 for v in data['models'].values() if 'quality' in v)} models "
+          f"({sum(1 for v in data['models'].values() if 'quality_thinking' in v)} also with thinking on) to {path.name}")
 
 
 def print_table(table):

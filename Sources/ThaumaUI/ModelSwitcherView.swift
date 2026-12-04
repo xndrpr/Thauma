@@ -46,7 +46,7 @@ struct ModelSwitcherView: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 12)
-            if let rating = ModelRatings.rating(for: info) {
+            if let rating = ModelRatings.rating(for: info, thinking: (Effort.nearest(model.session.effort, in: info.effortLevels) ?? .off) != .off) {
                 RatingBadge(rating: rating)
             }
             if info.supportsThinking {

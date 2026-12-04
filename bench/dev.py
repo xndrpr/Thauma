@@ -2,7 +2,7 @@
 """Fast harness-tuning loop: run a few questions with one harness setting, grade each answer on its
 own against facts verified in an earlier full grading, and compare with a baseline.
 
-    python3 bench/dev.py run  NAME --model qwen3.8:27b [--flags "--prompt v3 --selfcheck"] [--qids a,b | --failing BASE] [--parallel 3]
+    python3 bench/dev.py run  NAME --model ourodax/qwen3.8-27b-uncensored [--flags "--prompt v3 --selfcheck"] [--qids a,b | --failing BASE] [--parallel 3]
     python3 bench/dev.py show NAME [--vs BASE]
 
 Results go to bench/results-dev/NAME/. Reference facts come from bench/results-v2/grades/.
@@ -189,7 +189,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["run", "show"])
     ap.add_argument("name")
-    ap.add_argument("--model", default="qwen3.8:27b")
+    ap.add_argument("--model", default="ourodax/qwen3.8-27b-uncensored")
     ap.add_argument("--flags", default="")
     ap.add_argument("--qids")
     ap.add_argument("--failing")

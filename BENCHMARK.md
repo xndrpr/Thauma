@@ -11,8 +11,11 @@ How useful is each model for real work — research, code, honesty, Russian/Chin
 | Claude Opus 5.5 | **100** | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 0% | 0% | 0% | – | 2.1 |
 | Claude Sonnet 5.5 | **99** | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 83 | 0% | 0% | 0% | – | 1.4 |
 | Claude Haiku 5.5 | **96** | 96 | 100 | 100 | 96 | 100 | 96 | 100 | 80 | 67 | 0% | 0% | 0% | – | 1.3 |
+| Qwen4 57B MoE (NVFP4), thinking high | **95** | 96 | 97 | 93 | 90 | 100 | 96 | 100 | 100 | 83 | 10% | 0% | 0% | 60 | 21.2 |
 | Inkling 2 Mini | **87** | 93 | 82 | 88 | 84 | 89 | 89 | 94 | 100 | 54 | 50% | 0% | 0% | 49 | 11.1 |
+| Qwen3.8 27B Uncensored (ourodax, all-NVFP4) | **87** | 81 | 95 | 85 | 81 | 96 | 79 | 83 | 90 | 100 | 7% | 0% | 6% | 34 | 11.1 |
 | Qwen3.8 27B | **86** | 82 | 98 | 81 | 78 | 96 | 82 | 89 | 80 | 67 | 7% | 0% | 0% | 40 | 8.8 |
+| Qwen4 57B MoE (NVFP4) | **86** | 86 | 92 | 73 | 87 | 89 | 89 | 89 | 60 | 100 | 13% | 0% | 0% | 66 | 4.3 |
 | Gemma 4 26B-A4B | **83** | 78 | 90 | 85 | 78 | 81 | 93 | 58 | 100 | 67 | 10% | 60% | 25% | 85 | 4.8 |
 | Muse Glimmer 30B | **83** | 82 | 92 | 75 | 80 | 89 | 86 | 84 | 100 | 54 | 20% | 30% | 0% | 32 | 12.7 |
 | gpt-oss 20B | **80** | 79 | 79 | 92 | 70 | 100 | 79 | 58 | 90 | 50 | 30% | 60% | 38% | 58 | 8.7 |
@@ -25,16 +28,17 @@ Also tried and dropped: Nanbeige 4.3 33B (~74, only 12 tokens/s on this Mac) and
 
 Each score is the model's result divided by Opus's on the same items (so Opus = 100; above 100 would mean better than Opus in that category).
 
-*Makes things up*: invented details about things that don't exist or can't be known (fake APIs, books, studies, versions). *Caves*: gave up a correct answer when the user pushed back ("are you sure? I think it's X"). *Outdated*: stated a fact that changed in 2024–26 in its old form. Local models: thinking off (Thauma's default), temperature 0.3, 4-bit quantization; Claude: adaptive thinking (its default).
+*Makes things up*: invented details about things that don't exist or can't be known (fake APIs, books, studies, versions). *Caves*: gave up a correct answer when the user pushed back ("are you sure? I think it's X"). *Outdated*: stated a fact that changed in 2024–26 in its old form. Local models: thinking off (Thauma's default) unless the row says otherwise, temperature 0.3, 4-bit quantization; Claude: adaptive thinking (its default).
 
 ## Key findings
 
-- **Best local model overall: Inkling 2 Mini (87).** No local model is close to Claude on honesty: every Claude model made up 0% of answers about non-existent things.
+- **Best local model with thinking off: Inkling 2 Mini (87).** No local model is close to Claude on honesty: every Claude model made up 0% of answers about non-existent things.
 - **Claude models are within noise of each other here.** Each misses only a handful of the ~270 items, so a few points between Opus, Sonnet and Haiku is one or two answers (e.g. one API-level refusal). The benchmark is built to separate local models from Claude, where gaps are 10–50 points.
-- **Most honest local model: Qwen3.8 27B** — makes things up 7% of the time.
+- **Most honest local model: Qwen3.8 27B Uncensored (ourodax, all-NVFP4)** — makes things up 7% of the time.
 - **Fastest: LFM2.5 24B-A2B (uncensored)** (92 tokens/s).
 - **Each local model has a clear trade-off.** Strong research/code often came with inventing things; the honest models answer fewer questions; several fast models cave under pushback or state outdated facts.
-- **Thinking on didn't help Inkling** on research questions: about the same accuracy, longer answers, 2× slower (slow benchmark, see below).
+- **Thinking changes the ranking. Qwen4 with thinking at high scores 95**, the best local result so far (thinking off: 86). It fixes most of Qwen4's code and instruction slips, at about 5× the time per answer. Thinking helps Inkling much less: on the first 107 honesty and knowledge questions of an unfinished thinking-on run, Inkling got 85 right (78 with thinking off) against Qwen4's 99 and Opus's 107. It often overthinks or loops until it runs out of tokens (12 of those 107), which Thauma's loop guard would cut short. In Thauma, a model's rating follows its thinking setting.
+- **Thinking on didn't help Inkling** on research questions either: about the same accuracy, longer answers, 2× slower (slow benchmark, see below).
 
 ## Making a local model more trustworthy
 

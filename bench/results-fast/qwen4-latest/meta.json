@@ -1,0 +1,16 @@
+{
+  "model": "qwen4:latest",
+  "name": "qwen4-latest",
+  "think": false,
+  "provider": "ollama",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 0.0,
+  "run_seconds": 255.1,
+  "calls": 295,
+  "output_tokens": 13768,
+  "tokens_per_second": 65.5,
+  "median_call_seconds": 0.54,
+  "errors": 0,
+  "finished": "2026-12-04 22:10"
+}
