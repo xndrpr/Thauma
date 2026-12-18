@@ -36,6 +36,9 @@ OpenAI-compatible service.
   on for hard questions, using each provider's own control.
 - **Web search.** <kbd>⌘S</kbd> lets the model search and read pages when it needs current
   information, and cite its sources.
+- **Screen context.** <kbd>⌘⇧Space</kbd> opens Thauma and attaches a screenshot of the current display.
+  Use the camera button to refresh it, or enable **Capture Screen on Open** in the menu bar
+  for vision-capable models. macOS asks for screen recording permission on first use.
 - **Proper markdown.** Headings, lists, tables, quotes, and syntax-highlighted code blocks with
   a copy button. New text fades in as it streams.
 - **Native.** SwiftUI and AppKit with no third-party dependencies. API keys are stored only in
@@ -75,6 +78,7 @@ Anthropic's built-in web search instead.
 | Shortcut | Action |
 |---|---|
 | <kbd>⌥ Space</kbd> | Show or hide Thauma (configurable in Settings) |
+| <kbd>⌘⇧Space</kbd> | Open Thauma with a screenshot of the current display |
 | <kbd>Return</kbd> | Send |
 | <kbd>Esc</kbd> | Stop the answer; press again to hide |
 | <kbd>⌘ .</kbd> | Stop the answer |
@@ -91,6 +95,8 @@ Reopening within 10 minutes brings back your conversation; after that it starts 
 - Your prompts go only to the model provider you select. With Ollama, nothing leaves your Mac.
 - Web search sends only the model's search queries to the search engine you configure, and only
   when Search is on.
+- Screen snapshots are attached to the draft and sent to the selected model when you submit it.
+  Sent screenshots are stored with the conversation, like other attachments.
 - API keys are stored in the macOS Keychain, never in files or preferences.
 - No analytics, telemetry or accounts.
 

@@ -67,6 +67,7 @@ public final class LauncherModel {
     }
 
     func openChat(_ id: UUID) {
+        cancelScreenCapture()
         session.open(id)
         historyQuery = ""
         followsTail = false
@@ -88,6 +89,7 @@ public final class LauncherModel {
 
     /// ⌘↑ (older) / ⌘↓ (newer) without opening the list.
     public func browseChats(_ step: Int) {
+        cancelScreenCapture()
         query = ""
         withAnimation(LauncherMotion.morph) { session.browse(step) }
     }
@@ -99,6 +101,47 @@ public final class LauncherModel {
         public let data: Data
     }
     public private(set) var attachments: [Attachment] = []
+    public private(set) var isCapturingScreen = false
+    public private(set) var screenCaptureError: String?
+    @ObservationIgnored public var onCaptureScreen: (() -> Void)?
+    @ObservationIgnored private var screenCaptureTask: Task<Void, Never>?
+    @ObservationIgnored private var screenAttachmentID: UUID?
+    @ObservationIgnored private var submitAfterCapture = false
+
+    public func captureScreen(using capture: @escaping @MainActor () async throws -> Data) {
+        cancelScreenCapture()
+        isCapturingScreen = true
+        screenCaptureTask = Task {
+            do {
+                let data = try await capture()
+                try Task.checkCancellation()
+                guard let prepared = ImagePreparation.prepare(data) else {
+                    throw CocoaError(.fileReadCorruptFile)
+                }
+                let attachment = Attachment(data: prepared)
+                screenAttachmentID = attachment.id
+                withAnimation(.smooth(duration: 0.25)) { attachments.append(attachment) }
+            } catch {
+                guard !Task.isCancelled else { return }
+                screenCaptureError = error.localizedDescription
+            }
+            isCapturingScreen = false
+            screenCaptureTask = nil
+            let shouldSubmit = submitAfterCapture && screenCaptureError == nil
+            submitAfterCapture = false
+            if shouldSubmit { submit() }
+        }
+    }
+
+    public func cancelScreenCapture() {
+        screenCaptureTask?.cancel()
+        screenCaptureTask = nil
+        isCapturingScreen = false
+        screenCaptureError = nil
+        submitAfterCapture = false
+        if let id = screenAttachmentID { removeAttachment(id) }
+        screenAttachmentID = nil
+    }
 
     /// Adds an image (any format NSImage reads), downscaled for upload.
     public func attachImage(_ data: Data) {
@@ -209,17 +252,24 @@ public final class LauncherModel {
     }
 
     public func submit() {
+        if isCapturingScreen {
+            submitAfterCapture = true
+            return
+        }
+        screenCaptureError = nil
         var text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let images = attachments.map(\.data)
         guard !text.isEmpty || !images.isEmpty else { return }
         if text.isEmpty { text = "What's in this image?" }
         query = ""
         attachments = []
+        screenAttachmentID = nil
         followsTail = true
         withAnimation(LauncherMotion.morph) { session.send(text, images: images) }
     }
 
     public func newChat() {
+        cancelScreenCapture()
         query = ""
         attachments = []
         withAnimation(LauncherMotion.morph) { session.reset() }

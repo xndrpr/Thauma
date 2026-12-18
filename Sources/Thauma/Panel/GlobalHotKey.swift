@@ -50,6 +50,9 @@ struct HotKeyCombo: Codable, Equatable {
 final class GlobalHotKey {
     private(set) var combo: HotKeyCombo
     @ObservationIgnored var onPress: (() -> Void)?
+    @ObservationIgnored var onScreenPress: (() -> Void)?
+    @ObservationIgnored private var screenHotKeyRef: EventHotKeyRef?
+    private(set) var screenShortcutAvailable = false
     @ObservationIgnored private var hotKeyRef: EventHotKeyRef?
     @ObservationIgnored private var handlerRef: EventHandlerRef?
     private static let defaultsKey = "hotKey"
@@ -63,6 +66,9 @@ final class GlobalHotKey {
         }
         installHandler()
         register()
+        let id = EventHotKeyID(signature: OSType(0x5448_554D), id: 2)
+        screenShortcutAvailable = RegisterEventHotKey(UInt32(kVK_Space), UInt32(cmdKey | shiftKey), id,
+                                                      GetApplicationEventTarget(), 0, &screenHotKeyRef) == noErr
     }
 
     /// Returns false if the system refused the combo (e.g. already taken by another app).
@@ -97,10 +103,17 @@ final class GlobalHotKey {
 
     private func installHandler() {
         var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, _, userData in
-            guard let userData else { return OSStatus(eventNotHandledErr) }
+        InstallEventHandler(GetApplicationEventTarget(), { _, event, userData in
+            guard let event, let userData else { return OSStatus(eventNotHandledErr) }
+            var id = EventHotKeyID()
+            guard GetEventParameter(event, OSType(kEventParamDirectObject), OSType(typeEventHotKeyID),
+                                    nil, MemoryLayout<EventHotKeyID>.size, nil, &id) == noErr,
+                  id.signature == OSType(0x5448_554D) else { return OSStatus(eventNotHandledErr) }
             let hotKey = Unmanaged<GlobalHotKey>.fromOpaque(userData).takeUnretainedValue()
-            MainActor.assumeIsolated { hotKey.onPress?() }
+            MainActor.assumeIsolated {
+                if id.id == 2 { hotKey.onScreenPress?() }
+                else { hotKey.onPress?() }
+            }
             return noErr
         }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handlerRef)
     }

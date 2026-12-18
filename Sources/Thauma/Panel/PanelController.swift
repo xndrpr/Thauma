@@ -38,6 +38,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         panel.delegate = self
         panel.keyHandler = { [weak self] event in self?.handleKey(event) ?? false }
         model.onResetPosition = { [weak self] in self?.resetPosition() }
+        model.onCaptureScreen = { [weak self] in self?.captureScreen() }
         perf.attach(to: session, view: hostingView)
         prewarm()
         Task { await session.refreshModels() }
@@ -49,7 +50,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         isShown ? hide() : show()
     }
 
-    func show() {
+    func show(captureOnOpen: Bool = true) {
+        let wasShown = isShown
         let t0 = CACurrentMediaTime()
         hideGeneration += 1  // cancels a pending orderOut from an in-flight hide
         if !panel.isVisible {
@@ -71,6 +73,10 @@ final class PanelController: NSObject, NSWindowDelegate {
         // The pills follow a beat later, morphing out of the bar.
         withAnimation(reduceMotion ? LauncherMotion.show : LauncherMotion.morph.delay(0.07)) { model.showsPills = true }
         perf.measureFirstFrame(in: hostingView, since: t0)
+        if !wasShown && captureOnOpen && UserDefaults.standard.bool(forKey: ScreenCapture.autoCaptureKey)
+            && session.model?.supportsVision != false {
+            captureScreen()
+        }
         if session.availableModels.isEmpty {
             Task { await session.refreshModels(); session.warmUp() }
         } else {
@@ -81,6 +87,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     func hide() {
         guard isShown else { return }
         isShown = false
+        model.cancelScreenCapture()
         removeMonitors()
         hideGeneration += 1
         let generation = hideGeneration
@@ -94,13 +101,27 @@ final class PanelController: NSObject, NSWindowDelegate {
         }
     }
 
+    func openWithScreen() {
+        if !isShown { show(captureOnOpen: false) }
+        if model.isSwitching { model.toggleSwitcher() }
+        if model.isBrowsingHistory { model.toggleHistory() }
+        captureScreen()
+    }
+
+    private func captureScreen() {
+        guard !model.isSwitching, !model.isBrowsingHistory else { return }
+        let screen = panel.screen ?? NSScreen.main
+        guard let id = screen?.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else { return }
+        model.captureScreen { try await ScreenCapture.capture(displayID: id.uint32Value) }
+    }
+
     func togglePin() { model.togglePin() }
 
     private var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
     /// For perf runs: show and submit a prompt.
     func ask(_ prompt: String) {
-        show()
+        show(captureOnOpen: false)
         model.newChat()
         model.query = prompt
         model.submit()

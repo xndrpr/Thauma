@@ -135,6 +135,22 @@ public struct LauncherView: View {
                     else { model.submit() }
                 }
 
+            if model.onCaptureScreen != nil && !model.isSwitching && !model.isBrowsingHistory {
+                Button { model.onCaptureScreen?() } label: {
+                    if model.isCapturingScreen {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Image(systemName: model.screenCaptureError == nil ? "camera.viewfinder" : "exclamationmark.triangle")
+                            .font(.system(size: 19))
+                            .foregroundStyle(model.screenCaptureError == nil ? Color.secondary : Color.orange)
+                    }
+                }
+                .buttonStyle(.plain)
+                .disabled(model.isCapturingScreen)
+                .help(model.screenCaptureError ?? "Attach screen (⌘⇧Space)")
+                .accessibilityLabel(model.screenCaptureError ?? "Attach screen")
+            }
+
             if model.session.isStreaming {
                 Button {
                     model.session.stop()
@@ -157,6 +173,8 @@ public struct LauncherView: View {
     private var placeholder: String {
         if model.isSwitching { return "Switch model" }
         if model.isBrowsingHistory { return "Search chats" }
+        if model.isCapturingScreen { return "Capturing screen…" }
+        if model.screenCaptureError != nil { return "Screen capture failed · hover for details" }
         if !model.attachments.isEmpty { return "Ask about the image" }
         return model.session.turns.isEmpty ? "Ask anything" : "Ask a follow-up"
     }

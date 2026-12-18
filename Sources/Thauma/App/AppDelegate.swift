@@ -11,6 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var settingsWindow: NSWindow?
     private var openItem: NSMenuItem!
+    private var screenItem: NSMenuItem!
+    private var autoScreenItem: NSMenuItem!
     private let providerSettings = ProviderSettings()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -23,6 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panelController.session.searchEngine = providerSettings.webSearchEngine()
         hotKey = GlobalHotKey()
         hotKey.onPress = { [weak self] in self?.panelController.toggle() }
+        hotKey.onScreenPress = { [weak self] in self?.panelController.openWithScreen() }
         PerfProbe.shared.installRemoteControl(
             toggle: { [weak self] in self?.panelController.toggle() },
             ask: { [weak self] prompt in self?.panelController.ask(prompt) },
@@ -95,12 +98,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.delegate = self
         openItem = menu.addItem(withTitle: "Open Thauma", action: #selector(openLauncher), keyEquivalent: "")
         openItem.target = self
+        screenItem = menu.addItem(withTitle: "Open with Screen", action: #selector(openWithScreen), keyEquivalent: "")
+        screenItem.target = self
+        autoScreenItem = menu.addItem(withTitle: "Capture Screen on Open", action: #selector(toggleAutoScreen), keyEquivalent: "")
+        autoScreenItem.target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Reset Panel Position", action: #selector(resetPosition), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit Thauma", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
+    }
+
+    @objc private func openWithScreen() { panelController.openWithScreen() }
+    @objc private func toggleAutoScreen() {
+        let defaults = UserDefaults.standard
+        defaults.set(!defaults.bool(forKey: ScreenCapture.autoCaptureKey), forKey: ScreenCapture.autoCaptureKey)
     }
 
     @objc private func openLauncher() { panelController.show() }
@@ -142,5 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         openItem.title = "Open Thauma (\(hotKey.combo.displayString))"
+        screenItem.title = hotKey.screenShortcutAvailable ? "Open with Screen (⌘⇧Space)" : "Open with Screen"
+        autoScreenItem.state = UserDefaults.standard.bool(forKey: ScreenCapture.autoCaptureKey) ? .on : .off
     }
 }
