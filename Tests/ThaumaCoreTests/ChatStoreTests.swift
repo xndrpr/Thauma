@@ -55,3 +55,35 @@ import Testing
         #expect(ChatStore.title(for: "   ") == "Image")
     }
 }
+
+@Suite struct AnswerStatsTests {
+    @Test func sumsTokensAndWeighsSpeedByGenerationTime() {
+        var s = AnswerStats(model: "qwen4")
+        s.add(Usage(outputTokens: 100, tokensPerSecond: 50))    // 2 s
+        s.add(Usage(outputTokens: 300, tokensPerSecond: 75))    // 4 s
+        #expect(s.outputTokens == 400)
+        #expect(abs((s.tokensPerSecond ?? 0) - 400.0 / 6.0) < 0.001)
+    }
+
+    @Test func noSpeedWhenProviderReportsNone() {
+        var s = AnswerStats(model: "Claude Haiku")
+        s.add(Usage(outputTokens: 120))
+        s.seconds = 3.24
+        #expect(s.tokensPerSecond == nil)
+        #expect(s.line == "Claude Haiku · 120 tokens · 3.2 s")
+    }
+
+    @Test func lineShowsFirstTextOnlyWhenItMatters() {
+        let s = AnswerStats(model: "qwen4", outputTokens: 412, tokensPerSecond: 73.2, seconds: 9.8, firstTokenSeconds: 4.1)
+        #expect(s.line == "qwen4 · 73 tok/s · 412 tokens · 9.8 s · first text 4.1 s")
+    }
+
+    @Test func oldChatsWithoutStatsStillDecode() throws {
+        let json = #"{"prompt":"p","answer":"a","thinking":"","searches":[],"sources":[],"images":[]}"#
+        let t = try JSONDecoder().decode(StoredTurn.self, from: Data(json.utf8))
+        #expect(t.stats == nil)
+        let s = AnswerStats(model: "m", outputTokens: 5)
+        let back = try JSONDecoder().decode(StoredTurn.self, from: JSONEncoder().encode(StoredTurn(prompt: "p", answer: "a", stats: s)))
+        #expect(back.stats == s)
+    }
+}

@@ -201,6 +201,59 @@ class Claude:
                 "in_tokens": u.get("input_tokens", 0), "stop": d.get("stop_reason")}
 
 
+class Tinker:
+    """Open-weight models hosted on Tinker (Thinking Machines), e.g. tinker:deepseek-ai/DeepSeek-V4.1-Flash.
+    Run with bench/.venv-tinker/bin/python. `think` picks the renderer variant (on = the model's default
+    reasoning, False = thinking disabled, or a renderer suffix such as max_reasoning). Key: TINKER_API_KEY in .env."""
+    RENDERERS = {"deepseek-ai/DeepSeek-V4.1-Flash": "deepseekv4_1"}
+
+    def __init__(self, model, think):
+        self.model, self.think = model, think
+        for line in (ROOT / ".env").read_text().splitlines():
+            if line.startswith("TINKER_API_KEY=") and not os.environ.get("TINKER_API_KEY"):
+                os.environ["TINKER_API_KEY"] = line.split("=", 1)[1].strip().strip('"').strip("'")
+        import tinker
+        from tinker_cookbook.renderers import get_renderer
+        from tinker_cookbook.tokenizer_utils import get_tokenizer
+        self.tinker = tinker
+        base = self.RENDERERS[model.split(":")[0]]
+        variant = base + ("" if think is True else "_disable_thinking" if not think else f"_{think}")
+        self.renderer = get_renderer(variant, get_tokenizer(model.split(":")[0]))
+        self.sampler = tinker.ServiceClient().create_sampling_client(base_model=model)
+        self.sampler = self.sampler.result() if hasattr(self.sampler, "result") else self.sampler
+
+    def up(self):
+        return True
+
+    def prepare(self):
+        return 0.0
+
+    def call(self, messages, kind, temperature=0.3, seed=7):
+        msgs = list(messages)
+        if kind in ("fact", "mc", "logic", "codeout", "research"):   # no grammar on Tinker: ask in words, like Claude
+            msgs = [dict(m, content=m["content"] + "\n" + json_hint(kind)) if m["role"] == "system" else m for m in msgs]
+        if kind == "tool":
+            system = msgs[0]["content"]
+            msgs = self.renderer.create_conversation_prefix_with_tools([TOOL_SPEC], system) + msgs[1:]
+        prompt = self.renderer.build_generation_prompt(msgs)
+        cap = 16000 if self.think else MAX_TOKENS[kind] * 2
+        params = self.tinker.types.SamplingParams(max_tokens=cap, temperature=temperature, seed=seed,
+                                                  stop=self.renderer.get_stop_sequences())
+        t0 = time.time()
+        res = self.sampler.sample(prompt=prompt, num_samples=1, sampling_params=params).result()
+        toks = res.sequences[0].tokens
+        msg, term = self.renderer.parse_response(toks)
+        c = msg.get("content")
+        parts = c if isinstance(c, list) else [{"type": "text", "text": c or ""}]
+        text = "".join(p.get("text", "") for p in parts if p.get("type") == "text").strip()
+        thinking = "".join(p.get("thinking", "") for p in parts if p.get("type") == "thinking")
+        calls = [(tc.get("function") or {}).get("name") if isinstance(tc, dict) else tc.function.name
+                 for tc in (msg.get("tool_calls") or [])]
+        stop = "length" if len(toks) >= cap else "stop"
+        return {"text": text, "thinking": thinking, "tool_calls": calls, "seconds": time.time() - t0,
+                "out_tokens": len(toks), "in_tokens": prompt.length, "stop": stop}
+
+
 # ---------------------------------------------------------------------------------------------------------
 NOTES = {}   # item id -> verified-facts note from verify.py (--notes), given before the question as Thauma would
 
@@ -236,7 +289,7 @@ def run(model, think, name, parallel, only=None):
     items = json.loads((HERE / "items.json").read_text())["items"]
     if only:
         items = [i for i in items if i["cat"] in only.split(",")]
-    client = Claude(model, think) if model.startswith("claude") else Ollama(model, think)
+    client = Claude(model, think) if model.startswith("claude") else Tinker(model[7:], think) if model.startswith("tinker:") else Ollama(model, think)
     out = RESULTS / name
     out.mkdir(parents=True, exist_ok=True)
     store = Store(out / "responses.jsonl")
@@ -314,7 +367,7 @@ def run(model, think, name, parallel, only=None):
     recs = list(store.done.values())
     gen = sum(r.get("out_tokens", 0) for r in recs)
     gen_s = sum(r.get("gen_seconds", 0) for r in recs)
-    meta = {"model": model, "name": name, "think": think, "provider": "anthropic" if model.startswith("claude") else "ollama",
+    meta = {"model": model, "name": name, "think": think, "provider": "anthropic" if model.startswith("claude") else "tinker" if model.startswith("tinker:") else "ollama",
             "temperature": None if model.startswith("claude") else 0.3, "seed": None if model.startswith("claude") else 7,
             "load_seconds": round(load_s, 1), "run_seconds": round(sum(r.get("seconds", 0) for r in recs) / parallel, 1), "calls": len(recs),
             "output_tokens": gen, "tokens_per_second": round(gen / gen_s, 1) if gen_s else None,
@@ -336,7 +389,7 @@ if __name__ == "__main__":
     ap.add_argument("--notes", help="verified-facts notes (bench/results-fast/_verify_notes.json)")
     ap.add_argument("--copy-from", help="start from another run's answers (only changed prompts are re-asked)")
     a = ap.parse_args()
-    claude = a.model.startswith("claude")
+    claude = a.model.startswith("claude") or a.model.startswith("tinker:")
     think = (not a.no_think) if claude else a.think
     if a.effort and not claude:
         think = False if a.effort == "off" else a.effort

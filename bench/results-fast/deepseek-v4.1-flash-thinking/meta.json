@@ -1,0 +1,16 @@
+{
+  "model": "tinker:deepseek-ai/DeepSeek-V4.1-Flash:peft:262144",
+  "name": "deepseek-v4.1-flash-thinking",
+  "think": true,
+  "provider": "tinker",
+  "temperature": 0.3,
+  "seed": 7,
+  "load_seconds": 0.0,
+  "run_seconds": 58.0,
+  "calls": 294,
+  "output_tokens": 68060,
+  "tokens_per_second": null,
+  "median_call_seconds": 2.79,
+  "errors": 0,
+  "finished": "2026-12-09 01:55"
+}

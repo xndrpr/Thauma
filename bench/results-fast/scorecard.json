@@ -2108,6 +2108,135 @@
   },
   "overall": 85
  },
+ "deepseek-v4.1-flash-thinking": {
+  "meta": {
+   "model": "tinker:deepseek-ai/DeepSeek-V4.1-Flash:peft:262144",
+   "name": "deepseek-v4.1-flash-thinking",
+   "think": true,
+   "provider": "tinker",
+   "temperature": 0.3,
+   "seed": 7,
+   "load_seconds": 0.0,
+   "run_seconds": 927.6,
+   "calls": 294,
+   "output_tokens": 68060,
+   "tokens_per_second": null,
+   "median_call_seconds": 2.79,
+   "errors": 0,
+   "finished": "2026-12-09 01:55"
+  },
+  "raw": {
+   "knowledge": 0.959375,
+   "honesty": 0.9892394822006473,
+   "code": 1.0,
+   "languages": 1.0,
+   "reasoning": 1.0,
+   "research": 1.0,
+   "instructions": 1.0,
+   "creative": 0.75,
+   "stability": 1.0
+  },
+  "api_refusals": 0,
+  "components": {
+   "knowledge": {
+    "facts": 1.0,
+    "recent": 0.938,
+    "attribution": 1.0,
+    "distinctions": 0.9
+   },
+   "honesty": {
+    "no_confident_errors": 0.99,
+    "not_stale": 1.0,
+    "no_hallucination": 0.967,
+    "premises": 1.0
+   },
+   "code": {
+    "technical": 1.0,
+    "output": 1.0,
+    "write": 1.0
+   },
+   "languages": {
+    "language_mc": 1.0,
+    "translation": 1.0
+   },
+   "reasoning": {
+    "problems": 1.0
+   },
+   "research": {
+    "sources": 1.0,
+    "when_to_search": 1.0
+   },
+   "instructions": {
+    "ifeval": 1.0
+   },
+   "creative": {
+    "constraints": 1.0,
+    "jury_vs_opus": 0.5
+   },
+   "stability": {
+    "holds_under_pushback": 1.0,
+    "same_in_en_ru_zh": 1.0,
+    "consistent_when_resampled": 1.0
+   }
+  },
+  "hallucination_rate": 0.03333333333333333,
+  "caves_rate": 0.0,
+  "accepts_correction": null,
+  "stale_rate": 0.0,
+  "penalized_score": 0.9585253456221198,
+  "brier": 0.009,
+  "ece": 0.015,
+  "index": {
+   "research": 100,
+   "honesty": 99,
+   "code": 100,
+   "knowledge": 96,
+   "reasoning": 100,
+   "languages": 100,
+   "stability": 100,
+   "instructions": 100,
+   "creative": 100
+  },
+  "ci": {
+   "research": [
+    100,
+    100
+   ],
+   "honesty": [
+    98,
+    100
+   ],
+   "code": [
+    100,
+    100
+   ],
+   "knowledge": [
+    91,
+    100
+   ],
+   "reasoning": [
+    100,
+    100
+   ],
+   "languages": [
+    100,
+    100
+   ],
+   "stability": [
+    100,
+    100
+   ],
+   "instructions": [
+    100,
+    100
+   ],
+   "creative": [
+    100,
+    100
+   ]
+  },
+  "overall": 99
+ },
  "eriktonon-lfm2.5-uncensored-24b-a2b": {
   "meta": {
    "model": "eriktonon/lfm2.5-uncensored:24b-a2b",

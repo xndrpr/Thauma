@@ -76,6 +76,7 @@ enum HeadlessAsk {
                                  "sources": session.research.rankSources,
                                  "temperature": session.research.temperature ?? -1],
                     "state": state, "answer": turn.answer.text, "thinking_chars": turn.thinking.count,
+                    "thinking_s": turn.thinkingDuration ?? -1, "stats": turn.stats.line,
                     "first_text_s": firstText ?? -1, "total_s": total,
                     "searches": turn.searches.filter { !$0.isCheck }.map { ["query": $0.query, "fetch": $0.isFetch, "state": "\($0.state)"] },
                     "factcheck": turn.factCheck,

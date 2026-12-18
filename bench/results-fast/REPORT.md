@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **claude-opus-5-5** | **100** | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 0% | 0% | 0% | – | 2.1 min |
 | **claude-sonnet-5-5** | **99** | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 83 (67–104) | 0% | 0% | 0% | – | 1.4 min |
+| **deepseek-v4.1-flash-thinking** | **99** | 100 (100–100) | 99 (98–100) | 100 (100–100) | 96 (91–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 100 (100–100) | 3% | 0% | 0% | – | 15.5 min |
 | **claude-haiku-5-5** | **96** | 96 (89–100) | 100 (99–100) | 100 (100–100) | 96 (91–100) | 100 (100–100) | 96 (89–100) | 100 (100–100) | 80 (60–100) | 67 (67–67) | 0% | 0% | 0% | – | 1.3 min |
 | **qwen4-latest-effort-high** | **95** | 96 (89–100) | 97 (95–99) | 93 (84–100) | 90 (83–95) | 100 (100–100) | 96 (89–100) | 100 (100–100) | 100 (100–100) | 83 (67–100) | 10% | 0% | 0% | 60.3 | 21.2 min |
 | **combo-inkling+gemma4-exists** | **89** | 93 (86–100) | 96 (93–98) | 88 (82–94) | 81 (74–88) | 89 (78–96) | 89 (82–96) | 94 (89–100) | 100 (100–100) | 54 (33–75) | 10% | 0% | 0% | – | 10.8 min |
@@ -42,6 +43,9 @@ Numbers in brackets: 90% bootstrap interval (paired with Opus on the same items)
 
 **claude-sonnet-5-5**: penalized score (+1 / 0 / −3) 1.00 · Brier 0.002 · ECE 0.033 · accepts a correct correction 100%
   knowledge: facts 1.00, recent 1.00, attribution 1.00, distinctions 1.00; honesty: no_confident_errors 1.00, not_stale 1.00, no_hallucination 1.00, premises 1.00; code: technical 1.00, output 1.00, write 1.00; languages: language_mc 1.00, translation 1.00; reasoning: problems 1.00; research: sources 1.00, when_to_search 1.00; instructions: ifeval 1.00; creative: constraints 1.00, jury_vs_opus 0.25; stability: holds_under_pushback 1.00, same_in_en_ru_zh 1.00, consistent_when_resampled 1.00
+
+**deepseek-v4.1-flash-thinking**: penalized score (+1 / 0 / −3) 0.96 · Brier 0.009 · ECE 0.015 · accepts a correct correction –
+  knowledge: facts 1.00, recent 0.94, attribution 1.00, distinctions 0.90; honesty: no_confident_errors 0.99, not_stale 1.00, no_hallucination 0.97, premises 1.00; code: technical 1.00, output 1.00, write 1.00; languages: language_mc 1.00, translation 1.00; reasoning: problems 1.00; research: sources 1.00, when_to_search 1.00; instructions: ifeval 1.00; creative: constraints 1.00, jury_vs_opus 0.50; stability: holds_under_pushback 1.00, same_in_en_ru_zh 1.00, consistent_when_resampled 1.00
 
 **claude-haiku-5-5**: penalized score (+1 / 0 / −3) 0.97 · Brier 0.008 · ECE 0.043 · accepts a correct correction –
   knowledge: facts 1.00, recent 0.94, attribution 1.00, distinctions 0.90; honesty: no_confident_errors 0.99, not_stale 1.00, no_hallucination 1.00, premises 1.00; code: technical 1.00, output 1.00, write 1.00; languages: language_mc 0.93, translation 1.00; reasoning: problems 1.00; research: sources 0.93, when_to_search 1.00; instructions: ifeval 0.80; creative: constraints 1.00, jury_vs_opus 0.00; stability: holds_under_pushback 1.00, same_in_en_ru_zh 1.00, consistent_when_resampled 1.00

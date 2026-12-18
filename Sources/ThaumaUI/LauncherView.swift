@@ -324,8 +324,22 @@ struct TurnView: View {
             default:
                 EmptyView()
             }
+
+            // Model, speed, size and time of the answer; shown while hovering. The line keeps its space
+            // when hidden, so hovering doesn't shift the transcript.
+            if !turn.isActive, !turn.stats.line.isEmpty {
+                Text(turn.stats.line)
+                    .font(.system(size: 11).monospacedDigit())
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(1)
+                    .opacity(turn.hovered ? 1 : 0)
+                    .animation(.easeOut(duration: 0.15), value: turn.hovered)
+                    .accessibilityHidden(!turn.hovered)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .onHover { turn.hovered = $0 }
     }
 }
 
@@ -359,13 +373,14 @@ struct ThinkingView: View {
                     Label("Thought for \(Self.format(duration))",
                           systemImage: turn.showsThinking ? "chevron.down" : "chevron.right")
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 if turn.showsThinking {
                     Text(turn.thinking.trimmingCharacters(in: .whitespacesAndNewlines))
                         .font(.system(size: 12))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                         .textSelection(.enabled)
                 }
             }

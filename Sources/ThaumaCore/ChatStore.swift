@@ -40,11 +40,57 @@ public struct StoredTurn: Codable, Sendable, Equatable {
     public var images: [String]
     /// Set when the turn ended without an answer ("stopped", or an error message).
     public var failure: String?
+    /// Model, speed and size of the answer (shown on hover). Absent in chats saved before it existed.
+    public var stats: AnswerStats?
 
     public init(prompt: String, answer: String, thinking: String = "", thinkingDuration: Double? = nil,
-                searches: [Search] = [], sources: [SearchResult] = [], images: [String] = [], failure: String? = nil) {
+                searches: [Search] = [], sources: [SearchResult] = [], images: [String] = [], failure: String? = nil,
+                stats: AnswerStats? = nil) {
         self.prompt = prompt; self.answer = answer; self.thinking = thinking; self.thinkingDuration = thinkingDuration
         self.searches = searches; self.sources = sources; self.images = images; self.failure = failure
+        self.stats = stats
+    }
+}
+
+/// How an answer was produced: which model, how many tokens, how fast, how long. Usage is summed over
+/// every model response of the turn (search rounds included).
+public struct AnswerStats: Codable, Sendable, Equatable {
+    public var model: String?
+    public var outputTokens: Int?
+    /// Generation speed; nil when the provider doesn't report generation time (Claude).
+    public var tokensPerSecond: Double?
+    /// Wall time from sending to the end of the answer.
+    public var seconds: Double?
+    /// Time to the first answer text.
+    public var firstTokenSeconds: Double?
+
+    public init(model: String? = nil, outputTokens: Int? = nil, tokensPerSecond: Double? = nil,
+                seconds: Double? = nil, firstTokenSeconds: Double? = nil) {
+        self.model = model; self.outputTokens = outputTokens; self.tokensPerSecond = tokensPerSecond
+        self.seconds = seconds; self.firstTokenSeconds = firstTokenSeconds
+    }
+
+    /// Adds one model response's usage. Speed is total tokens over total generation time, so a short
+    /// tool-call round doesn't count the same as the long answer round.
+    public mutating func add(_ usage: Usage) {
+        guard let n = usage.outputTokens else { return }
+        let before = outputTokens ?? 0
+        outputTokens = before + n
+        if let tps = usage.tokensPerSecond, tps > 0 {
+            let genBefore = tokensPerSecond.map { $0 > 0 ? Double(before) / $0 : 0 } ?? 0
+            tokensPerSecond = Double(before + n) / (genBefore + Double(n) / tps)
+        }
+    }
+
+    /// "qwen4 · 73 tok/s · 412 tokens · 9.8 s"
+    public var line: String {
+        var parts: [String] = []
+        if let model { parts.append(model) }
+        if let t = tokensPerSecond { parts.append("\(Int(t.rounded())) tok/s") }
+        if let n = outputTokens { parts.append("\(n) tokens") }
+        if let s = seconds { parts.append(s < 10 ? String(format: "%.1f s", s) : "\(Int(s.rounded())) s") }
+        if let f = firstTokenSeconds, let s = seconds, s - f > 1 { parts.append(String(format: "first text %.1f s", f)) }
+        return parts.joined(separator: " · ")
     }
 }
 

@@ -19,6 +19,8 @@ public final class Turn: Identifiable {
     public internal(set) var state: State = .waiting
     public internal(set) var thinkingDuration: TimeInterval?
     public internal(set) var usage: Usage?
+    /// Model, tokens, speed and time of this answer, shown when hovering it.
+    public internal(set) var stats = AnswerStats()
     /// Web searches run for this answer, in order, and the sources they returned. Source N is
     /// cited as [N] in the answer.
     public internal(set) var searches: [SearchActivity] = []
@@ -28,7 +30,13 @@ public final class Turn: Identifiable {
     /// Images attached to the prompt (PNG/JPEG bytes).
     public let images: [Data]
     public var showsThinking = false
+    /// The pointer is over this turn (shows its stats line). View state, like `showsThinking`.
+    public var hovered = false
+    /// Start of the current stretch of thinking. Thinking time adds up only these stretches, not time spent
+    /// searching between rounds ("Thought for 7s" used to include the searches).
     @ObservationIgnored var thinkingStart: Date?
+    @ObservationIgnored var thinkingTotal: TimeInterval = 0
+    @ObservationIgnored let started = Date.now
     @ObservationIgnored let fade = FadeTracker()
     /// File names of `images` once saved with the chat.
     @ObservationIgnored var imageNames: [String] = []
@@ -46,6 +54,7 @@ public final class Turn: Identifiable {
         answer = StreamingText(t.answer)
         thinking = t.thinking
         thinkingDuration = t.thinkingDuration
+        stats = t.stats ?? AnswerStats()
         sources = t.sources
         searches = t.searches.map { s in
             let a = SearchActivity(query: s.query, isFetch: s.isFetch)
@@ -72,7 +81,21 @@ public final class Turn: Identifiable {
                 case .searching: StoredTurn.Search(query: s.query, isFetch: s.isFetch, resultCount: 0, failure: nil)
                 }
             },
-            sources: sources, images: imageNames, failure: failure)
+            sources: sources, images: imageNames, failure: failure,
+            stats: stats == AnswerStats() ? nil : stats)
+    }
+
+    func beginThinking() {
+        if state == .waiting { state = .thinking }
+        if thinkingStart == nil { thinkingStart = .now }
+    }
+
+    /// Ends the current stretch of thinking (answer text started, a round ended, or stopped).
+    func pauseThinking() {
+        guard let start = thinkingStart else { return }
+        thinkingTotal += Date.now.timeIntervalSince(start)
+        thinkingStart = nil
+        thinkingDuration = thinkingTotal
     }
 
     public var isActive: Bool {
@@ -252,6 +275,7 @@ public final class ChatSession {
             return
         }
 
+        turn.stats.model = model.displayName
         let searching = searchEnabled && canSearch
         // Ollama models with a tuned profile (qwen4) get its style prompt and sampling.
         let profile = model.providerID == "ollama" ? ModelProfile.forModel(model.name) : nil
@@ -331,10 +355,7 @@ public final class ChatSession {
                         guard let self, gen == self.generation else { return }
                         switch event {
                         case let .thinking(t):
-                            if turn.state == .waiting {
-                                turn.state = .thinking
-                                turn.thinkingStart = .now
-                            }
+                            turn.beginThinking()
                             turn.thinking += t
                             roundThinking += t
                             if roundThinking.count - checkedThinking > 400 {
@@ -344,18 +365,19 @@ public final class ChatSession {
                         case let .text(chunk):
                             let (inlineThinking, raw) = thinkTags.feed(chunk)
                             if !inlineThinking.isEmpty {
-                                if turn.state == .waiting {
-                                    turn.state = .thinking
-                                    turn.thinkingStart = .now
-                                }
+                                turn.beginThinking()
                                 turn.thinking += inlineThinking
                                 roundThinking += inlineThinking
                             }
                             let t = textCalls != nil ? textCalls!.feed(raw) : raw
                             guard !t.isEmpty else { continue }
-                            if !sawToken { sawToken = true; self.onFirstToken?() }
+                            if !sawToken {
+                                sawToken = true
+                                turn.stats.firstTokenSeconds = Date.now.timeIntervalSince(turn.started)
+                                self.onFirstToken?()
+                            }
                             if turn.state != .answering {
-                                if let start = turn.thinkingStart { turn.thinkingDuration = Date.now.timeIntervalSince(start) }
+                                turn.pauseThinking()
                                 turn.state = .answering
                             }
                             // Text before a hidden tool call is often just blank lines.
@@ -381,9 +403,11 @@ public final class ChatSession {
                             turn.searches.last { $0.state == .searching }?.state = .done(count: results.count)
                         case let .done(usage):
                             turn.usage = usage
+                            if let usage { turn.stats.add(usage) }
                         }
                     }
                     guard let self, gen == self.generation else { return }
+                    turn.pauseThinking()   // searches between rounds don't count as thinking
                     let held = thinkTags.finish()
                     turn.thinking += held.thinking
                     if !held.text.isEmpty { turn.answer.append(held.text); roundText += held.text }
@@ -575,9 +599,7 @@ public final class ChatSession {
         generation += 1
         task.cancel()
         if let turn = turns.last, turn.isActive {
-            if turn.thinkingDuration == nil, let start = turn.thinkingStart {
-                turn.thinkingDuration = Date.now.timeIntervalSince(start)
-            }
+            turn.pauseThinking()
             turn.state = .stopped
             finishStreaming(turn)
         }
@@ -650,6 +672,8 @@ public final class ChatSession {
     }
 
     private func finishStreaming(_ turn: Turn) {
+        turn.pauseThinking()
+        turn.stats.seconds = Date.now.timeIntervalSince(turn.started)
         task = nil
         isStreaming = false
         lastActivity = .now
