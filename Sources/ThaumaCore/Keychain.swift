@@ -37,7 +37,7 @@ public enum Keychain {
         if status == errSecItemNotFound {
             var q = query(account)
             q[kSecValueData as String] = data
-            q[kSecAttrLabel as String] = "Thauma API key (\(account))"
+            q[kSecAttrLabel as String] = "den API key (\(account))"
             let add = SecItemAdd(q as CFDictionary, nil)
             guard add == errSecSuccess else { throw Failure.status(add) }
         } else if status != errSecSuccess {

@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 import ThaumaCore
 
-/// Model ratings from Thauma's benchmarks (bench/), shipped as model-ratings.json in the app's Resources.
+/// Model ratings from den's benchmarks (bench/), shipped as model-ratings.json in the app's Resources.
 /// `quality` comes from the fast benchmark (Claude Opus = 100 in every category); the other fields from the
 /// slower web-research benchmark. Either may be missing; models that weren't benchmarked show no rating.
 struct ModelRating: Decodable {

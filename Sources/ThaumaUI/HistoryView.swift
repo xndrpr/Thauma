@@ -194,7 +194,7 @@ struct ImagePreviewView: View {
 
     /// Writes the image to a temporary file and opens it in Preview.
     private func openInPreview() {
-        let folder = FileManager.default.temporaryDirectory.appending(path: "Thauma Images", directoryHint: .isDirectory)
+        let folder = FileManager.default.temporaryDirectory.appending(path: "den Images", directoryHint: .isDirectory)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let ext = imageMediaType(data) == "image/png" ? "png" : "jpg"
         let url = folder.appending(path: "Image \(Int(Date.now.timeIntervalSince1970)).\(ext)")

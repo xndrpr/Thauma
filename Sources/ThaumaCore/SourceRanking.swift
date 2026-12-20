@@ -4,7 +4,7 @@ import Foundation
 /// are any, and drops known content farms. Search engines rank by popularity; for research the
 /// question is who is authoritative for the claim.
 public enum SourceRanking {
-    /// SEO/aggregator sites that produced wrong facts in Thauma's benchmark, plus common patterns of
+    /// SEO/aggregator sites that produced wrong facts in den's benchmark, plus common patterns of
     /// auto-generated comparison pages.
     static let blocked: Set<String> = [
         "factually.co", "gitmanual.com", "saasprobe.com", "rewritepal.com", "searxncrawl.io",

@@ -77,7 +77,7 @@ struct ModelSwitcherView: View {
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(.secondary)
             if model.session.availableModels.isEmpty {
-                Text("Start Ollama, or add an Anthropic key or OpenAI-compatible endpoint in Settings.")
+                Text("Start Ollama, sign in with Codex CLI, or connect a provider in Settings.")
                     .font(.system(size: 12))
                     .foregroundStyle(.tertiary)
             }

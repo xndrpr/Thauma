@@ -7,7 +7,7 @@ enum ScreenCapture {
 
     static func capture(displayID: CGDirectDisplayID) async throws -> Data {
         guard CGPreflightScreenCaptureAccess() || CGRequestScreenCaptureAccess() else {
-            throw CaptureError("Allow Thauma in System Settings → Privacy & Security → Screen & System Audio Recording, then reopen it.")
+            throw CaptureError("Allow den in System Settings → Privacy & Security → Screen & System Audio Recording, then reopen it.")
         }
         let content = try await SCShareableContent.current
         try Task.checkCancellation()

@@ -23,6 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         panelController = PanelController(providers: providers)
         panelController.session.searchEngine = providerSettings.webSearchEngine()
+        panelController.session.enabledShortcuts = providerSettings.enabledShortcuts
         hotKey = GlobalHotKey()
         hotKey.onPress = { [weak self] in self?.panelController.toggle() }
         hotKey.onScreenPress = { [weak self] in self?.panelController.openWithScreen() }
@@ -92,11 +93,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func setUpStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "sparkle", accessibilityDescription: "Thauma")
+        statusItem.button?.image = DenMark.template(size: 18)
 
         let menu = NSMenu()
         menu.delegate = self
-        openItem = menu.addItem(withTitle: "Open Thauma", action: #selector(openLauncher), keyEquivalent: "")
+        openItem = menu.addItem(withTitle: "Open den", action: #selector(openLauncher), keyEquivalent: "")
         openItem.target = self
         screenItem = menu.addItem(withTitle: "Open with Screen", action: #selector(openWithScreen), keyEquivalent: "")
         screenItem.target = self
@@ -106,7 +107,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: "Reset Panel Position", action: #selector(resetPosition), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Thauma", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit den", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
     }
 
@@ -119,7 +120,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func openLauncher() { panelController.show() }
     @objc private func resetPosition() { panelController.resetPosition() }
 
-    /// Only one Thauma may own ⌥Space: a newly launched copy (e.g. an update in /Applications, or
+    /// Only one den may own ⌥Space: a newly launched copy (e.g. an update in /Applications, or
     /// a fresh dev build) quits the others. Headless runs (no menu bar item) are left alone.
     private func quitOtherCopies() {
         let me = NSRunningApplication.current
@@ -130,32 +131,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func openSettings() {
+        // Let the status menu finish tracking and restore focus before asking for it.
+        DispatchQueue.main.async { [weak self] in self?.presentSettings() }
+    }
+
+    private func presentSettings() {
+        providerSettings.browsers = WebBrowser.Catalog()
         if settingsWindow == nil {
             let recorder = HotKeyRecorderModel(hotKey: hotKey)
             let session = panelController.session
             let settings = providerSettings
             let view = SettingsView(recorder: recorder, providers: settings, session: session) {
                 if settings.save() {
+                    session.enabledShortcuts = settings.enabledShortcuts
                     session.setProviders(settings.providers())
                     session.searchEngine = settings.webSearchEngine()
                 }
             }
-            let window = NSWindow(contentViewController: NSHostingController(rootView: view))
-            window.title = "Thauma Settings"
-            window.styleMask = [.titled, .closable]
+            // An accessory app's activation request can be declined. A nonactivating panel
+            // can take keyboard focus directly, even when another app stays active.
+            let window = NSPanel(contentRect: .zero, styleMask: [.titled, .closable, .nonactivatingPanel],
+                                 backing: .buffered, defer: false)
+            window.hidesOnDeactivate = false
+            window.becomesKeyOnlyIfNeeded = false
+            window.contentViewController = NSHostingController(rootView: view)
+            window.title = "den Settings"
             window.isReleasedWhenClosed = false
+            window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
             window.center()
             settingsWindow = window
         }
+        guard let window = settingsWindow else { return }
+        if window.isMiniaturized { window.deminiaturize(nil) }
+        window.orderFrontRegardless()
         NSApp.activate()
-        settingsWindow?.makeKeyAndOrderFront(nil)
+        window.makeKeyAndOrderFront(nil)
     }
 }
 
 extension AppDelegate: NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
-        openItem.title = "Open Thauma (\(hotKey.combo.displayString))"
-        screenItem.title = hotKey.screenShortcutAvailable ? "Open with Screen (⌘⇧Space)" : "Open with Screen"
+        openItem.title = "Open den (\(hotKey.combo.displayString))"
+        screenItem.title = hotKey.screenShortcutAvailable ? "Open with Screen (\(HotKeyCombo.screen.displayString))" : "Open with Screen"
         autoScreenItem.state = UserDefaults.standard.bool(forKey: ScreenCapture.autoCaptureKey) ? .on : .off
     }
 }

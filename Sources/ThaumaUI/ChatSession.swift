@@ -14,6 +14,7 @@ public final class Turn: Identifiable {
 
     public let id = UUID()
     public let prompt: String
+    public internal(set) var shortcut: ShortcutTool?
     public internal(set) var answer = StreamingText()
     public internal(set) var thinking = ""
     public internal(set) var state: State = .waiting
@@ -141,6 +142,13 @@ public final class ChatSession {
         didSet { if let model, persistsSettings { UserDefaults.standard.set(model.id, forKey: Self.modelKey) } }
     }
     public var systemPrompt: String?
+    public var enabledShortcuts: [ShortcutTool] = [] {
+        didSet {
+            if let pending = turns.last?.shortcut, !enabledShortcuts.contains(pending) {
+                turns.last?.shortcut = nil
+            }
+        }
+    }
     /// Off by default: for quick questions, thinking turns a ~0.1 s first token into 10-40 s.
     /// The user's preferred thinking effort. Each model uses its nearest supported level
     /// (`currentEffort`); the preference itself is kept, so switching models doesn't lose it.
@@ -258,13 +266,15 @@ public final class ChatSession {
 
     public func send(_ prompt: String, images: [Data] = []) {
         stop()
+        turns.last?.shortcut = nil
+        let shortcuts = enabledShortcuts
         let turn = Turn(prompt: prompt, images: images)
         let history = messages()
         turns.append(turn)
         lastActivity = .now
 
         guard let model, let provider = providers[model.providerID] else {
-            turn.state = .failed("No model available. Start Ollama (`ollama serve`) and install a model with `ollama pull <name>`.")
+            turn.state = .failed("No model available. Start Ollama, sign in with Codex CLI, or connect a provider in Settings.")
             Task { await refreshModels() }
             return
         }
@@ -279,8 +289,8 @@ public final class ChatSession {
         let searching = searchEnabled && canSearch
         // Ollama models with a tuned profile (qwen4) get its style prompt and sampling.
         let profile = model.providerID == "ollama" ? ModelProfile.forModel(model.name) : nil
-        let system = [systemPrompt, profile?.systemPrompt(searching: searching),
-                      searching ? WebSearchTool.systemPrompt(variant: research.prompt) : nil]
+        let system = [systemPrompt, ShortcutTool.instructions(shortcuts), profile?.systemPrompt(searching: searching),
+                      searching && model.providerID != "codex" ? WebSearchTool.systemPrompt(variant: research.prompt) : nil]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
         var request = ChatRequest(
             model: model.name,
@@ -307,7 +317,7 @@ public final class ChatSession {
         let research = self.research
         // Fact check: only when the question has checkable claims, and not for Claude (0% made-up answers in
         // the fast benchmark), so ordinary questions cost nothing.
-        let checkClaims = research.factCheck && model.providerID != "anthropic" ? FactCheck.extract(prompt) : []
+        let checkClaims = research.factCheck && !["anthropic", "codex"].contains(model.providerID) ? FactCheck.extract(prompt) : []
         let checker = FactCheck(searchEngine: searchEngine)
         task = Task { [weak self] in
             var sawToken = false
@@ -347,7 +357,7 @@ public final class ChatSession {
                     // Models that write tool calls as text: hide the markup, collect the calls.
                     // Kept on in the final, tool-less round too: calls made there are dropped
                     // rather than shown as raw markup.
-                    var textCalls = request.webSearch ? TextToolCallFilter() : nil
+                    var textCalls = request.webSearch && model.providerID != "codex" ? TextToolCallFilter() : nil
                     var thinkTags = ThinkTagFilter()   // inline <think>…</think> → the thinking area
                     var roundThinking = ""
                     var checkedThinking = 0, checkedText = 0   // loop checks every ~400 characters
@@ -483,6 +493,13 @@ public final class ChatSession {
                     }
                 }
 
+                if round == 1, turn.searches.isEmpty,
+                   let shortcut = ShortcutTool.proposal(turn.answer.text, enabled: shortcuts),
+                   self.enabledShortcuts.contains(shortcut) {
+                    turn.shortcut = shortcut
+                    turn.answer = StreamingText("Proposed a shortcut for your approval.")
+                }
+
                 // A provider-side search that never reported results (e.g. stopped early).
                 for s in turn.searches where s.state == .searching { s.state = .done(count: 0) }
                 turn.state = turn.answer.isEmpty && !turn.searches.isEmpty
@@ -493,6 +510,38 @@ public final class ChatSession {
                 turn.state = .failed(error.localizedDescription)
             }
             self?.finishStreaming(turn)
+        }
+    }
+
+    /// Only an explicit click on the current turn can consume its proposal.
+    /// Proposals never come back when opening a saved chat.
+    func resolveShortcut(_ turn: Turn, approve: Bool) {
+        guard turns.last === turn, !isStreaming, let shortcut = turn.shortcut,
+              enabledShortcuts.contains(shortcut) else { return }
+        turn.shortcut = nil
+        guard approve else {
+            turn.answer = StreamingText("Shortcut cancelled.")
+            persist()
+            return
+        }
+        turn.answer = StreamingText("Running shortcut…")
+        turn.state = .answering
+        isStreaming = true
+        generation += 1
+        let gen = generation
+        task = Task { [weak self] in
+            do {
+                try await shortcut.run()
+                guard let self, self.generation == gen else { return }
+                turn.answer = StreamingText("Shortcut completed.")
+                turn.state = .done
+                self.finishStreaming(turn)
+            } catch {
+                guard let self, self.generation == gen else { return }
+                turn.answer = StreamingText()
+                turn.state = .failed(error.localizedDescription)
+                self.finishStreaming(turn)
+            }
         }
     }
 

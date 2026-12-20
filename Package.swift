@@ -10,6 +10,7 @@ let package = Package(
         .target(name: "ThaumaCore", path: "Sources/ThaumaCore"),
         .target(name: "ThaumaUI", dependencies: ["ThaumaCore"], path: "Sources/ThaumaUI"),
         .executableTarget(name: "Thauma", dependencies: ["ThaumaCore", "ThaumaUI"], path: "Sources/Thauma"),
+        .testTarget(name: "ThaumaUITests", dependencies: ["ThaumaUI", "ThaumaCore"]),
         .testTarget(name: "ThaumaCoreTests", dependencies: ["ThaumaCore"], path: "Tests/ThaumaCoreTests"),
     ]
 )

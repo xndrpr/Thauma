@@ -11,7 +11,7 @@ enum Showcase {
 
     static func showBackdrop() {
         guard enabled, backdrop == nil, let screen = NSScreen.main else { return }
-        // A non-activating panel, so the backdrop never makes Thauma the active app.
+        // A non-activating panel, so the backdrop never makes den the active app.
         let window = NSPanel(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         window.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue - 1)  // just below the panel
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]

@@ -49,6 +49,14 @@ public struct LauncherView: View {
         }
         // The panel is only visible while key (or pinned): always draw the active control style.
         .environment(\.controlActiveState, .key)
+        .environment(\.openURL, OpenURLAction { url in
+            guard ["https", "http"].contains(url.scheme?.lowercased()) else { return .systemAction }
+            Task { @MainActor in
+                do { try await WebBrowser.Catalog().resolve().open(url) }
+                catch { NSAlert(error: error).runModal() }
+            }
+            return .handled
+        })
     }
 
     /// The single glass shape: a capsule when compact; on submit the same glass (same
@@ -99,8 +107,7 @@ public struct LauncherView: View {
 
     private var inputRow: some View {
         HStack(spacing: 12) {
-            Image(systemName: "sparkle")
-                .font(.system(size: 19, weight: .medium))
+            Image(nsImage: DenMark.template(size: 21))
                 .foregroundStyle(.secondary)
                 .frame(width: 28, height: 28)
                 .contentShape(.rect)
@@ -113,7 +120,7 @@ public struct LauncherView: View {
             }
 
             // The placeholder is drawn here, not by the text field: AppKit draws a field's own
-            // placeholder dimmed until Thauma becomes the active app, which the non-activating
+            // placeholder dimmed until den becomes the active app, which the non-activating
             // panel delays, so it showed gray for about a second before turning white.
             TextField("", text: fieldText)
                 .textFieldStyle(.plain)
@@ -147,7 +154,7 @@ public struct LauncherView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(model.isCapturingScreen)
-                .help(model.screenCaptureError ?? "Attach screen (⌘⇧Space)")
+                .help(model.screenCaptureError ?? "Attach screen (⌥⇧Space)")
                 .accessibilityLabel(model.screenCaptureError ?? "Attach screen")
             }
 
@@ -268,6 +275,17 @@ struct TranscriptView: View {
             VStack(alignment: .leading, spacing: 22) {
                 ForEach(model.session.turns) { turn in
                     TurnView(turn: turn, onOpenImage: model.showImage)
+                    if let shortcut = turn.shortcut {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label(shortcut.name, systemImage: "command")
+                                .font(.headline).fixedSize(horizontal: false, vertical: true)
+                            HStack {
+                                Button("Cancel") { model.session.resolveShortcut(turn, approve: false) }
+                                Button("Run shortcut") { model.session.resolveShortcut(turn, approve: true) }
+                                    .buttonStyle(.borderedProminent)
+                            }
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
             }
             .padding(.horizontal, 22)

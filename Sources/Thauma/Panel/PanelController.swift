@@ -130,7 +130,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     // MARK: Positioning (remembered per display, as the bar's top-left corner)
 
     /// Forgets the saved position on the current display and moves the panel back to the default
-    /// spot (centered, upper third). Double-click the ✦ or use the menu bar item.
+    /// spot (centered, upper third). Double-click the den icon or use the menu bar item.
     func resetPosition() {
         let screen = panel.screen ?? NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
         if let screen { PanelPositionStore.clear(for: screen) }
@@ -234,7 +234,7 @@ final class PanelController: NSObject, NSWindowDelegate {
             return true
         }
         // Standard editing, sent straight to whatever has focus: the input field, or selected
-        // answer text. (The app's Edit menu only works while Thauma is the active app.)
+        // answer text. (The app's Edit menu only works while den is the active app.)
         let edit: [String: Selector] = [
             "a": #selector(NSText.selectAll(_:)), "c": #selector(NSText.copy(_:)),
             "v": #selector(NSText.paste(_:)), "x": #selector(NSText.cut(_:)), "z": Selector(("undo:")),

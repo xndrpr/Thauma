@@ -158,7 +158,7 @@ public enum ProviderError: LocalizedError, Sendable, Equatable {
         case let .unreachable(provider, hint): "\(provider) isn't reachable. \(hint)"
         case let .http(status, message): message.isEmpty ? "HTTP \(status)" : message
         case let .server(message): message
-        case .malformedResponse: "The server sent a response Thauma couldn't read."
+        case .malformedResponse: "The server sent a response den couldn't read."
         }
     }
 }

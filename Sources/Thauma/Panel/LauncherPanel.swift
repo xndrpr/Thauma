@@ -1,7 +1,7 @@
 import AppKit
 
 /// Borderless, non-activating floating panel. It becomes key (so the text field gets keystrokes)
-/// without activating Thauma, so the app underneath stays frontmost.
+/// without activating den, so the app underneath stays frontmost.
 final class LauncherPanel: NSPanel {
     init(contentRect: NSRect) {
         super.init(
@@ -23,7 +23,7 @@ final class LauncherPanel: NSPanel {
     }
 
     /// Handles key presses at the window level, before the text field sees them. Returning true
-    /// consumes the event. This runs whether or not Thauma is the active app; menu shortcuts and
+    /// consumes the event. This runs whether or not den is the active app; menu shortcuts and
     /// local event monitors are unreliable for a non-activating panel of an inactive app.
     var keyHandler: ((NSEvent) -> Bool)?
 

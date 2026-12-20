@@ -29,8 +29,8 @@ def snapshot_app(name):
     dst = DEV / name / "app"
     if dst.exists():
         shutil.rmtree(dst)
-    shutil.copytree(ROOT.parent / "build/Thauma.app", dst / "Thauma.app", symlinks=True)
-    return dst / "Thauma.app/Contents/MacOS/Thauma"
+    shutil.copytree(ROOT.parent / "build/den.app", dst / "den.app", symlinks=True)
+    return dst / "den.app/Contents/MacOS/den"
 
 
 def services_up():

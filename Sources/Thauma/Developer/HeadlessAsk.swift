@@ -2,7 +2,7 @@ import AppKit
 import ThaumaCore
 import ThaumaUI
 
-/// Developer tool: `Thauma --ask "question" [--model <name>] [--search] [--think]` runs one turn
+/// Developer tool: `den --ask "question" [--model <name>] [--search] [--think]` runs one turn
 /// through the real ChatSession and providers in the terminal (no panel, no menu bar item), and
 /// prints searches, sources, timings and the answer. Lets features be verified without UI.
 @MainActor

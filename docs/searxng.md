@@ -1,7 +1,7 @@
 # Local web search with SearXNG
 
 [SearXNG](https://github.com/searxng/searxng) is a free, self-hosted metasearch engine. Running it
-on your Mac gives Thauma (and other apps such as Open WebUI) web search with no API key and no
+on your Mac gives den (and other apps such as Open WebUI) web search with no API key and no
 account. It uses about 150–250 MB of memory and no CPU while idle.
 
 ## 1. Install
@@ -20,7 +20,7 @@ python3.12 -m venv venv
 ## 2. Configure
 
 Create `~/.searxng/settings.yml`. It listens on your Mac only, with JSON output on, which
-Thauma needs:
+den needs:
 
 ```yaml
 use_default_settings: true
@@ -89,9 +89,9 @@ To start it automatically at login and restart it if it crashes, save this as
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.searxng.plist
 ```
 
-## 4. Connect Thauma
+## 4. Connect den
 
-✦ → Settings → Web Search → **SearXNG**, URL `http://127.0.0.1:8888` → Save. In the launcher,
+den icon → Settings → Web Search → **SearXNG**, URL `http://127.0.0.1:8888` → Save. In the launcher,
 turn on **Search** (<kbd>⌘S</kbd>).
 
 ## Updating

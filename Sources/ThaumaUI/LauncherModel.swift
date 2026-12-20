@@ -204,7 +204,7 @@ public final class LauncherModel {
 
     /// Whether the effort slider is open (it replaces the pills row).
     public var showsEffortPicker = false
-    /// Set by the app: double-clicking the ✦ resets the panel's position.
+    /// Set by the app: double-clicking the den icon resets the panel's position.
     @ObservationIgnored public var onResetPosition: (() -> Void)?
 
     /// Models with only Off/On get a plain toggle; the slider is for models with real levels.

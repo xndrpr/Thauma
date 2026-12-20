@@ -10,6 +10,8 @@ struct HotKeyCombo: Codable, Equatable {
 
     static let `default` = HotKeyCombo(keyCode: UInt32(kVK_Space), carbonModifiers: UInt32(optionKey), keyLabel: "Space")
 
+    static let screen = HotKeyCombo(keyCode: UInt32(kVK_Space), carbonModifiers: UInt32(optionKey | shiftKey), keyLabel: "Space")
+
     var displayString: String {
         var s = ""
         if carbonModifiers & UInt32(controlKey) != 0 { s += "⌃" }
@@ -44,7 +46,7 @@ struct HotKeyCombo: Codable, Equatable {
     }
 }
 
-/// Registers one system-wide hotkey via Carbon. Event-driven: no polling, no run-loop timers.
+/// Registers the launcher and screen shortcuts via Carbon. Event-driven: no polling, no run-loop timers.
 @MainActor
 @Observable
 final class GlobalHotKey {
@@ -59,16 +61,13 @@ final class GlobalHotKey {
 
     init() {
         if let data = UserDefaults.standard.data(forKey: Self.defaultsKey),
-           let saved = try? JSONDecoder().decode(HotKeyCombo.self, from: data) {
+           let saved = try? JSONDecoder().decode(HotKeyCombo.self, from: data), saved != .screen {
             combo = saved
         } else {
             combo = .default
         }
         installHandler()
         register()
-        let id = EventHotKeyID(signature: OSType(0x5448_554D), id: 2)
-        screenShortcutAvailable = RegisterEventHotKey(UInt32(kVK_Space), UInt32(cmdKey | shiftKey), id,
-                                                      GetApplicationEventTarget(), 0, &screenHotKeyRef) == noErr
     }
 
     /// Returns false if the system refused the combo (e.g. already taken by another app).
@@ -87,14 +86,22 @@ final class GlobalHotKey {
         return true
     }
 
-    /// Temporarily releases the hotkey (while the recorder is capturing keys).
+    /// Release both shortcuts so recording the screen combo cannot trigger a capture.
     func suspend() {
         if let ref = hotKeyRef { UnregisterEventHotKey(ref); hotKeyRef = nil }
+        if let ref = screenHotKeyRef { UnregisterEventHotKey(ref); screenHotKeyRef = nil }
+        screenShortcutAvailable = false
     }
 
     @discardableResult
     func register() -> Bool {
-        suspend()
+        if screenHotKeyRef == nil {
+            let screen = HotKeyCombo.screen
+            let id = EventHotKeyID(signature: OSType(0x5448_554D), id: 2)
+            screenShortcutAvailable = RegisterEventHotKey(screen.keyCode, screen.carbonModifiers, id,
+                                                          GetApplicationEventTarget(), 0, &screenHotKeyRef) == noErr
+        }
+        if let ref = hotKeyRef { UnregisterEventHotKey(ref); hotKeyRef = nil }
         let id = EventHotKeyID(signature: OSType(0x5448_554D) /* 'THUM' */, id: 1)
         let status = RegisterEventHotKey(combo.keyCode, combo.carbonModifiers, id,
                                          GetApplicationEventTarget(), 0, &hotKeyRef)

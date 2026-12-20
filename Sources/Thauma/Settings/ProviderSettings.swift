@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import ThaumaCore
+import ThaumaUI
 
 struct OpenAIEndpoint: Codable, Identifiable, Hashable {
     var id = UUID()
@@ -21,6 +22,14 @@ struct OpenAIEndpoint: Codable, Identifiable, Hashable {
 @MainActor
 @Observable
 final class ProviderSettings {
+    var browsers = WebBrowser.Catalog()
+    var browserID = UserDefaults.standard.string(forKey: WebBrowser.preferenceKey) ?? ""
+    var shortcutCatalog: [ShortcutTool]?
+    var shortcutError: String?
+    var enabledShortcuts = UserDefaults.standard.data(forKey: "enabledShortcuts")
+        .flatMap { try? JSONDecoder().decode([ShortcutTool].self, from: $0) } ?? []
+    var codexSignedIn: Bool?
+    var codexFast = (UserDefaults.standard.object(forKey: "codexFast") as? Bool) ?? UserDefaults.standard.bool(forKey: "computerCodexFast")
     var ollamaURL: String
     /// "brave" (official API, key in Keychain), "searxng" (self-hosted, JSON API) or
     /// "duckduckgo" (keyless, but it blocks automated queries often).
@@ -68,6 +77,7 @@ final class ProviderSettings {
 
     func providers() -> [any Provider] {
         var list: [any Provider] = [OllamaProvider(baseURL: URL(string: ollamaURL) ?? URL(string: "http://127.0.0.1:11434")!)]
+        if CodexProvider.executable != nil { list.append(CodexProvider(fast: codexFast)) }
         if let key = Keychain.read(Self.anthropicAccount) {
             list.append(AnthropicProvider(apiKey: key))
         }
@@ -84,6 +94,9 @@ final class ProviderSettings {
     func save() -> Bool {
         saveError = nil
         let defaults = UserDefaults.standard
+        defaults.set(browserID, forKey: WebBrowser.preferenceKey)
+        defaults.set(try? JSONEncoder().encode(enabledShortcuts), forKey: "enabledShortcuts")
+        defaults.set(codexFast, forKey: "codexFast")
         defaults.set(ollamaURL, forKey: Self.ollamaKey)
         defaults.set(searchEngine, forKey: Self.searchEngineKey)
         defaults.set(searxngURL, forKey: Self.searxngKey)

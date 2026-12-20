@@ -276,7 +276,7 @@ public struct PageReader: Sendable {
         func get(_ path: String) async -> Data? {
             var r = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)\(path)")!)
             r.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-            r.setValue("Thauma", forHTTPHeaderField: "User-Agent")
+            r.setValue("den", forHTTPHeaderField: "User-Agent")
             guard let (data, resp) = try? await session.data(for: r), (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
             return data
         }
@@ -373,7 +373,7 @@ enum HTML {
     }
 }
 
-/// Knobs for how Thauma researches with web search. The defaults are what the app uses; the
+/// Knobs for how den researches with web search. The defaults are what the app uses; the
 /// benchmark varies them (see bench/dev.py).
 public struct ResearchConfig: Sendable, Equatable {
     public var maxSearchRounds = 3

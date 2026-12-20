@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results" / "answers"   # replaced by --results
-THAUMA = Path(os.environ.get("THAUMA_BIN", str(ROOT.parent / "build/Thauma.app/Contents/MacOS/Thauma")))
+THAUMA = Path(os.environ.get("THAUMA_BIN", str(ROOT.parent / "build/den.app/Contents/MacOS/den")))
 CLAUDE = Path.home() / ".local/bin/claude"
 QUESTIONS = json.loads((ROOT / "questions.json").read_text())   # replaced by --questions
 
