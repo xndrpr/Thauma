@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/launcher.png" width="760" alt="The den launcher: a Liquid Glass input bar with model, Think and Search pills">
+  <img src="docs/images/murmuration.webp" width="760" alt="The den launcher over a flock of birds at sunset, with a screenshot attached and the question “Is there a word for this?”">
 </p>
 
 den lives in the menu bar. Its floating chat panel works over full-screen apps,
@@ -24,7 +24,7 @@ Anthropic, or an OpenAI-compatible service.
 
 ## Features
 
-<img src="docs/images/markdown.png" width="420" align="right" alt="A streamed answer with a highlighted Swift code block and a table">
+<img src="docs/images/murmuration-answer.webp" width="420" align="right" alt="The den panel over Arclight shows the answer “A murmuration of starlings.”">
 
 - **Instant.** The panel is built once and only shown and hidden: about 15–25 ms from hotkey to
   frame, about 25 MB of memory and zero CPU while idle.
